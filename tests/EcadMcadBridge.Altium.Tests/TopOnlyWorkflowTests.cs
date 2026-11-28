@@ -424,6 +424,24 @@ public sealed class TopOnlyWorkflowTests
         Assert.Equal(explicitId, ExportBoardSnapshotHandler.ResolveWorkflowRequestId(explicitId));
     }
 
+    [Fact]
+    public void NullCommandParameters_RefuseCleanlyWithoutPackage()
+    {
+        var first = ExportBoardSnapshotHandler.ResolveWorkflowRequestId(null);
+        var second = ExportBoardSnapshotHandler.ResolveWorkflowRequestId(null);
+
+        Assert.True(Guid.TryParse(first, out _));
+        Assert.NotEqual(first, second);
+
+        var (message, warning) = ExportBoardSnapshotHandler.Export(null!, null);
+
+        Assert.True(warning);
+        Assert.Contains("status=GateRejected", message, StringComparison.Ordinal);
+        Assert.Contains("No active document.", message, StringComparison.Ordinal);
+        Assert.DoesNotContain("status=Completed", message, StringComparison.Ordinal);
+        Assert.DoesNotContain("packageId=", message, StringComparison.Ordinal);
+    }
+
     private static PackageWriteOptions WriteOptions() => new()
     {
         PackageId = Guid.NewGuid(),
