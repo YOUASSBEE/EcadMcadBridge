@@ -64,7 +64,7 @@ internal static class ExportBoardSnapshotHandler
             DXP.Utils.ShowInfo(message, Caption);
     }
 
-    private static (string Message, bool Warning) Export(IServerDocumentView view, string parameters)
+    internal static (string Message, bool Warning) Export(IServerDocumentView view, string? parameters)
     {
         var document = view?.GetOwnerDocument();
         var requestId = ResolveWorkflowRequestId(parameters);
@@ -320,9 +320,9 @@ internal static class ExportBoardSnapshotHandler
         visible = true;
     }
 
-    internal static string ResolveRequestId(string parameters, string filePath)
+    internal static string ResolveRequestId(string? parameters, string filePath)
     {
-        if (Guid.TryParse(parameters.Trim(), out var explicitId))
+        if (Guid.TryParse(parameters?.Trim(), out var explicitId))
             return explicitId.ToString("D");
 
         var hash = SHA256.HashData(Encoding.UTF8.GetBytes(filePath));
@@ -333,8 +333,8 @@ internal static class ExportBoardSnapshotHandler
     /// A command invocation is a new operation by default; an explicit GUID keeps controlled
     /// duplicate rejection. The document-hash fallback is retained only for compatibility tests.
     /// </summary>
-    internal static string ResolveWorkflowRequestId(string parameters) =>
-        Guid.TryParse(parameters.Trim(), out var explicitId)
+    internal static string ResolveWorkflowRequestId(string? parameters) =>
+        Guid.TryParse(parameters?.Trim(), out var explicitId)
             ? explicitId.ToString("D")
             : Guid.NewGuid().ToString("D");
 
