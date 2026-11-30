@@ -8,8 +8,8 @@ created: 2026-12-01T12:00:00+03:00
 updated: 2026-12-01T12:00:00+03:00
 base: agent/BRIDGE-000083-multi-component-assembly
 branch: agent/BRIDGE-000084-in-place-component-update
-commit: pending
-pr: null
+commit: 6531f1c
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/48
 related: [BRIDGE-000084, BRIDGE-000083, BRIDGE-000082]
 ---
 
@@ -27,9 +27,9 @@ Save/Reopen и повторная проверка. Повторный запу�
 ## 2. Git
 
 - Base SHA: `dac1111` (BRIDGE-000083 report commit; dependency stack PR #33–47).
-- Implementation commit: `pending`.
-- Report commit: `pending`.
-- PR: будет создан отдельным PR в `source`, без merge.
+- Implementation commit: `6531f1c` (`BRIDGE-000084: add in-place component update and reconciliation`).
+- Report commit: pending (этот коммит).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/48 (открыт, base `source`, без merge).
 
 ## 3. Изменённые файлы
 
