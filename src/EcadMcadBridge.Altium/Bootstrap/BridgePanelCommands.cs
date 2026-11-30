@@ -1,5 +1,6 @@
 using System.Windows.Forms;
 using DXP;
+using EcadMcadBridge.Altium.Application;
 using EcadMcadBridge.Altium.UI;
 
 namespace CSharpPlugin
@@ -11,6 +12,7 @@ namespace CSharpPlugin
     internal static class BridgePanelCommands
     {
         public const string RefreshCommand = "BridgeRefresh";
+        public const string OpenPanelCommand = "BridgeOpenPanel";
         public const string PrepareGeometryCommand = "BridgePrepareGeometry";
         public const string RefreshPreviewCommand = "BridgeRefreshPreview";
         public const string PreviewSelectedCommand = "BridgePreviewSelected";
@@ -19,8 +21,17 @@ namespace CSharpPlugin
         public const string ReconcileCommand = "BridgeReconcile";
         public const string OpenReportCommand = "BridgeOpenReport";
 
-        public static void ExecuteRefresh(IServerDocumentView view, ref string parameters) =>
+        public static void ExecuteRefresh(IServerDocumentView view, ref string parameters)
+        {
+            BridgeLogger.Write("INFO", "COMMAND_INVOKED", RefreshCommand);
             BridgePanelHost.Run(presenter => presenter.RefreshAsync());
+        }
+
+        public static void ExecuteOpenPanel(IServerDocumentView view, ref string parameters)
+        {
+            BridgeLogger.Write("INFO", "COMMAND_INVOKED", OpenPanelCommand);
+            BridgePanelHost.Show(notify: true);
+        }
 
         public static void ExecutePrepareGeometry(IServerDocumentView view, ref string parameters) =>
             BridgePanelHost.Run(presenter => presenter.PrepareGeometryAsync(presenter.SelectedDesignators));

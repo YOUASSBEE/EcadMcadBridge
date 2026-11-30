@@ -30,6 +30,10 @@ namespace CSharpPlugin
                 ExportBoardSnapshotHandler.Execute,
                 ExportBoardSnapshotHandler.GetState);
             launcher.RegisterCommand(
+                BridgePanelCommands.OpenPanelCommand,
+                BridgePanelCommands.ExecuteOpenPanel,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
                 BridgePanelCommands.RefreshCommand,
                 BridgePanelCommands.ExecuteRefresh,
                 BridgePanelCommands.GetState);
@@ -66,6 +70,7 @@ namespace CSharpPlugin
                 "BOOTSTRAP_COMMANDS",
                 "commands=" + ExportSmokeSnapshotHandler.CommandName + "," +
                 ExportBoardSnapshotHandler.CommandName + "," +
+                BridgePanelCommands.OpenPanelCommand + "," +
                 BridgePanelCommands.RefreshCommand + "," +
                 BridgePanelCommands.PrepareGeometryCommand + "," +
                 BridgePanelCommands.RefreshPreviewCommand + "," +

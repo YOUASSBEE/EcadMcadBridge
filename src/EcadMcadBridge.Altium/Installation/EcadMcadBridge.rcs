@@ -18,6 +18,16 @@ PL PLEcadMcadBridge:ExportBoardSnapshot
     Description='Export the active PCB to a versioned Exchange Package'
 End
 
+PL PLEcadMcadBridge:BridgeOpenPanel
+    Command='EcadMcadBridge:BridgeOpenPanel'
+    Caption='ECAD-MCAD Bridge'
+    Image=''
+    ShortCut1=''
+    ShortCut2=''
+    Params=''
+    Description='Open the ECAD-MCAD Bridge panel'
+End
+
 PL PLEcadMcadBridge:BridgeRefresh
     Command='EcadMcadBridge:BridgeRefresh'
     Caption='Bridge: Refresh'
@@ -108,6 +118,10 @@ Insertion _MNPCB_EB_Tools2 TargetID='MNPCB_Tools10' InsertType='Before' RefID0='
 End
 
 Insertion _MNPCB_EB_Tools3 TargetID='MNPCB_Tools10' InsertType='Before' RefID0='MNPCB_Tools100'
+    Link MNPCB_EB_BridgeOpenPanel PLID='PLEcadMcadBridge:BridgeOpenPanel' End
+End
+
+Insertion _MNPCB_EB_Tools11 TargetID='MNPCB_Tools10' InsertType='Before' RefID0='MNPCB_Tools100'
     Link MNPCB_EB_BridgeRefresh PLID='PLEcadMcadBridge:BridgeRefresh' End
 End
 

@@ -2,6 +2,7 @@ using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
 using DXP;
+using EcadMcadBridge.Altium.Application;
 using EcadMcadBridge.Altium.UI;
 
 namespace CSharpPlugin
@@ -79,6 +80,7 @@ namespace CSharpPlugin
             Text = Caption;
             _executionResult.Font = new Font(Font, FontStyle.Bold);
             BuildLayout();
+            BridgeLogger.Write("INFO", "PANEL_FORM_CREATED", "name=" + PanelName);
             BuildColumns();
             BuildContextMenus();
             _side.Items.AddRange(new object[] { "All", "Top", "Bottom" });
@@ -101,14 +103,19 @@ namespace CSharpPlugin
             _presenter.Message += OnPresenterMessage;
             Load += async (_, _) =>
             {
+                BridgeLogger.Write("INFO", "PANEL_FORM_LOAD", "name=" + PanelName);
                 if (_initialized)
                     return;
                 _initialized = true;
                 await RunAsync(_presenter.InitializeAsync);
             };
             FormClosing += OnFormClosing;
+            VisibleChanged += (_, _) =>
+                BridgeLogger.Write("INFO", "PANEL_VISIBILITY",
+                    "name=" + PanelName + " visible=" + Visible);
             FormClosed += (_, _) =>
             {
+                BridgeLogger.Write("INFO", "PANEL_FORM_CLOSED", "name=" + PanelName);
                 _presenter.Changed -= OnPresenterChanged;
                 _presenter.Message -= OnPresenterMessage;
             };
@@ -961,6 +968,7 @@ namespace CSharpPlugin
 
         private void OnFormClosing(object? sender, FormClosingEventArgs e)
         {
+            BridgeLogger.Write("INFO", "PANEL_FORM_CLOSING", "name=" + PanelName);
             if (_presenter.Snapshot.IsBusy)
             {
                 var result = MessageBox.Show(this,
@@ -1070,20 +1078,129 @@ namespace CSharpPlugin
 
     internal sealed class BridgePanelView : ServerPanelView
     {
-        public BridgePanelView(BridgePanelForm form)
+        public BridgePanelView(ServerPanelForm form)
             : base(form, BridgePanelForm.PanelName, BridgePanelForm.Caption)
         {
+        }
+    }
+
+    /// <summary>Fallback panel shown when the real UI cannot be constructed.</summary>
+    internal sealed class BridgeErrorPanelForm : ServerPanelForm
+    {
+        public BridgeErrorPanelForm(string message)
+        {
+            Text = BridgePanelForm.Caption;
+            Controls.Add(new Label
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(12),
+                Text = "ECAD-MCAD Bridge panel failed to initialize." + Environment.NewLine +
+                       Environment.NewLine + message + Environment.NewLine + Environment.NewLine +
+                       "See %TEMP%\\EcadMcadBridge\\logs\\bridge.log for details.",
+            });
         }
     }
 
     /// <summary>Command access to the single panel presenter; no parallel state is created.</summary>
     internal static class BridgePanelHost
     {
+        private const int AutoShowAttemptLimit = 12;
+
         private static BridgePanelPresenter? _presenter;
+        private static Func<bool>? _shower;
+        private static bool _autoShowFinished;
+        private static int _autoShowAttempts;
+        private static long _lastAutoShowAttempt;
 
         public static BridgePanelPresenter? Current => _presenter;
 
         public static void Attach(BridgePanelPresenter presenter) => _presenter = presenter;
+
+        public static void SetShower(Func<bool> shower)
+        {
+            _shower = shower;
+            _autoShowFinished = false;
+            _autoShowAttempts = 0;
+            _lastAutoShowAttempt = 0;
+        }
+
+        /// <summary>
+        /// Shows the panel once a form that accepts it becomes current (for example the first PCB
+        /// document after startup). At module load no editor form exists yet, so a single immediate
+        /// attempt cannot succeed; this retries from the idle loop for a short, bounded time.
+        /// </summary>
+        public static void TryAutoShow()
+        {
+            if (_autoShowFinished || _shower is null)
+                return;
+
+            var now = Environment.TickCount64;
+            if (now - _lastAutoShowAttempt < 1000)
+                return;
+            _lastAutoShowAttempt = now;
+            _autoShowAttempts++;
+
+            try
+            {
+                if (_shower())
+                {
+                    _autoShowFinished = true;
+                    BridgeLogger.Write("INFO", "PANEL_AUTOSHOW", "name=" + BridgePanelForm.PanelName + " result=shown");
+                    return;
+                }
+            }
+            catch (Exception ex)
+            {
+                _autoShowFinished = true;
+                BridgeLogger.Write("ERROR", "PANEL_AUTOSHOW_ERROR", ex.GetType().Name + ": " + ex.Message);
+                return;
+            }
+
+            if (_autoShowAttempts >= AutoShowAttemptLimit)
+            {
+                _autoShowFinished = true;
+                BridgeLogger.Write(
+                    "INFO",
+                    "PANEL_AUTOSHOW",
+                    "name=" + BridgePanelForm.PanelName +
+                    " result=deferred; open it from Tools > ECAD-MCAD Bridge");
+            }
+        }
+
+        public static bool Show(bool notify)
+        {
+            try
+            {
+                var shower = _shower;
+                if (shower is null)
+                {
+                    BridgeLogger.Write("ERROR", "PANEL_SHOW_UNAVAILABLE", "No panel shower is registered.");
+                    if (notify)
+                        DXP.Utils.ShowWarning("The Bridge panel registration is unavailable. Restart Altium Designer.",
+                            BridgePanelForm.Caption);
+                    return false;
+                }
+
+                var shown = shower();
+                BridgeLogger.Write(shown ? "INFO" : "WARN", "PANEL_SHOW_RESULT", shown ? "shown" : "not shown");
+                if (!shown && notify)
+                {
+                    DXP.Utils.ShowWarning(
+                        "The ECAD-MCAD Bridge panel could not be shown. Open a PCB document and try again.\n" +
+                        "Log: %TEMP%\\EcadMcadBridge\\logs\\bridge.log",
+                        BridgePanelForm.Caption);
+                }
+
+                return shown;
+            }
+            catch (Exception ex)
+            {
+                BridgeLogger.Write("ERROR", "PANEL_SHOW_ERROR", ex.GetType().Name + ": " + ex.Message);
+                if (notify)
+                    DXP.Utils.ShowWarning(ex.Message, BridgePanelForm.Caption);
+                return false;
+            }
+        }
 
         public static void Run(Func<BridgePanelPresenter, Task> action)
         {
@@ -1137,18 +1254,93 @@ namespace CSharpPlugin
 
         partial void RegisterViews(IClient client)
         {
-            var settings = BridgeUiSettingsStore.Load();
-            var executable = ProcessBridgeUiBackend.ResolveExecutable(settings.CliPath);
-            var presenter = new BridgePanelPresenter(
-                new AltiumBridgeBoardSource(() => client.GetCurrentView()),
-                new ProcessBridgeUiBackend(executable ?? string.Empty),
-                new ShellBridgeReportLauncher(),
-                settings,
-                value => BridgeUiSettingsStore.Save(value));
-            BridgePanelHost.Attach(presenter);
-            _panel = new BridgePanelView(new BridgePanelForm(presenter));
-            AddServerView(_panel);
-            client.AddServerView(_panel);
+            BridgeLogger.Write("INFO", "PANEL_REGISTER_START", "name=" + BridgePanelForm.PanelName);
+            try
+            {
+                var settings = BridgeUiSettingsStore.Load();
+                var executable = ProcessBridgeUiBackend.ResolveExecutable(settings.CliPath);
+                var presenter = new BridgePanelPresenter(
+                    new AltiumBridgeBoardSource(() => client.GetCurrentView()),
+                    new ProcessBridgeUiBackend(executable ?? string.Empty),
+                    new ShellBridgeReportLauncher(),
+                    settings,
+                    value => BridgeUiSettingsStore.Save(value));
+                BridgePanelHost.Attach(presenter);
+
+                ServerPanelForm form;
+                try
+                {
+                    form = new BridgePanelForm(presenter);
+                }
+                catch (Exception ex)
+                {
+                    BridgeLogger.Write("ERROR", "PANEL_FORM_ERROR",
+                        ex.GetType().Name + ": " + ex.Message);
+                    form = new BridgeErrorPanelForm(ex.GetType().Name + ": " + ex.Message);
+                }
+
+                _panel = new BridgePanelView(form);
+                AddServerView(_panel);
+                client.AddServerView(_panel);
+                BridgePanelHost.SetShower(() => ShowPanel(client));
+                BridgeLogger.Write("INFO", "PANEL_REGISTERED",
+                    "name=" + BridgePanelForm.PanelName + " caption=" + BridgePanelForm.Caption);
+
+                // Best effort: at registration no editor form exists yet; the idle hook retries
+                // until a PCB form accepts the panel (or gives up and leaves the menu command).
+                BridgePanelHost.TryAutoShow();
+            }
+            catch (Exception ex)
+            {
+                BridgeLogger.Write("ERROR", "PANEL_REGISTER_ERROR",
+                    ex.GetType().Name + ": " + ex.Message + " | " + ex.StackTrace);
+                DXP.Utils.ShowWarning(
+                    "ECAD-MCAD Bridge panel registration failed. See %TEMP%\\EcadMcadBridge\\logs\\bridge.log.\n" +
+                    ex.Message,
+                    BridgePanelForm.Caption);
+            }
+        }
+
+        private static bool ShowPanel(IClient client)
+        {
+            try
+            {
+                var gui = client.GetGUIManager();
+                if (gui is null)
+                {
+                    BridgeLogger.Write("WARN", "PANEL_GUI_UNAVAILABLE", "GetGUIManager returned null.");
+                    return false;
+                }
+
+                var valid = gui.IsPanelValidInCurrentForm(BridgePanelForm.PanelName);
+                BridgeLogger.Write("INFO", "PANEL_SHOW_REQUEST",
+                    "name=" + BridgePanelForm.PanelName + " validInCurrentForm=" + valid);
+                if (!valid)
+                {
+                    BridgeLogger.Write("INFO", "PANEL_NOT_APPLICABLE",
+                        "name=" + BridgePanelForm.PanelName + " reason=no PCB form is current");
+                    return false;
+                }
+
+                gui.SetPanelVisibleInCurrentForm(BridgePanelForm.PanelName, true);
+                gui.SetPanelActiveInCurrentForm(BridgePanelForm.PanelName);
+                var visible = gui.IsPanelVisibleInCurrentForm(BridgePanelForm.PanelName);
+                BridgeLogger.Write(visible ? "INFO" : "WARN", "PANEL_VISIBLE",
+                    "name=" + BridgePanelForm.PanelName + " visible=" + visible);
+                return visible;
+            }
+            catch (Exception ex)
+            {
+                BridgeLogger.Write("ERROR", "PANEL_SHOW_EXCEPTION",
+                    ex.GetType().Name + ": " + ex.Message);
+                return false;
+            }
+        }
+
+        protected override void ApplicationIdleImpl()
+        {
+            BridgePanelHost.TryAutoShow();
+            base.ApplicationIdleImpl();
         }
     }
 }

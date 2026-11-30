@@ -321,6 +321,18 @@ Reflection и `dynamic` в каркасе не используются. Пря�
 (C-18) подтверждён успешным выполнением в хосте; обращение к внутреннему методу
 `Internal_GetCurrentPCBBoard()` не требуется и запрещено правилами репозитория.
 
+### 2.12 Altium UI: видимость панели и команда открытия — BRIDGE-000090
+
+Сигнатуры проверены по метаданным `Altium.SDK.dll` / `Altium.SDK.Interfaces.dll` установленного
+AD 26.12.2.9 (`ildasm`) и фактическим вызовом в запущенном AD 26.12.2.9.
+
+| ID | Сигнатура | Доказательство | Использование |
+|---|---|---|---|
+| C-122 | `DXP.IGUIManager DXP.IClient.GetGUIManager()` | метаданные `Altium.SDK.Interfaces.dll` (`IClient.GetGUIManager`); вызов в AD 26.12.2.9 из `BridgeServerModule.ShowPanel` | Доступ к менеджеру панелей текущей формы |
+| C-123 | `bool IGUIManager.IsPanelValidInCurrentForm(string argViewName)`; `bool IGUIManager.IsPanelVisibleInCurrentForm(string argViewName)`; `void IGUIManager.SetPanelVisibleInCurrentForm(string argViewName, bool value)`; `void IGUIManager.SetPanelActiveInCurrentForm(string argViewName)` | метаданные `IGUIManager`; runtime AD 26.12.2.9: при старте модуля `validInCurrentForm=False`, с активным PCB — `True`; после `SetPanelVisibleInCurrentForm` `IsPanelVisibleInCurrentForm=True`, WinForms-панель видна в UIA | Показ панели из команды и авто-показ на idle |
+| C-124 | `protected virtual void DXP.ServerModule.ApplicationIdleImpl()` (вызывается из `ServerModule.ApplicationIdle`, DispId 0x74) | `DXP.ServerModule` в `Altium.SDK.dll` (`ildasm`: `.method family hidebysig newslot virtual instance void ApplicationIdleImpl()`); runtime: лог `PANEL_AUTOSHOW ... result=shown` после старта AD | Ограниченный по времени авто-показ панели после старта |
+| C-125 | `Insertion ... TargetID='MNPCB_Tools10' InsertType='Before' RefID0='MNPCB_Tools100'` в `.rcs`; `PanelInfo` с `DocumentKinds 'PCB'` в `.ins` | `System/AdvPcb.rcs`: `Tree MNPCB_Tools10 Caption='&Tools'`, `Separator MNPCB_Tools100`; runtime UIA в AD 26.12.2.9: в PCB → Tools присутствуют `ECAD-MCAD Bridge`, `Bridge: Refresh`, `Bridge: Prepare Geometry`, `Bridge: Refresh Preview`, `Bridge: Preview Selected`, `Bridge: Synchronize`, `Bridge: Cancel`, `Bridge: Reconcile`, `Bridge: Open Report` | Пункт меню открытия панели (расширяет C-63/C-71) |
+
 ## 3. Требует проверки
 
 | ID | Вопрос | Почему не подтверждено | Как проверить |
