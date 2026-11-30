@@ -1,0 +1,667 @@
+using System.Globalization;
+using System.Security;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using EcadMcadBridge.Core.Packaging;
+using EcadMcadBridge.SolidWorks.Importing;
+using EcadMcadBridge.SolidWorks.Placement;
+using SolidWorks.Interop.sldworks;
+
+namespace EcadMcadBridge.SolidWorks.Assemblies;
+
+/// <summary>Operator-facing outcome of applying a saved synchronization preview.</summary>
+public enum BridgeSyncApplyStatus
+{
+    Rejected,
+    Applied,
+    Verified,
+    Uncertain,
+}
+
+/// <summary>
+/// Result of a preview application. Blockers are returned before any CAD mutation when the saved
+/// preview no longer describes the current package, assembly or ownership state.
+/// </summary>
+public sealed record BridgeSyncApplyResult(
+    BridgeSyncApplyStatus Status,
+    string PreviewId,
+    string? PackageId,
+    IReadOnlyList<string> AppliedActions,
+    bool Verified,
+    int Conflicts,
+    IReadOnlyList<string> Warnings,
+    IReadOnlyList<string> BlockingReasons,
+    string Reason,
+    string? RejectionCode = null,
+    SolidWorksAssemblySyncResult? SyncResult = null);
+
+/// <summary>
+/// Applies only a saved, still-valid preview through the existing synchronization service.
+/// Preflight is read-only; no CAD document, side-car or history is touched when the preview is stale.
+/// </summary>
+public sealed class BridgeSyncApplyService
+{
+    private static readonly JsonSerializerOptions ReadOptions = new()
+    {
+        PropertyNameCaseInsensitive = true,
+        AllowTrailingCommas = false,
+    };
+
+    /// <summary>Loads and validates the shape/version of a preview file without touching CAD.</summary>
+    public bool TryLoad(string path, out BridgeSyncPreviewReport? preview, out string error)
+    {
+        preview = null;
+        if (string.IsNullOrWhiteSpace(path))
+        {
+            error = "A preview path is required.";
+            return false;
+        }
+
+        string text;
+        try
+        {
+            text = File.ReadAllText(path);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
+                                       or NotSupportedException or PathTooLongException or SecurityException)
+        {
+            error = "The preview file could not be read: " + ex.GetType().Name + ".";
+            return false;
+        }
+
+        PreviewDto? dto;
+        try
+        {
+            dto = JsonSerializer.Deserialize<PreviewDto>(text, ReadOptions);
+        }
+        catch (Exception ex) when (ex is JsonException or FormatException or ArgumentException)
+        {
+            error = "The preview file is not valid JSON.";
+            return false;
+        }
+
+        if (dto is null)
+        {
+            error = "The preview file is empty.";
+            return false;
+        }
+
+        if (!string.Equals(dto.Schema, BridgeSyncPreviewService.PreviewSchemaName, StringComparison.Ordinal)
+            || !string.Equals(dto.SchemaVersion, BridgeSyncPreviewService.PreviewSchemaVersionValue, StringComparison.Ordinal))
+        {
+            error = "The preview schema or version is unsupported.";
+            return false;
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.AssemblyPath)
+            || string.IsNullOrWhiteSpace(dto.PackagePath)
+            || !Guid.TryParseExact(dto.PreviewId, "D", out _)
+            || !IsFingerprint(dto.PackageFingerprint)
+            || !IsFingerprint(dto.InventoryFingerprint)
+            || !IsFingerprint(dto.OwnershipFingerprint)
+            || !IsFingerprint(dto.PlanFingerprint)
+            || dto.Summary is null
+            || !DateTimeOffset.TryParse(
+                dto.TimestampUtc,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind,
+                out var timestamp))
+        {
+            error = "The preview file is missing required data.";
+            return false;
+        }
+
+        preview = new BridgeSyncPreviewReport(
+            timestamp,
+            dto.AssemblyPath,
+            dto.PackagePath,
+            NullIfEmpty(dto.PackageId),
+            NullIfEmpty(dto.ConfirmedSyncId),
+            NullIfEmpty(dto.ConfirmedPackageId),
+            dto.InventoryVerified,
+            dto.InventoryStatus ?? string.Empty,
+            (dto.Components ?? Array.Empty<ComponentDto>()).Select(ToComponent).ToArray(),
+            new BridgeSyncPreviewSummary(
+                dto.Summary.Preserve,
+                dto.Summary.Reactivate,
+                dto.Summary.ReplaceGeometry,
+                dto.Summary.Add,
+                dto.Summary.MarkStale,
+                dto.Summary.Conflict,
+                dto.Summary.UnresolvedIdentity),
+            (dto.BlockingReasons ?? Array.Empty<DiagnosticDto>()).Select(ToDiagnostic).ToArray(),
+            (dto.Warnings ?? Array.Empty<DiagnosticDto>()).Select(ToDiagnostic).ToArray(),
+            dto.CanApply,
+            dto.Reason ?? string.Empty,
+            dto.Schema!,
+            dto.SchemaVersion!,
+            dto.PlannerVersion ?? string.Empty,
+            dto.PreviewId!,
+            dto.PackageFingerprint!,
+            dto.InventoryFingerprint!,
+            dto.OwnershipFingerprint!,
+            dto.PlanFingerprint!,
+            (dto.Inventory ?? Array.Empty<InventoryDto>()).Select(ToInventory).ToArray(),
+            (dto.Ownership ?? Array.Empty<OwnershipDto>()).Select(ToOwnership).ToArray());
+        error = string.Empty;
+        return true;
+    }
+
+    /// <summary>
+    /// Confirms the saved preview against the current package, assembly and side-car, then applies it
+    /// through <see cref="SolidWorksAssemblySyncService"/>. A stale preview is rejected before any
+    /// CAD mutation or state write.
+    /// </summary>
+    public BridgeSyncApplyResult Apply(
+        BridgeSyncPreviewReport preview,
+        string assemblyPath,
+        PackageReadResult package,
+        SolidWorksImportPlan importPlan,
+        SolidWorksPlacementPlan placementPlan,
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actualComponents,
+        string? baselineError,
+        IReadOnlyList<string>? inspectionWarnings,
+        ISldWorks? solidWorks = null,
+        SolidWorksPlacedBoardOccurrence? board = null,
+        Func<string, PackageReadResult, SolidWorksImportPlan, SolidWorksPlacementPlan,
+            SolidWorksPlacedBoardOccurrence?, string?, SolidWorksAssemblySyncResult>? executor = null)
+    {
+        ArgumentNullException.ThrowIfNull(preview);
+        ArgumentNullException.ThrowIfNull(package);
+        ArgumentNullException.ThrowIfNull(importPlan);
+        ArgumentNullException.ThrowIfNull(placementPlan);
+
+        var blockers = new List<string>();
+        var rejectionCode = "InvalidPreview";
+        var path = ResolvePath(assemblyPath, out var pathError);
+        if (path is null)
+        {
+            blockers.Add(pathError ?? "The assembly path is not usable.");
+            return Reject(preview, blockers, rejectionCode);
+        }
+
+        if (!string.Equals(Normalize(preview.AssemblyPath), path, StringComparison.OrdinalIgnoreCase))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The preview belongs to a different assembly.");
+        }
+
+        var statePath = BridgeAssemblyState.SidePathFor(path);
+        var state = BridgeAssemblyStateStore.TryLoad(statePath, out var stateError);
+        if (state is null)
+        {
+            blockers.Add(stateError);
+            return Reject(preview, blockers, rejectionCode);
+        }
+
+        var packageId = package.IsSuccess ? package.Manifest?.PackageId.ToString("D") : null;
+        var currentPackageFingerprint = BridgeSyncPreviewFingerprints.Package(package);
+        if (packageId is null || !package.IsSuccess || !importPlan.IsValid || !placementPlan.IsValid
+            || !SolidWorksAssemblySyncService.IsFullInventory(placementPlan))
+        {
+            blockers.Add("The package or its full inventory plan is not available for application.");
+        }
+
+        if (!string.Equals(preview.SchemaVersion, BridgeSyncPreviewService.PreviewSchemaVersionValue, StringComparison.Ordinal))
+        {
+            blockers.Add("The preview schema version is unsupported.");
+        }
+        else if (!string.Equals(preview.PlannerVersion, SolidWorksAssemblySyncPlanner.PlannerVersion, StringComparison.Ordinal))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The planner version changed; the preview must be regenerated.");
+        }
+
+        if (!preview.CanApply)
+            blockers.Add("The saved preview is not applicable: " + preview.Reason);
+        if (preview.Summary.Conflict > 0)
+            blockers.Add("The saved preview contains identity conflicts.");
+        if (preview.BlockingReasons.Count > 0)
+            blockers.Add(preview.BlockingReasons[0].Message);
+
+        if (actualComponents is null || !string.IsNullOrWhiteSpace(baselineError))
+        {
+            blockers.Add(string.IsNullOrWhiteSpace(baselineError)
+                ? "The live assembly inventory is unavailable; the preview cannot be confirmed."
+                : baselineError);
+        }
+        else
+        {
+            var current = new BridgeSyncPreviewService().Preview(
+                path,
+                preview.PackagePath,
+                package,
+                importPlan,
+                placementPlan,
+                actualComponents,
+                baselineError,
+                inspectionWarnings);
+            if (!current.CanApply || current.Summary.Conflict > 0 || current.BlockingReasons.Count > 0)
+            {
+                rejectionCode = "StalePreview";
+                blockers.Add("The current assembly does not match an applicable preview: " + current.Reason);
+            }
+
+            rejectionCode = Compare(preview, current, packageId, currentPackageFingerprint, state, blockers, rejectionCode);
+        }
+
+        if (preview.Components.Any(item =>
+                item.Ownership.StartsWith("unproven", StringComparison.OrdinalIgnoreCase)
+                || item.Ownership.StartsWith("unrecorded", StringComparison.OrdinalIgnoreCase)))
+        {
+            blockers.Add("The preview contains an occurrence whose Bridge ownership is not proven.");
+        }
+
+        if (string.Equals(state.AppliedPreviewId, preview.PreviewId, StringComparison.Ordinal))
+        {
+            rejectionCode = "AlreadyApplied";
+            blockers.Add("This preview has already been applied and confirmed.");
+        }
+
+        if (blockers.Count > 0)
+            return Reject(preview, blockers, rejectionCode);
+
+        var apply = executor ?? ((target, read, plan, placement, requestedBoard, previewId) =>
+        {
+            if (solidWorks is null)
+                throw new InvalidOperationException("SOLIDWORKS is unavailable.");
+            return new SolidWorksAssemblySyncService(solidWorks).Sync(
+                target,
+                read,
+                plan,
+                placement,
+                requestedBoard,
+                previewId);
+        });
+
+        SolidWorksAssemblySyncResult syncResult;
+        try
+        {
+            syncResult = apply(path, package, importPlan, placementPlan, board, preview.PreviewId);
+        }
+        catch (Exception ex)
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Uncertain,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                preview.Summary.Conflict,
+                preview.Warnings.Select(item => item.Message).ToArray(),
+                new[] { "The synchronization service failed: " + ex.GetType().Name + "." },
+                "The preview was accepted but the CAD mutation could not be completed.",
+                "CadMutationFailed");
+        }
+
+        var stateAfter = BridgeAssemblyStateStore.TryLoad(statePath, out _);
+        var verified = syncResult.Success
+                       && string.Equals(stateAfter?.AppliedPreviewId, preview.PreviewId, StringComparison.Ordinal);
+        var status = !syncResult.Success
+            ? BridgeSyncApplyStatus.Uncertain
+            : verified
+                ? BridgeSyncApplyStatus.Verified
+                : BridgeSyncApplyStatus.Applied;
+        var warnings = preview.Warnings
+            .Select(item => item.Message)
+            .Concat(syncResult.Warnings)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        var reason = status switch
+        {
+            BridgeSyncApplyStatus.Verified =>
+                "The confirmed preview was applied and verified after save and reopen.",
+            BridgeSyncApplyStatus.Applied =>
+                "The confirmed preview required no mutation; no new confirmed state was created.",
+            _ => "The preview was accepted, but the synchronization result is uncertain: " + syncResult.Status + ".",
+        };
+
+        return new BridgeSyncApplyResult(
+            status,
+            preview.PreviewId,
+            packageId,
+            AppliedActions(preview),
+            verified,
+            syncResult.Conflicts,
+            warnings,
+            syncResult.Diagnostics
+                .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
+                .Select(item => item.Message)
+                .ToArray(),
+            reason);
+    }
+
+    private static string Compare(
+        BridgeSyncPreviewReport preview,
+        BridgeSyncPreviewReport current,
+        string? packageId,
+        string packageFingerprint,
+        BridgeAssemblyState state,
+        List<string> blockers,
+        string rejectionCode)
+    {
+        if (!string.Equals(preview.PackageId, packageId, StringComparison.Ordinal)
+            || !string.Equals(preview.PackageFingerprint, packageFingerprint, StringComparison.Ordinal))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The package changed after the preview was created.");
+        }
+
+        if (!string.Equals(preview.ConfirmedSyncId, state.ConfirmedSyncId, StringComparison.Ordinal)
+            || !string.Equals(preview.ConfirmedPackageId, state.ConfirmedPackageId?.ToString("D"), StringComparison.Ordinal))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The confirmed synchronization changed after the preview was created.");
+        }
+
+        if (!string.Equals(preview.InventoryFingerprint, current.InventoryFingerprint, StringComparison.Ordinal))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The assembly inventory changed after the preview was created.");
+        }
+
+        if (!string.Equals(preview.OwnershipFingerprint, current.OwnershipFingerprint, StringComparison.Ordinal))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The ownership state changed after the preview was created.");
+        }
+
+        if (!string.Equals(preview.PlanFingerprint, current.PlanFingerprint, StringComparison.Ordinal))
+        {
+            rejectionCode = "StalePreview";
+            blockers.Add("The current planner output does not match the saved preview.");
+        }
+
+        return rejectionCode;
+    }
+
+    private static BridgeSyncApplyResult Reject(
+        BridgeSyncPreviewReport preview,
+        IReadOnlyList<string> blockers,
+        string code) =>
+        new(
+            BridgeSyncApplyStatus.Rejected,
+            preview.PreviewId,
+            preview.PackageId,
+            AppliedActions(preview),
+            false,
+            preview.Summary.Conflict,
+            preview.Warnings.Select(item => item.Message).ToArray(),
+            blockers,
+            "The preview was rejected before any CAD mutation.",
+            code);
+
+    private static string[] AppliedActions(BridgeSyncPreviewReport preview) =>
+        preview.Components
+            .Select(item => (item.ComponentId ?? "unproven") + "/" +
+                            (item.BodyOrdinal?.ToString(CultureInfo.InvariantCulture) ?? "-") +
+                            ":" + item.Action +
+                            " placement=" + item.Placement +
+                            " geometry=" + item.Geometry)
+            .ToArray();
+
+    private static string? ResolvePath(string assemblyPath, out string? error)
+    {
+        error = null;
+        try
+        {
+            var path = Path.GetFullPath(assemblyPath);
+            if (!File.Exists(path))
+                error = "The bridge assembly is missing: " + path;
+            return error is null ? path : null;
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            error = "Assembly path is invalid: " + ex.GetType().Name + ".";
+            return null;
+        }
+    }
+
+    private static string Normalize(string path)
+    {
+        try
+        {
+            return Path.GetFullPath(path);
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            return path;
+        }
+    }
+
+    private static bool IsFingerprint(string? value) =>
+        value is not null && value.Length == 64 && value.All(item => Uri.IsHexDigit(item));
+
+    private static string? NullIfEmpty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value;
+
+    private static BridgeSyncPreviewComponent ToComponent(ComponentDto dto) =>
+        new(
+            NullIfEmpty(dto.ComponentId),
+            dto.BodyOrdinal,
+            dto.Designator ?? string.Empty,
+            dto.OccurrenceName ?? string.Empty,
+            dto.CurrentState ?? string.Empty,
+            dto.PackageState ?? string.Empty,
+            dto.Ownership ?? string.Empty,
+            dto.Action ?? string.Empty,
+            dto.Placement ?? string.Empty,
+            dto.Geometry ?? string.Empty,
+            dto.WillChangeAssembly,
+            (dto.Reasons ?? Array.Empty<string>()).Where(item => !string.IsNullOrWhiteSpace(item)).ToArray());
+
+    private static BridgeSyncDiagnosticMessage ToDiagnostic(DiagnosticDto dto) =>
+        new(
+            dto.Code ?? string.Empty,
+            dto.Severity ?? string.Empty,
+            dto.Message ?? string.Empty,
+            NullIfEmpty(dto.Subject));
+
+    private static BridgeSyncPreviewInventoryEntry ToInventory(InventoryDto dto) =>
+        new(
+            dto.OccurrenceName ?? string.Empty,
+            dto.NativePartFileName ?? string.Empty,
+            (dto.Transform ?? Array.Empty<double>()).ToArray(),
+            dto.IsFixed);
+
+    private static BridgeSyncPreviewOwnershipEntry ToOwnership(OwnershipDto dto) =>
+        new(
+            NullIfEmpty(dto.ComponentId) ?? string.Empty,
+            dto.BodyOrdinal,
+            dto.Designator ?? string.Empty,
+            dto.OccurrenceName ?? string.Empty,
+            dto.NativePartFileName ?? string.Empty,
+            (dto.Transform ?? Array.Empty<double>()).ToArray(),
+            dto.Status ?? string.Empty);
+
+    private sealed class PreviewDto
+    {
+        [JsonPropertyName("schema")]
+        public string? Schema { get; set; }
+
+        [JsonPropertyName("schemaVersion")]
+        public string? SchemaVersion { get; set; }
+
+        [JsonPropertyName("plannerVersion")]
+        public string? PlannerVersion { get; set; }
+
+        [JsonPropertyName("previewId")]
+        public string? PreviewId { get; set; }
+
+        [JsonPropertyName("timestampUtc")]
+        public string? TimestampUtc { get; set; }
+
+        [JsonPropertyName("assemblyPath")]
+        public string? AssemblyPath { get; set; }
+
+        [JsonPropertyName("packagePath")]
+        public string? PackagePath { get; set; }
+
+        [JsonPropertyName("packageId")]
+        public string? PackageId { get; set; }
+
+        [JsonPropertyName("confirmedSyncId")]
+        public string? ConfirmedSyncId { get; set; }
+
+        [JsonPropertyName("confirmedPackageId")]
+        public string? ConfirmedPackageId { get; set; }
+
+        [JsonPropertyName("inventoryVerified")]
+        public bool InventoryVerified { get; set; }
+
+        [JsonPropertyName("inventoryStatus")]
+        public string? InventoryStatus { get; set; }
+
+        [JsonPropertyName("canApply")]
+        public bool CanApply { get; set; }
+
+        [JsonPropertyName("reason")]
+        public string? Reason { get; set; }
+
+        [JsonPropertyName("packageFingerprint")]
+        public string? PackageFingerprint { get; set; }
+
+        [JsonPropertyName("inventoryFingerprint")]
+        public string? InventoryFingerprint { get; set; }
+
+        [JsonPropertyName("ownershipFingerprint")]
+        public string? OwnershipFingerprint { get; set; }
+
+        [JsonPropertyName("planFingerprint")]
+        public string? PlanFingerprint { get; set; }
+
+        [JsonPropertyName("components")]
+        public ComponentDto[]? Components { get; set; }
+
+        [JsonPropertyName("summary")]
+        public SummaryDto? Summary { get; set; }
+
+        [JsonPropertyName("blockingReasons")]
+        public DiagnosticDto[]? BlockingReasons { get; set; }
+
+        [JsonPropertyName("warnings")]
+        public DiagnosticDto[]? Warnings { get; set; }
+
+        [JsonPropertyName("inventory")]
+        public InventoryDto[]? Inventory { get; set; }
+
+        [JsonPropertyName("ownership")]
+        public OwnershipDto[]? Ownership { get; set; }
+    }
+
+    private sealed class ComponentDto
+    {
+        [JsonPropertyName("componentId")]
+        public string? ComponentId { get; set; }
+
+        [JsonPropertyName("bodyOrdinal")]
+        public int? BodyOrdinal { get; set; }
+
+        [JsonPropertyName("designator")]
+        public string? Designator { get; set; }
+
+        [JsonPropertyName("occurrenceName")]
+        public string? OccurrenceName { get; set; }
+
+        [JsonPropertyName("currentState")]
+        public string? CurrentState { get; set; }
+
+        [JsonPropertyName("packageState")]
+        public string? PackageState { get; set; }
+
+        [JsonPropertyName("ownership")]
+        public string? Ownership { get; set; }
+
+        [JsonPropertyName("action")]
+        public string? Action { get; set; }
+
+        [JsonPropertyName("placement")]
+        public string? Placement { get; set; }
+
+        [JsonPropertyName("geometry")]
+        public string? Geometry { get; set; }
+
+        [JsonPropertyName("willChangeAssembly")]
+        public bool WillChangeAssembly { get; set; }
+
+        [JsonPropertyName("reasons")]
+        public string[]? Reasons { get; set; }
+    }
+
+    private sealed class SummaryDto
+    {
+        [JsonPropertyName("preserve")]
+        public int Preserve { get; set; }
+
+        [JsonPropertyName("reactivate")]
+        public int Reactivate { get; set; }
+
+        [JsonPropertyName("replaceGeometry")]
+        public int ReplaceGeometry { get; set; }
+
+        [JsonPropertyName("add")]
+        public int Add { get; set; }
+
+        [JsonPropertyName("markStale")]
+        public int MarkStale { get; set; }
+
+        [JsonPropertyName("conflict")]
+        public int Conflict { get; set; }
+
+        [JsonPropertyName("unresolvedIdentity")]
+        public int UnresolvedIdentity { get; set; }
+    }
+
+    private sealed class DiagnosticDto
+    {
+        [JsonPropertyName("code")]
+        public string? Code { get; set; }
+
+        [JsonPropertyName("severity")]
+        public string? Severity { get; set; }
+
+        [JsonPropertyName("message")]
+        public string? Message { get; set; }
+
+        [JsonPropertyName("subject")]
+        public string? Subject { get; set; }
+    }
+
+    private sealed class InventoryDto
+    {
+        [JsonPropertyName("occurrenceName")]
+        public string? OccurrenceName { get; set; }
+
+        [JsonPropertyName("nativePartFileName")]
+        public string? NativePartFileName { get; set; }
+
+        [JsonPropertyName("transform")]
+        public double[]? Transform { get; set; }
+
+        [JsonPropertyName("isFixed")]
+        public bool IsFixed { get; set; }
+    }
+
+    private sealed class OwnershipDto
+    {
+        [JsonPropertyName("componentId")]
+        public string? ComponentId { get; set; }
+
+        [JsonPropertyName("bodyOrdinal")]
+        public int? BodyOrdinal { get; set; }
+
+        [JsonPropertyName("designator")]
+        public string? Designator { get; set; }
+
+        [JsonPropertyName("occurrenceName")]
+        public string? OccurrenceName { get; set; }
+
+        [JsonPropertyName("nativePartFileName")]
+        public string? NativePartFileName { get; set; }
+
+        [JsonPropertyName("transform")]
+        public double[]? Transform { get; set; }
+
+        [JsonPropertyName("status")]
+        public string? Status { get; set; }
+    }
+}
