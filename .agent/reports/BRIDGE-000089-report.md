@@ -9,7 +9,7 @@ updated: 2026-12-01T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000089-interactive-workflow
 commit: bb5a572
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/52
 related: [BRIDGE-000072, BRIDGE-000083, BRIDGE-000084, BRIDGE-000086, BRIDGE-000088, BRIDGE-000089]
 ---
 
@@ -152,8 +152,8 @@ CLI-контракты проверены.
 
 - Base: `58a1dd5` (BRIDGE-000088 report commit).
 - Implementation commit: `bb5a572` (`BRIDGE-000089: add interactive synchronization workflow`).
-- Report commit: pending (этот коммит).
-- PR: pending (отдельный PR в `source`, без merge).
+- Report commit: `7f7fbbd` (`BRIDGE-000089: record interactive workflow report`); этот коммит добавляет PR URL.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/52 (открыт, base `source`, без merge).
 
 ## 13. История изменений
 
