@@ -19,7 +19,7 @@ namespace CSharpPlugin
         private readonly Label _solidWorks = new() { AutoSize = true };
         private readonly Label _sync = new() { AutoSize = true };
         private readonly Label _status = new() { AutoSize = false, Dock = DockStyle.Fill };
-        private readonly Label _executionResult = new() { AutoSize = true, Font = new Font(DefaultFont, FontStyle.Bold) };
+        private readonly Label _executionResult = new() { AutoSize = true };
         private readonly Label _assemblyInfo = new() { AutoSize = true };
         private readonly TextBox _assembly = new() { Width = 360 };
         private readonly TextBox _search = new() { Width = 150 };
@@ -77,6 +77,7 @@ namespace CSharpPlugin
         {
             _presenter = presenter ?? throw new ArgumentNullException(nameof(presenter));
             Text = Caption;
+            _executionResult.Font = new Font(Font, FontStyle.Bold);
             BuildLayout();
             BuildColumns();
             BuildContextMenus();
