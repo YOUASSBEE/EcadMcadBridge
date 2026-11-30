@@ -1112,6 +1112,29 @@ inventory (`Before`/`After` выбранных записей) и список �
 Подтверждённые записи (`Verified`) защищены от замены; запись state остаётся атомарной, а
 повреждённая или неизвестная версия схемы не исправляется автоматически.
 
+### 9.6 Операторская диагностика синхронизации (D-027 / BRIDGE-000071)
+
+`BridgeSyncDiagnosticsService.Diagnose(...)` выполняет строго read-only проверку: читает side-car,
+анализирует journal/confirmed state, при необходимости сопоставляет с переданным live inventory
+сборки и возвращает `BridgeSyncDiagnosticsReport`. Метод не записывает state, не выполняет CAD-мутации,
+не восстанавливает данные автоматически и не ослабляет fail-closed правила.
+
+Статусы: `Healthy`, `Warning`, `Blocked`, `Uncertain`. Каждый диагностический результат содержит
+конкретную причину. Отсутствие live assembly inventory/baseline не даёт `Healthy`: используется
+`Uncertain` или `Blocked` с явным reason.
+
+Отчёт содержит UTC timestamp, путь сборки, путь state, schema version, overall status, confirmed
+sync/package, per-component диагностику, history diagnostics, recovery capabilities, blocking reasons
+и warnings. Per-component запись использует `ComponentId`/`BodyOrdinal` только при доказанной
+идентичности; filename/checksum/Pattern/UniqueID не являются identity. Recovery capabilities
+сообщают доступность retry/reject/rollback и точную причину недоступности каждой операции.
+
+Smoke CLI `--diagnose <existing.SLDASM>` запускает диагностику без package/import/mutation аргументов.
+Если SOLIDWORKS доступен, `SolidWorksAssemblyDiagnosticsReader` подключается только к уже
+запущенному instance, читает inventory существующей сборки без save/add/replace/delete и закрывает
+только документы, открытые самим диагностическим чтением. Если SOLIDWORKS недоступен или baseline
+ненадёжен, отчёт фиксирует это как `Uncertain` и не утверждает live ownership.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`
