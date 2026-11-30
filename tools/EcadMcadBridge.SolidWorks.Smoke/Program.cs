@@ -50,6 +50,11 @@ internal static class SmokeRunner
 
         Directory.CreateDirectory(options.OutputDirectory);
         var resultPath = Path.Combine(options.OutputDirectory, "smoke-result.json");
+        if (options.PreparationCommand is not null)
+        {
+            return RunPreparationOperation(options, resultPath);
+        }
+
         if (options.CheckpointCommand is not null)
         {
             return RunCheckpointOperation(options, resultPath);
@@ -1328,6 +1333,232 @@ internal static class SmokeRunner
     }
 
     /// <summary>
+    /// Dependency graph and preparation commands. They never connect to SOLIDWORKS: the preview JSON
+    /// provides the inventory snapshot and the preparation executor is a pure delegate.
+    /// </summary>
+    private static int RunPreparationOperation(SmokeOptions options, string resultPath)
+    {
+        var command = options.PreparationCommand!;
+        var argument = options.PreparationArgument!;
+        var store = new BridgePreparedGeometryArtifactStore();
+
+        if (command is "status" or "validate")
+        {
+            var valid = store.TryGet(argument, out var artifact, out var error);
+            var statusReport = new
+            {
+                mode = "sync-preparation-" + command,
+                preparationId = argument,
+                valid = valid && artifact is not null,
+                artifact,
+                error = string.IsNullOrWhiteSpace(error) ? null : error,
+            };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(statusReport, JsonOptions()));
+            Console.WriteLine("mode=" + statusReport.mode + " preparationId=" + argument + " valid=" + statusReport.valid);
+            if (!string.IsNullOrWhiteSpace(error))
+                Console.Error.WriteLine(error);
+            return statusReport.valid ? 0 : 1;
+        }
+
+        if (command == "list")
+        {
+            var artifacts = store.List(argument, out var error);
+            var listReport = new
+            {
+                mode = "sync-preparation-list",
+                packageId = argument,
+                count = artifacts.Count,
+                artifacts,
+                error = string.IsNullOrWhiteSpace(error) ? null : error,
+            };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(listReport, JsonOptions()));
+            Console.WriteLine("mode=sync-preparation-list packageId=" + argument + " count=" + artifacts.Count);
+            return string.IsNullOrWhiteSpace(error) ? 0 : 1;
+        }
+
+        var loader = new BridgeSyncApplyService();
+        if (!loader.TryLoad(argument, out var preview, out var loadError) || preview is null)
+        {
+            File.WriteAllText(
+                resultPath,
+                JsonSerializer.Serialize(new { mode = "sync-" + command, error = loadError }, JsonOptions()));
+            Console.Error.WriteLine(loadError);
+            return 2;
+        }
+
+        var read = ExchangePackageReader.Read(preview.PackagePath);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            read,
+            preview.PackagePath,
+            Path.Combine(options.OutputDirectory, "native"));
+        var placementPlan = SolidWorksPlacementRequestBuilder.Build(
+            read,
+            importPlan,
+            designators: null,
+            maxComponents: int.MaxValue);
+        var state = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(preview.AssemblyPath), out var stateError);
+        if (state is null)
+        {
+            File.WriteAllText(
+                resultPath,
+                JsonSerializer.Serialize(new { mode = "sync-" + command, error = stateError }, JsonOptions()));
+            Console.Error.WriteLine(stateError);
+            return 2;
+        }
+
+        var actual = SnapshotsFromPreview(preview);
+        var incremental = BridgeIncrementalSyncPlanner.Build(
+            state,
+            placementPlan.Requests,
+            actual,
+            read.Models,
+            ArtifactHashes(read, preview.PackagePath));
+        var graph = BridgeSyncDependencyGraphBuilder.Build(
+            incremental,
+            preview.PreviewId,
+            preview.PackageId ?? string.Empty);
+
+        BridgePreparationRunResult? run = null;
+        var reused = new List<BridgePreparationTaskResult>();
+        if (command == "prepare")
+        {
+            var toPrepare = new List<BridgePreparationTask>();
+            foreach (var task in graph.PreparationTasks)
+            {
+                var id = BridgePreparedGeometryArtifactStore.IdFor(task.ArtifactFingerprint);
+                if (store.TryGet(id, out var existing, out _)
+                    && existing is not null
+                    && existing.Status is BridgePreparationStatus.Prepared or BridgePreparationStatus.Reused
+                    && string.Equals(
+                        existing.GeometryFingerprint,
+                        task.GeometryFingerprint,
+                        StringComparison.Ordinal)
+                    && string.Equals(
+                        existing.SourceArtifactFingerprint,
+                        task.SourceArtifactFingerprint,
+                        StringComparison.Ordinal)
+                    && string.Equals(
+                        existing.PreparationVersion,
+                        BridgePreparedGeometryArtifactStore.PreparationVersionValue,
+                        StringComparison.Ordinal))
+                {
+                    reused.Add(new BridgePreparationTaskResult(
+                        task.TaskId, task.ArtifactFingerprint, BridgePreparationStatus.Reused,
+                        existing.OutputFingerprint, existing.OutputSize, "reused", 0));
+                }
+                else
+                {
+                    toPrepare.Add(task);
+                }
+            }
+
+            var scheduler = new BridgeGeometryPreparationScheduler();
+            run = scheduler.Run(toPrepare);
+            foreach (var result in run.Results.Where(item =>
+                         item.Status is BridgePreparationStatus.Prepared or BridgePreparationStatus.Reused))
+            {
+                store.TryWrite(new BridgePreparedGeometryArtifact(
+                    BridgePreparedGeometryArtifactStore.IdFor(result.ArtifactFingerprint),
+                    result.ArtifactFingerprint,
+                    preview.PackageId ?? string.Empty,
+                    incremental.Decisions.FirstOrDefault(item =>
+                        string.Equals(item.GeometryFingerprint, result.ArtifactFingerprint, StringComparison.Ordinal))
+                        ?.GeometryFingerprint ?? result.ArtifactFingerprint,
+                    BridgePreparedGeometryArtifactStore.PreparationVersionValue,
+                    "StepAp214",
+                    result.OutputSize,
+                    result.OutputFingerprint ?? string.Empty,
+                    result.Status,
+                    DateTimeOffset.UtcNow.ToString("O"),
+                    "package-artifact-sha256",
+                    result.Diagnostic), out _);
+            }
+        }
+
+        var allResults = (run?.Results ?? Array.Empty<BridgePreparationTaskResult>())
+            .Concat(reused)
+            .ToArray();
+        var preparedCount = allResults.Count(item => item.Status == BridgePreparationStatus.Prepared);
+        var reusedCount = allResults.Count(item => item.Status == BridgePreparationStatus.Reused);
+        var ready = graph.CanExecute
+            && (command == "dependencies"
+                || allResults.All(item =>
+                    item.Status is BridgePreparationStatus.Prepared or BridgePreparationStatus.Reused));
+        var report = new
+        {
+            mode = "sync-" + command,
+            graphId = graph.GraphId,
+            graphFingerprint = graph.GraphFingerprint,
+            nodeCount = graph.Nodes.Count,
+            edgeCount = graph.Edges.Count,
+            independentGroups = graph.IndependentGroups,
+            criticalPath = graph.CriticalPath,
+            uniqueArtifacts = graph.UniqueArtifactCount,
+            preparationTasks = graph.PreparationTasks.Count,
+            maxDegreeOfParallelism = run?.MaxDegreeOfParallelism,
+            effectiveParallelism = run?.EffectiveParallelism,
+            totalPreparationMs = run?.TotalDurationMs,
+            cacheHits = reusedCount,
+            preparedCount,
+            reusedCount,
+            taskDurations = allResults.Select(item => new
+            {
+                taskId = item.TaskId,
+                artifactFingerprint = item.ArtifactFingerprint,
+                status = item.Status.ToString(),
+                durationMs = item.DurationMs,
+            }).ToArray(),
+            blockers = graph.Blockers,
+            readyForCadExecution = ready,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine("mode=sync-" + command + " nodes=" + graph.Nodes.Count + " edges=" + graph.Edges.Count +
+                          " tasks=" + graph.PreparationTasks.Count + " ready=" + ready);
+        foreach (var blocking in graph.Blockers)
+            Console.WriteLine("blocking=" + blocking);
+        if (run is not null)
+        {
+            Console.WriteLine(
+                "maxDegree=" + run.MaxDegreeOfParallelism +
+                " effective=" + run.EffectiveParallelism +
+                " totalMs=" + run.TotalDurationMs.ToString("F1", System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        Console.WriteLine("result=" + resultPath);
+        return ready ? 0 : 1;
+    }
+
+    private static IReadOnlyList<SolidWorksAssemblyComponentSnapshot> SnapshotsFromPreview(
+        BridgeSyncPreviewReport preview) =>
+        preview.Inventory
+            .Select(item => new SolidWorksAssemblyComponentSnapshot(
+                item.OccurrenceName,
+                item.NativePartFileName,
+                MatrixFromValues(item.Transform),
+                item.IsFixed))
+            .ToArray();
+
+    private static Matrix4x4D MatrixFromValues(IReadOnlyList<double> values) =>
+        values.Count == 16
+            ? new Matrix4x4D(
+                values[0], values[1], values[2], values[3],
+                values[4], values[5], values[6], values[7],
+                values[8], values[9], values[10], values[11],
+                values[12], values[13], values[14], values[15])
+            : Matrix4x4D.Identity;
+
+    private static IReadOnlyDictionary<string, string> ArtifactHashes(PackageReadResult package, string packagePath)
+    {
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (package.Manifest?.Files is null)
+            return map;
+        foreach (var file in package.Manifest.Files)
+            map[Path.GetFullPath(Path.Combine(packagePath, file.Path))] = file.Sha256;
+        return map;
+    }
+
+    /// <summary>
     /// Checkpoint inspection/validation/resume/abort. Inspect and validate never mutate CAD or state;
     /// resume runs only when validation allows it, through the existing apply service.
     /// </summary>
@@ -1894,6 +2125,10 @@ internal static class SmokeRunner
 
         public string? CheckpointExecutionId { get; init; }
 
+        public string? PreparationCommand { get; init; }
+
+        public string? PreparationArgument { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -1921,6 +2156,8 @@ internal static class SmokeRunner
             string? journalListAssembly = null;
             string? checkpointCommand = null;
             string? checkpointExecutionId = null;
+            string? preparationCommand = null;
+            string? preparationArgument = null;
             var diagnoseRequested = false;
             var syncPreviewRequested = false;
             var syncApplyRequested = false;
@@ -2034,6 +2271,26 @@ internal static class SmokeRunner
                     case "--sync-abort":
                         checkpointCommand = "abort";
                         checkpointExecutionId = Next(args, ref i);
+                        break;
+                    case "--sync-dependencies":
+                        preparationCommand = "dependencies";
+                        preparationArgument = Next(args, ref i);
+                        break;
+                    case "--sync-prepare":
+                        preparationCommand = "prepare";
+                        preparationArgument = Next(args, ref i);
+                        break;
+                    case "--sync-preparation-status":
+                        preparationCommand = "status";
+                        preparationArgument = Next(args, ref i);
+                        break;
+                    case "--sync-preparation-list":
+                        preparationCommand = "list";
+                        preparationArgument = Next(args, ref i);
+                        break;
+                    case "--sync-preparation-validate":
+                        preparationCommand = "validate";
+                        preparationArgument = Next(args, ref i);
                         break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
@@ -2260,6 +2517,45 @@ internal static class SmokeRunner
                         "Checkpoint commands cannot be combined with other operations.");
                 }
             }
+
+            var preparationRequested = preparationCommand is not null;
+            if (preparationRequested)
+            {
+                if (string.IsNullOrWhiteSpace(preparationArgument))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Preparation commands require an argument.");
+                }
+
+                if (preparationCommand is "dependencies" or "prepare"
+                    && !File.Exists(preparationArgument))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "The preview file does not exist.");
+                }
+
+                if (diagnoseOnly
+                    || previewOnly
+                    || applyOnly
+                    || resolutionRequested
+                    || journalOnly
+                    || checkpointRequested
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Preparation commands cannot be combined with other operations.");
+                }
+            }
             if (applyOnly && syncApplyAssembly is null)
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--sync-apply requires an assembly path.");
@@ -2311,6 +2607,20 @@ internal static class SmokeRunner
             if (cadRecoveryRequested && (designatorsValue is not null || maxComponentsSpecified))
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "Recovery requires the full inventory; --designators and --max-components are not supported.");
+
+            if (preparationRequested)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000078",
+                    "preparation-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    PreparationCommand = preparationCommand,
+                    PreparationArgument = preparationArgument,
+                };
+            }
 
             if (checkpointRequested)
             {

@@ -1313,6 +1313,37 @@ Apply: NoOp не создаёт CAD-мутацию и фиксируется в 
 расхождение fingerprints останавливает выполнение с `Conflict`/`Uncertain`; confirmed state
 обновляется только после полной верификации. SOLIDWORKS не гарантирует атомарность набора операций.
 
+### 9.13 Dependency graph и parallel preparation (D-027 / BRIDGE-000078)
+
+Sync разделён на две независимые фазы: **preparation** (параллельная подготовка geometry artifacts,
+без SOLIDWORKS COM и без изменения package/пользовательских документов) и **CAD execution** (строго
+последовательное выполнение через существующий `SolidWorksAssemblySyncService`). Дополнительные
+SOLIDWORKS instances не создаются; `Task.Run` применяется только к pure preparation-делегатам и не
+используется для обхода CAD thread affinity.
+
+`BridgeSyncDependencyGraphBuilder` строит узлы `Occurrence/GeometryArtifact/PreparationTask/CadMutation/
+VerificationTask` и рёбра `RequiresGeometry/RequiresPreparation/RequiresMutation/RequiresVerification/
+DependsOn/SharesArtifact`. Граф проверяет отсутствующие зависимости и циклы (Kahn), детерминированно
+топологически сортирует, выделяет независимые preparation groups и вычисляет критический путь.
+`SharesArtifact` — evidence, а не dependency; CAD-мутации связываются `DependsOn` в порядке плана.
+Блокированные identity-узлы не попадают в исполняемый CAD-набор.
+
+`BridgeGeometryArtifactRegistry` — content-addressed SHA-256 registry с reference counting, проверкой
+целостности и безопасной очисткой только неиспользуемых записей. `BridgeGeometryPreparationScheduler`
+выполняет независимые preparation tasks с ограниченным `MaxDegreeOfParallelism` (по умолчанию 2),
+дедуплицирует общие artifacts, поддерживает cancellation, timeout, retry только идемпотентных задач и
+частичные ошибки. `BridgePreparedGeometryArtifact` сохраняет source/geometry fingerprints, версию
+подготовки, output fingerprint/size, provenance и статус; переиспользование требует полного совпадения
+fingerprints и версии. Registry/cache не являются источником identity: одинаковый STEP artifact у двух
+компонентов не означает один компонент.
+
+Apply: preparation завершается до первой CAD-мутации; при неполной подготовке или цикле графа Apply не
+начинает мутации (`PreparationIncomplete`/`DependencyBlocked`). NoOp исключается из подготовки и CAD;
+checkpoint/journal хранят graph/manifest fingerprints и preparation task IDs. При сбое подготовки
+зависящие операции блокируются, независимые могут завершиться, итог — `Blocked`/`PartiallyPrepared`;
+успех всей платы не заявляется. Измеренный synthetic benchmark (8 fake tasks, 20 ms, MaxDegree 4)
+показал ~247 ms последовательно против ~62 ms параллельно; это измерение fake-нагрузки, не CAD.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

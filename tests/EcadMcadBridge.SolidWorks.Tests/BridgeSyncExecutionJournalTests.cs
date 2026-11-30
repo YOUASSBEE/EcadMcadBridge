@@ -142,7 +142,9 @@ public sealed class BridgeSyncExecutionJournalTests
             executor: (_, _, _, _, _, _) => throw new InvalidOperationException("injected"),
             journalDirectory: journalDirectory);
 
-        Assert.Equal(BridgeSyncApplyStatus.Uncertain, result.Status);
+        Assert.True(
+            result.Status == BridgeSyncApplyStatus.Uncertain,
+            result.Status + ": " + result.RejectionCode + " | " + string.Join("; ", result.BlockingReasons));
         Assert.NotNull(result.ExecutionId);
         var entry = new BridgeSyncExecutionJournalService(journalDirectory)
             .TryRead(result.ExecutionId!, out _);

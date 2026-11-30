@@ -166,7 +166,8 @@ public sealed class BridgeSyncApplyService
         SolidWorksPlacedBoardOccurrence? board = null,
         Func<string, PackageReadResult, SolidWorksImportPlan, SolidWorksPlacementPlan,
             SolidWorksPlacedBoardOccurrence?, string?, SolidWorksAssemblySyncResult>? executor = null,
-        string? journalDirectory = null)
+        string? journalDirectory = null,
+        BridgeGeometryPreparationScheduler? preparationScheduler = null)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -263,6 +264,40 @@ public sealed class BridgeSyncApplyService
         if (blockers.Count > 0)
             return Reject(preview, blockers, rejectionCode);
 
+        string preparationManifest = string.Empty;
+        if (preview.IncrementalDecisions is { Count: > 0 })
+        {
+            var graph = BridgeSyncDependencyGraphBuilder.Build(
+                preview.IncrementalDecisions,
+                preview.PreviewId,
+                packageId ?? string.Empty,
+                preview.IncrementalPlanFingerprint);
+            if (!graph.CanExecute)
+            {
+                return Reject(
+                    preview,
+                    graph.Blockers.Concat(new[] { "The dependency graph cannot be executed." }).ToArray(),
+                    "DependencyBlocked");
+            }
+
+            var scheduler = preparationScheduler ?? new BridgeGeometryPreparationScheduler();
+            var preparation = scheduler.Run(graph.PreparationTasks);
+            if (!preparation.AllPrepared)
+            {
+                return Reject(
+                    preview,
+                    preparation.Results
+                        .Where(item => item.Status is not BridgePreparationStatus.Prepared
+                            and not BridgePreparationStatus.Reused)
+                        .Select(item => "Preparation failed for " + item.ArtifactFingerprint + ": " + item.Status)
+                        .Concat(new[] { "The preparation phase is incomplete; no CAD mutation was attempted." })
+                        .ToArray(),
+                    "PreparationIncomplete");
+            }
+
+            preparationManifest = preparation.ManifestFingerprint;
+        }
+
         var journal = new BridgeSyncExecutionJournalService(journalDirectory);
         var now = DateTimeOffset.UtcNow;
         if (!journal.TryBegin(path, preview, packageId, now, out var executionId, out var journalError))
@@ -302,7 +337,8 @@ public sealed class BridgeSyncApplyService
         var journalFingerprint = BridgeSyncPreviewFingerprints.Hash(
             executionId,
             preview.PreviewId,
-            string.Join(",", allStepIds));
+            string.Join(",", allStepIds),
+            preparationManifest);
         if (!checkpointService.TryPrepare(
                 executionId,
                 preview,

@@ -44,7 +44,8 @@ public sealed record BridgeIncrementalDecision(
     string IdentityFingerprint,
     string ReasonCode,
     string Evidence,
-    bool MutatesAssembly);
+    bool MutatesAssembly,
+    string ArtifactFingerprint = "");
 
 /// <summary>
 /// Minimal deterministic mutation plan. Unchanged occurrences are NoOp and never enter the CAD
@@ -110,6 +111,7 @@ public static class BridgeIncrementalSyncPlanner
                 request.BodyOrdinal);
             var body = FindBody(catalog, request.ComponentId, request.BodyOrdinal);
             var geometryFp = GeometryFingerprint(request, body, artifactHashes);
+            var artifactFp = ArtifactFingerprintOf(request, artifactHashes);
             var placementFp = PlacementFingerprint(request.Transform);
             var identity = IdentityFingerprint(request.ComponentId, request.BodyOrdinal);
             stateByKey.TryGetValue(key, out var previous);
@@ -129,7 +131,8 @@ public static class BridgeIncrementalSyncPlanner
                     identity,
                     "added",
                     "The package contains a confirmed occurrence that is not in the Bridge state.",
-                    true));
+                    true,
+                    artifactFp));
                 continue;
             }
 
@@ -147,7 +150,8 @@ public static class BridgeIncrementalSyncPlanner
                     identity,
                     "missing_occurrence",
                     "The confirmed occurrence is missing from the live assembly.",
-                    false));
+                    false,
+                    artifactFp));
                 continue;
             }
 
@@ -187,7 +191,8 @@ public static class BridgeIncrementalSyncPlanner
                 action == BridgeIncrementalAction.NoOp
                     ? "Geometry and placement fingerprints match the confirmed state; no CAD operation."
                     : "The occurrence differs from the confirmed state.",
-                action != BridgeIncrementalAction.NoOp));
+                action != BridgeIncrementalAction.NoOp,
+                artifactFp));
         }
 
         foreach (var entity in state.Entities)
@@ -314,17 +319,7 @@ public static class BridgeIncrementalSyncPlanner
         ComponentBodyEntry? body,
         IReadOnlyDictionary<string, string> artifactHashes)
     {
-        string artifact;
-        try
-        {
-            artifact = Path.GetFullPath(request.AssetPath);
-        }
-        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
-        {
-            artifact = request.AssetPath;
-        }
-
-        artifactHashes.TryGetValue(artifact, out var contentHash);
+        TryLookupArtifact(artifactHashes, request.AssetPath, out var contentHash);
         return BridgeSyncPreviewFingerprints.Hash(
             "geometry",
             request.ComponentId,
@@ -339,6 +334,61 @@ public static class BridgeIncrementalSyncPlanner
             body?.StandoffHeight.Mm?.ToString("R", CultureInfo.InvariantCulture) ?? "-",
             body?.OverallHeight.Mm?.ToString("R", CultureInfo.InvariantCulture) ?? "-",
             string.IsNullOrWhiteSpace(contentHash) ? "unproven" : contentHash);
+    }
+
+    private static string ArtifactFingerprintOf(
+        SolidWorksPlacementRequest request,
+        IReadOnlyDictionary<string, string> artifactHashes) =>
+        TryLookupArtifact(artifactHashes, request.AssetPath, out var sha) ? sha : string.Empty;
+
+    private static bool TryLookupArtifact(
+        IReadOnlyDictionary<string, string> artifactHashes,
+        string assetPath,
+        out string sha)
+    {
+        sha = string.Empty;
+        if (string.IsNullOrWhiteSpace(assetPath))
+            return false;
+        if (artifactHashes.TryGetValue(assetPath, out var direct) && !string.IsNullOrWhiteSpace(direct))
+        {
+            sha = direct;
+            return true;
+        }
+
+        var normalized = assetPath.Replace('\\', '/');
+        foreach (var pair in artifactHashes)
+        {
+            if (string.IsNullOrWhiteSpace(pair.Value))
+                continue;
+            var key = pair.Key.Replace('\\', '/');
+            if (string.Equals(key, normalized, StringComparison.OrdinalIgnoreCase)
+                || key.EndsWith("/" + normalized, StringComparison.OrdinalIgnoreCase)
+                || normalized.EndsWith("/" + key, StringComparison.OrdinalIgnoreCase))
+            {
+                sha = pair.Value;
+                return true;
+            }
+        }
+
+        try
+        {
+            var full = Path.GetFullPath(assetPath).Replace('\\', '/');
+            foreach (var pair in artifactHashes)
+            {
+                if (!string.IsNullOrWhiteSpace(pair.Value)
+                    && string.Equals(pair.Key.Replace('\\', '/'), full, StringComparison.OrdinalIgnoreCase))
+                {
+                    sha = pair.Value;
+                    return true;
+                }
+            }
+        }
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+        {
+            // An unusable path is treated as unproven provenance.
+        }
+
+        return false;
     }
 
     private static ComponentBodyEntry? FindBody(

@@ -1069,6 +1069,23 @@ occurrence создал Bridge, и позволяет применять нов�
     неизвестной версии/непроверенной provenance; кеш не является источником identity. NoOp шаги
     фиксируются в execution journal как `Skipped` и не попадают в checkpoint mutation set;
     подтверждённое состояние обновляется только после полной верификации.
+15. Dependency-aware preparation (BRIDGE-000078) разделяет apply на preparation phase и CAD
+    execution phase. `BridgeSyncDependencyGraph` строит узлы occurrence/geometry artifact/preparation
+    task/CAD mutation/verification с рёбрами `RequiresGeometry/RequiresPreparation/RequiresMutation/
+    RequiresVerification/DependsOn/SharesArtifact`, проверяет циклы и отсутствующие зависимости,
+    топологически сортирует и детерминированно группирует независимые preparation tasks. CAD-мутации
+    остаются строго последовательными; общие content-addressed STEP artifacts подготавливаются один
+    раз (`BridgeGeometryArtifactRegistry`, reference counting, безопасная очистка только неиспользуемых
+    записей). Параллелизм разрешён только для pure preparation tasks без SOLIDWORKS COM, package и
+    пользовательских документов; `Task.Run` не применяется к CAD thread affinity, дополнительные
+    SOLIDWORKS instances не создаются. Ограничение `MaxDegreeOfParallelism` по умолчанию 2;
+    результат подготовки сохраняется атомарно (`BridgePreparedGeometryArtifact`) и переиспользуется
+    только при совпадении source/geometry fingerprints и версии подготовки. Ошибка подготовки
+    блокирует зависящие CAD-операции; независимые задачи могут завершиться, итог — `Blocked`/
+    `PartiallyPrepared`, успех всей платы не заявляется. Apply не начинает CAD-мутации при неполной
+    подготовке; журнал/checkpoint сохраняют graph/manifest fingerprints и preparation task IDs.
+    Registry и cache не являются источником identity; совпадение STEP artifact не означает
+    совпадение компонентов. SOLIDWORKS не гарантирует атомарность набора CAD-операций.
 
 **Альтернативы.**
 
