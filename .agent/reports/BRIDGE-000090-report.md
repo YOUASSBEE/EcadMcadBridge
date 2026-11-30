@@ -8,7 +8,7 @@ created: 2026-12-01T01:45:00+03:00
 updated: 2026-12-01T01:45:00+03:00
 base: b18e4a7
 branch: agent/BRIDGE-000090-altium-ui-runtime
-commit: pending
+commit: 4c260f4
 pr: pending
 related: [BRIDGE-000088, BRIDGE-000089, BRIDGE-000090]
 ---
@@ -172,7 +172,8 @@ PCB, изменение `source`, production Bottom/Native/External placement, �
 
 ## 6. Commit SHA и PR
 
-- Implementation commit: `pending`.
+- Implementation commit: `4c260f4` (`BRIDGE-000090: open the Bridge panel from Altium and log its
+  lifecycle`).
 - Report commit: `pending`.
 - PR: `pending` (base `source`, без merge).
 
