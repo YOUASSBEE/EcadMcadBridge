@@ -25,6 +25,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcadMcadBridge.SolidWorks.S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcadMcadBridge.AssemblyRuntimeValidation", "tools\EcadMcadBridge.AssemblyRuntimeValidation\EcadMcadBridge.AssemblyRuntimeValidation.csproj", "{BDF61B5A-502D-4C82-8755-3CC8CAE0140F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EcadMcadBridge.ChangeSetRuntimeValidation", "tools\EcadMcadBridge.ChangeSetRuntimeValidation\EcadMcadBridge.ChangeSetRuntimeValidation.csproj", "{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -131,6 +133,18 @@ Global
 		{BDF61B5A-502D-4C82-8755-3CC8CAE0140F}.Release|x64.Build.0 = Release|Any CPU
 		{BDF61B5A-502D-4C82-8755-3CC8CAE0140F}.Release|x86.ActiveCfg = Release|Any CPU
 		{BDF61B5A-502D-4C82-8755-3CC8CAE0140F}.Release|x86.Build.0 = Release|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Debug|x64.Build.0 = Debug|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Debug|x86.Build.0 = Debug|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Release|x64.ActiveCfg = Release|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Release|x64.Build.0 = Release|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Release|x86.ActiveCfg = Release|Any CPU
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -144,5 +158,6 @@ Global
 		{C8634493-2FF0-4A3A-9C94-6ED3FC0B6427} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{2424F761-201E-4B12-86C6-E84055D97B95} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 		{BDF61B5A-502D-4C82-8755-3CC8CAE0140F} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
+		{F93BB5D0-6304-4298-A08F-A18D6AF5C38F} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal

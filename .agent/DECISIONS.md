@@ -1149,6 +1149,21 @@ occurrence создал Bridge, и позволяет применять нов�
     authorization`; destructive-операции выполняются только на изолированных копиях во временном
     workspace. Stage B не выполнялся; runtime-поведение `ReplaceComponents(ReplaceAllInstance=false)`,
     `EditDelete`, Save/Reopen и repeat остаётся неподтверждённым до разрешения оператора.
+22. Multi-component ChangeSet (BRIDGE-000086) выполняется `BridgeChangeSetExecutionService` поверх
+    существующего `IBridgeAssemblyAccess` (BRIDGE-000084/085); отдельный mutation engine не создаётся.
+    Операции `ReplaceOccurrence`/`AddOccurrence`/`RemoveOccurrence`/`KeepUnchanged` идентифицируются
+    только `ComponentId`+`BodyOrdinal`; occurrence name — необязательный locator, подтверждённый
+    baseline, а не identity. Global preflight до первой CAD-мутации проверяет уникальность
+    operation id/identity, unknown occurrences, доступность artifacts, актуальность previous
+    fingerprint, transform/suppression (D-026 fail-closed) и готовит все новые Part. Порядок
+    `Changed → Added → Removed`; `Unchanged` — только verification. После каждой мутации — чтение,
+    проверка, save checkpoint; recovery и idempotency определяются reconciliation живой Assembly, а
+    журнал (`PreflightCompleted`...`FinalVerified`/`RecoveryRequired`) остаётся advisory и не является
+    основанием для повторной мутации. `Verified` — только после Save/Reopen verification. Stage A
+    (код/tests/harness) выполнен без CAD; Stage B (реальный SOLIDWORKS, recovery, deployment) —
+    только по отдельному разрешению оператора; harness без `--confirm-run` завершается
+    `Not run — awaiting explicit operator authorization`. D-024/D-026 сохраняются, production
+    Bottom/Top-only не активируются.
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,

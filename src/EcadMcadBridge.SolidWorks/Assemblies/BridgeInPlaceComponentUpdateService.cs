@@ -23,7 +23,8 @@ public sealed record BridgeOccurrenceSnapshot(
     string PartPath,
     string Transform,
     int SolidBodyCount,
-    string BoundingBox);
+    string BoundingBox,
+    bool Suppressed = false);
 
 /// <summary>One expected component of the incremental plan.</summary>
 public sealed record BridgeExpectedComponent(
@@ -498,7 +499,8 @@ public sealed class SolidWorksAssemblyAccess : IBridgeAssemblyAccess
                 component.GetPathName(),
                 ReadTransform(component),
                 solid,
-                box));
+                box,
+                component.IsSuppressed()));
         }
 
         _solidWorks.CloseDoc(document.GetTitle());
