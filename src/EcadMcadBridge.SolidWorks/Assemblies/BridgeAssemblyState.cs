@@ -1,3 +1,4 @@
+using System.Security;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -76,9 +77,17 @@ public static class BridgeAssemblyStateStore
         {
             dto = JsonSerializer.Deserialize<Dto>(File.ReadAllText(path, Utf8), Options);
         }
-        catch (Exception ex) when (ex is JsonException or FormatException or IOException or DecoderFallbackException)
+        catch (Exception ex) when (ex is JsonException
+                                      or FormatException
+                                      or IOException
+                                      or DecoderFallbackException
+                                      or UnauthorizedAccessException
+                                      or ArgumentException
+                                      or NotSupportedException
+                                      or SecurityException
+                                      or PathTooLongException)
         {
-            error = "Bridge assembly state file is not valid JSON: " + ex.GetType().Name + ".";
+            error = "Bridge assembly state file could not be read: " + ex.GetType().Name + ".";
             return null;
         }
 

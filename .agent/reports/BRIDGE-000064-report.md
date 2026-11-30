@@ -126,3 +126,7 @@ placement, удаление компонентов, изменение Altium ex
    зафиксированная occurrence перед заменой геометрии.
 3. State запись первичной сборки только после успешной верификации.
 4. Push ветки, создание PR #33, фиксация PR URL и commit SHA в отчёте.
+5. Post-review исправления BRIDGE-000066: полный inventory в smoke, exception boundary,
+   reopen-проверка после save, детерминированное имя из state, reactivation stale, отказ от
+   молчаливого игнорирования изменения placement. Подробности — в
+   `.agent/reports/BRIDGE-000066-report.md`.
