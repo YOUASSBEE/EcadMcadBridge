@@ -321,6 +321,18 @@ Reflection и `dynamic` в каркасе не используются. Пря�
 (C-18) подтверждён успешным выполнением в хосте; обращение к внутреннему методу
 `Internal_GetCurrentPCBBoard()` не требуется и запрещено правилами репозитория.
 
+### 2.12 Altium UI: видимость панели и команда открытия — BRIDGE-000090
+
+Сигнатуры проверены по метаданным `Altium.SDK.dll` / `Altium.SDK.Interfaces.dll` установленного
+AD 26.12.2.9 (`ildasm`) и фактическим вызовом в запущенном AD 26.12.2.9.
+
+| ID | Сигнатура | Доказательство | Использование |
+|---|---|---|---|
+| C-122 | `DXP.IGUIManager DXP.IClient.GetGUIManager()` | метаданные `Altium.SDK.Interfaces.dll` (`IClient.GetGUIManager`); вызов в AD 26.12.2.9 из `BridgeServerModule.ShowPanel` | Доступ к менеджеру панелей текущей формы |
+| C-123 | `bool IGUIManager.IsPanelValidInCurrentForm(string argViewName)`; `bool IGUIManager.IsPanelVisibleInCurrentForm(string argViewName)`; `void IGUIManager.SetPanelVisibleInCurrentForm(string argViewName, bool value)`; `void IGUIManager.SetPanelActiveInCurrentForm(string argViewName)` | метаданные `IGUIManager`; runtime AD 26.12.2.9: при старте модуля `validInCurrentForm=False`, с активным PCB — `True`; после `SetPanelVisibleInCurrentForm` `IsPanelVisibleInCurrentForm=True`, WinForms-панель видна в UIA | Показ панели из команды и авто-показ на idle |
+| C-124 | `protected virtual void DXP.ServerModule.ApplicationIdleImpl()` (вызывается из `ServerModule.ApplicationIdle`, DispId 0x74) | `DXP.ServerModule` в `Altium.SDK.dll` (`ildasm`: `.method family hidebysig newslot virtual instance void ApplicationIdleImpl()`); runtime: лог `PANEL_AUTOSHOW ... result=shown` после старта AD | Ограниченный по времени авто-показ панели после старта |
+| C-125 | `Insertion ... TargetID='MNPCB_Tools10' InsertType='Before' RefID0='MNPCB_Tools100'` в `.rcs`; `PanelInfo` с `DocumentKinds 'PCB'` в `.ins` | `System/AdvPcb.rcs`: `Tree MNPCB_Tools10 Caption='&Tools'`, `Separator MNPCB_Tools100`; runtime UIA в AD 26.12.2.9: в PCB → Tools присутствуют `ECAD-MCAD Bridge`, `Bridge: Refresh`, `Bridge: Prepare Geometry`, `Bridge: Refresh Preview`, `Bridge: Preview Selected`, `Bridge: Synchronize`, `Bridge: Cancel`, `Bridge: Reconcile`, `Bridge: Open Report` | Пункт меню открытия панели (расширяет C-63/C-71) |
+
 ## 3. Требует проверки
 
 | ID | Вопрос | Почему не подтверждено | Как проверить |
@@ -397,8 +409,11 @@ R1 дополнительно подтвердил enumerate/close-only-created 
 | S-011 | `object ISldWorks.GetDocuments()` | R1 smoke: baseline до операции и diff после операции; R1-FIX-002 representative smoke `smoke-r34-fix2`: baseline/final `Available`, пользовательский `.SLDPRT` сохранён, Bridge-документов не осталось. Исключение COM/RPC трактуется как `Unavailable`, неполное чтение identity — как `Incomplete`; пустой список допустим только при `Available`. initial `Incomplete`/`Unavailable` запрещает cleanup |
 | S-012 | `string IModelDoc2.GetTitle()`; `string IModelDoc2.GetPathName()`; `int IModelDoc2.GetType()` | R1 smoke: идентификация/защита baseline и повторное чтение текущего имени документа после `SaveAs3`; `GetType()` различает `swDocPART`/`swDocASSEMBLY` |
 | S-013 | `int ISldWorks.GetUserPreferenceIntegerValue(int UserPreferenceIntegerValue)`; `bool ISldWorks.SetUserPreferenceIntegerValue(int UserPreferenceIntegerValue, int Value)`; `swUserPreferenceIntegerValue_e.swSaveAssemblyAsPartOptions`; `swSaveAsmAsPartOptions_e.swSaveAsmAsPart_AllComponents` | R1 smoke assembly→part: настройка выставляется на `AllComponents` и восстанавливается в `finally`; диагностика `SW-IMP-019` подтвердила возврат к исходному значению `1` |
-| S-014 | `ModelDoc2 ISldWorks.GetOpenDocument(string Name)` | R1 guard `TryValidateNewTarget`: для отсутствующих target вызов вернул `null`; занятый target отклоняется без записи. Поведение на уже открытом документе отдельно не проверялось |
+| S-014 | `ModelDoc2 ISldWorks.GetOpenDocument(string Name)` | R1 guard `TryValidateNewTarget`: для отсутствующих target вызов вернул `null`; занятый target отклоняется без записи. Поведение на уже открытом документе отдельно не проверялось. BRIDGE-000066: guard дополнен проверкой baseline-путей из `GetDocuments()` и `AlreadyOpen`-warning при `OpenDoc6`; при любом из этих признаков повторный импорт fail closed до мутаций |
 | S-015 | `swFileSaveWarning_e.swFileSaveWarning_AnimatorCameraViews` (128); `swFileLoadWarning_e.swFileLoadWarning_AlreadyOpen` (128) | Signatures/values from interop metadata; unit tests `DecodesAnimatorCameraViewsWarning128`, `DecodesAlreadyOpenLoadWarning`; R1 smoke не трактует 128 как ошибку |
+| S-019 | `int IComponent2.ReplaceReference(string FileName)` | Metadata `SolidWorks.Interop.sldworks.dll` 34.3.2.3 (`IComponent2.ReplaceReference`); сигнатура подтверждена метаданными interop, CAD-вызов в BRIDGE-000064/000066 не выполнялся. BRIDGE-000066: до подтверждения семантики в CAD любой ненулевой результат считается ошибкой и прекращает мутацию; успех дополнительно проверяется повторным `GetPathName()` и reopen сборки |
+| S-020 | `string IComponent2.Name2 { get; set; }` | Metadata `SolidWorks.Interop.sldworks.dll` 34.3.2.3 (`get_Name2`/`set_Name2`); BRIDGE-000066: после присвоения имя читается обратно и должно точно совпадать с детерминированным `BRIDGE-<hash>`. Ограничения длины и уникальности имени в CAD-хосте не измерялись |
+| S-021 | `bool IModelDoc2.Save3(int Options, ref int Errors, ref int Warnings)` | Metadata `SolidWorks.Interop.sldworks.dll` 34.3.2.3; BRIDGE-000064: сохранение существующей сборки на месте с `swSaveAsOptions_Silent`; errors/warnings и файл проверяются так же, как для `SaveAs3` |
 
 `IModelDoc2.Close`/`IModelDoc2.Quit` дали `NotImplementedException 0x80004001`
 в прямом probe; в production cleanup используется подтверждённая пара
@@ -448,3 +463,4 @@ R1 дополнительно подтвердил enumerate/close-only-created 
 | 2026-11-26 | BRIDGE-000019: C-119 board-only STEP export (`SelectedComponents` + verified empty selection); `board.model.json` / `board-3d-model`; board geometry and cutout point probes; board occurrence fix/reopen | local-agent |
 | 2026-11-26 | BRIDGE-000019-FIX-001: C-120 typed selection snapshot/exact restore; every snapshot Hole contour probed; MiniPC `smoke-a5` 21/21, Desktop cutout `smoke-b4` still rejected by outline gate | local-agent |
 | 2026-11-26 | BRIDGE-000020: C-121 board origin IU for frame normalization; completeness gate `EMB-PKG-031`; Desktop cutout `complete` + 3-body geometry gate and MiniPC `smoke-a7` 21/21 | local-agent |
+| 2026-11-30 | BRIDGE-000066: новых interop-сигнатур нет; уточнены S-014/S-019/S-020 guards повторной синхронизации (baseline/AlreadyOpen, ненулевой `ReplaceReference`, read-back `Name2`), CAD-вызовы не выполнялись | local-agent |

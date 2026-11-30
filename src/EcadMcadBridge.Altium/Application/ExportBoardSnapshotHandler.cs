@@ -64,7 +64,13 @@ internal static class ExportBoardSnapshotHandler
             DXP.Utils.ShowInfo(message, Caption);
     }
 
-    internal static (string Message, bool Warning) Export(IServerDocumentView view, string? parameters)
+    internal static (string Message, bool Warning) Export(IServerDocumentView view, string? parameters) =>
+        Export(view, parameters, null);
+
+    internal static (string Message, bool Warning) Export(
+        IServerDocumentView view,
+        string? parameters,
+        Action<string>? onPackageWritten)
     {
         var document = view?.GetOwnerDocument();
         var requestId = ResolveWorkflowRequestId(parameters);
@@ -269,6 +275,7 @@ internal static class ExportBoardSnapshotHandler
             var partial = request.Model.Diagnostics.BodiesWithoutAsset > 0
                 || request.Model.Warnings.Count > 0
                 || !request.BoardModel.IsSuccess;
+            onPackageWritten?.Invoke(packageDirectory);
             var message =
                 "Exchange Package written to:\n" + packageDirectory +
                 "\npackageId=" + packageId.ToString("D") +
