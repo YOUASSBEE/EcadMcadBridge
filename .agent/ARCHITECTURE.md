@@ -1135,6 +1135,31 @@ Smoke CLI `--diagnose <existing.SLDASM>` запускает диагностик
 только документы, открытые самим диагностическим чтением. Если SOLIDWORKS недоступен или baseline
 ненадёжен, отчёт фиксирует это как `Uncertain` и не утверждает live ownership.
 
+### 9.7 Операторский preview повторной синхронизации (D-027 / BRIDGE-000072)
+
+`BridgeSyncPreviewService.Preview(...)` выполняет строго read-only предварительный просмотр
+повторной синхронизации. Он читает side-car, принимает live inventory существующей сборки и полный
+inventory пакета; подтверждённый baseline и change tracking проверяются существующим
+`BridgeSyncDiagnosticsService`, а план действий — существующим `SolidWorksAssemblySyncPlanner`.
+Отдельного планировщика,
+новых правил identity и новых действий нет: используются `Preserve`, `Reactivate`, `ReplaceGeometry`,
+`Add`, `MarkStale`, `Conflict`. Метод не сохраняет сборку, не добавляет/заменяет/удаляет CAD-объекты,
+не пишет `.bridge-sync.json`, не меняет подтверждённую history/journal и не открывает PCB.
+
+`BridgeSyncPreviewReport` содержит UTC timestamp, пути сборки и пакета, package ID, confirmed
+sync/package, статус проверки inventory, полный список per-occurrence действий, summary counts,
+blocking reasons, warnings и `canApply`. Для каждой occurrence показываются только доказанные
+`ComponentId`/`BodyOrdinal` (filename/checksum/Pattern/UniqueID не являются identity), текущее
+состояние, целевое состояние пакета, действие, сохранение/изменение placement, изменение geometry,
+ownership и причина. `canApply=true` возможен только при полном inventory пакета, проверенном
+live inventory/baseline, отсутствии незавершённой операции и отсутствии blocking conflicts.
+
+Smoke CLI `--sync-preview <existing.SLDASM> --package <package-path>` не комбинируется с импортом,
+repeat sync, recovery, placement, history или diagnose. Пакет читается и планируется без импорта
+STEP. При доступном SOLIDWORKS `SolidWorksAssemblyDiagnosticsReader` читает live inventory без
+мутаций; при недоступном CAD или baseline отчёт остаётся `canApply=false` с конкретной причиной.
+Отчёт пишется в `smoke-result.json` и консоль, включая все действия и причины блокировки.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`
