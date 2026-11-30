@@ -8,8 +8,8 @@ created: 2026-11-30T13:40:00+03:00
 updated: 2026-11-30T13:40:00+03:00
 base: source
 branch: agent/BRIDGE-000069-persistent-change-tracking
-commit: pending
-pr: pending
+commit: 92544872c4d197ca1ee1f9fe41f59117d0884aa1
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/34
 related: [BRIDGE-000064, BRIDGE-000067, BRIDGE-000068]
 ---
 
@@ -117,8 +117,8 @@ Docs:
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending` (будет заполнен после коммита).
-- PR: `pending` (будет создан отдельным коммитом отчёта после push).
+- Commit (implementation): `92544872c4d197ca1ee1f9fe41f59117d0884aa1`.
+- PR: [#34](https://github.com/YOUASSBEE/EcadMcadBridge/pull/34) → `source`.
 - База PR: `source` @ `0549a80ce42d61b5c66d4158cc33c83524d1f3d1`.
 - PR #33 остаётся открытым и неслитым.
 
