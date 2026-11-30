@@ -1041,6 +1041,373 @@ Runtime-обмен передаёт Exchange Package от ECAD Add-in к MCAD Ad
 4. Ошибка чтения пакета не меняет целевую модель CAD.
 5. В логах фиксируются только идентификатор пакета и коды ошибок, а не пути заказчика.
 
+### 9.4 Локальное состояние и журнал повторной синхронизации SOLIDWORKS (D-026/D-027)
+
+Повторный импорт в существующую `.SLDASM` использует локальный side-car
+`<assembly>.bridge-sync.json` рядом с целевой сборкой. Это **не** часть Exchange Package и не
+коммитится в Git: файл хранит только схему, версию, имя сборки, детерминированные имена
+bridge-owned occurrence (`BRIDGE-<hash>`), имена native part, применённые матрицы и статус
+`Active`/`Stale`. Право владения доказывается только совпадением всех этих полей с фактической
+сборкой; `ComponentId + BodyOrdinal` остаётся ключом соединения внутри пакета, а не library identity
+(D-010). Пользовательские occurrence не удаляются и не переименовываются; при наличии occurrence
+с недоказанным владением операция fail closed до CAD-мутаций.
+
+Инварианты in-place sync:
+
+1. До изменений CAD проверяются полнота inventory, валидность пакета и планов, доступность
+   side-car для записи, доступность baseline открытых документов, отсутствие целевой сборки среди
+   открытых документов и сопоставление bridge-owned occurrence с сохранённым состоянием.
+   Неоднозначность — fail closed.
+2. Сборка не пересоздаётся: добавляются только новые bridge-owned occurrence, заменяется ссылка
+   только подтверждённого occurrence, удалённые из пакета ключи помечаются `Stale` и остаются
+   в сборке.
+3. Имена bridge-owned occurrence подтверждаются read-back сразу после присвоения. После сохранения
+   сборка закрывается и повторно открывается; количество occurrence, имена, пути native part,
+   матрицы и зафиксированное состояние board подтверждаются до записи финального side-car и до
+   возврата успеха.
+4. При частичной мутации без сохранения операция сообщает `uncertain`; если сохранённая сборка
+   не прошла повторную проверку — `verification_failed`; если сборка сохранена и подтверждена,
+   а запись состояния не удалась — `state_update_required`. Счётчики применённых действий
+   сохраняются. Автоматической реконструкции side-car нет: это потребовало бы отдельного
+   протокола владения и решения.
+5. Изменение placement в пакете без изменения геометрии не применяется молча — операция
+   блокируется до появления подтверждённой политики применения новой матрицы.
+
+Side-car эволюционирует до схемы `1.1.0` (D-027): вместе с inventory хранятся `history`,
+`activeSyncId`, `confirmedSyncId` и `confirmedPackageId`. Файлы `1.0.0` читаются и мигрируются
+в памяти; неизвестные версии отклоняются до открытия CAD. Журнал — часть того же файла, поэтому
+невозможно расхождение между историей и подтверждённым состоянием; запись остаётся атомарной.
+Идентичность — `ComponentId + BodyOrdinal`, а не checksum, размер или имя native part. Категории
+изменений: `Added`, `Removed`, `GeometryChanged`, `PlacementChanged`, `BoardChanged`,
+`IdentityUnresolved`, `Conflict`, `Preserved`; неразрешённые объекты не сливаются автоматически.
+Статусы попытки: `Detected`, `Planned`, `Applied`, `Verified`, `Rejected`, `Uncertain`; `Verified`
+доступен только после save/reopen и сверки occurrence. Преflight-блокировки фиксируются как
+`Rejected`, частичные мутации и сбои сохранения/верификации/записи состояния — как `Uncertain`.
+После перезапуска `activeSyncId` не считается успехом: совпавшая с сборкой запись помечается
+`Recovered`, иначе операция остаётся `Uncertain`. Оператору возвращается сводка новых,
+применённых и подтверждённых изменений, конфликтов, неразрешённых объектов и незавершённых
+операций (`SolidWorksAssemblySyncResult.ChangeSummary`, smoke-отчёт).
+
+### 9.5 Операторские операции с историей синхронизации (D-027)
+
+`BridgeSyncHistoryService` работает только с side-car и не обращается к SOLIDWORKS: просмотр
+журнала (`--history`), сравнение двух подтверждённых версий (`--compare`) и отказ от незавершённой
+операции (`--reject-unfinished`). Строки журнала сортируются по UTC-времени убывания; в выводе
+есть `syncId`, `packageId`, предыдущий подтверждённый sync, статус, количество изменений по
+категориям, конфликты и неопределённые identity. Сравнение показывает оба подтверждённых
+inventory (`Before`/`After` выбранных записей) и список изменений; запись без `Verified` не
+принимается как целевая версия.
+
+`SolidWorksAssemblyRecoveryService` выполняет CAD-операции только после file-only preflight:
+`--retry-unfinished` требует активную незавершённую запись и совпадение пакета с её inventory;
+`--rollback` требует, чтобы цель была подтверждённым предком текущего состояния, пакет точно
+воспроизводил целевой inventory, а активных попыток не было. Return создаёт новую запись через
+обычный `SolidWorksAssemblySyncService`; после сохранения/повторного открытия проверяется точное
+совпадение inventory, иначе операция сообщает `uncertain`. User/stale occurrence не удаляются,
+поэтому возврат с удалением объекта блокируется до CAD-мутаций.
+
+`BridgeSyncOperationResult` для каждой операции содержит выбранную исходную и целевую версии,
+количество изменений, статус (`completed`, `rejected`, `verified`, `uncertain`, `blocked`),
+результат верификации (`not_required`, `verified`, `failed`) и точную причину отказа.
+Подтверждённые записи (`Verified`) защищены от замены; запись state остаётся атомарной, а
+повреждённая или неизвестная версия схемы не исправляется автоматически.
+
+### 9.6 Операторская диагностика синхронизации (D-027 / BRIDGE-000071)
+
+`BridgeSyncDiagnosticsService.Diagnose(...)` выполняет строго read-only проверку: читает side-car,
+анализирует journal/confirmed state, при необходимости сопоставляет с переданным live inventory
+сборки и возвращает `BridgeSyncDiagnosticsReport`. Метод не записывает state, не выполняет CAD-мутации,
+не восстанавливает данные автоматически и не ослабляет fail-closed правила.
+
+Статусы: `Healthy`, `Warning`, `Blocked`, `Uncertain`. Каждый диагностический результат содержит
+конкретную причину. Отсутствие live assembly inventory/baseline не даёт `Healthy`: используется
+`Uncertain` или `Blocked` с явным reason.
+
+Отчёт содержит UTC timestamp, путь сборки, путь state, schema version, overall status, confirmed
+sync/package, per-component диагностику, history diagnostics, recovery capabilities, blocking reasons
+и warnings. Per-component запись использует `ComponentId`/`BodyOrdinal` только при доказанной
+идентичности; filename/checksum/Pattern/UniqueID не являются identity. Recovery capabilities
+сообщают доступность retry/reject/rollback и точную причину недоступности каждой операции.
+
+Smoke CLI `--diagnose <existing.SLDASM>` запускает диагностику без package/import/mutation аргументов.
+Если SOLIDWORKS доступен, `SolidWorksAssemblyDiagnosticsReader` подключается только к уже
+запущенному instance, читает inventory существующей сборки без save/add/replace/delete и закрывает
+только документы, открытые самим диагностическим чтением. Если SOLIDWORKS недоступен или baseline
+ненадёжен, отчёт фиксирует это как `Uncertain` и не утверждает live ownership.
+
+### 9.7 Операторский preview повторной синхронизации (D-027 / BRIDGE-000072)
+
+`BridgeSyncPreviewService.Preview(...)` выполняет строго read-only предварительный просмотр
+повторной синхронизации. Он читает side-car, принимает live inventory существующей сборки и полный
+inventory пакета; подтверждённый baseline и change tracking проверяются существующим
+`BridgeSyncDiagnosticsService`, а план действий — существующим `SolidWorksAssemblySyncPlanner`.
+Отдельного планировщика,
+новых правил identity и новых действий нет: используются `Preserve`, `Reactivate`, `ReplaceGeometry`,
+`Add`, `MarkStale`, `Conflict`. Метод не сохраняет сборку, не добавляет/заменяет/удаляет CAD-объекты,
+не пишет `.bridge-sync.json`, не меняет подтверждённую history/journal и не открывает PCB.
+
+`BridgeSyncPreviewReport` содержит UTC timestamp, пути сборки и пакета, package ID, confirmed
+sync/package, статус проверки inventory, полный список per-occurrence действий, summary counts,
+blocking reasons, warnings и `canApply`. Для каждой occurrence показываются только доказанные
+`ComponentId`/`BodyOrdinal` (filename/checksum/Pattern/UniqueID не являются identity), текущее
+состояние, целевое состояние пакета, действие, сохранение/изменение placement, изменение geometry,
+ownership и причина. `canApply=true` возможен только при полном inventory пакета, проверенном
+live inventory/baseline, отсутствии незавершённой операции и отсутствии blocking conflicts.
+
+Smoke CLI `--sync-preview <existing.SLDASM> --package <package-path>` не комбинируется с импортом,
+repeat sync, recovery, placement, history или diagnose. Пакет читается и планируется без импорта
+STEP. При доступном SOLIDWORKS `SolidWorksAssemblyDiagnosticsReader` читает live inventory без
+мутаций; при недоступном CAD или baseline отчёт остаётся `canApply=false` с конкретной причиной.
+Отчёт пишется в `smoke-result.json` и консоль, включая все действия и причины блокировки.
+
+### 9.8 Операторское применение сохранённого preview (D-027 / BRIDGE-000073)
+
+`BridgeSyncApplyService` реализует применение сохранённого preview через тот же
+`SolidWorksAssemblySyncService`: отдельного mutation engine нет. Загрузка preview (`TryLoad`) строго
+валидирует schema (`ecad-mcad-bridge/solidworks-sync-preview`), schema version `1.0.0`, planner version
+`1.0.0`, preview id, fingerprints package/inventory/ownership/plan, summary и timestamp; неизвестная
+версия или потерянные обязательные поля отклоняются.
+
+Перед применением выполняется read-only preflight: package перечитывается и сравнивается по package id
+и fingerprints; assembly inventory сверяется с inventory, записанным в preview; ownership state
+сверяется с fingerprints side-car; текущий план сравнивается с сохранённым `planFingerprint`; проверяются
+`canApply`, отсутствие конфликтов, отсутствие неподтверждённой (`unproven`/`unrecorded`) ownership и
+отсутствие повторного применения (`AppliedPreviewId`). При любом mismatch пред applied preview
+отклоняется с кодом `StalePreview` (повторный apply — `AlreadyApplied`), CAD-мутация не выполняется.
+
+При подтверждённом preview применение идёт через существующий `SolidWorksAssemblySyncService` с
+переданным `appliedPreviewId`; сохранение, close/reopen verification и запись history/confirmed state
+остаются прежними fail-closed проверками. Статусы результата: `Rejected`, `Applied`, `Verified`,
+`Uncertain`; неудача на этапе CAD-мутации или верификации возвращает `Uncertain` и не записывает
+подтверждённое состояние.
+
+Smoke CLI `--sync-apply <existing.SLDASM> --preview <preview-json>` не комбинируется с импортом,
+repeat sync, recovery, placement, history, diagnose или preview; package читается из пути, записанного
+в preview. Отказ preview не выполняет CAD-мутации и не пересчитывает новый план.
+
+### 9.9 Восстановление после uncertain/preview-apply (D-027 / BRIDGE-000074)
+
+`BridgeSyncReconciliationService.Reconcile(...)` выполняет строго read-only восстановление после
+`Uncertain` или прерванного apply. Вход: side-car, сохранённый preview, live inventory сборки (если
+доступен), подтверждённый inventory и package с fingerprints. Метод не сохраняет сборку, не добавляет,
+не заменяет и не удаляет компоненты, не меняет transforms, не пишет state и не исправляет side-car.
+
+Классификация строгая (`VerifiedApplied`, `NotApplied`, `PartiallyApplied`, `Conflict`,
+`Unverifiable`). Она использует только доказанные `ComponentId`/`BodyOrdinal` и occurrence name,
+выведенное planner-ом; filename/Pattern/checksum/непроверенный instance ID не являются identity.
+Недоступный live inventory даёт `Unverifiable`, а неожидаемые/непроверенные occurrence — `Conflict`;
+`VerifiedApplied` невозможен без подтверждённых live inventory и identity.
+
+`ConfirmApplied(...)` разрешён только при `VerifiedApplied`: он добавляет новую `Verified`-запись
+history, обновляет confirmed sync/package и поля reconciliation, закрывает незавершённую операцию и
+пишет side-car атомарно. `ConfirmNotApplied(...)` разрешён только при `NotApplied`: закрывает
+незавершённую операцию и записывает новую resolution-запись, не меняя confirmed state. Обе операции
+проверяют preview ID, package ID/fingerprints и связь с незавершённой операцией; повторное
+подтверждение отклоняется с `AlreadyResolved`, ошибка записи — `StateWriteFailed` без сообщения об
+успехе. `PartiallyApplied`, `Conflict` и `Unverifiable` не компенсируются автоматически и не запускают
+повторный apply; отчёт содержит причины и безопасные дальнейшие действия.
+
+Smoke CLI: `--sync-reconcile <existing.SLDASM> --preview <preview-json>` (read-only),
+`--sync-confirm-applied` и `--sync-confirm-not-applied` (те же аргументы). Команды не комбинируются с
+импортом, repeat sync, recovery, placement, history, diagnose, apply или preview. Отчёт пишется в
+уникальный файл `reconcile-<guid>.json` в каталоге диагностики BRIDGE и не перезаписывает предыдущие
+отчёты.
+
+### 9.10 Устойчивый execution journal apply (D-027 / BRIDGE-000075)
+
+`BridgeSyncExecutionJournal` фиксирует фактическое выполнение каждого шага `--sync-apply`, а не только
+запланированные действия. Каждая операция хранится отдельно от подтверждённого sync state в
+`%TEMP%/EcadMcadBridge/journals/<executionId>.json` и связана с ним только через `executionId` и
+`previewId`. Запись содержит schema/version, `executionId`, `previewId`, `packageId`, стабильный
+`assemblyKey` (SHA-256 нормализованного пути, без сохранения абсолютного пути) и имя файла сборки,
+время создания, статус, последовательность шагов и итоговый статус/причину.
+
+Шаг содержит уникальный `stepId`, монотонный `ordinal`, тип `Add/Remove/Replace/Transform/Save/Reopen/
+Verify`, доказанную identity (`ComponentId`/`BodyOrdinal`, occurrence name), ожидаемое состояние до и
+после, время начала/завершения, результат `Started/Completed/Failed/Uncertain/Skipped` и
+ошибку/диагностику. Filename/checksum/непроверенный instance ID не используются как identity.
+
+Жизненный цикл: журнал создаётся и шаг переводится в `Started` до соответствующей CAD-мутации;
+`Completed` пишется только после подтверждения результата; `Save`, `Reopen`, `Verify` — отдельные шаги;
+операция становится `Verified` только после успешной финальной проверки и сохранения подтверждённого
+состояния. `Started`/`Uncertain` никогда автоматически не становятся `Completed`. Ошибка записи
+журнала до мутации блокирует apply (`JournalWriteFailed`), после мутации даёт `Uncertain`. Повторный
+apply с уже завершённым preview не создаёт ложного подтверждения.
+
+Хранилище атомарное; при чтении проверяются schema/version, уникальность `stepId`, монотонность
+ordinal, связь `executionId`/`previewId`/`packageId` и корректность JSON; повреждённый или неизвестный
+журнал отклоняется. Reconciliation принимает журнал как дополнительное evidence: `LastCompletedStep`,
+`FirstUncertainStep`, `ExecutionJournalStatus`, `ExecutionJournalConsistent`, `RecoveryEvidence`.
+Журнал не доказывает состояние CAD; при расхождении с live inventory результат — `Conflict` или
+`Unverifiable`, автоматический rollback/повторный apply/компенсация не выполняются.
+
+Smoke CLI: `--sync-journal <execution-id>` и `--sync-journal-list <existing.SLDASM>` читают журнал без
+подключения к SOLIDWORKS; `--sync-reconcile` дополняет отчёт сведениями журнала. Пакеты и существующие
+sidecar/journal BRIDGE-000069–000074 читаются без изменений; отсутствие журнала не является ошибкой.
+
+### 9.11 Execution batches и checkpoint recovery (D-027 / BRIDGE-000076)
+
+`BridgeSyncCheckpoint` фиксирует подтверждённые границы выполнения apply. Checkpoint хранится
+append-only в `<executionId>.checkpoints.json` отдельно от side-car и execution journal и связан с ними
+через `executionId`/`previewId`. Поля: `checkpointId`, `executionId`, `previewId`, `packageId`,
+`ordinal`, `createdAtUtc`, `status`, `completedStepIds`, `remainingStepIds`,
+`assemblyInventoryFingerprint`, `executionJournalFingerprint`, `previousCheckpointId`, `reason`.
+Статусы: `Prepared`, `Applying`, `Completed`, `Interrupted`, `Uncertain`, `Invalidated`.
+`Completed` checkpoint неизменяем; переход — новая запись с монотонным `ordinal`.
+
+Планируемые операции делятся на последовательные `BridgeSyncExecutionBatch` со стабильным `batchId`,
+порядковым номером, списком `stepIds` и pre/post fingerprints. Порядок операций сохраняется, операция
+не переносится через зависимость, состав группы после старта не меняется. Группа — не ACID-транзакция:
+SOLIDWORKS не предоставляет подтверждённой атомарности для набора CAD-операций, поэтому checkpoint —
+книжная граница, а не гарантия отката.
+
+`BridgeSyncCheckpointRecoveryService` реализует `Inspect` (последняя подтверждённая точка),
+`Validate` (сверка checkpoint, journal, preview, package и live inventory), `Resume` (продолжение
+только с первой неподтверждённой группы через существующий apply) и `Abort` (закрытие без rollback).
+`Resume` запрещён при `Uncertain`/`Interrupted`, `Conflict`/`Unverifiable`, несовпадении fingerprints,
+отсутствии live inventory и повторном запуске завершённого execution. `Completed` действия не
+повторяются; `Started` не считается выполненным; частичная группа не компенсируется. Reconciliation
+дополняется `LastVerifiedCheckpoint`, `CurrentCheckpoint`, `CompletedBatchCount`,
+`RemainingBatchCount`, `CheckpointChainConsistent`, `ResumeAllowed`, `ResumeBlockers`; расхождение
+inventory с checkpoint даёт `Conflict`, неопределённое состояние не становится success.
+
+Execution journal расширен полями `CheckpointId`, `BatchId`, `BatchOrdinal`,
+`ExpectedPreStateFingerprint`, `ExpectedPostStateFingerprint`; journal остаётся источником
+последовательности действий, checkpoint — источником подтверждённых границ.
+
+Smoke CLI: `--sync-checkpoints <execution-id>`, `--sync-checkpoint-inspect <execution-id>`,
+`--sync-checkpoint-validate <execution-id> --preview <preview-json>`, `--sync-resume` (те же аргументы)
+и `--sync-abort <execution-id>`. Inspect/Validate read-only; Resume/Abort выполняются только по
+разрешению оператора.
+
+### 9.12 Incremental sync planner и geometry cache (D-027 / BRIDGE-000077)
+
+`BridgeIncrementalSyncPlanner.Build(...)` вычисляет минимальный детерминированный mutation set из
+подтверждённого state, текущего package placement и live inventory. Классификация:
+`Unchanged`/`Preserved` → `NoOp`; `GeometryChanged` → `Replace`; `PlacementChanged` → `Transform`;
+`GeometryAndPlacementChanged` → `Replace` (с последующей проверкой placement); `Added` → `Add`;
+`Removed` → `Remove`; `IdentityUnresolved` → `Block`; `Conflict`. Неизменившиеся occurrence не входят
+в CAD mutation set. Порядок детерминирован, каждая decision несёт reason code и evidence.
+
+Fingerprints независимы: geometry — artifact SHA-256 из package manifest + model metadata
+(representation/source/acquisition/format/projection/standheights) + native part; placement —
+нормализованный transform в mm; identity — только `ComponentId` + `BodyOrdinal`. Filename, Pattern,
+checksum всей платы, PackageSpecificHash и непроверенный instance ID не являются identity. Пропущенная
+provenance даёт `IdentityUnresolved`/`Conflict`; checksum artifact может доказывать неизменность
+содержимого, но не личность.
+
+`BridgeGeometryArtifactCache` — content-addressed SHA-256 кеш metadata (format, size, provenance,
+package id, component/body evidence). Запись атомарная, чтение проверяет целостность и версию,
+повреждённые записи и неизвестная schema отклоняются, кеш не используется при непроверенной
+provenance. Кеш ускоряет повторную обработку неизменившихся artifact, но не заменяет identity и не
+хранит CAD/STEP binaries в Git.
+
+Preview расширяется сводкой incremental plan: общее число occurrence, Unchanged/Added/Removed/
+GeometryChanged/PlacementChanged/IdentityUnresolved/Conflict, estimated mutation count, NoOp count,
+plan/geometry/placement fingerprints, per-occurrence classification/action/reason/evidence.
+`--sync-preview` показывает сводку, `--sync-apply` выполняет только mutation set, `--sync-journal`
+показывает NoOp Skipped шаги, `--sync-reconcile` учитывает incremental plan.
+
+Apply: NoOp не создаёт CAD-мутацию и фиксируется в execution journal как `Skipped`; checkpoint
+учитывает только реальные CAD-операции; перед группой проверяется pre-state, после — post-state;
+расхождение fingerprints останавливает выполнение с `Conflict`/`Uncertain`; confirmed state
+обновляется только после полной верификации. SOLIDWORKS не гарантирует атомарность набора операций.
+
+### 9.13 Dependency graph и parallel preparation (D-027 / BRIDGE-000078)
+
+Sync разделён на две независимые фазы: **preparation** (параллельная подготовка geometry artifacts,
+без SOLIDWORKS COM и без изменения package/пользовательских документов) и **CAD execution** (строго
+последовательное выполнение через существующий `SolidWorksAssemblySyncService`). Дополнительные
+SOLIDWORKS instances не создаются; `Task.Run` применяется только к pure preparation-делегатам и не
+используется для обхода CAD thread affinity.
+
+`BridgeSyncDependencyGraphBuilder` строит узлы `Occurrence/GeometryArtifact/PreparationTask/CadMutation/
+VerificationTask` и рёбра `RequiresGeometry/RequiresPreparation/RequiresMutation/RequiresVerification/
+DependsOn/SharesArtifact`. Граф проверяет отсутствующие зависимости и циклы (Kahn), детерминированно
+топологически сортирует, выделяет независимые preparation groups и вычисляет критический путь.
+`SharesArtifact` — evidence, а не dependency; CAD-мутации связываются `DependsOn` в порядке плана.
+Блокированные identity-узлы не попадают в исполняемый CAD-набор.
+
+`BridgeGeometryArtifactRegistry` — content-addressed SHA-256 registry с reference counting, проверкой
+целостности и безопасной очисткой только неиспользуемых записей. `BridgeGeometryPreparationScheduler`
+выполняет независимые preparation tasks с ограниченным `MaxDegreeOfParallelism` (по умолчанию 2),
+дедуплицирует общие artifacts, поддерживает cancellation, timeout, retry только идемпотентных задач и
+частичные ошибки. `BridgePreparedGeometryArtifact` сохраняет source/geometry fingerprints, версию
+подготовки, output fingerprint/size, provenance и статус; переиспользование требует полного совпадения
+fingerprints и версии. Registry/cache не являются источником identity: одинаковый STEP artifact у двух
+компонентов не означает один компонент.
+
+Apply: preparation завершается до первой CAD-мутации; при неполной подготовке или цикле графа Apply не
+начинает мутации (`PreparationIncomplete`/`DependencyBlocked`). NoOp исключается из подготовки и CAD;
+checkpoint/journal хранят graph/manifest fingerprints и preparation task IDs. При сбое подготовки
+зависящие операции блокируются, независимые могут завершиться, итог — `Blocked`/`PartiallyPrepared`;
+успех всей платы не заявляется. Измеренный synthetic benchmark (8 fake tasks, 20 ms, MaxDegree 4)
+показал ~247 ms последовательно против ~62.5 ms параллельно; это измерение fake-нагрузки, не CAD.
+
+### 9.14 Сквозной сценарий синхронизации одного компонента (D-027 / BRIDGE-000079)
+
+`BridgeComponentSyncScenario.Sync(...)` реализует вертикальный срез одного компонента через
+существующие сервисы: подтверждённая identity (`ComponentId`+`BodyOrdinal`), incremental plan
+(`BridgeIncrementalSyncPlanner`), preview (`BridgeSyncPreviewService`), dependency graph/preparation,
+Apply (`BridgeSyncApplyService` → `SolidWorksAssemblySyncService`), journal/checkpoint и verification
+фактического состояния (`BridgeAssemblyStateStore` + transform/part comparison).
+
+Результат содержит исходное, целевое и применённое состояние, отклонения, diagnostics и статус
+`NoOp`/`Verified`/`AppliedUnverified`/`Rejected`/`Blocked`/`Uncertain`. Preview или preparation сами по
+себе не считаются успехом: `Verified` требует подтверждённого применённого состояния; при успехе Apply
+без подтверждения состояние `AppliedUnverified`. NoOp не создаёт CAD-мутаций и journal. Недоказанная
+identity, конфликт, graph/preparation-ошибки и stale preview блокируют операцию до CAD-мутации.
+Изменение одного компонента не затрагивает остальные; повторный запуск без изменений даёт `NoOp`.
+
+Ограничение D-026: изменение записанного placement в side-car остаётся fail-closed конфликтом; сценарий
+не выполняет автоматический перенос. Позиция/ориентация из package request применяется и проверяется
+вместе с geometry replacement.
+
+Runtime-граница: тесты используют детерминированный control fixture и fake CAD boundary executor;
+реальный SOLIDWORKS smoke не выполнялся. Операторская процедура controlled smoke описана в отчёте
+BRIDGE-000079 и требует отдельного разрешения.
+
+### 9.15 STEP geometry preparation pipeline (D-027 / BRIDGE-000080)
+
+`StepGeometryPreparationPipeline` заменяет metadata-only подготовку реальной обработкой STEP.
+`IStepGeometryParser` — изолированный adapter contract; в репозитории реализован
+`StepStructuralParser` (ISO-10303-21): envelope, FILE_SCHEMA/редакция (AP214/AP203/AP242), разбор
+сущностей и ссылок, единицы длины (SI_UNIT, mm/cm/um/m), наличие `MANIFOLD_SOLID_BREP`/
+`BREP_WITH_VOIDS`/`FACETED_BREP`, `CARTESIAN_POINT`, bounding box в mm, body count, representation
+types. Полная B-rep топологическая/watertight валидация требует геометрического ядра; adapter
+позволяет подключить его без изменения пайплайна, ограничение документировано и не выдаётся за
+kernel-проверку.
+
+Пайплайн: проверка наличия/размера файла, парсинг, детерминированная нормализация (LF, trim),
+SHA-256 source/prepared, geometry fingerprint, атомарная запись контента и metadata в
+`BridgePreparedGeometryArtifactStore`, проверка SHA повторным чтением, provenance и версия пайплайна.
+Reuse требует совпадения source/geometry fingerprints и версии; изменённая геометрия получает новый
+artifact. Apply использует только полностью подготовленный и проверенный artifact; metadata-only
+подготовка не считается успешной. Подготовленные STEP-артефакты не коммитятся в Git и не являются
+источником identity.
+
+### 9.16 Prepared STEP → SOLIDWORKS Part import и verification (D-027 / BRIDGE-000081)
+
+`BridgeStepPartImportService.Import(artifactId, targetPartPath, journal, executionId)` берёт только
+подготовленный артефакт BRIDGE-000080. Preflight проверяет validation status, provenance, kernel
+identity/version, units, body count, bbox, SHA-256 содержимого непосредственно перед импортом и
+отсутствие существующего целевого SLDPRT (защита от дубликата). Импорт использует документированный
+API: `GetImportFileData` → `IImportStepData` (`MapConfigurationData=false`), `LoadFile4`, проверка
+`ModelDoc2.GetType`/`PartDoc`, `PartDoc.GetBodies2` и `IBody2.GetBodyBox` для solid/surface counts и
+bbox (mm), `ModelDocExtension.SaveAs3`, закрытие, `OpenDoc6`, повторная проверка. Успешный возврат
+`LoadFile4` сам по себе не считается успехом.
+
+Допуск сравнения bbox заранее объявлен: `BoundingBoxToleranceMm = 0.5`; body count сравнивается
+точно. Классификация: `Verified` (только после импорта, save и reopen geometry verification),
+`ImportedUnverified` (save прошёл, reopen не подтверждён), `ImportFailed`, `GeometryMismatch`,
+`Blocked`. При наличии journal/executionId шаг импорта пишется как `Add`: Started до CAD-мутации,
+Completed только для Verified, Uncertain/Failed иначе; ошибка журнала до импорта блокирует операцию.
+
+B-rep топологическая/watertight валидация через геометрическое ядро не выполняется: в репозитории нет
+подтверждённой зависимости, а SOLIDWORKS API не предоставляет независимую pre-import kernel-проверку.
+Structural STEP validation (BRIDGE-000080) отделена от CAD geometry verification. Реальный CAD smoke
+не выполнялся; импорт остаётся последовательным, повторный Apply не создаёт дубликат Part.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`
