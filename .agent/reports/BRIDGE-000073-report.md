@@ -98,12 +98,13 @@ related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 
 ## 6. Commit SHA и PR
 
-- Commit: `cf9d457`
-- PR: создать после коммита отчёта — отдельный PR в `source` по правилам организации.
+- Commit: `bc90374`
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/37
 
 ## 7. История изменений
 
 - 2026-11-30: реализация BRIDGE-000073 (preview persistence, apply preflight, smoke `--sync-apply`, 10 regression tests).
-- 2026-11-30: commit `e57b41f` добавлен в отчёт.
-- 2026-11-30: commit `eda9f6d` — финальный SHA, PR #37 (`https://github.com/YOUASSBEE/EcadMcadBridge/pull/37`) создан.
-- 2026-11-30: commit `153e6b3` — финальное обновление отчёта (commit SHA и PR URL).
+- 2026-11-30: commit `e57b41f` — реализация.
+- 2026-11-30: commit `eda9f6d` — финализация отчёта (commit SHA и PR URL).
+- 2026-11-30: commit `153e6b3` — финальное обновление отчёта.
+- 2026-11-30: commit `bc90374` — финальное обновление отчёта (Commit SHA и PR URL).
