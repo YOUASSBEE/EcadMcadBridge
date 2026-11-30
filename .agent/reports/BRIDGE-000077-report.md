@@ -8,8 +8,8 @@ created: 2026-12-01T01:30:00+03:00
 updated: 2026-12-01T01:30:00+03:00
 base: agent/BRIDGE-000076-sync-checkpoints
 branch: agent/BRIDGE-000077-incremental-planner
-commit: pending
-pr: null
+commit: 6b4b66d
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/41
 related: [BRIDGE-000077, BRIDGE-000076, BRIDGE-000075]
 ---
 
@@ -100,9 +100,11 @@ related: [BRIDGE-000077, BRIDGE-000076, BRIDGE-000075]
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source`.
+- Commit: `6b4b66d` (`BRIDGE-000077: add incremental sync planner and geometry cache`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/41
+- Dependency: ветка основана на `2902690` (BRIDGE-000076). Порядок merge: #33 → #34 → #35 → #36 → #37 → BRIDGE-000074 → BRIDGE-000075 → BRIDGE-000076 → BRIDGE-000077.
 
 ## 7. История изменений
 
-- 2026-12-01: реализация BRIDGE-000077 (incremental planner, geometry cache, preview/apply integration, 17 tests).
+- 2026-12-01: реализация BRIDGE-000077 (incremental planner, geometry cache, preview/apply integration, 17 tests) — `6b4b66d`.
+- 2026-12-01: PR #41 создан; commit SHA и URL добавлены в отчёт.
