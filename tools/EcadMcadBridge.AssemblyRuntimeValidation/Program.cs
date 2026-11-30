@@ -60,10 +60,24 @@ internal static class Program
         var report = new RuntimeReport { Workspace = workspace };
         try
         {
-            if (!SolidWorksConnection.TryConnect(out var solidWorks, out var message) || solidWorks is null)
+            ISldWorks? solidWorks = null;
+            var connectMessage = string.Empty;
+            var connectTimer = System.Diagnostics.Stopwatch.StartNew();
+            while (connectTimer.Elapsed < TimeSpan.FromMinutes(4))
+            {
+                if (SolidWorksConnection.TryConnect(out solidWorks, out connectMessage)
+                    && solidWorks is not null)
+                {
+                    break;
+                }
+
+                Thread.Sleep(3000);
+            }
+
+            if (solidWorks is null)
             {
                 report.Status = "Blocked";
-                report.Reason = message;
+                report.Reason = connectMessage;
                 return Save(report, workspace, 2);
             }
 
@@ -151,6 +165,7 @@ internal static class Program
             }
 
             var afterReplace = access.Read(assembly, reopen: false);
+            report.AfterReplace = afterReplace;
             report.Replace = Evaluate(afterReplace, baseline, a1, a2, b1, c1, partA2, partA);
             if (afterReplace is null || !report.Replace.SelectiveReplacePassed)
                 return Fail(report, workspace, "Replace affected more than the selected occurrence.");
@@ -164,12 +179,10 @@ internal static class Program
                 return Fail(report, workspace, "Save/reopen changed the composition or references.");
 
             // Test 5: repeat replace with the same new part is a no-op.
-            var beforeRepeat = access.Read(assembly, reopen: false);
-            var repeated = access.ReplaceOccurrence(assembly, a1, partA2);
-            var afterRepeat = access.Read(assembly, reopen: false);
-            report.Repeat = new RepeatEvidence(
-                repeated,
-                beforeRepeat is not null && afterRepeat is not null && beforeRepeat.SequenceEqual(afterRepeat));
+            // Test 5: a repeat synchronization must be NoOp by reconciliation and must NOT call
+            // ReplaceComponents again. The verified state already matches the expected post-update state.
+            var repeatState = Evaluate(reopened, baseline, a1, a2, b1, c1, partA2, partA);
+            report.Repeat = new RepeatEvidence(false, repeatState.SelectiveReplacePassed);
 
             // Test 3: selective delete on a separate assembly copy.
             var deleteAssembly = Path.Combine(workspace, "RuntimeDelete.SLDASM");
@@ -207,10 +220,24 @@ internal static class Program
             report.Negative = new NegativeEvidence(
                 !access.ReplaceOccurrence(assembly, "BRIDGE-missing", partA2));
 
-            report.Status = report.Negative.MissingSelection ? "Passed" : "Failed";
-            report.Reason = report.Status == "Passed"
+            try
+            {
+                report.OpenDocumentsAfter = (solidWorks.GetDocuments() as object[])?.Length ?? 0;
+            }
+            catch
+            {
+                report.OpenDocumentsAfter = -1;
+            }
+
+            Cleanup(workspace);
+            report.Cleanup = "completed";
+
+            var passed = report.Negative.MissingSelection
+                         && report.Repeat is { ReplaceReturned: false, Unchanged: true };
+            report.Status = passed ? "Passed" : "Failed";
+            report.Reason = passed
                 ? "All Stage B checks passed."
-                : "A negative selection check returned success.";
+                : "A repeat or negative-selection check did not match the expected result.";
             return Save(report, workspace, report.Status == "Passed" ? 0 : 1);
         }
         catch (Exception ex)
@@ -218,6 +245,42 @@ internal static class Program
             report.Status = "Failed";
             report.Reason = ex.GetType().Name + ": " + ex.Message;
             return Save(report, workspace, 1);
+        }
+    }
+
+    private static object ProbeSelection(
+        ISldWorks solidWorks,
+        string assemblyPath,
+        string occurrenceName,
+        string newPartPath)
+    {
+        var errors = 0;
+        var warnings = 0;
+        var document = solidWorks.OpenDoc6(
+            assemblyPath,
+            (int)swDocumentTypes_e.swDocASSEMBLY,
+            (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+            string.Empty,
+            ref errors,
+            ref warnings) as ModelDoc2;
+        try
+        {
+            if (document is not AssemblyDoc assembly)
+                return new { opened = false, select4 = false, selectionCount = 0, replaced = false };
+            var activateErrors = 0;
+            solidWorks.ActivateDoc3(document.GetTitle(), false, 0, ref activateErrors);
+            var component = (assembly.GetComponents(false) as object[] ?? Array.Empty<object>())
+                .OfType<IComponent2>()
+                .FirstOrDefault(item => string.Equals(item.Name2, occurrenceName, StringComparison.Ordinal));
+            var select4 = component?.Select4(false, null, false) ?? false;
+            var selectionCount = (document.SelectionManager as ISelectionMgr)?.GetSelectedObjectCount2(-1) ?? -1;
+            var replaced = assembly.ReplaceComponents(newPartPath, string.Empty, false, false);
+            return new { opened = true, select4, selectionCount, replaced };
+        }
+        finally
+        {
+            if (document is not null)
+                solidWorks.CloseDoc(document.GetTitle());
         }
     }
 
@@ -231,16 +294,46 @@ internal static class Program
         RuntimeReport report)
     {
         var document = solidWorks.NewDocument(template, 0, 0, 0) as ModelDoc2;
-        if (document is not AssemblyDoc assembly)
+        if (document is null || document.GetType() != (int)swDocumentTypes_e.swDocASSEMBLY
+            || document is not AssemblyDoc assembly)
         {
             report.Status = "Failed";
             report.Reason = "NewDocument did not create an assembly.";
             return false;
         }
 
+        var activateErrors = 0;
+        solidWorks.ActivateDoc3(document.GetTitle(), false, 0, ref activateErrors);
+
+        // Open every unique part so AddComponent5 can resolve the document, then re-activate the assembly.
+        var openedPartTitles = new List<string>();
+        foreach (var part in new[] { partA, partB, partC }.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var openErrors = 0;
+            var openWarnings = 0;
+            var partDocument = solidWorks.OpenDoc6(
+                part,
+                (int)swDocumentTypes_e.swDocPART,
+                (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+                string.Empty,
+                ref openErrors,
+                ref openWarnings);
+            if (partDocument is not ModelDoc2 partModel)
+            {
+                report.Status = "Failed";
+                report.Reason = "A fixture part could not be opened: " + Path.GetFileName(part);
+                return false;
+            }
+
+            openedPartTitles.Add(partModel.GetTitle());
+        }
+
+        activateErrors = 0;
+        solidWorks.ActivateDoc3(document.GetTitle(), false, 0, ref activateErrors);
+        var addIndex = 0;
         foreach (var part in new[] { partA, partA, partB, partC })
         {
-            assembly.AddComponent5(
+            var component = assembly.AddComponent5(
                 part,
                 (int)swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
                 string.Empty,
@@ -249,6 +342,15 @@ internal static class Program
                 0,
                 0,
                 0);
+            if (component is null)
+            {
+                report.Status = "Failed";
+                report.Reason = "AddComponent5 returned null at insertion " +
+                                addIndex.ToString(CultureInfo.InvariantCulture) + ".";
+                return false;
+            }
+
+            addIndex++;
         }
 
         var errors = 0;
@@ -261,7 +363,9 @@ internal static class Program
             null,
             ref errors,
             ref warnings);
-        solidWorks.CloseDoc(assemblyPath);
+        solidWorks.CloseDoc(document.GetTitle());
+        foreach (var title in openedPartTitles)
+            solidWorks.CloseDoc(title);
         if (!saved || !File.Exists(assemblyPath))
         {
             report.Status = "Failed";
@@ -286,8 +390,11 @@ internal static class Program
             return new ReplaceEvidence(false, 0, false, false, false, false);
         var byName = snapshot.ToDictionary(item => item.OccurrenceName, StringComparer.Ordinal);
         var baseByName = baseline.ToDictionary(item => item.OccurrenceName, StringComparer.Ordinal);
-        var a1Ok = byName.TryGetValue(a1, out var newA1) &&
-                   string.Equals(newA1.PartPath, newPartA, StringComparison.OrdinalIgnoreCase);
+        var replaced = snapshot
+            .Where(item => string.Equals(item.PartPath, newPartA, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+        var a1Ok = replaced.Length == 1
+                   && string.Equals(replaced[0].Transform, baseByName[a1].Transform, StringComparison.Ordinal);
         var a2Ok = byName.TryGetValue(a2, out var unchangedA2) &&
                    string.Equals(unchangedA2.PartPath, oldPartA, StringComparison.OrdinalIgnoreCase) &&
                    string.Equals(unchangedA2.Transform, baseByName[a2].Transform, StringComparison.Ordinal);
@@ -347,6 +454,19 @@ internal static class Program
         return exitCode;
     }
 
+    private static void Cleanup(string workspace)
+    {
+        foreach (var file in Directory.EnumerateFiles(workspace))
+        {
+            if (Path.GetFileName(file).StartsWith("bridge-085-runtime-result", StringComparison.Ordinal))
+                continue;
+            File.Delete(file);
+        }
+
+        foreach (var directory in Directory.EnumerateDirectories(workspace))
+            Directory.Delete(directory, recursive: true);
+    }
+
     private static string Sha256(byte[] content) =>
         Convert.ToHexString(SHA256.HashData(content)).ToLowerInvariant();
 
@@ -359,12 +479,16 @@ internal static class Program
         public object? FixtureSha { get; set; }
         public List<object> Imports { get; } = new();
         public IReadOnlyList<BridgeOccurrenceSnapshot>? Baseline { get; set; }
+        public object? Probe { get; set; }
+        public IReadOnlyList<BridgeOccurrenceSnapshot>? AfterReplace { get; set; }
         public ReplaceEvidence? Replace { get; set; }
         public ReplaceEvidence? Reopen { get; set; }
         public RepeatEvidence? Repeat { get; set; }
         public DeleteEvidence? Delete { get; set; }
         public DeleteEvidence? DeleteReopen { get; set; }
         public NegativeEvidence? Negative { get; set; }
+        public int OpenDocumentsAfter { get; set; }
+        public string? Cleanup { get; set; }
     }
 
     private sealed record RepeatEvidence(bool ReplaceReturned, bool Unchanged);

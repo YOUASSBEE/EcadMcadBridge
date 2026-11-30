@@ -228,6 +228,27 @@ public sealed class BridgeInPlaceComponentUpdateTests
     }
 
     [Fact]
+    public void ReplaceThatRenamesOccurrence_IsStillVerified()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var access = FakeAccess.Create(
+            Occurrence("component-0", 0, "part-a.SLDPRT", "t0", 1, BoxA),
+            Occurrence("component-1", 0, "part-b.SLDPRT", "t1", 1, BoxB));
+        access.RenameOnReplace = true;
+        var newPart = NewPart(temp.Path, "new-a.SLDPRT");
+        access.Geometry[newPart] = (1, BoxNew);
+
+        var result = new BridgeInPlaceComponentUpdateService().Update(
+            "assembly.SLDASM", Expected(access, changedIndex: 0), Known(), Previous(access), access,
+            importPart: _ => newPart);
+
+        Assert.Equal(BridgeInPlaceUpdateStatus.Updated, result.Status);
+        Assert.Single(access.Occurrences.Values, item =>
+            string.Equals(item.PartPath, newPart, StringComparison.OrdinalIgnoreCase));
+        Assert.Equal("part-b.SLDPRT", access.Occurrences[OccurrenceName("component-1", 0)].PartPath);
+    }
+
+    [Fact]
     public void RepeatAfterPartialFailure_DoesNotDuplicate()
     {
         using var temp = new PlanTestFixture.TempDirectory();
@@ -329,6 +350,8 @@ public sealed class BridgeInPlaceComponentUpdateTests
 
         public bool ReopenReadable { get; set; } = true;
 
+        public bool RenameOnReplace { get; set; }
+
         public static FakeAccess Create(params BridgeOccurrenceSnapshot[] occurrences)
         {
             var access = new FakeAccess();
@@ -353,6 +376,20 @@ public sealed class BridgeInPlaceComponentUpdateTests
                 return false;
             if (!Geometry.TryGetValue(newPartPath, out var geometry))
                 return false;
+            if (RenameOnReplace)
+            {
+                Occurrences.Remove(occurrenceName);
+                var renamed = Path.GetFileNameWithoutExtension(newPartPath) + "-1";
+                Occurrences[renamed] = occurrence with
+                {
+                    OccurrenceName = renamed,
+                    PartPath = newPartPath,
+                    SolidBodyCount = geometry.Solid,
+                    BoundingBox = geometry.Box,
+                };
+                return true;
+            }
+
             Occurrences[occurrenceName] = occurrence with
             {
                 PartPath = newPartPath,

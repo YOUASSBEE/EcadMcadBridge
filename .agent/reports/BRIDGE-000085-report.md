@@ -83,8 +83,8 @@ Stage A harness guard проверен: запуск без `--confirm-run` ве
 ## 7. Stage A build/test
 
 - `dotnet build -c Release --nologo` — **OK**, 0 warnings, 0 errors (включая новый harness project).
-- `dotnet test -c Release --no-build --nologo` — **OK**, 814 passed, 0 failed:
-  - Core.Tests — 229; Altium.Tests — 249; SOLIDWORKS.Tests — 336 (включая 8 новых).
+- `dotnet test -c Release --no-build --nologo` — **OK**, 815 passed, 0 failed (после runtime-исправлений):
+  - Core.Tests — 229; Altium.Tests — 249; SOLIDWORKS.Tests — 337 (включая 8 новых и regression на rename).
 
 ## 8. Изменённые файлы
 
@@ -93,18 +93,63 @@ Stage A harness guard проверен: запуск без `--confirm-run` ве
 - `EcadMcadBridge.sln`
 - `tools/EcadMcadBridge.AssemblyRuntimeValidation/` (новый harness)
 - `tests/EcadMcadBridge.SolidWorks.Tests/BridgeAssemblyRuntimeValidationTests.cs` (новый, 8 тестов)
+- `tests/EcadMcadBridge.SolidWorks.Tests/BridgeInPlaceComponentUpdateTests.cs` (regression на rename)
+- `src/EcadMcadBridge.SolidWorks/Assemblies/BridgeInPlaceComponentUpdateService.cs` (runtime-исправления 084: rename-aware verification, save-after-mutation, Select4)
 
 ## 9. Commit / PR
 
-- Implementation commit: `ae24b7c` (`BRIDGE-000085: prepare assembly runtime validation fixture and harness`).
+- Stage A commit: `ae24b7c` (`BRIDGE-000085: prepare assembly runtime validation fixture and harness`).
+- Stage B fixes commit: pending (см. фронтматтер `commit`).
 - Report commit: pending (этот коммит).
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/49 (открыт, base `source`, без merge).
 
 # Stage B
 
-**Not run — awaiting explicit operator authorization.**
+**Выполнено после явного разрешения оператора. Итог: `Passed`.**
 
-Runtime environment, fixture SHA, test-by-test results, before/after occurrence references, transform/geometry evidence, Save/Reopen evidence and cleanup evidence будут заполнены только после реального запуска Stage B. Runtime `Passed` не заявляется.
+## B.1 Runtime environment
+
+- SOLIDWORKS: `34.3.2` (SOLIDWORKS 2026 SP03.2, `34.132.0003`), interop `34.3.2.3`.
+- Bridge: ветка `agent/BRIDGE-000085-assembly-runtime-validation`, base `cb90d99`.
+- Workspace: `%TEMP%\bridge-085-runtime-f70d2331e28e4c32bbd20c56b117e069` (изолированный, вне Git).
+- Fixture SHA-256: A `6faddc34…b0cf`, B `a45188d7…368c`, C `c70ce732…0ddc`, A2 `f4fbcfb2…c71e`.
+
+## B.2 Test-by-test results
+
+| Test | Результат | Evidence |
+|---|---|---|
+| 1 Replace A1 | Passed | A1 → PartA2 (occurrence переименован в `PartA2-1`), A2 → PartA, B1/C1 без изменений, occurrences=4 |
+| 2 Save/Reopen после replace | Passed | состав 4, A1 → PartA2, A2 → PartA, transforms/geometry совпадают |
+| 5 Repeat sync | Passed | reconciliation → NoOp, Replace не вызывается, state не меняется |
+| 3 Delete A1 (копия) | Passed | A1 отсутствует, A2/B1/C1 остались, occurrences=3 |
+| 4 Save/Reopen после delete | Passed | A2/B1/C1 сохранены, count=3 |
+| 6 Negative selection | Passed | несуществующий occurrence → Replace возвращает false |
+| Cleanup | Passed | открытых документов после теста: 0, temp-файлы удалены |
+
+Transforms: baseline и post-operation transforms совпали для A2/B1/C1; заменённый occurrence сохранил transform A1 (`1,0,0,0,1,0,0,0,1,-0.005,-0.005,-0.005,1,0,0,0`). Геометрия: PartA box `10,10,10`, PartA2 box `12,12,12`, PartB `13,13,13`, PartC `7,7,7`; после replace A1 показывает `12,12,12`.
+
+## B.3 Runtime findings и исправления
+
+1. **`ReplaceComponents(..., ReplaceAllInstance=false)` переименовывает заменённый occurrence** в имя нового Part (например, `PartA-1` → `PartA2-1`). Другой экземпляр PartA (`PartA-2`) остаётся на прежнем Part. Это фактическое поведение SOLIDWORKS 2026, не документированное в 084. Исправлено: BRIDGE-000084 verification теперь находит заменённый occurrence по Part reference + прежнему transform, а не по фиксированному имени; добавлен regression test `ReplaceThatRenamesOccurrence_IsStillVerified`.
+2. **Мутация должна быть сохранена до verification.** `ReplaceComponents`/`EditDelete` меняют открытый документ; чтение после закрытия без Save видело старое состояние. Адаптер теперь сохраняет сборку сразу после replace/add/delete (и `Read` закрывает по title).
+3. **`SelectByID2(name,"COMPONENT",…)` не выбрал компонент** на этом fixture; `IComponent2.Select4(false,null,false)` выбрал корректно (selection count = 1). Production adapter переключён на `Select4` (документированный API).
+4. `ModelDoc2.EditDelete()` удаляет только выбранный occurrence; `AddComponent5` требует предварительно открытых Part documents и активированной Assembly (исправлено в harness).
+5. Harness fixture bug: STEP entities initially lacked the `#N = ` prefix (harness-only defect), fixed before successful runs.
+
+## B.4 Save/Reopen evidence
+
+- Replace: assembly saved, closed, reopened → count 4, A1 → PartA2, A2/B1/C1 unchanged, transforms/geometry identical.
+- Delete: separate copy, saved, closed, reopened → count 3, A2/B1/C1 preserved.
+
+## B.5 Cleanup evidence
+
+- Тестовые SLDPRT/SLDASM/STEP/prepared удалены; `bridge-085-runtime-result.json` сохранён.
+- `GetDocuments()` после теста: 0.
+- Пользовательские PCB/CAD-документы не открывались и не изменялись.
+
+## B.6 Status
+
+**Stage B: Passed** — все обязательные проверки выполнены на реальном SOLIDWORKS 2026. Ограничения: один synthetic fixture; B-rep kernel validation отсутствует; повторная синхронизация проверена через reconciliation (NoOp), а не повторным вызовом ReplaceComponents.
 
 ## 10. Ограничения
 

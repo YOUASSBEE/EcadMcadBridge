@@ -19,8 +19,9 @@ internal static class TetrahedronStep
         var builder = new StringBuilder();
         string Add(string body)
         {
-            ids.Add(body);
-            return "#" + ids.Count.ToString(CultureInfo.InvariantCulture);
+            var id = ids.Count + 1;
+            ids.Add("#" + id.ToString(CultureInfo.InvariantCulture) + " = " + body + ";");
+            return "#" + id.ToString(CultureInfo.InvariantCulture);
         }
 
         var context = Add("APPLICATION_CONTEXT('core data for automotive mechanical design processes')");

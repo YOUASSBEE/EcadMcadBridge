@@ -214,6 +214,7 @@ public sealed class BridgeInPlaceComponentUpdateService
                 false, false, "The assembly already matches the incremental plan.");
 
         var baseline = live.ToDictionary(item => item.OccurrenceName, item => item, StringComparer.Ordinal);
+        var replacementPaths = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var entry in changed)
         {
             var component = expected.First(item =>
@@ -244,6 +245,8 @@ public sealed class BridgeInPlaceComponentUpdateService
                 return Result(BridgeInPlaceUpdateStatus.ImportFailed, assemblyPath, reconciliation, diagnostics,
                     deviations, false, false, "Component replacement failed.");
             }
+
+            replacementPaths[entry.OccurrenceName] = newPart;
         }
 
         foreach (var entry in added)
@@ -258,6 +261,8 @@ public sealed class BridgeInPlaceComponentUpdateService
                 return Result(BridgeInPlaceUpdateStatus.ImportFailed, assemblyPath, reconciliation, diagnostics,
                     deviations, false, false, "Component addition failed.");
             }
+
+            replacementPaths[entry.OccurrenceName] = newPart;
         }
 
         foreach (var entry in removed)
@@ -279,8 +284,8 @@ public sealed class BridgeInPlaceComponentUpdateService
                 "The assembly could not be verified after replacement; recovery is required.");
         }
 
-        var replaceStatus = Verify(afterReplace, expected, baseline, reconciliation, diagnostics, deviations,
-            out var replaceDeviations);
+        var replaceStatus = Verify(afterReplace, expected, baseline, replacementPaths, reconciliation, diagnostics,
+            deviations, out var replaceDeviations);
         deviations.AddRange(replaceDeviations);
         if (replaceStatus != BridgeInPlaceUpdateStatus.Verified)
             return Result(replaceStatus, assemblyPath, reconciliation, diagnostics, deviations, false, false,
@@ -302,8 +307,8 @@ public sealed class BridgeInPlaceComponentUpdateService
                 "The assembly was saved but could not be reopened.");
         }
 
-        var reopenStatus = Verify(reopened, expected, baseline, reconciliation, diagnostics, deviations,
-            out var reopenDeviations);
+        var reopenStatus = Verify(reopened, expected, baseline, replacementPaths, reconciliation, diagnostics,
+            deviations, out var reopenDeviations);
         deviations.AddRange(reopenDeviations);
         if (reopenStatus != BridgeInPlaceUpdateStatus.Verified)
             return Result(reopenStatus, assemblyPath, reconciliation, diagnostics, deviations, true, true,
@@ -317,6 +322,7 @@ public sealed class BridgeInPlaceComponentUpdateService
         IReadOnlyList<BridgeOccurrenceSnapshot> snapshot,
         IReadOnlyList<BridgeExpectedComponent> expected,
         IReadOnlyDictionary<string, BridgeOccurrenceSnapshot> baseline,
+        IReadOnlyDictionary<string, string> replacementPaths,
         BridgeAssemblyReconciliationResult reconciliation,
         List<string> diagnostics,
         List<string> deviations,
@@ -324,6 +330,7 @@ public sealed class BridgeInPlaceComponentUpdateService
     {
         found = new List<string>();
         var byName = snapshot.ToDictionary(item => item.OccurrenceName, StringComparer.Ordinal);
+        var consumed = new HashSet<string>(StringComparer.Ordinal);
         var status = BridgeInPlaceUpdateStatus.Verified;
         foreach (var entry in reconciliation.Entries)
         {
@@ -349,11 +356,56 @@ public sealed class BridgeInPlaceComponentUpdateService
             var component = expected.First(item =>
                 string.Equals(OccurrenceName(item.ComponentId, item.BodyOrdinal), entry.OccurrenceName,
                     StringComparison.Ordinal));
-            if (!byName.TryGetValue(entry.OccurrenceName, out var occurrence))
+            BridgeOccurrenceSnapshot? occurrence = null;
+            if (entry.Classification is BridgeOccurrenceClassification.Changed
+                or BridgeOccurrenceClassification.Added)
+            {
+                // ReplaceComponents may rename the occurrence to the new part name. Identity is the proven
+                // component mapping, not the occurrence name; the replaced instance is found by its part
+                // reference and must be unique.
+                var expectedNewPath = replacementPaths.TryGetValue(entry.OccurrenceName, out var replacedPath)
+                    ? replacedPath
+                    : component.NewPartPath;
+                var candidates = snapshot
+                    .Where(item => !consumed.Contains(item.OccurrenceName)
+                                   && string.Equals(item.PartPath, expectedNewPath,
+                                       StringComparison.OrdinalIgnoreCase))
+                    .ToArray();
+                if (candidates.Length != 1)
+                {
+                    deviations.Add("The updated occurrence for " + entry.OccurrenceName +
+                                   " is missing or ambiguous (found " + candidates.Length + ").");
+                    status = BridgeInPlaceUpdateStatus.IdentityMismatch;
+                    continue;
+                }
+
+                occurrence = candidates[0];
+                consumed.Add(occurrence.OccurrenceName);
+            }
+            else if (!byName.TryGetValue(entry.OccurrenceName, out occurrence))
             {
                 deviations.Add("Expected occurrence is missing: " + entry.OccurrenceName + ".");
                 status = BridgeInPlaceUpdateStatus.IdentityMismatch;
                 continue;
+            }
+            else
+            {
+                consumed.Add(occurrence.OccurrenceName);
+            }
+
+            if (occurrence is null)
+            {
+                deviations.Add("Expected occurrence could not be resolved: " + entry.OccurrenceName + ".");
+                status = BridgeInPlaceUpdateStatus.IdentityMismatch;
+                continue;
+            }
+
+            if (entry.Classification == BridgeOccurrenceClassification.Changed
+                && baseline.TryGetValue(entry.OccurrenceName, out var targetBefore)
+                && !string.Equals(targetBefore.Transform, occurrence.Transform, StringComparison.Ordinal))
+            {
+                deviations.Add("The updated occurrence moved: " + entry.OccurrenceName + ".");
+                status = BridgeInPlaceUpdateStatus.GeometryMismatch;
             }
 
             var expectedFingerprint = component.GeometryFingerprint;
@@ -430,8 +482,7 @@ public sealed class SolidWorksAssemblyAccess : IBridgeAssemblyAccess
             ref warnings) as ModelDoc2;
         if (document is not AssemblyDoc assembly)
         {
-            if (reopen)
-                _solidWorks.CloseDoc(assemblyPath);
+            CloseDocument(document);
             return null;
         }
 
@@ -450,8 +501,7 @@ public sealed class SolidWorksAssemblyAccess : IBridgeAssemblyAccess
                 box));
         }
 
-        if (reopen)
-            _solidWorks.CloseDoc(assemblyPath);
+        _solidWorks.CloseDoc(document.GetTitle());
         return result;
     }
 
@@ -472,64 +522,147 @@ public sealed class SolidWorksAssemblyAccess : IBridgeAssemblyAccess
         }
         finally
         {
-            _solidWorks.CloseDoc(partPath);
+            CloseDocument(document);
         }
     }
 
     public bool ReplaceOccurrence(string assemblyPath, string occurrenceName, string newPartPath)
     {
         var document = OpenAssembly(assemblyPath);
-        if (document is not ModelDoc2 model || model is not AssemblyDoc assembly)
-            return false;
-        model.ClearSelection2(true);
-        var selected = model.Extension.SelectByID2(
-            occurrenceName, "COMPONENT", 0, 0, 0, false, 0, null, 0);
-        if (!selected)
-            return false;
-        var replaced = assembly.ReplaceComponents(newPartPath, string.Empty, false, false);
-        model.ClearSelection2(true);
-        return replaced;
+        try
+        {
+            if (document is not ModelDoc2 model || model is not AssemblyDoc assembly)
+                return false;
+
+            // Load the replacement part so ReplaceComponents can resolve the document, then re-activate
+            // the assembly before selecting the occurrence.
+            var openErrors = 0;
+            var openWarnings = 0;
+            var newPartDocument = _solidWorks.OpenDoc6(
+                newPartPath,
+                (int)swDocumentTypes_e.swDocPART,
+                (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+                string.Empty,
+                ref openErrors,
+                ref openWarnings) as ModelDoc2;
+            try
+            {
+                var activateErrors = 0;
+                _solidWorks.ActivateDoc3(model.GetTitle(), false, 0, ref activateErrors);
+                model.ClearSelection2(true);
+                var component = FindComponent(assembly, occurrenceName);
+                if (component is null || !component.Select4(false, null, false))
+                    return false;
+                var replaced = assembly.ReplaceComponents(newPartPath, string.Empty, false, false);
+                model.ClearSelection2(true);
+                return replaced && SaveDocument(model, assemblyPath);
+            }
+            finally
+            {
+                if (newPartDocument is not null)
+                    CloseDocument(newPartDocument);
+            }
+        }
+        finally
+        {
+            CloseDocument(document);
+        }
     }
 
     public bool AddOccurrence(string assemblyPath, string occurrenceName, string partPath)
     {
         var document = OpenAssembly(assemblyPath);
-        if (document is not AssemblyDoc assembly)
-            return false;
-        // The occurrence name is derived from ComponentId+BodyOrdinal; the part file is prepared with
-        // that deterministic name so the assembly reference stays provable.
-        return assembly.AddComponent5(
-            partPath,
-            (int)swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
-            string.Empty,
-            false,
-            string.Empty,
-            0,
-            0,
-            0) is not null;
+        try
+        {
+            if (document is not AssemblyDoc assembly)
+                return false;
+            var added = assembly.AddComponent5(
+                partPath,
+                (int)swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
+                string.Empty,
+                false,
+                string.Empty,
+                0,
+                0,
+                0) is not null;
+            return added && document is ModelDoc2 addedModel && SaveDocument(addedModel, assemblyPath);
+        }
+        finally
+        {
+            CloseDocument(document);
+        }
     }
 
     public bool RemoveOccurrence(string assemblyPath, string occurrenceName)
     {
         var document = OpenAssembly(assemblyPath);
-        if (document is not ModelDoc2 model || model is not AssemblyDoc assembly)
-            return false;
-        model.ClearSelection2(true);
-        if (!model.Extension.SelectByID2(occurrenceName, "COMPONENT", 0, 0, 0, false, 0, null, 0))
-            return false;
-        model.EditDelete();
-        model.ClearSelection2(true);
-        return true;
+        try
+        {
+            if (document is not ModelDoc2 model || model is not AssemblyDoc assembly)
+                return false;
+            model.ClearSelection2(true);
+            var component = FindComponent(assembly, occurrenceName);
+            if (component is null || !component.Select4(false, null, false))
+                return false;
+            model.EditDelete();
+            model.ClearSelection2(true);
+            return SaveDocument(model, assemblyPath);
+        }
+        finally
+        {
+            CloseDocument(document);
+        }
     }
 
     public bool Save(string assemblyPath)
     {
         var document = OpenAssembly(assemblyPath);
-        if (document is not ModelDoc2 model)
-            return false;
+        try
+        {
+            if (document is not ModelDoc2 model)
+                return false;
+            var errors = 0;
+            var warnings = 0;
+            return model.Extension.SaveAs3(
+                assemblyPath,
+                (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
+                (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
+                null,
+                null,
+                ref errors,
+                ref warnings);
+        }
+        finally
+        {
+            CloseDocument(document);
+        }
+    }
+
+    private ModelDoc2? OpenAssembly(string assemblyPath)
+    {
         var errors = 0;
         var warnings = 0;
-        return model.Extension.SaveAs3(
+        var document = _solidWorks.OpenDoc6(
+            assemblyPath,
+            (int)swDocumentTypes_e.swDocASSEMBLY,
+            (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+            string.Empty,
+            ref errors,
+            ref warnings) as ModelDoc2;
+        if (document is not null)
+        {
+            var activateErrors = 0;
+            _solidWorks.ActivateDoc3(document.GetTitle(), false, 0, ref activateErrors);
+        }
+
+        return document;
+    }
+
+    private static bool SaveDocument(ModelDoc2 document, string assemblyPath)
+    {
+        var errors = 0;
+        var warnings = 0;
+        return document.Extension.SaveAs3(
             assemblyPath,
             (int)swSaveAsVersion_e.swSaveAsCurrentVersion,
             (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
@@ -539,17 +672,23 @@ public sealed class SolidWorksAssemblyAccess : IBridgeAssemblyAccess
             ref warnings);
     }
 
-    private ModelDoc2? OpenAssembly(string assemblyPath)
+    private static IComponent2? FindComponent(AssemblyDoc assembly, string occurrenceName) =>
+        (assembly.GetComponents(false) as object[] ?? Array.Empty<object>())
+        .OfType<IComponent2>()
+        .FirstOrDefault(item => string.Equals(item.Name2, occurrenceName, StringComparison.Ordinal));
+
+    private void CloseDocument(ModelDoc2? document)
     {
-        var errors = 0;
-        var warnings = 0;
-        return _solidWorks.OpenDoc6(
-            assemblyPath,
-            (int)swDocumentTypes_e.swDocASSEMBLY,
-            (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
-            string.Empty,
-            ref errors,
-            ref warnings) as ModelDoc2;
+        if (document is null)
+            return;
+        try
+        {
+            _solidWorks.CloseDoc(document.GetTitle());
+        }
+        catch
+        {
+            // Closing an already closed document is not an error here.
+        }
     }
 
     private static (int Solid, string Box) ReadGeometry(PartDoc? part)
