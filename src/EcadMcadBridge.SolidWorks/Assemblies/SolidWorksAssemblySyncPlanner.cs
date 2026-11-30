@@ -180,6 +180,24 @@ public static class SolidWorksAssemblySyncPlanner
         if (diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
             return Blocked(decisions, diagnostics);
 
+        var knownOccurrences = new HashSet<string>(
+            state.Entities.Select(item => item.OccurrenceName),
+            StringComparer.Ordinal);
+        if (state.Board is not null)
+            knownOccurrences.Add(state.Board.OccurrenceName);
+        foreach (var component in actual)
+        {
+            if (knownOccurrences.Contains(component.OccurrenceName))
+                continue;
+            diagnostics.Add(Error(
+                "SW-SYNC-149",
+                component.OccurrenceName,
+                "The assembly contains an occurrence whose Bridge ownership is not proven; no mutation was applied."));
+        }
+
+        if (diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
+            return Blocked(decisions, diagnostics);
+
         var requestedKeys = new HashSet<string>(byRequestKey.Keys, StringComparer.Ordinal);
         var addedKeys = byRequestKey.Keys.Where(key => !byStateKey.ContainsKey(key)).ToArray();
         var removedKeys = byStateKey.Keys.Where(key => !requestedKeys.Contains(key)).ToArray();

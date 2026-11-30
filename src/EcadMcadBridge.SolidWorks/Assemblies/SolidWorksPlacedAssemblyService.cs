@@ -71,6 +71,7 @@ public sealed class SolidWorksPlacedAssemblyService
 {
     private const double TranslationToleranceMm = 0.001;
     private const double RotationTolerance = 1e-8;
+    internal const string BoardOccurrenceName = "BRIDGE-BOARD";
     private readonly ISldWorks _solidWorks;
 
     public SolidWorksPlacedAssemblyService(ISldWorks solidWorks)
@@ -330,7 +331,7 @@ public sealed class SolidWorksPlacedAssemblyService
                     added++;
                     try
                     {
-                        boardComponent.Name2 = "BRIDGE-BOARD";
+                        boardComponent.Name2 = BoardOccurrenceName;
                     }
                     catch (Exception ex)
                     {
@@ -503,6 +504,11 @@ public sealed class SolidWorksPlacedAssemblyService
                 reopenedAssembly,
                 allOccurrences,
                 diagnostics);
+            var namesVerified = VerifyReopenedNames(
+                reopenedAssembly,
+                occurrences,
+                board,
+                diagnostics);
             if (board is not null)
             {
                 boardResult = ReadBoardOccurrence(reopenedAssembly, board, diagnostics) ?? boardResult;
@@ -516,6 +522,7 @@ public sealed class SolidWorksPlacedAssemblyService
                 && assembleVerified
                 && boardAssembled
                 && reopenedVerified
+                && namesVerified
                 && boardReopened
                 && diagnostics.All(item => item.Severity != SolidWorksDiagnosticSeverity.Error)
                 && tracker.CleanupStatus == SolidWorksCleanupStatus.Verified;
@@ -831,6 +838,69 @@ public sealed class SolidWorksPlacedAssemblyService
             verified);
     }
 
+    internal static bool VerifyReopenedNames(
+        AssemblyDoc assembly,
+        IReadOnlyList<SolidWorksPlacedOccurrence> occurrences,
+        SolidWorksPlacedBoardOccurrence? board,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var expected = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var occurrence in occurrences)
+            expected.Add(SolidWorksAssemblySyncPlanner.BuildOccurrenceName(
+                occurrence.ComponentId,
+                occurrence.BodyOrdinal));
+        if (board is not null)
+            expected.Add(BoardOccurrenceName);
+
+        var actual = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in assembly.GetComponents(false) as object[] ?? Array.Empty<object>())
+        {
+            if (item is not Component2 component)
+            {
+                diagnostics.Add(Error(
+                    "SW-PLC-ASM-044",
+                    "assembly",
+                    "A reopened occurrence is not a Component2."));
+                return false;
+            }
+
+            var name = component.Name2 ?? component.Name ?? string.Empty;
+            if (!actual.Add(name))
+            {
+                diagnostics.Add(Error(
+                    "SW-PLC-ASM-044",
+                    name,
+                    "The reopened assembly has duplicate occurrence names."));
+                return false;
+            }
+        }
+
+        var verified = true;
+        foreach (var name in expected)
+        {
+            if (actual.Contains(name))
+                continue;
+            diagnostics.Add(Error(
+                "SW-PLC-ASM-044",
+                name,
+                "A bridge-owned occurrence name was not retained after save and reopen."));
+            verified = false;
+        }
+
+        foreach (var name in actual)
+        {
+            if (expected.Contains(name))
+                continue;
+            diagnostics.Add(Error(
+                "SW-PLC-ASM-044",
+                name,
+                "An unexpected occurrence name appeared after save and reopen."));
+            verified = false;
+        }
+
+        return verified;
+    }
+
     private bool VerifyReopened(
         AssemblyDoc assembly,
         IReadOnlyList<SolidWorksPlacedOccurrence> occurrences,
@@ -989,14 +1059,16 @@ public sealed class SolidWorksPlacedAssemblyService
                 item.ComponentId,
                 item.BodyOrdinal,
                 item.Designator,
-                item.OccurrenceName,
+                SolidWorksAssemblySyncPlanner.BuildOccurrenceName(
+                    item.ComponentId,
+                    item.BodyOrdinal),
                 SolidWorksAssemblySyncPlanner.PartFileName(item.NativePartPath),
                 item.RequestedTransform,
                 BridgeAssemblyEntityStatus.Active)).ToArray(),
             board is null
                 ? null
                 : new BridgeAssemblyBoardEntity(
-                    board.OccurrenceName,
+                    BoardOccurrenceName,
                     SolidWorksAssemblySyncPlanner.PartFileName(board.NativePartPath),
                     board.RequestedTransform));
         try

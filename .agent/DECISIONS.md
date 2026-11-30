@@ -32,6 +32,7 @@
 | D-021 | Component Model Catalog 1.1.0: BodyProjection, Standoff/Overall heights, ModelStateSource; совместимость с 1.0.0 | Accepted | 2026-11-26 |
 | D-022 | Первый Top placed assembly: Core transform → SOLIDWORKS occurrence, board-local XY, ±T/2, save/reopen verification | Accepted | 2026-11-26 |
 | D-025 | Repeatable Top-only selected-package workflow with fresh request IDs | Accepted | 2026-11-27 |
+| D-026 | Side-car ownership и in-place repeat sync для SOLIDWORKS `.SLDASM` | Accepted | 2026-11-30 |
 
 ---
 
@@ -893,6 +894,58 @@ native `.SLDPRT`; save/reopen, count/mapping, transform readback, board fixed,
 - Продолжать whole-board пакет и фильтровать только в SOLIDWORKS: отклонено — пакет содержал бы
   Bottom-ссылки и не давал проверяемого selected-package контракта.
 - Пропускать компоненты без объяснения: отклонено — результат оператору обязан содержать причины.
+
+---
+
+## D-026 — Side-car ownership и in-place repeat sync для SOLIDWORKS
+
+**Статус:** Accepted (code contract; CAD runtime activation remains operator-gated).
+
+**Контекст.** BRIDGE-000064/000065/000067 показали, что повторный импорт не может безопасно
+пересоздавать `.SLDASM`: это теряет пользовательские объекты и делает владение occurrence
+недоказуемым. Exchange Package не хранит MCAD-ownership и не должен загрязняться локальными
+идентификаторами CAD (D-005/D-016). Требовался локальный контракт, который доказывает, какие
+occurrence создал Bridge, и позволяет применять новый пакет без удаления пользовательских данных.
+
+**Решение.**
+
+1. Влаждение хранится в локальном side-car `<assembly>.bridge-sync.json` рядом с целевой
+   `.SLDASM`, вне Exchange Package и вне Git. Схема фиксирует версию, имя сборки, детерминированные
+   имена bridge-owned occurrence (`BRIDGE-<SHA256 prefix>`), имя `BRIDGE-BOARD`, имена native part,
+   применённые матрицы и статус `Active`/`Stale`. `ComponentId + BodyOrdinal` остаётся ключом
+   соединения внутри пакета, а не library identity (D-010).
+2. Повторный импорт изменяет существующую сборку in-place: добавляет только новые bridge-owned
+   occurrence, заменяет ссылку только у подтверждённого occurrence, исчезнувшие из пакета ключи
+   помечает `Stale` и оставляет в сборке. Удаление, `Unfix` и переименование пользовательских
+   объектов запрещены.
+3. До первой CAD-мутации проверяются полнота inventory, валидность пакета и плана, доступность
+   side-car для записи, доступность и полнота baseline открытых документов, отсутствие целевой
+   сборки среди открытых документов, отсутствие неопознанных occurrence, совпадение сохранённых
+   и фактических part/transform и неизменность board placement. Любая неоднозначность — fail closed.
+4. После сохранения сборка закрывается и повторно открывается; до записи side-car и до успеха
+   проверяются количество occurrence, детерминированные имена после reopen, пути native part,
+   матрицы и fixed-состояние board. Изменение placement в пакете без изменения геометрии не
+   применяется молча и блокируется до отдельной подтверждённой политики.
+5. Recovery: если CAD-мутация завершена частично, операция возвращает `uncertain` без сохранения;
+   если сохранение прошло, но верификация не подтвердилась — `verification_failed`; если сборка
+   сохранена и подтверждена, а state не записан — `state_update_required`. Автоматической
+   реконструкции side-car нет: она потребовала бы отдельного протокола владения. Недоказанная
+   cross-package identity geometry reuse даёт warning `SW-SYNC-147` и требует подтверждения
+   оператора до production.
+
+**Альтернативы.**
+
+- Пересоздавать сборку из шаблона при каждом импорте: отклонено — удаляет пользовательские объекты.
+- Хранить владение в Exchange Package: отклонено — смешивает runtime-состояние MCAD с ECAD-пакетом (D-005/D-016).
+- Доверять совпадению имени part и матрицы без side-car: отклонено — не доказывает владение и
+  допускает подмену пользовательских occurrence.
+
+**Последствия.**
+
+- Добавлен и проверен только code-level контракт повторной синхронизации; production Top-only,
+  Bottom/Native/External, registry, установщик и полноценный Add-in не активируются.
+- Изменения D-024, S-014/S-019/S-020/S-021 и границ Core/Altium/SOLIDWORKS нет.
+- Реальный CAD smoke с подготовленной bridge-сборкой остаётся отдельным разрешением оператора.
 
 ---
 

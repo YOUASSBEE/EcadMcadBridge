@@ -56,6 +56,7 @@ public sealed class SolidWorksAssemblySyncService
         var appliedAdded = 0;
         var assemblySaved = false;
         var stateCommitted = false;
+        var verificationFailed = false;
 
         SolidWorksDocumentTracker tracker;
         try
@@ -69,6 +70,16 @@ public sealed class SolidWorksAssemblySyncService
                 "documents",
                 "The open-document baseline could not be captured: " + ex.GetType().Name + "."));
             return FailureWithoutTracker(path, diagnostics, warnings);
+        }
+
+        if (!tracker.BaselineAvailable)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-150",
+                "documents",
+                "The open-document baseline is " + tracker.BaselineStatus +
+                "; repeat import cannot prove the target is not already open."));
+            return Failure(path, diagnostics, warnings, tracker);
         }
 
         try
@@ -319,6 +330,7 @@ public sealed class SolidWorksAssemblySyncService
                     "SW-SYNC-139",
                     path,
                     "The saved assembly was already open during verification."));
+                verificationFailed = true;
                 CloseAndReport(diagnostics, tracker, document);
                 return Failure(
                     path,
@@ -330,7 +342,7 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed));
             }
 
             if (document is null
@@ -342,6 +354,7 @@ public sealed class SolidWorksAssemblySyncService
                     "SW-SYNC-144",
                     path,
                     "The saved assembly could not be reopened for verification."));
+                verificationFailed = true;
                 CloseAndReport(diagnostics, tracker, document);
                 return Failure(
                     path,
@@ -353,7 +366,7 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed));
             }
 
             tracker.Track(document, reopenWarnings);
@@ -370,6 +383,7 @@ public sealed class SolidWorksAssemblySyncService
                         "The saved assembly does not match the expected bridge ownership state."));
                 }
 
+                verificationFailed = true;
                 CloseAndReport(diagnostics, tracker, document);
                 return Failure(
                     path,
@@ -381,7 +395,7 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed));
             }
 
             CloseAndReport(diagnostics, tracker, document);
@@ -463,14 +477,24 @@ public sealed class SolidWorksAssemblySyncService
                 tracker,
                 appliedUpdated,
                 appliedAdded,
-                status: SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded));
+                status: SyncFailureStatus(
+                    assemblySaved,
+                    stateCommitted,
+                    appliedUpdated + appliedAdded,
+                    verificationFailed));
         }
     }
 
-    internal static string SyncFailureStatus(bool assemblySaved, bool stateCommitted, int appliedMutations)
+    internal static string SyncFailureStatus(
+        bool assemblySaved,
+        bool stateCommitted,
+        int appliedMutations,
+        bool verificationFailed = false)
     {
         if (stateCommitted)
             return "failed";
+        if (verificationFailed)
+            return "verification_failed";
         if (assemblySaved)
             return "state_update_required";
         return appliedMutations > 0 ? "uncertain" : "failed";
@@ -610,7 +634,15 @@ public sealed class SolidWorksAssemblySyncService
         List<SolidWorksDiagnostic> diagnostics)
     {
         if (state.Board is null)
-            return false;
+        {
+            if (board is null)
+                return false;
+            diagnostics.Add(Error(
+                "SW-SYNC-148",
+                "board",
+                "The package contains a board occurrence that is not owned by the bridge state; no mutation was applied."));
+            return true;
+        }
 
         var component = actual.FirstOrDefault(item =>
             string.Equals(item.OccurrenceName, state.Board.OccurrenceName, StringComparison.Ordinal));
@@ -642,6 +674,17 @@ public sealed class SolidWorksAssemblySyncService
                     "SW-SYNC-117",
                     state.Board.OccurrenceName,
                     "The package board geometry changed; repeat import does not replace the fixed board."));
+                return true;
+            }
+
+            if (!SolidWorksAssemblySyncPlanner.TransformMatches(
+                    state.Board.AppliedTransform,
+                    board.RequestedTransform))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-148",
+                    state.Board.OccurrenceName,
+                    "The package board placement changed; repeat import does not move the fixed board."));
                 return true;
             }
         }
