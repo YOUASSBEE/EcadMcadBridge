@@ -33,7 +33,8 @@ public sealed record BridgeSyncApplyResult(
     IReadOnlyList<string> BlockingReasons,
     string Reason,
     string? RejectionCode = null,
-    SolidWorksAssemblySyncResult? SyncResult = null);
+    SolidWorksAssemblySyncResult? SyncResult = null,
+    string? ExecutionId = null);
 
 /// <summary>
 /// Applies only a saved, still-valid preview through the existing synchronization service.
@@ -164,7 +165,8 @@ public sealed class BridgeSyncApplyService
         ISldWorks? solidWorks = null,
         SolidWorksPlacedBoardOccurrence? board = null,
         Func<string, PackageReadResult, SolidWorksImportPlan, SolidWorksPlacementPlan,
-            SolidWorksPlacedBoardOccurrence?, string?, SolidWorksAssemblySyncResult>? executor = null)
+            SolidWorksPlacedBoardOccurrence?, string?, SolidWorksAssemblySyncResult>? executor = null,
+        string? journalDirectory = null)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -261,6 +263,56 @@ public sealed class BridgeSyncApplyService
         if (blockers.Count > 0)
             return Reject(preview, blockers, rejectionCode);
 
+        var journal = new BridgeSyncExecutionJournalService(journalDirectory);
+        var now = DateTimeOffset.UtcNow;
+        if (!journal.TryBegin(path, preview, packageId, now, out var executionId, out var journalError))
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Rejected,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                preview.Summary.Conflict,
+                preview.Warnings.Select(item => item.Message).ToArray(),
+                new[] { journalError },
+                "The execution journal could not be created; no CAD mutation was attempted.",
+                "JournalWriteFailed",
+                ExecutionId: null);
+        }
+
+        var steps = new List<(string StepId, BridgeSyncPreviewComponent Component)>();
+        foreach (var component in preview.Components.Where(item => JournalAction(item.Action) is not null))
+        {
+            if (!journal.TryStartStep(
+                    executionId,
+                    JournalAction(component.Action)!.Value,
+                    component.ComponentId,
+                    component.BodyOrdinal,
+                    component.OccurrenceName,
+                    component.CurrentState + ";placement=" + component.Placement + ";geometry=" + component.Geometry,
+                    component.PackageState,
+                    now,
+                    out var stepId,
+                    out var stepError))
+            {
+                return new BridgeSyncApplyResult(
+                    BridgeSyncApplyStatus.Rejected,
+                    preview.PreviewId,
+                    packageId,
+                    AppliedActions(preview),
+                    false,
+                    preview.Summary.Conflict,
+                    preview.Warnings.Select(item => item.Message).ToArray(),
+                    new[] { stepError },
+                    "The execution journal step could not be recorded; no CAD mutation was attempted.",
+                    "JournalWriteFailed",
+                    ExecutionId: executionId);
+            }
+
+            steps.Add((stepId, component));
+        }
+
         var apply = executor ?? ((target, read, plan, placement, requestedBoard, previewId) =>
         {
             if (solidWorks is null)
@@ -281,6 +333,14 @@ public sealed class BridgeSyncApplyService
         }
         catch (Exception ex)
         {
+            RecordUncertain(journal, executionId, steps, ex.GetType().Name, DateTimeOffset.UtcNow, out _);
+            journal.TryFinish(
+                executionId,
+                BridgeSyncExecutionStatus.Uncertain,
+                "cad_mutation_failed",
+                "The synchronization service failed: " + ex.GetType().Name + ".",
+                DateTimeOffset.UtcNow,
+                out _);
             return new BridgeSyncApplyResult(
                 BridgeSyncApplyStatus.Uncertain,
                 preview.PreviewId,
@@ -291,7 +351,8 @@ public sealed class BridgeSyncApplyService
                 preview.Warnings.Select(item => item.Message).ToArray(),
                 new[] { "The synchronization service failed: " + ex.GetType().Name + "." },
                 "The preview was accepted but the CAD mutation could not be completed.",
-                "CadMutationFailed");
+                "CadMutationFailed",
+                ExecutionId: executionId);
         }
 
         var stateAfter = BridgeAssemblyStateStore.TryLoad(statePath, out _);
@@ -316,6 +377,55 @@ public sealed class BridgeSyncApplyService
             _ => "The preview was accepted, but the synchronization result is uncertain: " + syncResult.Status + ".",
         };
 
+        if (!RecordPhaseSteps(
+                journal,
+                executionId,
+                steps,
+                syncResult,
+                DateTimeOffset.UtcNow,
+                out var journalFailure))
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Uncertain,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                syncResult.Conflicts,
+                warnings,
+                new[] { journalFailure },
+                "The CAD mutation ran, but the execution journal could not record the outcome.",
+                "JournalWriteFailed",
+                ExecutionId: executionId);
+        }
+
+        var finalJournalStatus = status == BridgeSyncApplyStatus.Verified
+            ? BridgeSyncExecutionStatus.Verified
+            : syncResult.Success
+                ? BridgeSyncExecutionStatus.Completed
+                : BridgeSyncExecutionStatus.Uncertain;
+        if (!journal.TryFinish(
+                executionId,
+                finalJournalStatus,
+                status == BridgeSyncApplyStatus.Verified ? "verified" : syncResult.Status,
+                reason,
+                DateTimeOffset.UtcNow,
+                out var finishError))
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Uncertain,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                syncResult.Conflicts,
+                warnings,
+                new[] { finishError },
+                "The CAD mutation ran, but the execution journal could not be closed.",
+                "JournalWriteFailed",
+                ExecutionId: executionId);
+        }
+
         return new BridgeSyncApplyResult(
             status,
             preview.PreviewId,
@@ -328,7 +438,116 @@ public sealed class BridgeSyncApplyService
                 .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
                 .Select(item => item.Message)
                 .ToArray(),
-            reason);
+            reason,
+            ExecutionId: executionId);
+    }
+
+    private static BridgeSyncStepAction? JournalAction(string action) => action switch
+    {
+        nameof(SolidWorksSyncAction.Add) => BridgeSyncStepAction.Add,
+        nameof(SolidWorksSyncAction.ReplaceGeometry) => BridgeSyncStepAction.Replace,
+        nameof(SolidWorksSyncAction.Reactivate) => BridgeSyncStepAction.Transform,
+        _ => null,
+    };
+
+    private static void RecordUncertain(
+        BridgeSyncExecutionJournalService journal,
+        string executionId,
+        IReadOnlyList<(string StepId, BridgeSyncPreviewComponent Component)> steps,
+        string error,
+        DateTimeOffset timestamp,
+        out string journalError)
+    {
+        journalError = string.Empty;
+        foreach (var (stepId, _) in steps)
+        {
+            journal.TryCompleteStep(
+                executionId,
+                stepId,
+                BridgeSyncStepStatus.Uncertain,
+                error,
+                Array.Empty<string>(),
+                timestamp,
+                out journalError);
+        }
+    }
+
+    private static bool RecordPhaseSteps(
+        BridgeSyncExecutionJournalService journal,
+        string executionId,
+        IReadOnlyList<(string StepId, BridgeSyncPreviewComponent Component)> steps,
+        SolidWorksAssemblySyncResult syncResult,
+        DateTimeOffset timestamp,
+        out string error)
+    {
+        var actionStatus = syncResult.Success
+            ? BridgeSyncStepStatus.Completed
+            : BridgeSyncStepStatus.Uncertain;
+        foreach (var (stepId, _) in steps)
+        {
+            if (!journal.TryCompleteStep(
+                    executionId,
+                    stepId,
+                    actionStatus,
+                    syncResult.Success ? null : syncResult.Status,
+                    syncResult.Warnings,
+                    timestamp,
+                    out error))
+            {
+                return false;
+            }
+        }
+
+        var saveResult = syncResult.Success
+            ? BridgeSyncStepStatus.Completed
+            : syncResult.Status is "verification_failed" or "uncertain"
+                ? BridgeSyncStepStatus.Completed
+                : BridgeSyncStepStatus.Uncertain;
+        var reopenResult = syncResult.Success
+            ? BridgeSyncStepStatus.Completed
+            : syncResult.Status is "verification_failed" or "uncertain"
+                ? BridgeSyncStepStatus.Failed
+                : BridgeSyncStepStatus.Uncertain;
+        var verifyResult = syncResult.Success
+            ? BridgeSyncStepStatus.Completed
+            : BridgeSyncStepStatus.Failed;
+        return TryRecordStep(journal, executionId, BridgeSyncStepAction.Save, saveResult, syncResult, timestamp, out error)
+            && TryRecordStep(journal, executionId, BridgeSyncStepAction.Reopen, reopenResult, syncResult, timestamp, out error)
+            && TryRecordStep(journal, executionId, BridgeSyncStepAction.Verify, verifyResult, syncResult, timestamp, out error);
+    }
+
+    private static bool TryRecordStep(
+        BridgeSyncExecutionJournalService journal,
+        string executionId,
+        BridgeSyncStepAction action,
+        BridgeSyncStepStatus result,
+        SolidWorksAssemblySyncResult syncResult,
+        DateTimeOffset timestamp,
+        out string error)
+    {
+        if (!journal.TryStartStep(
+                executionId,
+                action,
+                null,
+                null,
+                null,
+                null,
+                null,
+                timestamp,
+                out var stepId,
+                out error))
+        {
+            return false;
+        }
+
+        return journal.TryCompleteStep(
+            executionId,
+            stepId,
+            result,
+            result == BridgeSyncStepStatus.Completed ? null : syncResult.Status,
+            syncResult.Warnings,
+            timestamp,
+            out error);
     }
 
     private static string Compare(

@@ -50,6 +50,16 @@ internal static class SmokeRunner
 
         Directory.CreateDirectory(options.OutputDirectory);
         var resultPath = Path.Combine(options.OutputDirectory, "smoke-result.json");
+        if (options.JournalExecutionId is not null)
+        {
+            return RunSyncJournalOperation(options, resultPath);
+        }
+
+        if (options.JournalListAssembly is not null)
+        {
+            return RunSyncJournalListOperation(options, resultPath);
+        }
+
         if (options.DiagnoseAssembly is not null)
         {
             return RunDiagnoseOperation(options, resultPath);
@@ -1082,6 +1092,13 @@ internal static class SmokeRunner
             baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
         }
 
+        var journalService = new BridgeSyncExecutionJournalService();
+        var journals = journalService.ListForAssembly(assembly, out _);
+        var journalEntry = journals
+            .Where(item => string.Equals(item.PreviewId, preview.PreviewId, StringComparison.Ordinal))
+            .OrderBy(item => item.CreatedAtUtc, StringComparer.Ordinal)
+            .LastOrDefault();
+
         var service = new BridgeSyncReconciliationService();
         var reconciliation = service.Reconcile(
             state,
@@ -1092,7 +1109,8 @@ internal static class SmokeRunner
             importPlan,
             placementPlan,
             board: null,
-            warnings);
+            warnings,
+            journalEntry);
 
         BridgeSyncResolutionResult? resolution = null;
         if (options.SyncConfirmAppliedAssembly is not null)
@@ -1139,6 +1157,11 @@ internal static class SmokeRunner
             blockers = reconciliation.Blockers,
             warnings = reconciliation.Warnings,
             reason = reconciliation.Reason,
+            executionJournalStatus = reconciliation.ExecutionJournalStatus,
+            executionJournalConsistent = reconciliation.ExecutionJournalConsistent,
+            lastCompletedStep = reconciliation.LastCompletedStep,
+            firstUncertainStep = reconciliation.FirstUncertainStep,
+            recoveryEvidence = reconciliation.RecoveryEvidence,
             recoveryActions,
             resolution = resolution is null
                 ? null
@@ -1191,6 +1214,122 @@ internal static class SmokeRunner
                 or BridgeSyncReconciliationStatus.NotApplied
                 ? 0
                 : 1;
+    }
+
+    /// <summary>Reads one durable execution journal without connecting to SOLIDWORKS.</summary>
+    private static int RunSyncJournalOperation(SmokeOptions options, string resultPath)
+    {
+        var journal = new BridgeSyncExecutionJournalService();
+        var entry = journal.TryRead(options.JournalExecutionId!, out var error);
+        if (entry is null)
+        {
+            var failure = new { mode = "sync-journal", status = "Rejected", executionId = options.JournalExecutionId, error };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(failure, JsonOptions()));
+            Console.Error.WriteLine(error);
+            return 2;
+        }
+
+        var report = JournalReport(entry);
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        PrintJournal(entry);
+        Console.WriteLine("result=" + resultPath);
+        return entry.Status is BridgeSyncExecutionStatus.Failed or BridgeSyncExecutionStatus.Uncertain ? 1 : 0;
+    }
+
+    /// <summary>Lists durable execution journals for one assembly without connecting to SOLIDWORKS.</summary>
+    private static int RunSyncJournalListOperation(SmokeOptions options, string resultPath)
+    {
+        var journal = new BridgeSyncExecutionJournalService();
+        var entries = journal.ListForAssembly(options.JournalListAssembly!, out var error);
+        var report = new
+        {
+            mode = "sync-journal-list",
+            assembly = Path.GetFileName(options.JournalListAssembly!),
+            error = string.IsNullOrWhiteSpace(error) ? null : error,
+            executions = entries.Select(JournalReport).ToArray(),
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine("mode=sync-journal-list");
+        foreach (var entry in entries)
+        {
+            Console.WriteLine(
+                "executionId=" + entry.ExecutionId +
+                " previewId=" + entry.PreviewId +
+                " packageId=" + (entry.PackageId ?? "none") +
+                " status=" + entry.Status +
+                " steps=" + entry.Steps.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        Console.WriteLine("result=" + resultPath);
+        return string.IsNullOrWhiteSpace(error) ? 0 : 1;
+    }
+
+    private static object JournalReport(BridgeSyncExecutionJournalEntry entry)
+    {
+        var lastCompleted = entry.Steps
+            .Where(item => item.Result == BridgeSyncStepStatus.Completed)
+            .OrderBy(item => item.Ordinal)
+            .LastOrDefault();
+        var firstUnresolved = entry.Steps
+            .Where(item => item.Result is BridgeSyncStepStatus.Started or BridgeSyncStepStatus.Uncertain)
+            .OrderBy(item => item.Ordinal)
+            .FirstOrDefault();
+        return new
+        {
+            executionId = entry.ExecutionId,
+            previewId = entry.PreviewId,
+            packageId = entry.PackageId,
+            schemaVersion = entry.SchemaVersion,
+            createdAtUtc = entry.CreatedAtUtc,
+            status = entry.Status.ToString(),
+            completedAtUtc = entry.CompletedAtUtc,
+            finalStatus = entry.FinalStatus,
+            reason = entry.Reason,
+            lastCompletedStep = DescribeJournalStep(lastCompleted),
+            firstUncertainStep = DescribeJournalStep(firstUnresolved),
+            steps = entry.Steps.Select(step => new
+            {
+                stepId = step.StepId,
+                ordinal = step.Ordinal,
+                action = step.Action.ToString(),
+                componentId = step.ComponentId,
+                bodyOrdinal = step.BodyOrdinal,
+                occurrenceName = step.OccurrenceName,
+                expectedBefore = step.ExpectedBefore,
+                expectedAfter = step.ExpectedAfter,
+                startedAtUtc = step.StartedAtUtc,
+                completedAtUtc = step.CompletedAtUtc,
+                result = step.Result.ToString(),
+                error = step.Error,
+                diagnostics = step.Diagnostics,
+            }).ToArray(),
+        };
+    }
+
+    private static string? DescribeJournalStep(BridgeSyncExecutionStep? step) =>
+        step is null
+            ? null
+            : step.Ordinal.ToString(System.Globalization.CultureInfo.InvariantCulture) + ":" + step.Action;
+
+    private static void PrintJournal(BridgeSyncExecutionJournalEntry entry)
+    {
+        Console.WriteLine("mode=sync-journal");
+        Console.WriteLine("executionId=" + entry.ExecutionId);
+        Console.WriteLine("previewId=" + entry.PreviewId);
+        Console.WriteLine("packageId=" + (entry.PackageId ?? "none"));
+        Console.WriteLine("status=" + entry.Status);
+        foreach (var step in entry.Steps)
+        {
+            Console.WriteLine(
+                "step ordinal=" + step.Ordinal +
+                " action=" + step.Action +
+                " result=" + step.Result +
+                " component=" + (step.ComponentId ?? "none") +
+                " body=" + (step.BodyOrdinal?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "none") +
+                (step.Error is null ? "" : " error=" + step.Error));
+        }
+
+        Console.WriteLine("reason=" + (entry.Reason ?? "none"));
     }
 
     private static object InventoryReport(BridgeSyncInventory inventory) =>
@@ -1499,6 +1638,10 @@ internal static class SmokeRunner
 
         public string? SyncResolutionPreviewPath { get; init; }
 
+        public string? JournalExecutionId { get; init; }
+
+        public string? JournalListAssembly { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -1522,6 +1665,8 @@ internal static class SmokeRunner
             string? syncReconcileAssembly = null;
             string? syncConfirmAppliedAssembly = null;
             string? syncConfirmNotAppliedAssembly = null;
+            string? journalExecutionId = null;
+            string? journalListAssembly = null;
             var diagnoseRequested = false;
             var syncPreviewRequested = false;
             var syncApplyRequested = false;
@@ -1609,6 +1754,12 @@ internal static class SmokeRunner
                         break;
                     case "--sync-confirm-not-applied":
                         syncConfirmNotAppliedAssembly = Next(args, ref i);
+                        break;
+                    case "--sync-journal":
+                        journalExecutionId = Next(args, ref i);
+                        break;
+                    case "--sync-journal-list":
+                        journalListAssembly = Next(args, ref i);
                         break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
@@ -1746,6 +1897,49 @@ internal static class SmokeRunner
                         "Reconciliation cannot be combined with other operations; the package path comes from the preview.");
                 }
             }
+
+            var journalOnly = journalExecutionId is not null || journalListAssembly is not null;
+            if (journalOnly)
+            {
+                if (journalExecutionId is not null && journalListAssembly is not null)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Only one of --sync-journal or --sync-journal-list may be used.");
+                }
+
+                if (journalExecutionId is not null
+                    && !Guid.TryParseExact(journalExecutionId, "D", out _))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--sync-journal requires a GUID execution id.");
+                }
+
+                if (journalListAssembly is not null && !File.Exists(journalListAssembly))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Journal list assembly does not exist.");
+                }
+
+                if (diagnoseOnly
+                    || previewOnly
+                    || applyOnly
+                    || resolutionRequested
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Journal commands cannot be combined with other operations.");
+                }
+            }
             if (applyOnly && syncApplyAssembly is null)
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--sync-apply requires an assembly path.");
@@ -1797,6 +1991,20 @@ internal static class SmokeRunner
             if (cadRecoveryRequested && (designatorsValue is not null || maxComponentsSpecified))
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "Recovery requires the full inventory; --designators and --max-components are not supported.");
+
+            if (journalOnly)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000075",
+                    "journal-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    JournalExecutionId = journalExecutionId,
+                    JournalListAssembly = journalListAssembly,
+                };
+            }
 
             if (diagnoseOnly)
             {

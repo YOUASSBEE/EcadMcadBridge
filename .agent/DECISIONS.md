@@ -1032,6 +1032,18 @@ occurrence создал Bridge, и позволяет применять нов�
     оператора записывается новой записью history; подтверждённые записи не изменяются, side-car
     пишется атомарно, при ошибке записи успех не сообщается. Повторное подтверждение отклоняется
     с `AlreadyResolved`.
+12. Устойчивый журнал выполнения apply (BRIDGE-000075) хранится отдельно от подтверждённого
+    sync state в `%TEMP%/EcadMcadBridge/journals/<executionId>.json` и связан с ним только через
+    `executionId`/`previewId`. Каждая операция фиксирует schema/version, preview/package id,
+    `assemblyKey` (hash, без абсолютного пути), статус и последовательность шагов
+    (`Add/Remove/Replace/Transform/Save/Reopen/Verify`) с ожидаемым состоянием до/после, временем,
+    результатом (`Started/Completed/Failed/Uncertain/Skipped`) и ошибкой/диагностикой. Запись
+    атомарная; проверяются schema/version, монотонность ordinal, уникальность `stepId`, связь
+    `executionId`/`previewId`/`packageId` и повторное выполнение завершённого preview. `Started`
+    до CAD-мутации обязателен; ошибка записи до мутации блокирует apply, после мутации даёт
+    `Uncertain`; `Started`/`Uncertain` никогда не считаются `Completed`. Журнал — дополнительное
+    evidence для reconciliation, но сам по себе не доказывает состояние CAD; расхождение с live
+    inventory даёт `Conflict`/`Unverifiable`. Подтверждённая history задним числом не меняется.
 
 **Альтернативы.**
 

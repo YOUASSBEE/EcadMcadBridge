@@ -1213,6 +1213,38 @@ Smoke CLI: `--sync-reconcile <existing.SLDASM> --preview <preview-json>` (read-o
 уникальный файл `reconcile-<guid>.json` в каталоге диагностики BRIDGE и не перезаписывает предыдущие
 отчёты.
 
+### 9.10 Устойчивый execution journal apply (D-027 / BRIDGE-000075)
+
+`BridgeSyncExecutionJournal` фиксирует фактическое выполнение каждого шага `--sync-apply`, а не только
+запланированные действия. Каждая операция хранится отдельно от подтверждённого sync state в
+`%TEMP%/EcadMcadBridge/journals/<executionId>.json` и связана с ним только через `executionId` и
+`previewId`. Запись содержит schema/version, `executionId`, `previewId`, `packageId`, стабильный
+`assemblyKey` (SHA-256 нормализованного пути, без сохранения абсолютного пути) и имя файла сборки,
+время создания, статус, последовательность шагов и итоговый статус/причину.
+
+Шаг содержит уникальный `stepId`, монотонный `ordinal`, тип `Add/Remove/Replace/Transform/Save/Reopen/
+Verify`, доказанную identity (`ComponentId`/`BodyOrdinal`, occurrence name), ожидаемое состояние до и
+после, время начала/завершения, результат `Started/Completed/Failed/Uncertain/Skipped` и
+ошибку/диагностику. Filename/checksum/непроверенный instance ID не используются как identity.
+
+Жизненный цикл: журнал создаётся и шаг переводится в `Started` до соответствующей CAD-мутации;
+`Completed` пишется только после подтверждения результата; `Save`, `Reopen`, `Verify` — отдельные шаги;
+операция становится `Verified` только после успешной финальной проверки и сохранения подтверждённого
+состояния. `Started`/`Uncertain` никогда автоматически не становятся `Completed`. Ошибка записи
+журнала до мутации блокирует apply (`JournalWriteFailed`), после мутации даёт `Uncertain`. Повторный
+apply с уже завершённым preview не создаёт ложного подтверждения.
+
+Хранилище атомарное; при чтении проверяются schema/version, уникальность `stepId`, монотонность
+ordinal, связь `executionId`/`previewId`/`packageId` и корректность JSON; повреждённый или неизвестный
+журнал отклоняется. Reconciliation принимает журнал как дополнительное evidence: `LastCompletedStep`,
+`FirstUncertainStep`, `ExecutionJournalStatus`, `ExecutionJournalConsistent`, `RecoveryEvidence`.
+Журнал не доказывает состояние CAD; при расхождении с live inventory результат — `Conflict` или
+`Unverifiable`, автоматический rollback/повторный apply/компенсация не выполняются.
+
+Smoke CLI: `--sync-journal <execution-id>` и `--sync-journal-list <existing.SLDASM>` читают журнал без
+подключения к SOLIDWORKS; `--sync-reconcile` дополняет отчёт сведениями журнала. Пакеты и существующие
+sidecar/journal BRIDGE-000069–000074 читаются без изменений; отсутствие журнала не является ошибкой.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

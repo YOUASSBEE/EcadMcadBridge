@@ -44,6 +44,11 @@ public sealed record BridgeSyncReconciliationResult(
     IReadOnlyList<string> Blockers,
     IReadOnlyList<string> Warnings,
     string Reason,
+    string? LastCompletedStep = null,
+    string? FirstUncertainStep = null,
+    string? ExecutionJournalStatus = null,
+    bool ExecutionJournalConsistent = false,
+    IReadOnlyList<string>? RecoveryEvidence = null,
     string ResolutionAction = "none");
 
 /// <summary>
@@ -68,7 +73,8 @@ public sealed class BridgeSyncReconciliationService
         SolidWorksImportPlan importPlan,
         SolidWorksPlacementPlan placementPlan,
         SolidWorksPlacedBoardOccurrence? board,
-        IReadOnlyList<string>? inspectionWarnings)
+        IReadOnlyList<string>? inspectionWarnings,
+        BridgeSyncExecutionJournalEntry? journal = null)
     {
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(preview);
@@ -136,6 +142,40 @@ public sealed class BridgeSyncReconciliationService
             changes = BridgeSyncChangeDetector.Detect(BridgeSyncInventory.Of(state!), actual);
         }
 
+        var lastCompleted = journal?.Steps
+            .Where(item => item.Result == BridgeSyncStepStatus.Completed)
+            .OrderBy(item => item.Ordinal)
+            .LastOrDefault();
+        var firstUncertain = journal?.Steps
+            .Where(item => item.Result is BridgeSyncStepStatus.Started or BridgeSyncStepStatus.Uncertain)
+            .OrderBy(item => item.Ordinal)
+            .FirstOrDefault();
+        var journalConsistent = journal is not null
+            && string.Equals(journal.PreviewId, preview.PreviewId, StringComparison.Ordinal)
+            && string.Equals(journal.PackageId, packageId, StringComparison.Ordinal);
+        if (journal is not null && !journalConsistent)
+        {
+            status = BridgeSyncReconciliationStatus.Conflict;
+            reason = "The execution journal does not match the saved preview or package.";
+        }
+        else if (journal is not null
+                 && journal.Status == BridgeSyncExecutionStatus.Verified
+                 && status != BridgeSyncReconciliationStatus.VerifiedApplied)
+        {
+            status = BridgeSyncReconciliationStatus.Conflict;
+            reason = "The execution journal claims a verified apply, but the live inventory does not match.";
+        }
+
+        var evidence = new List<string>();
+        evidence.Add("LastCompletedStep=" + DescribeStep(lastCompleted));
+        evidence.Add("FirstUncertainStep=" + DescribeStep(firstUncertain));
+        evidence.Add("ExecutionJournalStatus=" + (journal?.Status.ToString() ?? "none"));
+        evidence.Add("ExecutionJournalConsistent=" + journalConsistent);
+        if (journal is null)
+            evidence.Add("No execution journal was supplied; the journal cannot strengthen the classification.");
+        else if (firstUncertain is not null)
+            evidence.Add("The first unresolved step is not treated as completed.");
+
         return new BridgeSyncReconciliationResult(
             status,
             preview.PreviewId,
@@ -149,8 +189,16 @@ public sealed class BridgeSyncReconciliationService
             changes,
             blockers,
             warnings,
-            reason);
+            reason,
+            DescribeStep(lastCompleted),
+            DescribeStep(firstUncertain),
+            journal?.Status.ToString(),
+            journalConsistent,
+            evidence);
     }
+
+    private static string? DescribeStep(BridgeSyncExecutionStep? step) =>
+        step is null ? null : step.Ordinal.ToString(CultureInfo.InvariantCulture) + ":" + step.Action;
 
     public BridgeSyncResolutionResult ConfirmApplied(
         BridgeAssemblyState state,
