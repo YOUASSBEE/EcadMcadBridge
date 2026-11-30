@@ -5,11 +5,11 @@ status: ready_for_review
 from: local-agent
 to: operator
 created: 2026-11-30T18:30:00+03:00
-updated: 2026-11-30T18:30:00+03:00
+updated: 2026-11-30T19:10:00+03:00
 base: source
 branch: agent/BRIDGE-000071-diagnostics
-commit: pending
-pr: pending
+commit: 2664309
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/new/agent/BRIDGE-000071-diagnostics
 related: [BRIDGE-000071, BRIDGE-000070, BRIDGE-000069, BRIDGE-000068]
 ---
 
@@ -91,8 +91,8 @@ related: [BRIDGE-000071, BRIDGE-000070, BRIDGE-000069, BRIDGE-000068]
 ## 6. Commit SHA и ссылка на PR
 
 - Baseline cherry-pick: `6848634`
-- BRIDGE-000071 implementation commit: pending
-- PR: pending
+- BRIDGE-000071 implementation commit: `2664309`
+- PR: создать через GitHub compare link — https://github.com/YOUASSBEE/EcadMcadBridge/pull/new/agent/BRIDGE-000071-diagnostics (`gh` CLI в окружении недоступен)
 
 ## 7. История изменений
 
