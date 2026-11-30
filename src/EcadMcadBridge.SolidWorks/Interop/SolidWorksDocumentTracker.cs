@@ -73,6 +73,9 @@ public sealed class SolidWorksDocumentTracker
 
     public int BaselineCount => _baseline.Count;
 
+    public bool IsBaselinePath(string path) =>
+        !string.IsNullOrWhiteSpace(path) && _baselinePaths.Contains(path);
+
     public int CreatedCount => _createdCount;
 
     public int ClosedCount => _closedCount;
