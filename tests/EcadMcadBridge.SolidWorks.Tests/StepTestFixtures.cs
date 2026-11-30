@@ -48,6 +48,26 @@ internal static class StepTestFixtures
         "ENDSEC;\n" +
         "END-ISO-10303-21;\n";
 
+    public const string OneBodyB =
+        "ISO-10303-21;\n" +
+        "HEADER;\n" +
+        "FILE_DESCRIPTION(('bridge fixture'),'2;1');\n" +
+        "FILE_NAME('one-body-b.step','',(''),(''),'','','');\n" +
+        "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\n" +
+        "ENDSEC;\n" +
+        "DATA;\n" +
+        "#1 = SI_UNIT(.MILLI.,.METRE.);\n" +
+        "#2 = CARTESIAN_POINT('',(0.,0.,0.));\n" +
+        "#3 = CARTESIAN_POINT('',(7.,8.,9.));\n" +
+        "#4 = CARTESIAN_POINT('',(-1.,2.,0.));\n" +
+        "#5 = VERTEX_POINT('',#2);\n" +
+        "#6 = VERTEX_POINT('',#3);\n" +
+        "#7 = VERTEX_POINT('',#4);\n" +
+        "#8 = CLOSED_SHELL('',(#5,#6,#7));\n" +
+        "#9 = MANIFOLD_SOLID_BREP('body',#8);\n" +
+        "ENDSEC;\n" +
+        "END-ISO-10303-21;\n";
+
     public const string ComplexUnits =
         "ISO-10303-21;\n" +
         "HEADER;\n" +

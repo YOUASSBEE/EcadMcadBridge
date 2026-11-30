@@ -1113,6 +1113,19 @@ occurrence создал Bridge, и позволяет применять нов�
     последовательными; D-024/D-026 не меняются. Complex-entity форма единиц STEP
     (`#id = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(...) )`) поддерживается и покрыта regression test
     (BRIDGE-000082 runtime validation).
+19. Многокомпонентная синхронизация (BRIDGE-000083) выполняется
+    `BridgeMultiComponentAssemblyService` поверх существующих сервисов: prepared STEP artifacts →
+    `BridgeStepPartImportService` (BRIDGE-000081) → `ISldWorks.NewDocument` + `AssemblyDoc.AddComponent5`
+    → composition/geometry verification через `GetComponents`/`GetModelDoc2`/`GetBodies2`/`GetBodyBox`
+    → `SaveAs3` → `OpenDoc6` → повторная проверка. Identity — только `ComponentId`+`BodyOrdinal`;
+    дубликаты логической identity блокируются, два разных компонента с одинаковыми именами не
+    объединяются. Существующая Assembly с ожидаемым составом принимается как `NoOp` без мутаций;
+    несовпадающий состав не модифицируется. Все CAD-мутации последовательны; частичные ошибки
+    диагностируются, дубликаты не создаются. Placement не расширяется: контрольный fixture использует
+    нейтральные transforms из существующих contracts; записанное placement change остаётся fail-closed
+    (D-026). Production Bottom/Top-only не активируются. Реальный Assembly runtime smoke в рамках задачи
+    не запускался (требуется отдельное разрешение оператора); автоматические тесты используют fake CAD
+    boundary и не доказывают реальную интеграцию.
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,

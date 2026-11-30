@@ -1408,6 +1408,28 @@ B-rep топологическая/watertight валидация через ге
 Structural STEP validation (BRIDGE-000080) отделена от CAD geometry verification. Реальный CAD smoke
 не выполнялся; импорт остаётся последовательным, повторный Apply не создаёт дубликат Part.
 
+### 9.17 Многокомпонентная Assembly-синхронизация (D-027 / BRIDGE-000083)
+
+`BridgeMultiComponentAssemblyService.Sync(components, template, assemblyPath, workDirectory, journal, executionId)`
+строит одну контрольную сборку из нескольких независимо идентифицируемых компонентов. Для каждого
+компонента проверяется уникальность `ComponentId`+`BodyOrdinal`, наличие prepared artifact
+(BRIDGE-000080) и выполняется импорт Part через `BridgeStepPartImportService` (BRIDGE-000081). Затем
+создаётся Assembly (`NewDocument`), последовательно добавляются компоненты (`AddComponent5`), проверяется
+состав (`GetComponents`), identity каждого экземпляра (детерминированное occurrence name из
+`ComponentId`+`BodyOrdinal`), body count и bounding box через `GetModelDoc2`→`GetBodies2`/`GetBodyBox`.
+После этого Assembly сохраняется (`SaveAs3`), закрывается, повторно открывается (`OpenDoc6`) и
+проверяется заново. Существующая Assembly с ожидаемым составом возвращает `NoOp` без мутаций;
+несовпадающий состав не модифицируется. Дубликаты логической identity блокируются; одинаковые имена
+файлов разных компонентов не объединяются (identity хранится отдельно от имени).
+
+Классификация: `Verified`, `NoOp`, `ImportedUnverified`, `GeometryMismatch`, `IdentityMismatch`,
+`ImportFailed`, `Blocked`. `Verified` только при успешной проверке каждого обязательного экземпляра
+до и после Save/Reopen. Частичные ошибки фиксируются в diagnostics/deviations, журнал/чекпоинт
+получает шаг импорта; дубликаты не создаются. Placement не расширяется: контрольный fixture использует
+нейтральные transforms, записанное placement change остаётся fail-closed (D-026); production
+Bottom/Top-only не активируются. B-rep kernel validation отсутствует (известное ограничение).
+Реальный Assembly runtime smoke в рамках задачи не выполнялся.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`
