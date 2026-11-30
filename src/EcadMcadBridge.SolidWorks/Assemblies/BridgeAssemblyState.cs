@@ -249,6 +249,7 @@ public static class BridgeAssemblyStateStore
             ResultStatus = item.ResultStatus,
             Verified = item.Verified,
             Recovered = item.Recovered,
+            Reason = item.Reason,
             Changes = item.Changes.Select(change => new ChangeDto
             {
                 Category = change.Category.ToString(),
@@ -407,7 +408,10 @@ public static class BridgeAssemblyStateStore
             changes,
             before,
             after,
-            item.Recovered);
+            item.Recovered)
+        {
+            Reason = string.IsNullOrWhiteSpace(item.Reason) ? null : item.Reason,
+        };
         return true;
     }
 
@@ -544,6 +548,9 @@ public static class BridgeAssemblyStateStore
 
         [JsonPropertyName("recovered")]
         public bool Recovered { get; set; }
+
+        [JsonPropertyName("reason")]
+        public string? Reason { get; set; }
 
         [JsonPropertyName("changes")]
         public ChangeDto[]? Changes { get; set; }

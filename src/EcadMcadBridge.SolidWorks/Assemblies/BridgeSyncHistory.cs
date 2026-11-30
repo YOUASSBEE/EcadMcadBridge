@@ -85,7 +85,11 @@ public sealed record BridgeSyncHistoryEntry(
     IReadOnlyList<BridgeSyncChange> Changes,
     BridgeSyncInventory Before,
     BridgeSyncInventory? After,
-    bool Recovered);
+    bool Recovered)
+{
+    /// <summary>Exact operator-facing reason for a rejected or uncertain attempt.</summary>
+    public string? Reason { get; init; }
+}
 
 /// <summary>Operator-facing summary derived from a history-bearing state file.</summary>
 public sealed record BridgeSyncSummary(
@@ -268,6 +272,24 @@ public static class BridgeSyncChangeDetector
                 continue;
             }
 
+            if (!string.Equals(
+                    item.OccurrenceName,
+                    SolidWorksAssemblySyncPlanner.BuildOccurrenceName(item.ComponentId, item.BodyOrdinal),
+                    StringComparison.Ordinal))
+            {
+                changes.Add(new BridgeSyncChange(
+                    BridgeSyncChangeCategory.IdentityUnresolved,
+                    key,
+                    item.ComponentId,
+                    item.BodyOrdinal,
+                    "The " + side + " inventory uses an occurrence name that is not proven Bridge-owned.",
+                    item,
+                    null,
+                    null,
+                    null));
+                continue;
+            }
+
             if (!byIdentity.TryAdd(key, item))
             {
                 changes.Add(new BridgeSyncChange(
@@ -339,6 +361,11 @@ public static class BridgeSyncHistory
         {
             if (string.Equals(item.SyncId, entry.SyncId, StringComparison.Ordinal))
             {
+                if (item.Status == BridgeSyncStatus.Verified && !ReferenceEquals(item, entry))
+                {
+                    throw new InvalidOperationException("A confirmed synchronization entry is immutable.");
+                }
+
                 result.Add(entry);
                 replaced = true;
             }
