@@ -904,7 +904,7 @@ public sealed class SolidWorksAssemblySyncService
         return false;
     }
 
-    private static List<SolidWorksAssemblyComponentSnapshot>? ReadComponents(
+    internal static List<SolidWorksAssemblyComponentSnapshot>? ReadComponents(
         AssemblyDoc assembly,
         List<SolidWorksDiagnostic> diagnostics)
     {

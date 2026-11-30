@@ -995,6 +995,14 @@ occurrence создал Bridge, и позволяет применять нов�
    `SolidWorksAssemblySyncService`. Возврат разрешён только к подтверждённому предку при точном
    совпадении inventory пакета с целевым состоянием; удаление occurrence не выполняется.
    Подтверждённые записи неизменяемы, повреждённый state не исправляется автоматически.
+8. Операторская диагностика (BRIDGE-000071) выполняется read-only через
+   `BridgeSyncDiagnosticsService` и smoke `--diagnose <assembly.SLDASM>`. Она не пишет state,
+   не выполняет CAD-мутации, не восстанавливает данные автоматически и не ослабляет fail-closed
+   правила. Статусы `Healthy`/`Warning`/`Blocked`/`Uncertain` сопровождаются конкретной причиной.
+   Отчёт включает UTC timestamp, пути сборки/state, schema version, confirmed sync/package,
+   per-component диагностику, историю, recovery capabilities, blocking reasons и warnings.
+   Если live assembly inventory недоступен, результат не может быть `Healthy`: отсутствие
+   baseline/actual inventory даёт `Uncertain` или `Blocked` с причиной.
 
 **Альтернативы.**
 
