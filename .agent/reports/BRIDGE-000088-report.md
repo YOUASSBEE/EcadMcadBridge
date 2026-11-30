@@ -9,7 +9,7 @@ updated: 2026-12-01T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000088-user-interface
 commit: 78fbe6d
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/51
 related: [BRIDGE-000072, BRIDGE-000083, BRIDGE-000084, BRIDGE-000085, BRIDGE-000086, BRIDGE-000088]
 ---
 
@@ -158,8 +158,8 @@ PCB, подключения к SOLIDWORKS и наличия пути к Assembly
 
 - Base: `d4d7840` (BRIDGE-000086 report commit).
 - Implementation commit: `78fbe6d` (`BRIDGE-000088: add ECAD-MCAD Bridge user interface`).
-- Report commit: pending (этот коммит).
-- PR: pending (отдельный PR в `source`, без merge).
+- Report commit: `05acac6` (`BRIDGE-000088: record user interface report`); этот коммит добавляет PR URL.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/51 (открыт, base `source`, без merge).
 
 ## 10. История изменений
 
