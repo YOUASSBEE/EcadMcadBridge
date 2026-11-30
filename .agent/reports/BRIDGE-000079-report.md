@@ -8,8 +8,8 @@ created: 2026-12-01T05:00:00+03:00
 updated: 2026-12-01T05:00:00+03:00
 base: agent/BRIDGE-000078-dependency-prep
 branch: agent/BRIDGE-000079-e2e-component-sync
-commit: pending
-pr: null
+commit: e69416d
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/43
 related: [BRIDGE-000079, BRIDGE-000078, BRIDGE-000077]
 ---
 
@@ -113,9 +113,11 @@ related: [BRIDGE-000079, BRIDGE-000078, BRIDGE-000077]
 
 ## 8. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source`.
+- Commit: `e69416d` (`BRIDGE-000079: add end-to-end component sync scenario`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/43
+- Dependency: ветка основана на `af932d3` (BRIDGE-000078). Порядок merge: #33 → … → BRIDGE-000078 → BRIDGE-000079.
 
 ## 9. История изменений
 
-- 2026-12-01: реализация BRIDGE-000079 (end-to-end component sync scenario + 11 tests, docs).
+- 2026-12-01: реализация BRIDGE-000079 (end-to-end component sync scenario + 11 tests, docs) — `e69416d`.
+- 2026-12-01: PR #43 создан; commit SHA и URL добавлены в отчёт.
