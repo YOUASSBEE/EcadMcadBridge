@@ -45,54 +45,34 @@ public sealed class SolidWorksPlacedAssemblyNameTests
     }
 
     [Fact]
+    public void Create_DoesNotCommitState_WhenAssignedNameIsNotRetainedInMemory()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var (templatePath, assemblyPath, partPath, occurrence) = Fixture(temp.Path);
+        var initial = new FakeAssemblyDocument(templatePath) { IgnoreRenameOnAdded = true };
+        var reopened = new FakeAssemblyDocument(assemblyPath);
+
+        var result = new SolidWorksPlacedAssemblyService(SolidWorksFor(initial, reopened)).Create(
+            templatePath,
+            assemblyPath,
+            new[] { occurrence });
+
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-PLC-ASM-041");
+        Assert.False(File.Exists(BridgeAssemblyState.SidePathFor(assemblyPath)));
+    }
+
+    [Fact]
     public void Create_DoesNotCommitState_WhenReopenedNameChanged()
     {
         using var temp = new PlanTestFixture.TempDirectory();
-        var templatePath = Path.Combine(temp.Path, "template.SLDASM");
-        var assemblyPath = Path.Combine(temp.Path, "bridge.SLDASM");
-        var partPath = Path.Combine(temp.Path, "native", "asset-a.SLDPRT");
-        Directory.CreateDirectory(Path.GetDirectoryName(partPath)!);
-        File.WriteAllText(templatePath, "SLDASM");
-        File.WriteAllText(partPath, "SLDPRT");
-        var occurrence = new SolidWorksPlacedOccurrence(
-            "component-1",
-            "R1",
-            0,
-            partPath,
-            StoredTransform);
+        var (templatePath, assemblyPath, partPath, occurrence) = Fixture(temp.Path);
         var expectedName = SolidWorksAssemblySyncPlanner.BuildOccurrenceName("component-1", 0);
         var initial = new FakeAssemblyDocument(templatePath);
         var reopened = new FakeAssemblyDocument(
             assemblyPath,
             new[] { new FakeComponent("USER-1", partPath, StoredTransform) });
-        var mathUtility = new FakeMathUtility();
-        var (solidWorks, _) = RecordingSldWorksProxy.Create((method, args) =>
-        {
-            switch (method)
-            {
-                case "GetDocuments":
-                    return Array.Empty<object>();
-                case "GetOpenDocument":
-                    return null;
-                case "GetMathUtility":
-                    return mathUtility.Proxy;
-                case "NewDocument":
-                    return initial.Proxy;
-                case "ActivateDoc3":
-                    if (args is { Length: > 3 })
-                        args[3] = 0;
-                    return initial.Proxy;
-                case "OpenDoc6":
-                    var documentType = args is { Length: > 1 } && args[1] is int value ? value : 0;
-                    return documentType == (int)swDocumentTypes_e.swDocASSEMBLY
-                        ? reopened.Proxy
-                        : new FakePartDocument(args?[0] as string ?? string.Empty).Proxy;
-                default:
-                    return null;
-            }
-        });
 
-        var result = new SolidWorksPlacedAssemblyService(solidWorks).Create(
+        var result = new SolidWorksPlacedAssemblyService(SolidWorksFor(initial, reopened)).Create(
             templatePath,
             assemblyPath,
             new[] { occurrence });
@@ -130,5 +110,58 @@ public sealed class SolidWorksPlacedAssemblyNameTests
         Assert.False(verified);
         Assert.Contains(diagnostics, item =>
             item.Code == "SW-PLC-ASM-044" && item.Severity == SolidWorksDiagnosticSeverity.Error);
+    }
+
+    private static (
+        string TemplatePath,
+        string AssemblyPath,
+        string PartPath,
+        SolidWorksPlacedOccurrence Occurrence) Fixture(string directory)
+    {
+        var templatePath = Path.Combine(directory, "template.SLDASM");
+        var assemblyPath = Path.Combine(directory, "bridge.SLDASM");
+        var partPath = Path.Combine(directory, "native", "asset-a.SLDPRT");
+        Directory.CreateDirectory(Path.GetDirectoryName(partPath)!);
+        File.WriteAllText(templatePath, "SLDASM");
+        File.WriteAllText(partPath, "SLDPRT");
+        var occurrence = new SolidWorksPlacedOccurrence(
+            "component-1",
+            "R1",
+            0,
+            partPath,
+            StoredTransform);
+        return (templatePath, assemblyPath, partPath, occurrence);
+    }
+
+    private static ISldWorks SolidWorksFor(
+        FakeAssemblyDocument initial,
+        FakeAssemblyDocument reopened)
+    {
+        var mathUtility = new FakeMathUtility();
+        return RecordingSldWorksProxy.Create((method, args) =>
+        {
+            switch (method)
+            {
+                case "GetDocuments":
+                    return Array.Empty<object>();
+                case "GetOpenDocument":
+                    return null;
+                case "GetMathUtility":
+                    return mathUtility.Proxy;
+                case "NewDocument":
+                    return initial.Proxy;
+                case "ActivateDoc3":
+                    if (args is { Length: > 3 })
+                        args[3] = 0;
+                    return initial.Proxy;
+                case "OpenDoc6":
+                    var documentType = args is { Length: > 1 } && args[1] is int value ? value : 0;
+                    return documentType == (int)swDocumentTypes_e.swDocASSEMBLY
+                        ? reopened.Proxy
+                        : new FakePartDocument(args?[0] as string ?? string.Empty).Proxy;
+                default:
+                    return null;
+            }
+        }).Proxy;
     }
 }
