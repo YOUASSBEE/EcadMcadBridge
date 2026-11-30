@@ -8,7 +8,7 @@ created: 2026-11-30T21:30:00+03:00
 updated: 2026-11-30T21:30:00+03:00
 base: source
 branch: agent/BRIDGE-000073-sync-apply
-commit: 6e5abc3
+commit: eb26cfd
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/37
 related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 ---
@@ -98,7 +98,7 @@ related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 
 ## 6. Commit SHA и PR
 
-- Commit: `6e5abc3`
+- Commit: `eb26cfd`
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/37
 
 ## 7. История изменений
@@ -114,3 +114,4 @@ related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 - 2026-11-30: commit `9848217` — финальное обновление отчёта (Commit SHA и PR URL).
 - 2026-11-30: commit `6b48c97` — финальное обновление отчёта (Commit SHA и PR URL).
 - 2026-11-30: commit `6e5abc3` — финальное обновление отчёта (Commit SHA и PR URL).
+- 2026-11-30: commit `eb26cfd` — финальное обновление отчёта (Commit SHA и PR URL).
