@@ -1086,6 +1086,17 @@ occurrence создал Bridge, и позволяет применять нов�
     подготовке; журнал/checkpoint сохраняют graph/manifest fingerprints и preparation task IDs.
     Registry и cache не являются источником identity; совпадение STEP artifact не означает
     совпадение компонентов. SOLIDWORKS не гарантирует атомарность набора CAD-операций.
+16. Сквозной сценарий одного компонента (BRIDGE-000079) реализован `BridgeComponentSyncScenario`
+    поверх существующих сервисов: подтверждённая identity (`ComponentId`+`BodyOrdinal`), incremental
+    plan, preview, dependency graph/preparation, последовательный Apply через
+    `SolidWorksAssemblySyncService`, journal/checkpoint и verification фактического состояния.
+    Preview/preparation сами по себе не считаются успешной синхронизацией; `Verified` требует
+    применённого и проверенного состояния, `AppliedUnverified` фиксирует отсутствие подтверждения.
+    NoOp не запускает CAD и не создаёт journal; при недоказанной identity/конфликте/graph/preparation
+    сценарий блокируется. Записанное в side-car изменение placement остаётся fail-closed конфликтом
+    по D-026; автоматический перенос placement не выполняется. Повторный запуск без изменений даёт
+    `NoOp`, изменение одного компонента не затрагивает остальные. Сценарий не создаёт параллельный
+    mutation engine и не ослабляет D-024/D-026.
 
 **Альтернативы.**
 

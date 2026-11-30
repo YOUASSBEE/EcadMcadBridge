@@ -1342,7 +1342,30 @@ Apply: preparation завершается до первой CAD-мутации; 
 checkpoint/journal хранят graph/manifest fingerprints и preparation task IDs. При сбое подготовки
 зависящие операции блокируются, независимые могут завершиться, итог — `Blocked`/`PartiallyPrepared`;
 успех всей платы не заявляется. Измеренный synthetic benchmark (8 fake tasks, 20 ms, MaxDegree 4)
-показал ~247 ms последовательно против ~62 ms параллельно; это измерение fake-нагрузки, не CAD.
+показал ~247 ms последовательно против ~62.5 ms параллельно; это измерение fake-нагрузки, не CAD.
+
+### 9.14 Сквозной сценарий синхронизации одного компонента (D-027 / BRIDGE-000079)
+
+`BridgeComponentSyncScenario.Sync(...)` реализует вертикальный срез одного компонента через
+существующие сервисы: подтверждённая identity (`ComponentId`+`BodyOrdinal`), incremental plan
+(`BridgeIncrementalSyncPlanner`), preview (`BridgeSyncPreviewService`), dependency graph/preparation,
+Apply (`BridgeSyncApplyService` → `SolidWorksAssemblySyncService`), journal/checkpoint и verification
+фактического состояния (`BridgeAssemblyStateStore` + transform/part comparison).
+
+Результат содержит исходное, целевое и применённое состояние, отклонения, diagnostics и статус
+`NoOp`/`Verified`/`AppliedUnverified`/`Rejected`/`Blocked`/`Uncertain`. Preview или preparation сами по
+себе не считаются успехом: `Verified` требует подтверждённого применённого состояния; при успехе Apply
+без подтверждения состояние `AppliedUnverified`. NoOp не создаёт CAD-мутаций и journal. Недоказанная
+identity, конфликт, graph/preparation-ошибки и stale preview блокируют операцию до CAD-мутации.
+Изменение одного компонента не затрагивает остальные; повторный запуск без изменений даёт `NoOp`.
+
+Ограничение D-026: изменение записанного placement в side-car остаётся fail-closed конфликтом; сценарий
+не выполняет автоматический перенос. Позиция/ориентация из package request применяется и проверяется
+вместе с geometry replacement.
+
+Runtime-граница: тесты используют детерминированный control fixture и fake CAD boundary executor;
+реальный SOLIDWORKS smoke не выполнялся. Операторская процедура controlled smoke описана в отчёте
+BRIDGE-000079 и требует отдельного разрешения.
 
 ## 10. Установка и загрузка Altium Add-in
 
