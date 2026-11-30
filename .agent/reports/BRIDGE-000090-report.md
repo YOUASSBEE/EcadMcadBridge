@@ -84,7 +84,8 @@ PCB, изменение `source`, production Bottom/Native/External placement, �
 5. **`PANEL_VISIBILITY` вместо `PANEL_FORM_CLOSED` при скрытии.** Altium скрывает панель, не
    уничтожая WinForms-форму, поэтому `FormClosing/FormClosed` при закрытии панели через `Panels`
    не наступают; фактическое событие — `VisibleChanged` (`visible=True/False`). Маркеры
-   `PANEL_FORM_CLOSING/CLOSED` остаются для уничтожения формы при завершении AD.
+   `PANEL_FORM_CLOSING/CLOSED` остаются для уничтожения формы; в этом прогоне они не наблюдались —
+   процесс AD завершается целиком, отдельного уничтожения формы в логе нет.
 
 ## 4. Неподтверждённые вопросы и риски
 
