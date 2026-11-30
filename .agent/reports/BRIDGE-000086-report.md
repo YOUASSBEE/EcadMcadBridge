@@ -181,7 +181,7 @@ Fake CAD boundary — не доказательство реального multi
 
 - Base: `8d8cbc8` (BRIDGE-000085 report commit).
 - Implementation commit: `d13c0f5` (`BRIDGE-000086: add multi-component change-set execution and recovery`).
-- Report commit: `7ac3d1f` (`BRIDGE-000086: record Stage A report`); этот коммит добавляет PR URL.
+- Report commits: `7ac3d1f` (Stage A report), `bbd3183` (PR link), `6669e69` (first-Replace failure test and counts).
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/50 (открыт, base `source`, без merge).
 
 ## 11. История изменений
