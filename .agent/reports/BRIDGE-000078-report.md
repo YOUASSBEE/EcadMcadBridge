@@ -8,8 +8,8 @@ created: 2026-12-01T03:30:00+03:00
 updated: 2026-12-01T03:30:00+03:00
 base: agent/BRIDGE-000077-incremental-planner
 branch: agent/BRIDGE-000078-dependency-prep
-commit: pending
-pr: null
+commit: ec737bd
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/42
 related: [BRIDGE-000078, BRIDGE-000077, BRIDGE-000076]
 ---
 
@@ -108,9 +108,11 @@ related: [BRIDGE-000078, BRIDGE-000077, BRIDGE-000076]
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source`.
+- Commit: `ec737bd` (`BRIDGE-000078: add dependency graph and parallel preparation`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/42
+- Dependency: ветка основана на `5b1bdfb` (BRIDGE-000077). Порядок merge: #33 → … → BRIDGE-000077 → BRIDGE-000078.
 
 ## 7. История изменений
 
-- 2026-12-01: реализация BRIDGE-000078 (dependency graph, registry, parallel preparation, apply gate, CLI, 23 tests + benchmark).
+- 2026-12-01: реализация BRIDGE-000078 (dependency graph, registry, parallel preparation, apply gate, CLI, 23 tests + benchmark) — `ec737bd`.
+- 2026-12-01: PR #42 создан; commit SHA и URL добавлены в отчёт.
