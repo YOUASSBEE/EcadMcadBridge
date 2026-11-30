@@ -1185,6 +1185,34 @@ Smoke CLI `--sync-apply <existing.SLDASM> --preview <preview-json>` не ком�
 repeat sync, recovery, placement, history, diagnose или preview; package читается из пути, записанного
 в preview. Отказ preview не выполняет CAD-мутации и не пересчитывает новый план.
 
+### 9.9 Восстановление после uncertain/preview-apply (D-027 / BRIDGE-000074)
+
+`BridgeSyncReconciliationService.Reconcile(...)` выполняет строго read-only восстановление после
+`Uncertain` или прерванного apply. Вход: side-car, сохранённый preview, live inventory сборки (если
+доступен), подтверждённый inventory и package с fingerprints. Метод не сохраняет сборку, не добавляет,
+не заменяет и не удаляет компоненты, не меняет transforms, не пишет state и не исправляет side-car.
+
+Классификация строгая (`VerifiedApplied`, `NotApplied`, `PartiallyApplied`, `Conflict`,
+`Unverifiable`). Она использует только доказанные `ComponentId`/`BodyOrdinal` и occurrence name,
+выведенное planner-ом; filename/Pattern/checksum/непроверенный instance ID не являются identity.
+Недоступный live inventory даёт `Unverifiable`, а неожидаемые/непроверенные occurrence — `Conflict`;
+`VerifiedApplied` невозможен без подтверждённых live inventory и identity.
+
+`ConfirmApplied(...)` разрешён только при `VerifiedApplied`: он добавляет новую `Verified`-запись
+history, обновляет confirmed sync/package и поля reconciliation, закрывает незавершённую операцию и
+пишет side-car атомарно. `ConfirmNotApplied(...)` разрешён только при `NotApplied`: закрывает
+незавершённую операцию и записывает новую resolution-запись, не меняя confirmed state. Обе операции
+проверяют preview ID, package ID/fingerprints и связь с незавершённой операцией; повторное
+подтверждение отклоняется с `AlreadyResolved`, ошибка записи — `StateWriteFailed` без сообщения об
+успехе. `PartiallyApplied`, `Conflict` и `Unverifiable` не компенсируются автоматически и не запускают
+повторный apply; отчёт содержит причины и безопасные дальнейшие действия.
+
+Smoke CLI: `--sync-reconcile <existing.SLDASM> --preview <preview-json>` (read-only),
+`--sync-confirm-applied` и `--sync-confirm-not-applied` (те же аргументы). Команды не комбинируются с
+импортом, repeat sync, recovery, placement, history, diagnose, apply или preview. Отчёт пишется в
+уникальный файл `reconcile-<guid>.json` в каталоге диагностики BRIDGE и не перезаписывает предыдущие
+отчёты.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

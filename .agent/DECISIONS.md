@@ -1020,6 +1020,18 @@ occurrence создал Bridge, и позволяет применять нов�
     apply проверяет package id/fingerprints, inventory, ownership, planner output, `canApply`,
     отсутствие конфликтов и неподтверждённого ownership, а также повторное применение; mismatch
     отклоняет preview с `StalePreview` до любой CAD-мутации и не пересчитывает новый план.
+11. Восстановление после `Uncertain`/прерванного apply (BRIDGE-000074) выполняется read-only
+    `BridgeSyncReconciliationService` и строго классифицирует состояние: `VerifiedApplied` (live
+    inventory соответствует ожидаемому результату preview, identity и inventory подтверждены),
+    `NotApplied` (соответствует состоянию до apply), `PartiallyApplied` (часть действий preview
+    отражена), `Conflict` (изменения, не объясняемые preview, либо несовместимый side-car/package)
+    и `Unverifiable` (недостаточно данных). Filename/Pattern/checksum/непроверенный instance ID не
+    заменяют identity. Reconciliation не мутирует CAD и не пишет state. Только `VerifiedApplied`
+    разрешает `--sync-confirm-applied`, только `NotApplied` — `--sync-confirm-not-applied`;
+    остальные статусы не компенсируются автоматически и не запускают повторный apply. Решение
+    оператора записывается новой записью history; подтверждённые записи не изменяются, side-car
+    пишется атомарно, при ошибке записи успех не сообщается. Повторное подтверждение отклоняется
+    с `AlreadyResolved`.
 
 **Альтернативы.**
 

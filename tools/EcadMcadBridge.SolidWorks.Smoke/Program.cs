@@ -65,6 +65,21 @@ internal static class SmokeRunner
             return RunSyncApplyOperation(options, resultPath);
         }
 
+        if (options.SyncReconcileAssembly is not null)
+        {
+            return RunSyncReconcileOperation(options, resultPath);
+        }
+
+        if (options.SyncConfirmAppliedAssembly is not null)
+        {
+            return RunSyncReconcileOperation(options, resultPath);
+        }
+
+        if (options.SyncConfirmNotAppliedAssembly is not null)
+        {
+            return RunSyncReconcileOperation(options, resultPath);
+        }
+
         if (options.HistoryAssembly is not null
             || options.CompareAssembly is not null
             || options.RejectAssembly is not null)
@@ -1004,6 +1019,201 @@ internal static class SmokeRunner
         return result.Status is BridgeSyncApplyStatus.Verified or BridgeSyncApplyStatus.Applied ? 0 : 1;
     }
 
+    /// <summary>
+    /// Read-only reconciliation of an uncertain apply, plus explicit confirm-applied / confirm-not-applied
+    /// resolutions. Reconciliation never mutates the assembly; only a strict classification may be confirmed.
+    /// </summary>
+    private static int RunSyncReconcileOperation(SmokeOptions options, string resultPath)
+    {
+        var assembly = options.SyncReconcileAssembly
+            ?? options.SyncConfirmAppliedAssembly
+            ?? options.SyncConfirmNotAppliedAssembly!;
+        var mode = options.SyncConfirmAppliedAssembly is not null
+            ? "sync-confirm-applied"
+            : options.SyncConfirmNotAppliedAssembly is not null
+                ? "sync-confirm-not-applied"
+                : "sync-reconcile";
+
+        var loader = new BridgeSyncApplyService();
+        if (!loader.TryLoad(options.SyncResolutionPreviewPath!, out var preview, out var loadError)
+            || preview is null)
+        {
+            var loadReport = new { mode, status = "Rejected", previewId = "", error = loadError };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(loadReport, JsonOptions()));
+            Console.Error.WriteLine(loadError);
+            return 2;
+        }
+
+        var statePath = BridgeAssemblyState.SidePathFor(assembly);
+        var state = BridgeAssemblyStateStore.TryLoad(statePath, out var stateError);
+        if (state is null)
+        {
+            var stateReport = new { mode, status = "Rejected", previewId = preview.PreviewId, error = stateError };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(stateReport, JsonOptions()));
+            Console.Error.WriteLine(stateError);
+            return 2;
+        }
+
+        var read = ExchangePackageReader.Read(preview.PackagePath);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            read,
+            preview.PackagePath,
+            Path.Combine(options.OutputDirectory, "native"));
+        var placementPlan = SolidWorksPlacementRequestBuilder.Build(
+            read,
+            importPlan,
+            designators: null,
+            maxComponents: int.MaxValue);
+
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null;
+        var warnings = new List<string>();
+        string? baselineError;
+        if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage) && solidWorks is not null)
+        {
+            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(assembly);
+            actual = inspection.Success ? inspection.Components : null;
+            baselineError = inspection.Error;
+            warnings.AddRange(inspection.Warnings);
+            if (inspection.Lifecycle is not null)
+                warnings.AddRange(inspection.Lifecycle.Warnings);
+        }
+        else
+        {
+            baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
+        }
+
+        var service = new BridgeSyncReconciliationService();
+        var reconciliation = service.Reconcile(
+            state,
+            preview,
+            actual,
+            baselineError,
+            read,
+            importPlan,
+            placementPlan,
+            board: null,
+            warnings);
+
+        BridgeSyncResolutionResult? resolution = null;
+        if (options.SyncConfirmAppliedAssembly is not null)
+        {
+            resolution = service.ConfirmApplied(
+                state, statePath, preview, reconciliation, read, DateTimeOffset.UtcNow);
+        }
+        else if (options.SyncConfirmNotAppliedAssembly is not null)
+        {
+            resolution = service.ConfirmNotApplied(
+                state, statePath, preview, reconciliation, read, DateTimeOffset.UtcNow);
+        }
+
+        var recoveryActions = reconciliation.Status switch
+        {
+            BridgeSyncReconciliationStatus.VerifiedApplied => new[] { "sync-confirm-applied" },
+            BridgeSyncReconciliationStatus.NotApplied => new[] { "sync-confirm-not-applied" },
+            _ => Array.Empty<string>(),
+        };
+        var report = new
+        {
+            mode,
+            previewId = reconciliation.PreviewId,
+            packageId = reconciliation.PackageId,
+            status = reconciliation.Status.ToString(),
+            confirmedActualState = reconciliation.Status is BridgeSyncReconciliationStatus.VerifiedApplied
+                or BridgeSyncReconciliationStatus.NotApplied,
+            packageFingerprint = reconciliation.PackageFingerprint,
+            inventoryFingerprint = reconciliation.InventoryFingerprint,
+            ownershipFingerprint = reconciliation.OwnershipFingerprint,
+            planFingerprint = reconciliation.PlanFingerprint,
+            expectedInventory = InventoryReport(reconciliation.ExpectedInventory),
+            actualInventory = reconciliation.ActualInventory is null
+                ? null
+                : InventoryReport(reconciliation.ActualInventory),
+            changes = reconciliation.Changes.Select(change => new
+            {
+                category = change.Category.ToString(),
+                key = change.Key,
+                componentId = change.ComponentId,
+                bodyOrdinal = change.BodyOrdinal,
+                reason = change.Reason,
+            }).ToArray(),
+            blockers = reconciliation.Blockers,
+            warnings = reconciliation.Warnings,
+            reason = reconciliation.Reason,
+            recoveryActions,
+            resolution = resolution is null
+                ? null
+                : new
+                {
+                    success = resolution.Success,
+                    status = resolution.Status,
+                    rejectionCode = resolution.RejectionCode,
+                    blockers = resolution.Blockers,
+                    reason = resolution.Reason,
+                },
+        };
+        var json = JsonSerializer.Serialize(report, JsonOptions());
+        File.WriteAllText(resultPath, json);
+        File.WriteAllText(
+            Path.Combine(options.OutputDirectory, "reconcile-" + Guid.NewGuid().ToString("N") + ".json"),
+            json);
+
+        Console.WriteLine("mode=" + mode);
+        Console.WriteLine("previewId=" + reconciliation.PreviewId);
+        Console.WriteLine("packageId=" + (reconciliation.PackageId ?? "none"));
+        Console.WriteLine("status=" + reconciliation.Status);
+        Console.WriteLine("confirmedActualState=" +
+                          (reconciliation.Status is BridgeSyncReconciliationStatus.VerifiedApplied
+                              or BridgeSyncReconciliationStatus.NotApplied));
+        foreach (var change in reconciliation.Changes)
+            Console.WriteLine(
+                "change category=" + change.Category +
+                " key=" + change.Key +
+                " reason=" + change.Reason);
+        foreach (var blocking in reconciliation.Blockers)
+            Console.WriteLine("blocking=" + blocking);
+        foreach (var warning in reconciliation.Warnings)
+            Console.WriteLine("warning=" + warning);
+        Console.WriteLine("reason=" + reconciliation.Reason);
+        foreach (var action in recoveryActions)
+            Console.WriteLine("recoveryAction=" + action);
+        if (resolution is not null)
+        {
+            Console.WriteLine("resolutionStatus=" + resolution.Status);
+            Console.WriteLine("resolutionSuccess=" + resolution.Success);
+            foreach (var blocking in resolution.Blockers)
+                Console.WriteLine("resolutionBlocking=" + blocking);
+        }
+
+        Console.WriteLine("result=" + resultPath);
+        return resolution is not null
+            ? resolution.Success ? 0 : 1
+            : reconciliation.Status is BridgeSyncReconciliationStatus.VerifiedApplied
+                or BridgeSyncReconciliationStatus.NotApplied
+                ? 0
+                : 1;
+    }
+
+    private static object InventoryReport(BridgeSyncInventory inventory) =>
+        new
+        {
+            entities = inventory.Entities.Select(entity => new
+            {
+                componentId = entity.ComponentId,
+                bodyOrdinal = entity.BodyOrdinal,
+                designator = entity.Designator,
+                occurrenceName = entity.OccurrenceName,
+                nativePartFileName = entity.NativePartFileName,
+                status = entity.Status.ToString(),
+            }).ToArray(),
+            board = inventory.Board is null
+                ? null
+                : new
+                {
+                    occurrenceName = inventory.Board.OccurrenceName,
+                    nativePartFileName = inventory.Board.NativePartFileName,
+                },
+        };
+
     private static object PlacementRequestReport(SolidWorksPlacementRequest request) =>
         new
         {
@@ -1281,6 +1491,14 @@ internal static class SmokeRunner
 
         public string? SyncApplyPreviewPath { get; init; }
 
+        public string? SyncReconcileAssembly { get; init; }
+
+        public string? SyncConfirmAppliedAssembly { get; init; }
+
+        public string? SyncConfirmNotAppliedAssembly { get; init; }
+
+        public string? SyncResolutionPreviewPath { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -1301,6 +1519,9 @@ internal static class SmokeRunner
             string? syncPreviewAssembly = null;
             string? syncApplyAssembly = null;
             string? syncApplyPreview = null;
+            string? syncReconcileAssembly = null;
+            string? syncConfirmAppliedAssembly = null;
+            string? syncConfirmNotAppliedAssembly = null;
             var diagnoseRequested = false;
             var syncPreviewRequested = false;
             var syncApplyRequested = false;
@@ -1379,6 +1600,15 @@ internal static class SmokeRunner
                         break;
                     case "--preview":
                         syncApplyPreview = Next(args, ref i);
+                        break;
+                    case "--sync-reconcile":
+                        syncReconcileAssembly = Next(args, ref i);
+                        break;
+                    case "--sync-confirm-applied":
+                        syncConfirmAppliedAssembly = Next(args, ref i);
+                        break;
+                    case "--sync-confirm-not-applied":
+                        syncConfirmNotAppliedAssembly = Next(args, ref i);
                         break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
@@ -1461,7 +1691,61 @@ internal static class SmokeRunner
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "Package directory does not exist.");
 
-            var applyOnly = syncApplyRequested || syncApplyAssembly is not null || syncApplyPreview is not null;
+            var applyOnly = syncApplyRequested || syncApplyAssembly is not null;
+            var resolutionRequested = syncReconcileAssembly is not null
+                || syncConfirmAppliedAssembly is not null
+                || syncConfirmNotAppliedAssembly is not null;
+            if (resolutionRequested)
+            {
+                var modes = (syncReconcileAssembly is not null ? 1 : 0)
+                    + (syncConfirmAppliedAssembly is not null ? 1 : 0)
+                    + (syncConfirmNotAppliedAssembly is not null ? 1 : 0);
+                if (modes > 1)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Only one of --sync-reconcile, --sync-confirm-applied or --sync-confirm-not-applied may be used.");
+                }
+
+                var resolutionAssembly = syncReconcileAssembly
+                    ?? syncConfirmAppliedAssembly
+                    ?? syncConfirmNotAppliedAssembly;
+                if (!File.Exists(resolutionAssembly))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Reconciliation assembly does not exist.");
+                }
+
+                if (string.IsNullOrWhiteSpace(syncApplyPreview))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Reconciliation requires --preview <preview-json>.");
+                }
+
+                if (!File.Exists(syncApplyPreview))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Preview file does not exist.");
+                }
+
+                if (diagnoseOnly
+                    || previewOnly
+                    || applyOnly
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Reconciliation cannot be combined with other operations; the package path comes from the preview.");
+                }
+            }
             if (applyOnly && syncApplyAssembly is null)
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--sync-apply requires an assembly path.");
@@ -1551,6 +1835,22 @@ internal static class SmokeRunner
                 {
                     SyncApplyAssembly = syncApplyAssembly,
                     SyncApplyPreviewPath = syncApplyPreview,
+                };
+            }
+
+            if (resolutionRequested)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000074",
+                    "reconcile-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    SyncReconcileAssembly = syncReconcileAssembly,
+                    SyncConfirmAppliedAssembly = syncConfirmAppliedAssembly,
+                    SyncConfirmNotAppliedAssembly = syncConfirmNotAppliedAssembly,
+                    SyncResolutionPreviewPath = syncApplyPreview,
                 };
             }
 

@@ -64,6 +64,24 @@ public sealed record BridgeAssemblyState(
     /// <summary>Id of the saved preview whose verified plan produced the confirmed state.</summary>
     public string? AppliedPreviewId { get; init; }
 
+    /// <summary>Status of the last preview reconciliation; null when no reconciliation was recorded.</summary>
+    public BridgeSyncReconciliationStatus? ReconciliationStatus { get; init; }
+
+    /// <summary>Preview id resolved by the last reconciliation decision.</summary>
+    public string? ResolvedPreviewId { get; init; }
+
+    /// <summary>Operator resolution action for the resolved preview.</summary>
+    public string? ResolutionAction { get; init; }
+
+    /// <summary>UTC timestamp of the reconciliation decision.</summary>
+    public string? ResolvedAtUtc { get; init; }
+
+    /// <summary>Fingerprint of the actual assembly inventory used by the reconciliation.</summary>
+    public string? ActualInventoryFingerprint { get; init; }
+
+    /// <summary>Operator or evidence reason for the recorded reconciliation decision.</summary>
+    public string? ReconciliationReason { get; init; }
+
     public static string SidePathFor(string assemblyPath) =>
         Path.ChangeExtension(assemblyPath, ".bridge-sync.json");
 }
@@ -185,6 +203,16 @@ public static class BridgeAssemblyStateStore
             ConfirmedSyncId = string.IsNullOrWhiteSpace(dto.ConfirmedSyncId) ? null : dto.ConfirmedSyncId,
             ConfirmedPackageId = confirmedPackageId,
             AppliedPreviewId = string.IsNullOrWhiteSpace(dto.AppliedPreviewId) ? null : dto.AppliedPreviewId,
+            ReconciliationStatus = TryReadStatus(dto.ReconciliationStatus, out var reconciliationStatus)
+                ? reconciliationStatus
+                : null,
+            ResolvedPreviewId = string.IsNullOrWhiteSpace(dto.ResolvedPreviewId) ? null : dto.ResolvedPreviewId,
+            ResolutionAction = string.IsNullOrWhiteSpace(dto.ResolutionAction) ? null : dto.ResolutionAction,
+            ResolvedAtUtc = string.IsNullOrWhiteSpace(dto.ResolvedAtUtc) ? null : dto.ResolvedAtUtc,
+            ActualInventoryFingerprint = string.IsNullOrWhiteSpace(dto.ActualInventoryFingerprint)
+                ? null
+                : dto.ActualInventoryFingerprint,
+            ReconciliationReason = string.IsNullOrWhiteSpace(dto.ReconciliationReason) ? null : dto.ReconciliationReason,
         };
     }
 
@@ -205,6 +233,12 @@ public static class BridgeAssemblyStateStore
             ConfirmedSyncId = state.ConfirmedSyncId,
             ConfirmedPackageId = state.ConfirmedPackageId?.ToString("D"),
             AppliedPreviewId = state.AppliedPreviewId,
+            ReconciliationStatus = state.ReconciliationStatus?.ToString(),
+            ResolvedPreviewId = state.ResolvedPreviewId,
+            ResolutionAction = state.ResolutionAction,
+            ResolvedAtUtc = state.ResolvedAtUtc,
+            ActualInventoryFingerprint = state.ActualInventoryFingerprint,
+            ReconciliationReason = state.ReconciliationReason,
         };
 
         var directory = Path.GetDirectoryName(path);
@@ -270,6 +304,17 @@ public static class BridgeAssemblyStateStore
             Before = ToInventoryDto(item.Before),
             After = item.After is null ? null : ToInventoryDto(item.After),
         };
+
+    private static bool TryReadStatus(string? value, out BridgeSyncReconciliationStatus? status)
+    {
+        status = null;
+        if (string.IsNullOrWhiteSpace(value))
+            return true;
+        if (!Enum.TryParse<BridgeSyncReconciliationStatus>(value, ignoreCase: false, out var parsed))
+            return false;
+        status = parsed;
+        return true;
+    }
 
     private static bool TryReadEntity(EntityDto? item, out BridgeAssemblyEntity entity)
     {
@@ -484,6 +529,24 @@ public static class BridgeAssemblyStateStore
 
         [JsonPropertyName("appliedPreviewId")]
         public string? AppliedPreviewId { get; set; }
+
+        [JsonPropertyName("reconciliationStatus")]
+        public string? ReconciliationStatus { get; set; }
+
+        [JsonPropertyName("resolvedPreviewId")]
+        public string? ResolvedPreviewId { get; set; }
+
+        [JsonPropertyName("resolutionAction")]
+        public string? ResolutionAction { get; set; }
+
+        [JsonPropertyName("resolvedAtUtc")]
+        public string? ResolvedAtUtc { get; set; }
+
+        [JsonPropertyName("actualInventoryFingerprint")]
+        public string? ActualInventoryFingerprint { get; set; }
+
+        [JsonPropertyName("reconciliationReason")]
+        public string? ReconciliationReason { get; set; }
     }
 
     private sealed class EntityDto
