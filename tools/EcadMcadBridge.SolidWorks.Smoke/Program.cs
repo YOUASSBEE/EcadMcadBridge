@@ -8,6 +8,7 @@ using EcadMcadBridge.SolidWorks.Importing;
 using EcadMcadBridge.SolidWorks.Interop;
 using EcadMcadBridge.SolidWorks.Placement;
 using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swconst;
 
 namespace EcadMcadBridge.SolidWorks.Smoke;
 
@@ -50,6 +51,11 @@ internal static class SmokeRunner
 
         Directory.CreateDirectory(options.OutputDirectory);
         var resultPath = Path.Combine(options.OutputDirectory, "smoke-result.json");
+        if (options.UiStatus)
+        {
+            return RunUiStatusOperation(options, resultPath);
+        }
+
         if (options.PreparationCommand is not null)
         {
             return RunPreparationOperation(options, resultPath);
@@ -787,6 +793,107 @@ internal static class SmokeRunner
         return result.OverallStatus is BridgeSyncHealthStatus.Healthy or BridgeSyncHealthStatus.Warning ? 0 : 1;
     }
 
+    /// <summary>Read-only SOLIDWORKS and assembly status for the Bridge panel. Never saves or mutates.</summary>
+    private static int RunUiStatusOperation(SmokeOptions options, string resultPath)
+    {
+        var connected = SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage);
+        string? version = null;
+        string? build = null;
+        string? activeTitle = null;
+        var activeType = "none";
+        string? activePath = null;
+        int? componentCount = null;
+        if (connected && solidWorks is not null)
+        {
+            try
+            {
+                version = solidWorks.RevisionNumber();
+                solidWorks.GetBuildNumbers2(out var baseVersion, out var currentVersion, out var hotFixes);
+                build = baseVersion + "/" + currentVersion + "/" + hotFixes;
+            }
+            catch
+            {
+                version ??= "unknown";
+                build ??= "unknown";
+            }
+
+            try
+            {
+                var document = solidWorks.ActiveDoc as ModelDoc2;
+                if (document is not null)
+                {
+                    activeTitle = document.GetTitle();
+                    activePath = document.GetPathName();
+                    activeType = document.GetType() switch
+                    {
+                        (int)swDocumentTypes_e.swDocASSEMBLY => "assembly",
+                        (int)swDocumentTypes_e.swDocPART => "part",
+                        (int)swDocumentTypes_e.swDocDRAWING => "drawing",
+                        _ => "other",
+                    };
+                    if (document is AssemblyDoc assembly)
+                    {
+                        componentCount = (assembly.GetComponents(false) as object[]
+                            ?? Array.Empty<object>()).Length;
+                    }
+                }
+            }
+            catch
+            {
+                // The active document is optional for the panel.
+            }
+        }
+
+        var assemblyPath = options.UiAssembly;
+        if (string.IsNullOrWhiteSpace(assemblyPath)
+            && string.Equals(activeType, "assembly", StringComparison.Ordinal))
+        {
+            assemblyPath = activePath;
+        }
+
+        var verification = "not_checked";
+        string? diagnosticsStatus = null;
+        if (!string.IsNullOrWhiteSpace(assemblyPath) && File.Exists(assemblyPath))
+        {
+            try
+            {
+                var diagnostics = new BridgeSyncDiagnosticsService().Diagnose(assemblyPath);
+                diagnosticsStatus = diagnostics.OverallStatus.ToString();
+                verification = diagnosticsStatus + (diagnostics.ActualAssemblyVerified
+                    ? ":verified"
+                    : ":not_verified");
+            }
+            catch (Exception ex)
+            {
+                verification = "error:" + ex.GetType().Name;
+            }
+        }
+
+        var report = new
+        {
+            mode = "ui-status",
+            connected,
+            connectionMessage,
+            version,
+            build,
+            activeTitle,
+            activeType,
+            activePath,
+            componentCount,
+            assemblyPath,
+            verification,
+            diagnosticsStatus,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine(
+            "mode=ui-status connected=" + connected +
+            " version=" + (version ?? "unknown") +
+            " type=" + activeType +
+            " components=" + (componentCount?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "n/a") +
+            " verification=" + verification);
+        return connected ? 0 : 2;
+    }
+
     /// <summary>
     /// Read-only repeat-import preview: loads the package, inspects the live assembly and runs the
     /// existing planner. It never imports, saves, adds, replaces, deletes or writes side-car state.
@@ -832,6 +939,24 @@ internal static class SmokeRunner
             baselineError,
             warnings);
 
+        static string KeyOf(string? componentId, int? bodyOrdinal) =>
+            (componentId ?? string.Empty) + "\u001f" +
+            (bodyOrdinal?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? string.Empty);
+
+        var inventoryByName = result.Inventory
+            .GroupBy(item => item.OccurrenceName, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);        var ownershipByKey = result.Ownership
+            .Where(item => item.ComponentId is not null)
+            .GroupBy(item => KeyOf(item.ComponentId, item.BodyOrdinal), StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var requestByKey = placementPlan.Requests
+            .GroupBy(item => KeyOf(item.ComponentId, item.BodyOrdinal), StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var decisionByKey = (result.IncrementalDecisions ?? Array.Empty<BridgeIncrementalDecision>())
+            .Where(item => item.ComponentId is not null)
+            .GroupBy(item => KeyOf(item.ComponentId, item.BodyOrdinal), StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+
         var report = new
         {
             mode = "sync-preview",
@@ -870,20 +995,42 @@ internal static class SmokeRunner
             inventoryStatus = result.InventoryStatus,
             canApply = result.CanApply,
             reason = result.Reason,
-            components = result.Components.Select(item => new
+            components = result.Components.Select(item =>
             {
-                componentId = item.ComponentId,
-                bodyOrdinal = item.BodyOrdinal,
-                designator = item.Designator,
-                occurrenceName = item.OccurrenceName,
-                currentState = item.CurrentState,
-                packageState = item.PackageState,
-                ownership = item.Ownership,
-                action = item.Action,
-                placement = item.Placement,
-                geometry = item.Geometry,
-                willChangeAssembly = item.WillChangeAssembly,
-                reasons = item.Reasons,
+                var key = KeyOf(item.ComponentId, item.BodyOrdinal);
+                ownershipByKey.TryGetValue(key, out var ownership);
+                requestByKey.TryGetValue(key, out var request);
+                decisionByKey.TryGetValue(key, out var decision);
+                inventoryByName.TryGetValue(item.OccurrenceName, out var inventory);
+                return new
+                {
+                    componentId = item.ComponentId,
+                    bodyOrdinal = item.BodyOrdinal,
+                    designator = item.Designator,
+                    occurrenceName = item.OccurrenceName,
+                    expectedOccurrence = decision?.OccurrenceName
+                                        ?? (string.Equals(item.Action, "Remove", StringComparison.Ordinal)
+                                            ? string.Empty
+                                            : item.OccurrenceName),
+                    currentState = item.CurrentState,
+                    packageState = item.PackageState,
+                    ownership = item.Ownership,
+                    action = item.Action,
+                    placement = item.Placement,
+                    geometry = item.Geometry,
+                    currentPart = ownership?.NativePartFileName ?? inventory?.NativePartFileName,
+                    expectedPart = request is null ? null : Path.GetFileName(request.NativePartPath),
+                    currentTransform = ownership is not null
+                        ? FormatTransform(ownership.Transform)
+                        : inventory is not null ? FormatTransform(inventory.Transform) : null,
+                    expectedTransform = request is null ? null : FormatMatrix(request.Transform),
+                    classification = decision?.Classification.ToString(),
+                    reasonCode = decision?.ReasonCode,
+                    evidence = decision?.Evidence,
+                    mutatesAssembly = decision?.MutatesAssembly,
+                    willChangeAssembly = item.WillChangeAssembly,
+                    reasons = item.Reasons,
+                };
             }).ToArray(),
             summary = new
             {
@@ -1419,6 +1566,19 @@ internal static class SmokeRunner
             preview.PreviewId,
             preview.PackageId ?? string.Empty);
 
+        var selectedDesignators = new HashSet<string>(
+            options.Designators ?? Array.Empty<string>(), StringComparer.Ordinal);
+        var designatorByComponent = preview.Components
+            .Where(item => item.ComponentId is not null)
+            .GroupBy(item => item.ComponentId!, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First().Designator, StringComparer.Ordinal);
+        var selectedArtifacts = incremental.Decisions
+            .Where(item => item.ComponentId is not null
+                           && designatorByComponent.TryGetValue(item.ComponentId, out var designator)
+                           && selectedDesignators.Contains(designator))
+            .Select(item => item.ArtifactFingerprint)
+            .ToHashSet(StringComparer.Ordinal);
+
         BridgePreparationRunResult? run = null;
         var reused = new List<BridgePreparationTaskResult>();
         if (command == "prepare")
@@ -1426,6 +1586,8 @@ internal static class SmokeRunner
             var toPrepare = new List<BridgePreparationTask>();
             foreach (var task in graph.PreparationTasks)
             {
+                if (selectedDesignators.Count > 0 && !selectedArtifacts.Contains(task.ArtifactFingerprint))
+                    continue;
                 var id = BridgePreparedGeometryArtifactStore.IdFor(task.ArtifactFingerprint);
                 if (store.TryGet(id, out var existing, out _)
                     && existing is not null
@@ -1510,6 +1672,7 @@ internal static class SmokeRunner
             criticalPath = graph.CriticalPath,
             uniqueArtifacts = graph.UniqueArtifactCount,
             preparationTasks = graph.PreparationTasks.Count,
+            selectedDesignators = selectedDesignators.ToArray(),
             maxDegreeOfParallelism = run?.MaxDegreeOfParallelism,
             effectiveParallelism = run?.EffectiveParallelism,
             totalPreparationMs = run?.TotalDurationMs,
@@ -2083,6 +2246,26 @@ internal static class SmokeRunner
 
     private static JsonSerializerOptions JsonOptions() => new() { WriteIndented = true };
 
+    private static string? FormatTransform(IReadOnlyList<double>? values) =>
+        values is null
+            ? null
+            : string.Join(",", values.Select(value =>
+                value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
+
+    private static string FormatMatrix(Matrix4x4D matrix)
+    {
+        var values = new double[16];
+        var index = 0;
+        for (var row = 0; row < 4; row++)
+        {
+            for (var column = 0; column < 4; column++)
+                values[index++] = matrix[row, column];
+        }
+
+        return string.Join(",", values.Select(value =>
+            value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)));
+    }
+
     private sealed record SmokeOptions(
         string PackageDirectory,
         string OutputDirectory,
@@ -2143,6 +2326,10 @@ internal static class SmokeRunner
 
         public string? PreparationArgument { get; init; }
 
+        public bool UiStatus { get; init; }
+
+        public string? UiAssembly { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -2173,6 +2360,8 @@ internal static class SmokeRunner
             string? preparationCommand = null;
             string? preparationArgument = null;
             var diagnoseRequested = false;
+            var uiStatus = false;
+            string? uiAssembly = null;
             var syncPreviewRequested = false;
             var syncApplyRequested = false;
             var repeatSyncRequested = false;
@@ -2235,6 +2424,12 @@ internal static class SmokeRunner
                         break;
                     case "--rollback":
                         rollbackAssembly = Next(args, ref i);
+                        break;
+                    case "--ui-status":
+                        uiStatus = true;
+                        break;
+                    case "--ui-assembly":
+                        uiAssembly = Next(args, ref i);
                         break;
                     case "--diagnose":
                         diagnoseRequested = true;
@@ -2332,6 +2527,49 @@ internal static class SmokeRunner
             var historyOnly = historyAssembly is not null || compareAssembly is not null || rejectAssembly is not null;
             var cadRecoveryRequested = retryUnfinished is not null || rollbackAssembly is not null;
             var diagnoseOnly = diagnoseRequested;
+            if (uiStatus)
+            {
+                if (uiAssembly is not null && !File.Exists(uiAssembly))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "UI status assembly does not exist.");
+                }
+
+                if (package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || repeatSyncAssembly is not null
+                    || historyAssembly is not null
+                    || compareAssembly is not null
+                    || rejectAssembly is not null
+                    || retryUnfinished is not null
+                    || rollbackAssembly is not null
+                    || diagnoseRequested
+                    || syncPreviewRequested
+                    || syncApplyRequested
+                    || syncReconcileAssembly is not null
+                    || syncConfirmAppliedAssembly is not null
+                    || syncConfirmNotAppliedAssembly is not null
+                    || journalExecutionId is not null
+                    || journalListAssembly is not null
+                    || checkpointCommand is not null
+                    || preparationCommand is not null
+                    || sample
+                    || assembly
+                    || placedAssembly
+                    || designatorsValue is not null
+                    || maxComponentsSpecified)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "UI status is read-only and cannot be combined with other operations.");
+                }
+            }
+            else if (uiAssembly is not null)
+            {
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--ui-assembly requires --ui-status.");
+            }
+
             if (diagnoseRequested && diagnoseAssembly is null)
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--diagnose requires an assembly path.");
@@ -2563,7 +2801,6 @@ internal static class SmokeRunner
                     || package is not null
                     || template is not null
                     || onlyAsset is not null
-                    || designatorsValue is not null
                     || maxComponentsSpecified)
                 {
                     return new SmokeOptions("", "", null, false, false, false, null, null, 0,
@@ -2633,6 +2870,7 @@ internal static class SmokeRunner
                 {
                     PreparationCommand = preparationCommand,
                     PreparationArgument = preparationArgument,
+                    Designators = ParseDesignators(designatorsValue),
                 };
             }
 
@@ -2662,6 +2900,20 @@ internal static class SmokeRunner
                 {
                     JournalExecutionId = journalExecutionId,
                     JournalListAssembly = journalListAssembly,
+                };
+            }
+
+            if (uiStatus)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000088",
+                    "ui-status-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    UiStatus = true,
+                    UiAssembly = uiAssembly,
                 };
             }
 

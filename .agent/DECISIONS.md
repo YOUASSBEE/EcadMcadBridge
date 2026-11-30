@@ -34,6 +34,7 @@
 | D-025 | Repeatable Top-only selected-package workflow with fresh request IDs | Accepted | 2026-11-27 |
 | D-026 | Side-car ownership и in-place repeat sync для SOLIDWORKS `.SLDASM` | Accepted | 2026-11-30 |
 | D-027 | Persistent change journal и recovery повторной синхронизации в `.bridge-sync.json` | Proposed | 2026-11-30 |
+| D-028 | User interface ECAD-MCAD Bridge: WinForms panel, presentation layer, out-of-process MCAD command boundary | Accepted | 2026-12-01 |
 
 ---
 
@@ -1162,8 +1163,20 @@ occurrence создал Bridge, и позволяет применять нов�
     основанием для повторной мутации. `Verified` — только после Save/Reopen verification. Stage A
     (код/tests/harness) выполнен без CAD; Stage B (реальный SOLIDWORKS, recovery, deployment) —
     только по отдельному разрешению оператора; harness без `--confirm-run` завершается
-    `Not run — awaiting explicit operator authorization`. D-024/D-026 сохраняются, production
+    `Not run - awaiting explicit operator authorization`. D-024/D-026 сохраняются, production
     Bottom/Top-only не активируются.
+23. Пользовательский интерфейс (BRIDGE-000088) реализован как WinForms dockable panel в существующем
+    Altium Add-in (`ServerModule`/`ServerPanelView`), с отдельным `BridgePanelPresenter` и моделями
+    `EcadMcadBridge.Altium.UI`. Панель показывает Project/Board, SOLIDWORKS status, synchronization
+    state, Component Browser, ChangeSet по группам Added/Changed/Removed/Unchanged/Placement changed/
+    Missing geometry/Identity conflict/Blocked и operation log; команды Refresh, Prepare Geometry,
+    Refresh Preview, Synchronize, Cancel, Reconcile, Open Report зарегистрированы в существующем
+    command launcher и во внешнем меню `.ins`/`.rcs`. PCB и Exchange Package обрабатываются только
+    существующими Altium adapter/export; SOLIDWORKS-операции выполняются через существующий command
+    surface как отдельный процесс, без ссылки Altium Add-in на SOLIDWORKS interop и без второго
+    host. Длительные операции асинхронны, отмена завершает процесс, ошибки/recovery видимы.
+    D-024/D-026 не обходятся: blocked-операции показываются, Synchronize отключается. UI-настройки
+    хранятся в LocalAppData; состояние синхронизации остаётся в side-car. Подробнее — D-028.
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,
@@ -1197,6 +1210,54 @@ occurrence создал Bridge, и позволяет применять нов�
 
 ---
 
+## D-028 - User interface ECAD-MCAD Bridge
+
+**Статус:** Accepted (code contract; ручной smoke в Altium Designer остаётся operator-gated).
+
+**Контекст.** O-003 (UI-стек Add-in) оставался открытым; существующая панель `ECAD-MCAD Bridge`
+содержала только метку запуска сервера. BRIDGE-000088 требует полноценный dockable UI. По
+архитектуре Altium Add-in не ссылается на SOLIDWORKS interop, а SOLIDWORKS backend — на Altium SDK.
+Существующий SOLIDWORKS command surface уже предоставляет read-only status, preview, dependency
+preparation, apply и reconcile с JSON-контрактами.
+
+**Решение.**
+
+1. UI реализуется как WinForms dockable panel в `EcadMcadBridge.Altium` на существующих
+   `ServerModule`/`ServerPanelView`; второй UI-стек и WPF не вводятся.
+2. Логика панели отделена в `EcadMcadBridge.Altium.UI`: `BridgePanelPresenter`, модели, фильтры,
+   operation log и явный state machine. Presenter не ссылается на WinForms и не обращается к CAD COM.
+3. PCB читается и Exchange Package экспортируется только через существующие `AltiumBoardSnapshotAdapter`
+   и `ExportBoardSnapshotHandler`.
+4. MCAD-граница — вызов существующего SOLIDWORKS command surface как отдельного процесса
+   (`--ui-status`, `--sync-preview`, `--sync-prepare`, `--sync-apply`, `--sync-reconcile`). Altium
+   Add-in не ссылается на `EcadMcadBridge.SolidWorks` или его interop; параллельный Add-in host не
+   создаётся. Путь к command executable разрешается из `ECAD_MCAD_BRIDGE_CLI`, настроек UI или
+   dev-дерева; в production задаётся Оператором.
+5. Команды регистрируются в существующем `InitializeCommands`; пункты меню — в `.ins`/`.rcs`.
+6. UI-настройки (package root, assembly path, command path) хранятся в LocalAppData. Состояние
+   синхронизации остаётся в side-car SOLIDWORKS; UI не создаёт второе состояние.
+7. Длительные операции выполняются асинхронно; отмена завершает процесс; ошибки и recovery
+   отображаются явно. D-024/D-026 не обходятся: blocked-операции видны, Synchronize отключён.
+
+**Альтернативы.**
+
+- Прямая ссылка Altium Add-in на `EcadMcadBridge.SolidWorks`: отклонено — нарушает границу SDK и
+  загружает SOLIDWORKS interop в процесс Altium.
+- Повторная реализация planner/preview в Altium: отклонено — дублирует бизнес-логику BRIDGE-000072…086.
+- Новый отдельный Add-in host: отклонено — параллельный host и вторая точка состояния.
+- WPF-панель: отклонено — существующий host и smoke-панель используют WinForms; смена стека требует
+  отдельного решения.
+
+**Последствия.**
+
+- Для работы MCAD-команд в production нужен доступный executable существующего command surface и
+  запущенный SOLIDWORKS; иначе панель показывает Not connected/Error, а не фиктивный результат.
+- Автоматические тесты панели используют fake board/backend и не являются доказательством реального
+  Altium/SOLIDWORKS runtime; ручной smoke в AD и CAD остаётся отдельным шагом.
+- B-rep, production Bottom/Top-only, placement automation и reverse sync не затрагиваются.
+
+---
+
 ## Исполнение BRIDGE-000001 (без изменения архитектуры)
 
 - Reference assemblies для Altium Add-in берутся из установленного AD26 через `AltiumSdkDir`;
@@ -1217,7 +1278,7 @@ occurrence создал Bridge, и позволяет применять нов�
 |---|---|---|---|
 | O-001 | ~~Совместимость AD26 с `net10.0-windows`~~ | C-65, D-002 | Закрыт: подтверждено оператором |
 | O-002 | ~~Reference assemblies: kit 4.0.1 vs runtime AD26~~ | V-02, BRIDGE-000001 | Закрыт в рамках задачи: сборка используется из `$(AltiumSdkDir)` установленного AD26; ADR не требуется, границы компонентов не меняются |
-| O-003 | UI-стек Add-in: WPF или WinForms | V-15, C-72 | Для smoke-команды — хост-диалог, для запуска сервера — минимальная WinForms-панель; выбор стека для полноценных панелей остаётся за Оператором |
+| O-003 | UI-стек Add-in: WPF или WinForms | V-15, C-72, D-028 | **Закрыт:** WinForms dockable panel и presentation layer (D-028); ручной smoke в AD остаётся operator-gated |
 | O-004 | Стратегия 3D/геометрии для MCAD | V-06 | Отдельное ТЗ MCAD-фазы |
 | O-005 | SOLIDWORKS interop и загрузка Add-in | V-14 | Отдельное ТЗ MCAD-фазы |
 | O-006 | Автоматизация установки расширения | V-11 | Исследование и ADR |
