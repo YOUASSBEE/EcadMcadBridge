@@ -8,8 +8,8 @@ created: 2026-12-01T10:30:00+03:00
 updated: 2026-12-01T10:30:00+03:00
 base: agent/BRIDGE-000082-runtime-validation
 branch: agent/BRIDGE-000083-multi-component-assembly
-commit: pending
-pr: null
+commit: 641bf00
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/47
 related: [BRIDGE-000083, BRIDGE-000082, BRIDGE-000081]
 ---
 
@@ -28,9 +28,9 @@ SOLIDWORKS Assembly runtime smoke в рамках задачи **не запус
 ## 2. Base / commits / PR
 
 - Base SHA: `4731ca1` (BRIDGE-000082 report commit; dependency stack PR #33–46).
-- Implementation commit: `pending`.
-- Report commit: `pending`.
-- PR: будет создан отдельным PR в `source`, без merge.
+- Implementation commit: `641bf00` (`BRIDGE-000083: add multi-component assembly synchronization`).
+- Report commit: pending (этот коммит).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/47 (открыт, base `source`, без merge).
 
 ## 3. Изменённые файлы
 
