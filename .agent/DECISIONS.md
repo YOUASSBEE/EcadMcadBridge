@@ -1141,6 +1141,14 @@ occurrence создал Bridge, и позволяет применять нов�
     (`RecoveryRequired`/`Blocked`), слепой повтор Replace не выполняется. Placement не расширяется
     (D-026); production Bottom/Top-only не активируются. Реальный Assembly runtime smoke в рамках
     задачи не запускался (нужно отдельное разрешение); тесты используют fake CAD boundary.
+21. Runtime-валидация семантики selective update (BRIDGE-000085) разделена на Stage A (подготовка
+    fixture/harness/automated tests без запуска CAD) и Stage B (реальный SOLIDWORKS, только по
+    отдельному разрешению оператора). Fixture: PartA с двумя occurrences A1/A2, PartB, PartC и
+    изменённый PartA2. Runtime harness `tools/EcadMcadBridge.AssemblyRuntimeValidation` без
+    `--confirm-run` не подключается к SOLIDWORKS и завершается `Not run — awaiting explicit operator
+    authorization`; destructive-операции выполняются только на изолированных копиях во временном
+    workspace. Stage B не выполнялся; runtime-поведение `ReplaceComponents(ReplaceAllInstance=false)`,
+    `EditDelete`, Save/Reopen и repeat остаётся неподтверждённым до разрешения оператора.
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,
