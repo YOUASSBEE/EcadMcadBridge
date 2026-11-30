@@ -177,6 +177,29 @@ public sealed class BridgeChangeSetExecutionTests
     }
 
     [Fact]
+    public void FirstReplaceFailure_StopsBeforeLaterOperations()
+    {
+        var fixture = Fixture.Create();
+        var operations = new[]
+        {
+            Replace("op-a1", "component-a1", PartA, NewA, "1|" + BoxA, "1|" + BoxNew, PlaceA1, "A1"),
+            Replace("op-a2", "component-a2", PartA, NewA2, "1|" + BoxA, "1|" + BoxNew, PlaceA2, "A2"),
+            Keep("op-b1", "component-b1", PartB, "1|" + BoxB, PlaceB1, "B1"),
+            Keep("op-c1", "component-c1", PartC, "1|" + BoxC, PlaceC1, "C1"),
+        };
+        fixture.Geometry[NewA] = (1, BoxNew);
+        fixture.Geometry[NewA2] = (1, BoxNew);
+        fixture.Access.FailReplace.Add("A1");
+
+        var result = Execute(fixture, operations);
+
+        Assert.Equal(BridgeInPlaceUpdateStatus.RecoveryRequired, result.Status);
+        Assert.Equal(PartA, fixture.Access.Occurrences["A1"].PartPath);
+        Assert.Equal(PartA, fixture.Access.Occurrences["A2"].PartPath);
+        Assert.Equal(1, fixture.Access.Mutations);
+    }
+
+    [Fact]
     public void SecondReplaceFailure_IsRecoveredWithoutDuplicates()
     {
         var fixture = Fixture.Create();
