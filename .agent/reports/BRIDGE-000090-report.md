@@ -8,8 +8,8 @@ created: 2026-12-01T01:45:00+03:00
 updated: 2026-12-01T01:45:00+03:00
 base: b18e4a7
 branch: agent/BRIDGE-000090-altium-ui-runtime
-commit: 4c260f4
-pr: pending
+commit: dec5ed1
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/53
 related: [BRIDGE-000088, BRIDGE-000089, BRIDGE-000090]
 ---
 
@@ -174,8 +174,8 @@ PCB, изменение `source`, production Bottom/Native/External placement, �
 
 - Implementation commit: `4c260f4` (`BRIDGE-000090: open the Bridge panel from Altium and log its
   lifecycle`).
-- Report commit: `pending`.
-- PR: `pending` (base `source`, без merge).
+- Report commits: `dec5ed1` (report), финальный коммит с ссылкой на PR — см. историю PR.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/53 (base `source`, без merge).
 
 ## 7. История изменений
 
