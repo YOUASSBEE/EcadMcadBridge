@@ -145,8 +145,12 @@ public sealed class BridgePanelPresenter
             Settings = _settings,
             PreviewId = null,
             CanSynchronize = false,
-            State = BridgePanelState.Ready,
-            StatusMessage = "Assembly path changed. Refresh the preview.",
+            State = string.IsNullOrWhiteSpace(_settings.AssemblyPath)
+                ? BridgePanelState.NotConnected
+                : BridgePanelState.Ready,
+            StatusMessage = string.IsNullOrWhiteSpace(_settings.AssemblyPath)
+                ? "No assembly is selected."
+                : "Assembly path changed. Refresh the preview.",
             SyncSummary = "No synchronization preview.",
             Changes = Array.Empty<BridgeChangeRow>(),
         });
@@ -287,8 +291,8 @@ public sealed class BridgePanelPresenter
         {
             Update(snapshot => snapshot with
             {
-                State = BridgePanelState.Ready,
-                StatusMessage = "Ready. Select the SOLIDWORKS assembly path.",
+                State = BridgePanelState.NotConnected,
+                StatusMessage = "SOLIDWORKS is connected, but no assembly is selected. Choose an assembly path.",
                 CanSynchronize = false,
             });
             return;

@@ -102,6 +102,26 @@ public sealed class BridgePanelPresenterTests
     }
 
     [Fact]
+    public async Task ConnectedWithoutAssembly_IsNotReady()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend
+        {
+            Status = new BridgeSolidWorksStatus(
+                true, "Connected.", "34.3.2", "34/34/0", "Part.SLDPRT", "part",
+                @"C:\work\Part.SLDPRT", null, null, "not_checked"),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(), new BridgeUiSettings(), now: () => FixedTime);
+
+        await presenter.RefreshAsync();
+
+        Assert.Equal(BridgePanelState.NotConnected, presenter.Snapshot.State);
+        Assert.False(presenter.Snapshot.CanSynchronize);
+        Assert.Contains("no assembly", presenter.Snapshot.StatusMessage, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public async Task MissingGeometry_IsVisibleAndBlocksSynchronization()
     {
         var (presenter, backend, _) = CreatePresenter();
