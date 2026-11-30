@@ -35,6 +35,16 @@ public sealed class StepGeometryPipelineTests
     }
 
     [Fact]
+    public void ComplexUnitEntity_IsSupported()
+    {
+        var result = new StepStructuralParser().Parse(StepTestFixtures.ComplexUnits);
+
+        Assert.True(result.Success, string.Join("; ", result.Errors));
+        Assert.Equal("mm", result.Geometry!.Units);
+        Assert.Equal(1, result.Geometry.BodyCount);
+    }
+
+    [Fact]
     public void EmptyStep_IsRejected()
     {
         Assert.False(new StepStructuralParser().Parse(StepTestFixtures.Empty).Success);

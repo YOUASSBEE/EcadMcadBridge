@@ -1110,7 +1110,9 @@ occurrence создал Bridge, и позволяет применять нов�
     геометрического ядра, которого нет в зависимостях репозитория; adapter contract позволяет добавить
     его без изменения пайплайна. Это ограничение документируется и не выдаётся за полноценную
     kernel-валидацию. SOLIDWORKS для подготовки не используется; CAD mutations остаются
-    последовательными; D-024/D-026 не меняются.
+    последовательными; D-024/D-026 не меняются. Complex-entity форма единиц STEP
+    (`#id = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(...) )`) поддерживается и покрыта regression test
+    (BRIDGE-000082 runtime validation).
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,

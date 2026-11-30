@@ -168,14 +168,27 @@ public sealed class StepStructuralParser : IStepGeometryParser
             var match = EntityPattern.Match(statement);
             if (!match.Success)
             {
-                // Complex entity instances (#id = (TYPE(...) TYPE(...))) are common for units.
-                // They are not treated as geometry entities here; unit detection scans the raw DATA.
-                if (!Regex.IsMatch(statement, @"^#\d+\s*=\s*\(", RegexOptions.CultureInvariant)
-                    && statement.TrimStart().StartsWith("#", StringComparison.Ordinal))
+                // Complex entity instances (#id = (TYPE(...) TYPE(...))) are common for units. They are
+                // registered as a placeholder so their references stay resolvable; unit detection scans
+                // the raw DATA text separately.
+                var complex = Regex.Match(
+                    statement,
+                    @"^#(?<id>\d+)\s*=\s*\((?<body>.*)\)\s*$",
+                    RegexOptions.CultureInvariant | RegexOptions.Singleline);
+                if (complex.Success
+                    && int.TryParse(complex.Groups["id"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var complexId))
                 {
-                    errors.Add("A STEP entity statement is malformed.");
+                    var complexBody = complex.Groups["body"].Value;
+                    var complexReferences = Regex.Matches(complexBody, @"#(\d+)", RegexOptions.CultureInvariant)
+                        .Select(item => int.Parse(item.Groups[1].Value, CultureInfo.InvariantCulture))
+                        .ToArray();
+                    if (!result.TryAdd(complexId, new StepEntity(complexId, "COMPLEX", complexBody, complexReferences)))
+                        errors.Add("The STEP file defines entity #" + complexId + " more than once.");
+                    continue;
                 }
 
+                if (statement.TrimStart().StartsWith("#", StringComparison.Ordinal))
+                    errors.Add("A STEP entity statement is malformed.");
                 continue;
             }
 

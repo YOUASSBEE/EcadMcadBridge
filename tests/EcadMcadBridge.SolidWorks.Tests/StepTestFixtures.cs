@@ -48,6 +48,25 @@ internal static class StepTestFixtures
         "ENDSEC;\n" +
         "END-ISO-10303-21;\n";
 
+    public const string ComplexUnits =
+        "ISO-10303-21;\n" +
+        "HEADER;\n" +
+        "FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));\n" +
+        "ENDSEC;\n" +
+        "DATA;\n" +
+        "#1 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );\n" +
+        "#2 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNIT_ASSIGNED_CONTEXT((#1)) REPRESENTATION_CONTEXT('','') );\n" +
+        "#3 = CARTESIAN_POINT('',(0.,0.,0.));\n" +
+        "#4 = CARTESIAN_POINT('',(10.,20.,5.));\n" +
+        "#5 = CARTESIAN_POINT('',(-2.,3.,0.));\n" +
+        "#6 = VERTEX_POINT('',#3);\n" +
+        "#7 = VERTEX_POINT('',#4);\n" +
+        "#8 = VERTEX_POINT('',#5);\n" +
+        "#9 = CLOSED_SHELL('',(#6,#7,#8));\n" +
+        "#10 = MANIFOLD_SOLID_BREP('body',#9);\n" +
+        "#11 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#10),#2);\n" +
+        "ENDSEC;\nEND-ISO-10303-21;\n";
+
     public const string Empty = "";
 
     public const string Corrupt =
