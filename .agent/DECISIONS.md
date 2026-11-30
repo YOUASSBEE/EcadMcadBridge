@@ -1003,6 +1003,15 @@ occurrence создал Bridge, и позволяет применять нов�
    per-component диагностику, историю, recovery capabilities, blocking reasons и warnings.
    Если live assembly inventory недоступен, результат не может быть `Healthy`: отсутствие
    baseline/actual inventory даёт `Uncertain` или `Blocked` с причиной.
+9. Операторский preview повторной синхронизации (BRIDGE-000072) выполняется read-only через
+   `BridgeSyncPreviewService` и smoke `--sync-preview <assembly.SLDASM> --package <package-path>`.
+   Preview загружает пакет, читает существующую сборку и использует существующий
+   `SolidWorksAssemblySyncPlanner`; отдельного механизма планирования или новых правил identity
+   нет. Ни assembly, ни side-car, ни подтверждённая history не изменяются. `canApply=true`
+   возможен только при полном inventory пакета, проверенном live inventory/baseline, отсутствии
+   незавершённой операции и отсутствии blocking conflicts. Per-occurrence запись показывает
+   `ComponentId`/`BodyOrdinal`, текущее и целевое состояние, действие, placement/geometry,
+   ownership и причину; filename/checksum/Pattern/UniqueID не являются identity.
 
 **Альтернативы.**
 
