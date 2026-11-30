@@ -67,13 +67,15 @@ internal sealed class FakeComponent
         string pathName,
         Matrix4x4D? transform = null,
         bool isFixed = false,
-        bool failReplaceReference = false)
+        bool failReplaceReference = false,
+        bool ignoreRename = false)
     {
         Name = name;
         PathName = pathName;
         Transform = transform ?? Matrix4x4D.Identity;
         IsFixed = isFixed;
         FailReplaceReference = failReplaceReference;
+        IgnoreRename = ignoreRename;
         Proxy = InteropFakes.Create<Component2>(Handle);
     }
 
@@ -87,6 +89,8 @@ internal sealed class FakeComponent
 
     public bool FailReplaceReference { get; }
 
+    public bool IgnoreRename { get; }
+
     public int ReplaceCalls { get; private set; }
 
     public Component2 Proxy { get; }
@@ -99,7 +103,8 @@ internal sealed class FakeComponent
             case "get_Name":
                 return Name;
             case "set_Name2":
-                Name = args?[0] as string ?? Name;
+                if (!IgnoreRename)
+                    Name = args?[0] as string ?? Name;
                 return null;
             case "GetPathName":
                 return PathName;
@@ -160,6 +165,8 @@ internal sealed class FakeAssemblyDocument
 
     public int AddFailureAtCall { get; set; } = -1;
 
+    public bool IgnoreRenameOnAdded { get; set; }
+
     public int SaveCalls { get; private set; }
 
     public IFakeAssemblyDocument Proxy { get; }
@@ -178,7 +185,8 @@ internal sealed class FakeAssemblyDocument
                     return null;
                 var component = new FakeComponent(
                     "BRIDGE-PENDING-" + AddCalls.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                    args?[0] as string ?? string.Empty);
+                    args?[0] as string ?? string.Empty,
+                    ignoreRename: IgnoreRenameOnAdded);
                 Components.Add(component);
                 return component.Proxy;
             case "Save3":

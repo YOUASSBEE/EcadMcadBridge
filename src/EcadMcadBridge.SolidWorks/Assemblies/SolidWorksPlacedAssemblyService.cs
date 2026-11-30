@@ -287,11 +287,12 @@ public sealed class SolidWorksPlacedAssemblyService
                 }
 
                 added++;
+                var expectedName = SolidWorksAssemblySyncPlanner.BuildOccurrenceName(
+                    occurrence.ComponentId,
+                    occurrence.BodyOrdinal);
                 try
                 {
-                    component.Name2 = SolidWorksAssemblySyncPlanner.BuildOccurrenceName(
-                        occurrence.ComponentId,
-                        occurrence.BodyOrdinal);
+                    component.Name2 = expectedName;
                 }
                 catch (Exception ex)
                 {
@@ -299,6 +300,17 @@ public sealed class SolidWorksPlacedAssemblyService
                         "SW-PLC-ASM-041",
                         occurrence.Designator,
                         "The occurrence could not be named for repeat sync: " + ex.GetType().Name + "."));
+                }
+
+                if (!string.Equals(
+                        component.Name2 ?? component.Name ?? string.Empty,
+                        expectedName,
+                        StringComparison.Ordinal))
+                {
+                    diagnostics.Add(Error(
+                        "SW-PLC-ASM-041",
+                        occurrence.Designator,
+                        "The occurrence name read-back differs from the deterministic ownership name."));
                 }
 
                 TrackComponent(component, tracker, diagnostics);
@@ -339,6 +351,17 @@ public sealed class SolidWorksPlacedAssemblyService
                             "SW-PLC-ASM-042",
                             "BOARD",
                             "The board occurrence could not be named for repeat sync: " + ex.GetType().Name + "."));
+                    }
+
+                    if (!string.Equals(
+                            boardComponent.Name2 ?? boardComponent.Name ?? string.Empty,
+                            BoardOccurrenceName,
+                            StringComparison.Ordinal))
+                    {
+                        diagnostics.Add(Error(
+                            "SW-PLC-ASM-042",
+                            "BOARD",
+                            "The board occurrence name read-back differs from BRIDGE-BOARD."));
                     }
 
                     TrackComponent(boardComponent, tracker, diagnostics);
