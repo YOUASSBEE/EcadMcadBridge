@@ -9,7 +9,7 @@ updated: 2026-12-01T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000086-multi-component-changeset
 commit: d13c0f5
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/50
 related: [BRIDGE-000073, BRIDGE-000084, BRIDGE-000085, BRIDGE-000086]
 ---
 
@@ -181,8 +181,8 @@ Fake CAD boundary — не доказательство реального multi
 
 - Base: `8d8cbc8` (BRIDGE-000085 report commit).
 - Implementation commit: `d13c0f5` (`BRIDGE-000086: add multi-component change-set execution and recovery`).
-- Report commit: pending (этот коммит).
-- PR: pending (отдельный PR в `source`, без merge).
+- Report commit: `7ac3d1f` (`BRIDGE-000086: record Stage A report`); этот коммит добавляет PR URL.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/50 (открыт, base `source`, без merge).
 
 ## 11. История изменений
 
