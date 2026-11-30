@@ -1160,6 +1160,31 @@ STEP. При доступном SOLIDWORKS `SolidWorksAssemblyDiagnosticsReader`
 мутаций; при недоступном CAD или baseline отчёт остаётся `canApply=false` с конкретной причиной.
 Отчёт пишется в `smoke-result.json` и консоль, включая все действия и причины блокировки.
 
+### 9.8 Операторское применение сохранённого preview (D-027 / BRIDGE-000073)
+
+`BridgeSyncApplyService` реализует применение сохранённого preview через тот же
+`SolidWorksAssemblySyncService`: отдельного mutation engine нет. Загрузка preview (`TryLoad`) строго
+валидирует schema (`ecad-mcad-bridge/solidworks-sync-preview`), schema version `1.0.0`, planner version
+`1.0.0`, preview id, fingerprints package/inventory/ownership/plan, summary и timestamp; неизвестная
+версия или потерянные обязательные поля отклоняются.
+
+Перед применением выполняется read-only preflight: package перечитывается и сравнивается по package id
+и fingerprints; assembly inventory сверяется с inventory, записанным в preview; ownership state
+сверяется с fingerprints side-car; текущий план сравнивается с сохранённым `planFingerprint`; проверяются
+`canApply`, отсутствие конфликтов, отсутствие неподтверждённой (`unproven`/`unrecorded`) ownership и
+отсутствие повторного применения (`AppliedPreviewId`). При любом mismatch пред applied preview
+отклоняется с кодом `StalePreview` (повторный apply — `AlreadyApplied`), CAD-мутация не выполняется.
+
+При подтверждённом preview применение идёт через существующий `SolidWorksAssemblySyncService` с
+переданным `appliedPreviewId`; сохранение, close/reopen verification и запись history/confirmed state
+остаются прежними fail-closed проверками. Статусы результата: `Rejected`, `Applied`, `Verified`,
+`Uncertain`; неудача на этапе CAD-мутации или верификации возвращает `Uncertain` и не записывает
+подтверждённое состояние.
+
+Smoke CLI `--sync-apply <existing.SLDASM> --preview <preview-json>` не комбинируется с импортом,
+repeat sync, recovery, placement, history, diagnose или preview; package читается из пути, записанного
+в preview. Отказ preview не выполняет CAD-мутации и не пересчитывает новый план.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

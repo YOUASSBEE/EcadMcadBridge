@@ -51,7 +51,17 @@ public sealed record BridgeSyncPreviewReport(
     IReadOnlyList<BridgeSyncDiagnosticMessage> BlockingReasons,
     IReadOnlyList<BridgeSyncDiagnosticMessage> Warnings,
     bool CanApply,
-    string Reason);
+    string Reason,
+    string Schema,
+    string SchemaVersion,
+    string PlannerVersion,
+    string PreviewId,
+    string PackageFingerprint,
+    string InventoryFingerprint,
+    string OwnershipFingerprint,
+    string PlanFingerprint,
+    IReadOnlyList<BridgeSyncPreviewInventoryEntry> Inventory,
+    IReadOnlyList<BridgeSyncPreviewOwnershipEntry> Ownership);
 
 /// <summary>
 /// Builds an operator-facing preview of a repeat import without changing the assembly, the side-car
@@ -61,6 +71,10 @@ public sealed record BridgeSyncPreviewReport(
 /// </summary>
 public sealed class BridgeSyncPreviewService
 {
+    public const string PreviewSchemaName = "ecad-mcad-bridge/solidworks-sync-preview";
+
+    public const string PreviewSchemaVersionValue = "1.0.0";
+
     public BridgeSyncPreviewReport Preview(
         string assemblyPath,
         string packagePath,
@@ -251,7 +265,10 @@ public sealed class BridgeSyncPreviewService
             blockers,
             warnings,
             reason,
-            canApply);
+            canApply,
+            package,
+            actualComponents,
+            state);
     }
 
     private static IReadOnlyList<BridgeSyncPreviewComponent> BuildComponents(
@@ -527,7 +544,10 @@ public sealed class BridgeSyncPreviewService
         IReadOnlyList<BridgeSyncDiagnosticMessage> blockers,
         IReadOnlyList<BridgeSyncDiagnosticMessage> warnings,
         string reason,
-        bool? canApply = null)
+        bool? canApply = null,
+        PackageReadResult? package = null,
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null,
+        BridgeAssemblyState? state = null)
     {
         var unresolved = plan?.Diagnostics.Count(item =>
             item.Code is "SW-SYNC-003" or "SW-SYNC-004" or "SW-SYNC-005"
@@ -541,6 +561,29 @@ public sealed class BridgeSyncPreviewService
             Count(components, nameof(SolidWorksSyncAction.MarkStale)),
             Count(components, nameof(SolidWorksSyncAction.Conflict)),
             unresolved);
+        var inventoryEntries = BridgeSyncPreviewFingerprints.Entries(actual);
+        var ownershipEntries = state is null
+            ? Array.Empty<BridgeSyncPreviewOwnershipEntry>()
+            : BridgeSyncPreviewFingerprints.OwnershipEntries(state);
+        var packageFingerprint = BridgeSyncPreviewFingerprints.Package(package);
+        var inventoryFingerprint = BridgeSyncPreviewFingerprints.Inventory(actual);
+        var ownershipFingerprint = state is null
+            ? string.Empty
+            : BridgeSyncPreviewFingerprints.Ownership(state);
+        var planFingerprint = BridgeSyncPreviewFingerprints.Plan(components);
+        var previewId = BridgeSyncPreviewFingerprints.PreviewId(
+            PreviewSchemaName,
+            PreviewSchemaVersionValue,
+            SolidWorksAssemblySyncPlanner.PlannerVersion,
+            assemblyPath,
+            packageId ?? string.Empty,
+            packageFingerprint,
+            confirmedSyncId ?? string.Empty,
+            confirmedPackageId ?? string.Empty,
+            inventoryFingerprint,
+            ownershipFingerprint,
+            planFingerprint);
+        var applicable = canApply ?? blockers.Count == 0 && inventoryVerified && plan is { CanApply: true };
         return new BridgeSyncPreviewReport(
             DateTimeOffset.UtcNow,
             assemblyPath,
@@ -554,8 +597,18 @@ public sealed class BridgeSyncPreviewService
             summary,
             blockers,
             warnings,
-            canApply ?? blockers.Count == 0 && inventoryVerified && plan is { CanApply: true },
-            reason);
+            applicable,
+            reason,
+            PreviewSchemaName,
+            PreviewSchemaVersionValue,
+            SolidWorksAssemblySyncPlanner.PlannerVersion,
+            previewId,
+            packageFingerprint,
+            inventoryFingerprint,
+            ownershipFingerprint,
+            planFingerprint,
+            inventoryEntries,
+            ownershipEntries);
     }
 
     private static int Count(IReadOnlyList<BridgeSyncPreviewComponent> components, string action) =>

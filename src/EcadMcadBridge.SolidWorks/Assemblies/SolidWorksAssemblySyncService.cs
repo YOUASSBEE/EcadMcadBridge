@@ -43,7 +43,8 @@ public sealed class SolidWorksAssemblySyncService
         PackageReadResult package,
         SolidWorksImportPlan importPlan,
         SolidWorksPlacementPlan placementPlan,
-        SolidWorksPlacedBoardOccurrence? board = null)
+        SolidWorksPlacedBoardOccurrence? board = null,
+        string? appliedPreviewId = null)
     {
         ArgumentNullException.ThrowIfNull(package);
         ArgumentNullException.ThrowIfNull(importPlan);
@@ -617,7 +618,10 @@ public sealed class SolidWorksAssemblySyncService
                 Verified = assemblyVerified,
                 After = BridgeSyncInventory.Of(nextState),
             };
-            if (!TryCommitJournal(statePath, nextState, verifiedEntry, diagnostics))
+            var verifiedState = string.IsNullOrWhiteSpace(appliedPreviewId)
+                ? nextState
+                : nextState with { AppliedPreviewId = appliedPreviewId };
+            if (!TryCommitJournal(statePath, verifiedState, verifiedEntry, diagnostics))
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-114",
@@ -640,7 +644,7 @@ public sealed class SolidWorksAssemblySyncService
             }
 
             stateCommitted = true;
-            var committedState = nextState with
+            var committedState = verifiedState with
             {
                 History = BridgeSyncHistory.Replace(journalState.History, verifiedEntry),
                 ActiveSyncId = null,

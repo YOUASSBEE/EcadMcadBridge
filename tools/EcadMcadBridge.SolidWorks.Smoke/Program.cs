@@ -60,6 +60,11 @@ internal static class SmokeRunner
             return RunSyncPreviewOperation(options, resultPath);
         }
 
+        if (options.SyncApplyAssembly is not null)
+        {
+            return RunSyncApplyOperation(options, resultPath);
+        }
+
         if (options.HistoryAssembly is not null
             || options.CompareAssembly is not null
             || options.RejectAssembly is not null)
@@ -801,6 +806,31 @@ internal static class SmokeRunner
             packageId = result.PackageId,
             confirmedSyncId = result.ConfirmedSyncId,
             confirmedPackageId = result.ConfirmedPackageId,
+            schema = result.Schema,
+            schemaVersion = result.SchemaVersion,
+            plannerVersion = result.PlannerVersion,
+            previewId = result.PreviewId,
+            packageFingerprint = result.PackageFingerprint,
+            inventoryFingerprint = result.InventoryFingerprint,
+            ownershipFingerprint = result.OwnershipFingerprint,
+            planFingerprint = result.PlanFingerprint,
+            inventory = result.Inventory.Select(item => new
+            {
+                occurrenceName = item.OccurrenceName,
+                nativePartFileName = item.NativePartFileName,
+                transform = item.Transform,
+                isFixed = item.IsFixed,
+            }).ToArray(),
+            ownership = result.Ownership.Select(item => new
+            {
+                componentId = item.ComponentId,
+                bodyOrdinal = item.BodyOrdinal,
+                designator = item.Designator,
+                occurrenceName = item.OccurrenceName,
+                nativePartFileName = item.NativePartFileName,
+                transform = item.Transform,
+                status = item.Status,
+            }).ToArray(),
             inventoryVerified = result.InventoryVerified,
             inventoryStatus = result.InventoryStatus,
             canApply = result.CanApply,
@@ -880,6 +910,98 @@ internal static class SmokeRunner
         Console.WriteLine("reason=" + result.Reason);
         Console.WriteLine("result=" + resultPath);
         return result.CanApply ? 0 : 1;
+    }
+
+    /// <summary>
+    /// Applies a saved preview only if it still describes the current package, assembly and ownership
+    /// state. Stale previews are rejected before the existing synchronization service is entered.
+    /// </summary>
+    private static int RunSyncApplyOperation(SmokeOptions options, string resultPath)
+    {
+        var service = new BridgeSyncApplyService();
+        if (!service.TryLoad(options.SyncApplyPreviewPath!, out var preview, out var loadError)
+            || preview is null)
+        {
+            var loadReport = new { mode = "sync-apply", status = "Rejected", previewId = "", error = loadError };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(loadReport, JsonOptions()));
+            Console.Error.WriteLine(loadError);
+            return 2;
+        }
+
+        var read = ExchangePackageReader.Read(preview.PackagePath);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            read,
+            preview.PackagePath,
+            Path.Combine(options.OutputDirectory, "native"));
+        var placementPlan = SolidWorksPlacementRequestBuilder.Build(
+            read,
+            importPlan,
+            designators: null,
+            maxComponents: int.MaxValue);
+
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null;
+        var warnings = new List<string>();
+        string? baselineError;
+        ISldWorks? solidWorks = null;
+        if (SolidWorksConnection.TryConnect(out var connected, out var connectionMessage) && connected is not null)
+        {
+            solidWorks = connected;
+            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(options.SyncApplyAssembly!);
+            actual = inspection.Success ? inspection.Components : null;
+            baselineError = inspection.Error;
+            warnings.AddRange(inspection.Warnings);
+            if (inspection.Lifecycle is not null)
+                warnings.AddRange(inspection.Lifecycle.Warnings);
+        }
+        else
+        {
+            baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
+        }
+
+        var result = service.Apply(
+            preview,
+            options.SyncApplyAssembly!,
+            read,
+            importPlan,
+            placementPlan,
+            actual,
+            baselineError,
+            warnings,
+            solidWorks);
+
+        var report = new
+        {
+            mode = "sync-apply",
+            previewId = result.PreviewId,
+            packageId = result.PackageId,
+            status = result.Status.ToString(),
+            success = result.Verified,
+            appliedActions = result.AppliedActions,
+            verified = result.Verified,
+            conflicts = result.Conflicts,
+            warnings = result.Warnings,
+            blockingReasons = result.BlockingReasons,
+            rejectionCode = result.RejectionCode,
+            reason = result.Reason,
+            syncStatus = result.SyncResult?.Status,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+
+        Console.WriteLine("mode=sync-apply");
+        Console.WriteLine("previewId=" + result.PreviewId);
+        Console.WriteLine("packageId=" + (result.PackageId ?? "none"));
+        Console.WriteLine("status=" + result.Status);
+        foreach (var action in result.AppliedActions)
+            Console.WriteLine("appliedAction=" + action);
+        Console.WriteLine("verified=" + result.Verified);
+        Console.WriteLine("conflicts=" + result.Conflicts.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        foreach (var warning in result.Warnings)
+            Console.WriteLine("warning=" + warning);
+        foreach (var blocking in result.BlockingReasons)
+            Console.WriteLine("blocking=" + blocking);
+        Console.WriteLine("reason=" + result.Reason);
+        Console.WriteLine("result=" + resultPath);
+        return result.Status is BridgeSyncApplyStatus.Verified or BridgeSyncApplyStatus.Applied ? 0 : 1;
     }
 
     private static object PlacementRequestReport(SolidWorksPlacementRequest request) =>
@@ -1155,6 +1277,10 @@ internal static class SmokeRunner
 
         public string? SyncPreviewAssembly { get; init; }
 
+        public string? SyncApplyAssembly { get; init; }
+
+        public string? SyncApplyPreviewPath { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -1173,8 +1299,11 @@ internal static class SmokeRunner
             string? rollbackTo = null;
             string? diagnoseAssembly = null;
             string? syncPreviewAssembly = null;
+            string? syncApplyAssembly = null;
+            string? syncApplyPreview = null;
             var diagnoseRequested = false;
             var syncPreviewRequested = false;
+            var syncApplyRequested = false;
             var repeatSyncRequested = false;
             string? designatorsValue = null;
             var sample = false;
@@ -1244,6 +1373,13 @@ internal static class SmokeRunner
                         syncPreviewRequested = true;
                         syncPreviewAssembly = Next(args, ref i);
                         break;
+                    case "--sync-apply":
+                        syncApplyRequested = true;
+                        syncApplyAssembly = Next(args, ref i);
+                        break;
+                    case "--preview":
+                        syncApplyPreview = Next(args, ref i);
+                        break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
                         break;
@@ -1308,7 +1444,9 @@ internal static class SmokeRunner
                     || template is not null
                     || onlyAsset is not null
                     || designatorsValue is not null
-                    || maxComponentsSpecified))
+                    || maxComponentsSpecified
+                    || syncApplyRequested
+                    || syncApplyPreview is not null))
             {
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "Sync preview is read-only and cannot be combined with other operations.");
@@ -1322,6 +1460,38 @@ internal static class SmokeRunner
             if (previewOnly && !Directory.Exists(package))
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "Package directory does not exist.");
+
+            var applyOnly = syncApplyRequested || syncApplyAssembly is not null || syncApplyPreview is not null;
+            if (applyOnly && syncApplyAssembly is null)
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--sync-apply requires an assembly path.");
+            if (applyOnly && string.IsNullOrWhiteSpace(syncApplyPreview))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--sync-apply requires --preview <preview-json>.");
+            if (applyOnly
+                && (diagnoseOnly
+                    || previewOnly
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified))
+            {
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Sync apply cannot be combined with other operations; the package path comes from the preview.");
+            }
+            if (applyOnly && !File.Exists(syncApplyAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Sync apply assembly does not exist.");
+            if (applyOnly && !File.Exists(syncApplyPreview))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Preview file does not exist.");
             if (historyAssembly is not null && !File.Exists(historyAssembly))
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "History assembly does not exist.");
@@ -1367,6 +1537,20 @@ internal static class SmokeRunner
                 return new SmokeOptions(package!, output, null, false, false, false, null, null, 0, null)
                 {
                     SyncPreviewAssembly = syncPreviewAssembly,
+                };
+            }
+
+            if (applyOnly)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000073",
+                    "sync-apply-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    SyncApplyAssembly = syncApplyAssembly,
+                    SyncApplyPreviewPath = syncApplyPreview,
                 };
             }
 

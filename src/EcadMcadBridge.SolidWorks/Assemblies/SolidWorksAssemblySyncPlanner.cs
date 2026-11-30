@@ -67,6 +67,9 @@ public sealed record SolidWorksSyncPlan(
 /// </summary>
 public static class SolidWorksAssemblySyncPlanner
 {
+    /// <summary>Plan semantics version recorded in previews and checked before applying them.</summary>
+    public const string PlannerVersion = "1.0.0";
+
     public const double TransformToleranceMm = 0.001;
     public const double RotationTolerance = 1e-8;
 

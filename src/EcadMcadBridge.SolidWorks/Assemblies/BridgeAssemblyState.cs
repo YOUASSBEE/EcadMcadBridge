@@ -61,6 +61,9 @@ public sealed record BridgeAssemblyState(
     /// <summary>Package id of the last verified attempt; prevents replay of a confirmed package.</summary>
     public Guid? ConfirmedPackageId { get; init; }
 
+    /// <summary>Id of the saved preview whose verified plan produced the confirmed state.</summary>
+    public string? AppliedPreviewId { get; init; }
+
     public static string SidePathFor(string assemblyPath) =>
         Path.ChangeExtension(assemblyPath, ".bridge-sync.json");
 }
@@ -181,6 +184,7 @@ public static class BridgeAssemblyStateStore
             ActiveSyncId = string.IsNullOrWhiteSpace(dto.ActiveSyncId) ? null : dto.ActiveSyncId,
             ConfirmedSyncId = string.IsNullOrWhiteSpace(dto.ConfirmedSyncId) ? null : dto.ConfirmedSyncId,
             ConfirmedPackageId = confirmedPackageId,
+            AppliedPreviewId = string.IsNullOrWhiteSpace(dto.AppliedPreviewId) ? null : dto.AppliedPreviewId,
         };
     }
 
@@ -200,6 +204,7 @@ public static class BridgeAssemblyStateStore
             ActiveSyncId = state.ActiveSyncId,
             ConfirmedSyncId = state.ConfirmedSyncId,
             ConfirmedPackageId = state.ConfirmedPackageId?.ToString("D"),
+            AppliedPreviewId = state.AppliedPreviewId,
         };
 
         var directory = Path.GetDirectoryName(path);
@@ -476,6 +481,9 @@ public static class BridgeAssemblyStateStore
 
         [JsonPropertyName("confirmedPackageId")]
         public string? ConfirmedPackageId { get; set; }
+
+        [JsonPropertyName("appliedPreviewId")]
+        public string? AppliedPreviewId { get; set; }
     }
 
     private sealed class EntityDto

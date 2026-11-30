@@ -1012,6 +1012,14 @@ occurrence создал Bridge, и позволяет применять нов�
    незавершённой операции и отсутствии blocking conflicts. Per-occurrence запись показывает
    `ComponentId`/`BodyOrdinal`, текущее и целевое состояние, действие, placement/geometry,
    ownership и причину; filename/checksum/Pattern/UniqueID не являются identity.
+10. Операторское применение сохранённого preview (BRIDGE-000073) выполняется через тот же
+    `SolidWorksAssemblySyncService` без нового mutation engine. Preview persistence фиксирует schema
+    (`ecad-mcad-bridge/solidworks-sync-preview`), schema version `1.0.0`, planner version `1.0.0`,
+    preview id, package/inventory/ownership/plan fingerprints, summary и confirmed sync/package;
+    side-car получает необязательное поле `appliedPreviewId` (state schema `1.1.0`). Preflight перед
+    apply проверяет package id/fingerprints, inventory, ownership, planner output, `canApply`,
+    отсутствие конфликтов и неподтверждённого ownership, а также повторное применение; mismatch
+    отклоняет preview с `StalePreview` до любой CAD-мутации и не пересчитывает новый план.
 
 **Альтернативы.**
 
