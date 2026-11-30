@@ -153,7 +153,7 @@ CLI-контракты проверены.
 - Base: `58a1dd5` (BRIDGE-000088 report commit).
 - Implementation commits: `bb5a572` (`BRIDGE-000089: add interactive synchronization workflow`),
   `b74772b` (`BRIDGE-000089: avoid form field font initializer`).
-- Report commit: `7f7fbbd` (`BRIDGE-000089: record interactive workflow report`); этот коммит добавляет PR URL.
+- Report commits: `7f7fbbd` (report), `4c53a87` (PR link), `071ae83` (implementation commit list).
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/52 (открыт, base `source`, без merge).
 
 ## 13. История изменений
