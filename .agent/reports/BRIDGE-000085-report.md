@@ -8,7 +8,7 @@ created: 2026-12-01T13:30:00+03:00
 updated: 2026-12-01T13:30:00+03:00
 base: agent/BRIDGE-000084-in-place-component-update
 branch: agent/BRIDGE-000085-assembly-runtime-validation
-commit: ae24b7c
+commit: a0065ae
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/49
 related: [BRIDGE-000085, BRIDGE-000084, BRIDGE-000083]
 ---
@@ -99,7 +99,7 @@ Stage A harness guard проверен: запуск без `--confirm-run` ве
 ## 9. Commit / PR
 
 - Stage A commit: `ae24b7c` (`BRIDGE-000085: prepare assembly runtime validation fixture and harness`).
-- Stage B fixes commit: pending (см. фронтматтер `commit`).
+- Stage B fixes commit: `a0065ae` (`BRIDGE-000085: fix selective replace semantics found in runtime validation`).
 - Report commit: pending (этот коммит).
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/49 (открыт, base `source`, без merge).
 
