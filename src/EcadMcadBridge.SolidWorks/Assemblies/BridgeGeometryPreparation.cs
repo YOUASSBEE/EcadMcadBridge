@@ -473,6 +473,13 @@ public sealed class BridgePreparedGeometryArtifactStore
         }
     }
 
+    public bool TryGetContentPath(string artifactId, out string path, out string error)
+    {
+        path = ContentPathFor(artifactId);
+        error = File.Exists(path) ? string.Empty : "The prepared artifact content is missing.";
+        return error.Length == 0;
+    }
+
     public bool TryGetContent(string artifactId, out byte[] content, out string error)
     {
         content = Array.Empty<byte>();

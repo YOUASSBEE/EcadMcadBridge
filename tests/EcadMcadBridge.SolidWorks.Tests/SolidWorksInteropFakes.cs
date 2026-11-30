@@ -11,6 +11,10 @@ internal interface IFakeAssemblyDocument : ModelDoc2, AssemblyDoc
 {
 }
 
+internal interface IFakePartDocument : ModelDoc2, PartDoc
+{
+}
+
 /// <summary>Test-only DispatchProxy that forwards calls to a per-instance handler.</summary>
 internal class InteropProxy<TInterface> : DispatchProxy
     where TInterface : class

@@ -1386,6 +1386,28 @@ artifact. Apply использует только полностью подго�
 подготовка не считается успешной. Подготовленные STEP-артефакты не коммитятся в Git и не являются
 источником identity.
 
+### 9.16 Prepared STEP → SOLIDWORKS Part import и verification (D-027 / BRIDGE-000081)
+
+`BridgeStepPartImportService.Import(artifactId, targetPartPath, journal, executionId)` берёт только
+подготовленный артефакт BRIDGE-000080. Preflight проверяет validation status, provenance, kernel
+identity/version, units, body count, bbox, SHA-256 содержимого непосредственно перед импортом и
+отсутствие существующего целевого SLDPRT (защита от дубликата). Импорт использует документированный
+API: `GetImportFileData` → `IImportStepData` (`MapConfigurationData=false`), `LoadFile4`, проверка
+`ModelDoc2.GetType`/`PartDoc`, `PartDoc.GetBodies2` и `IBody2.GetBodyBox` для solid/surface counts и
+bbox (mm), `ModelDocExtension.SaveAs3`, закрытие, `OpenDoc6`, повторная проверка. Успешный возврат
+`LoadFile4` сам по себе не считается успехом.
+
+Допуск сравнения bbox заранее объявлен: `BoundingBoxToleranceMm = 0.5`; body count сравнивается
+точно. Классификация: `Verified` (только после импорта, save и reopen geometry verification),
+`ImportedUnverified` (save прошёл, reopen не подтверждён), `ImportFailed`, `GeometryMismatch`,
+`Blocked`. При наличии journal/executionId шаг импорта пишется как `Add`: Started до CAD-мутации,
+Completed только для Verified, Uncertain/Failed иначе; ошибка журнала до импорта блокирует операцию.
+
+B-rep топологическая/watertight валидация через геометрическое ядро не выполняется: в репозитории нет
+подтверждённой зависимости, а SOLIDWORKS API не предоставляет независимую pre-import kernel-проверку.
+Structural STEP validation (BRIDGE-000080) отделена от CAD geometry verification. Реальный CAD smoke
+не выполнялся; импорт остаётся последовательным, повторный Apply не создаёт дубликат Part.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

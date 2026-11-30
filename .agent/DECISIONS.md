@@ -1111,6 +1111,21 @@ occurrence создал Bridge, и позволяет применять нов�
     его без изменения пайплайна. Это ограничение документируется и не выдаётся за полноценную
     kernel-валидацию. SOLIDWORKS для подготовки не используется; CAD mutations остаются
     последовательными; D-024/D-026 не меняются.
+18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
+    `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
+    `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,
+    `ISldWorks.OpenDoc6`, `ISldWorks.CloseDoc`. Preflight проверяет prepared artifact (validation,
+    provenance, kernel identity/version, units, body count, bbox), SHA-256 содержимого непосредственно
+    перед импортом и отсутствие существующего целевого SLDPRT. После импорта независимо проверяются
+    solid/surface body counts и bounding box (mm) с заранее объявленным допуском 0.5 мм; затем
+    выполняется SaveAs3, проверка файла, Close, OpenDoc6 и повторная проверка geometry. Статусы:
+    `Verified`, `ImportedUnverified`, `ImportFailed`, `GeometryMismatch`, `Blocked`. `Verified`
+    возможен только после успешной проверки фактически импортированной и повторно открытой геометрии;
+    успешный возврат LoadFile4 сам по себе успехом не считается. B-rep топологическая/watertight
+    валидация через geometry kernel не выполняется (нет подтверждённой зависимости); structural STEP
+    validation отделена от CAD geometry verification. Импорт остаётся последовательным; повторный
+    запуск не создаёт дубликат SLDPRT; журнал/checkpoint фиксируют шаг импорта. D-024/D-026 не
+    ослабляются.
 
 **Альтернативы.**
 
