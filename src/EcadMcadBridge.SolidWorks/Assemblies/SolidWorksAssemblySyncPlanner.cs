@@ -11,6 +11,7 @@ namespace EcadMcadBridge.SolidWorks.Assemblies;
 public enum SolidWorksSyncAction
 {
     Preserve,
+    Reactivate,
     ReplaceGeometry,
     Add,
     MarkStale,
@@ -115,7 +116,23 @@ public static class SolidWorksAssemblySyncPlanner
                 diagnostics.Add(Error("SW-SYNC-004", key, "Duplicate component/body ordinal in the bridge state."));
             if (!byStateOccurrence.TryAdd(entity.OccurrenceName, entity))
                 diagnostics.Add(Error("SW-SYNC-005", entity.OccurrenceName, "Duplicate occurrence name in the bridge state."));
+            if (!string.Equals(
+                    entity.OccurrenceName,
+                    BuildOccurrenceName(entity.ComponentId, entity.BodyOrdinal),
+                    StringComparison.Ordinal))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-017",
+                    entity.OccurrenceName,
+                    "The bridge state occurrence name is not the deterministic Bridge-owned name for its key."));
+            }
         }
+
+        if (state.Board is not null && byStateOccurrence.ContainsKey(state.Board.OccurrenceName))
+            diagnostics.Add(Error(
+                "SW-SYNC-005",
+                state.Board.OccurrenceName,
+                "The bridge state reuses the board occurrence name for a component."));
 
         var byActualName = new Dictionary<string, SolidWorksAssemblyComponentSnapshot>(StringComparer.Ordinal);
         foreach (var component in actual)
@@ -203,8 +220,71 @@ public static class SolidWorksAssemblySyncPlanner
             if (byStateKey.TryGetValue(key, out var owned))
             {
                 var occurrence = confirmed[owned.OccurrenceName];
-                if (owned.Status != BridgeAssemblyEntityStatus.Active
-                    || !string.Equals(owned.Designator, item.Designator, StringComparison.Ordinal))
+                var designatorMatches = string.Equals(owned.Designator, item.Designator, StringComparison.Ordinal);
+                if (!designatorMatches)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-014",
+                        owned.OccurrenceName,
+                        "The bridge ownership state does not confirm this designator; the occurrence is unchanged."));
+                    decisions.Add(new SolidWorksSyncDecision(
+                        key,
+                        item.ComponentId,
+                        item.BodyOrdinal,
+                        item.Designator,
+                        SolidWorksSyncAction.Conflict,
+                        occurrence.OccurrenceName,
+                        occurrence.NativePartFileName,
+                        requestedPart,
+                        "Ownership state designator differs; no mutation was applied."));
+                    continue;
+                }
+
+                if (owned.Status == BridgeAssemblyEntityStatus.Stale)
+                {
+                    var canReactivate = string.Equals(
+                            owned.NativePartFileName,
+                            requestedPart,
+                            StringComparison.OrdinalIgnoreCase)
+                        && TransformMatches(owned.AppliedTransform, item.RequestedTransform)
+                        && !occurrence.IsFixed;
+                    if (!canReactivate)
+                    {
+                        diagnostics.Add(Error(
+                            "SW-SYNC-014",
+                            owned.OccurrenceName,
+                            "The stale bridge-owned occurrence cannot be safely reactivated."));
+                        decisions.Add(new SolidWorksSyncDecision(
+                            key,
+                            item.ComponentId,
+                            item.BodyOrdinal,
+                            item.Designator,
+                            SolidWorksSyncAction.Conflict,
+                            occurrence.OccurrenceName,
+                            occurrence.NativePartFileName,
+                            requestedPart,
+                            "Stale ownership cannot be confirmed; no mutation was applied."));
+                        continue;
+                    }
+
+                    decisions.Add(new SolidWorksSyncDecision(
+                        key,
+                        item.ComponentId,
+                        item.BodyOrdinal,
+                        item.Designator,
+                        SolidWorksSyncAction.Reactivate,
+                        occurrence.OccurrenceName,
+                        requestedPart,
+                        requestedPart,
+                        "Stale bridge-owned occurrence matches the package and is reactivated without a new component."));
+                    diagnostics.Add(Warning(
+                        "SW-SYNC-146",
+                        occurrence.OccurrenceName,
+                        "A stale bridge-owned occurrence was reactivated instead of adding a duplicate."));
+                    continue;
+                }
+
+                if (owned.Status != BridgeAssemblyEntityStatus.Active)
                 {
                     diagnostics.Add(Error(
                         "SW-SYNC-014",
@@ -219,12 +299,31 @@ public static class SolidWorksAssemblySyncPlanner
                         occurrence.OccurrenceName,
                         occurrence.NativePartFileName,
                         requestedPart,
-                        "Ownership state is stale or designator differs; no mutation was applied."));
+                        "Ownership state is not active; no mutation was applied."));
                     continue;
                 }
 
                 if (string.Equals(owned.NativePartFileName, requestedPart, StringComparison.OrdinalIgnoreCase))
                 {
+                    if (!TransformMatches(owned.AppliedTransform, item.RequestedTransform))
+                    {
+                        diagnostics.Add(Error(
+                            "SW-SYNC-143",
+                            occurrence.OccurrenceName,
+                            "The package placement differs from the saved bridge-owned placement; no mutation was applied."));
+                        decisions.Add(new SolidWorksSyncDecision(
+                            key,
+                            item.ComponentId,
+                            item.BodyOrdinal,
+                            item.Designator,
+                            SolidWorksSyncAction.Conflict,
+                            occurrence.OccurrenceName,
+                            requestedPart,
+                            requestedPart,
+                            "Package placement changed; applying a new matrix is not covered by the repeat-import policy."));
+                        continue;
+                    }
+
                     decisions.Add(new SolidWorksSyncDecision(
                         key,
                         item.ComponentId,
@@ -237,6 +336,30 @@ public static class SolidWorksAssemblySyncPlanner
                         "Geometry and bridge-owned placement are unchanged; the occurrence is preserved."));
                     continue;
                 }
+
+                if (!TransformMatches(owned.AppliedTransform, item.RequestedTransform))
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-143",
+                        occurrence.OccurrenceName,
+                        "The package placement differs from the saved bridge-owned placement; no mutation was applied."));
+                    decisions.Add(new SolidWorksSyncDecision(
+                        key,
+                        item.ComponentId,
+                        item.BodyOrdinal,
+                        item.Designator,
+                        SolidWorksSyncAction.Conflict,
+                        occurrence.OccurrenceName,
+                        owned.NativePartFileName,
+                        requestedPart,
+                        "Package placement changed; applying a new matrix is not covered by the repeat-import policy."));
+                    continue;
+                }
+
+                diagnostics.Add(Warning(
+                    "SW-SYNC-147",
+                    occurrence.OccurrenceName,
+                    "Geometry replacement relies on per-package ComponentId continuity; cross-package identity is not proven (D-010). Operator confirmation is required before production use."));
 
                 if (occurrence.IsFixed)
                 {
@@ -310,7 +433,8 @@ public static class SolidWorksAssemblySyncPlanner
             decisions.Count(item => item.Action == SolidWorksSyncAction.ReplaceGeometry),
             decisions.Count(item => item.Action == SolidWorksSyncAction.Add),
             decisions.Count(item => item.Action == SolidWorksSyncAction.MarkStale),
-            decisions.Count(item => item.Action == SolidWorksSyncAction.Preserve),
+            decisions.Count(item => item.Action
+                is SolidWorksSyncAction.Preserve or SolidWorksSyncAction.Reactivate),
             decisions.Count(item => item.Action == SolidWorksSyncAction.Conflict));
     }
 

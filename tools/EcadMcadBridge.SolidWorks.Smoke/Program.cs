@@ -86,13 +86,14 @@ internal static class SmokeRunner
         var baselineDocuments = ReadOpenDocuments(solidWorks);
         SolidWorksImportPlan selectedPlan = plan;
         SolidWorksPlacementPlan? placementPlan = null;
-        if (options.PlacedAssembly || options.RepeatSyncAssembly is not null)
+        var repeatSyncRequested = options.RepeatSyncAssembly is not null;
+        if (options.PlacedAssembly || repeatSyncRequested)
         {
             placementPlan = SolidWorksPlacementRequestBuilder.Build(
                 read,
                 plan,
-                options.Designators,
-                options.MaxComponents);
+                repeatSyncRequested ? null : options.Designators,
+                repeatSyncRequested ? int.MaxValue : options.MaxComponents);
             var assetPaths = placementPlan.Requests
                 .Select(request => request.AssetPath)
                 .Distinct(StringComparer.Ordinal)
@@ -150,9 +151,10 @@ internal static class SmokeRunner
         SolidWorksAssemblySyncResult? repeatSync = null;
         BoardPlacementTransformResult? boardTransform = null;
         SolidWorksPlacedBoardOccurrence? boardOccurrence = null;
-        if (options.PlacedAssembly || options.RepeatSyncAssembly is not null)
+        SolidWorksPlacedOccurrence[] occurrences = Array.Empty<SolidWorksPlacedOccurrence>();
+        if (options.PlacedAssembly || repeatSyncRequested)
         {
-            var occurrences = placementPlan?.Requests
+            occurrences = placementPlan?.Requests
                 .Select(request => new SolidWorksPlacedOccurrence(
                     request.ComponentId,
                     request.Designator,
@@ -174,7 +176,10 @@ internal static class SmokeRunner
                         boardTransform.Transform!.Value);
                 }
             }
+        }
 
+        if (options.PlacedAssembly)
+        {
             placedAssembly = new SolidWorksPlacedAssemblyService(solidWorks).Create(
                 options.AssemblyTemplate!,
                 Path.Combine(options.OutputDirectory, "assembly", "smoke-placed-assembly.SLDASM"),
@@ -182,10 +187,10 @@ internal static class SmokeRunner
                 boardOccurrence);
         }
 
-        if (options.RepeatSyncAssembly is not null)
+        if (repeatSyncRequested)
         {
             repeatSync = new SolidWorksAssemblySyncService(solidWorks).Sync(
-                options.RepeatSyncAssembly,
+                options.RepeatSyncAssembly!,
                 read,
                 selectedPlan,
                 placementPlan!,
@@ -235,11 +240,16 @@ internal static class SmokeRunner
                 && importResult.Board.Geometry is { IsValid: true });
         var mappedAll = importResult.BodyParts.Count == selectedPlan.BodyReferences.Count;
         var assemblyOk = assembly is null || (assembly.Saved && assembly.Reopened);
-        var placementRequested = options.PlacedAssembly || options.RepeatSyncAssembly is not null;
+        var repeatSyncFullInventory = !repeatSyncRequested
+            || (placementPlan is not null
+                && placementPlan.RequestedDesignators.Count == 0
+                && placementPlan.MissingDesignators.Count == 0
+                && placementPlan.Requests.Count == placementPlan.SupportedBodyReferences);
+        var placementRequested = options.PlacedAssembly || repeatSyncRequested;
         var placementOk = !placementRequested
             || (placementPlan is { IsValid: true }
-                && (options.RepeatSyncAssembly is not null
-                    ? repeatSync is { Success: true }
+                && (repeatSyncRequested
+                    ? repeatSyncFullInventory && repeatSync is { Success: true }
                     : placedAssembly is { Saved: true, Reopened: true, TransformsVerified: true }
                         && (importResult.Board is null
                             || (boardOccurrence is not null
@@ -256,6 +266,7 @@ internal static class SmokeRunner
             && mappedAll
             && assemblyOk
             && placementOk
+            && repeatSyncFullInventory
             && baselineAvailable
             && finalAvailable
             && baselinePreserved == true
@@ -329,6 +340,7 @@ internal static class SmokeRunner
                     diagnostics = placementPlan.Diagnostics,
                 },
             placedAssembly = placedAssembly is null ? null : PlacedAssemblyReport(placedAssembly),
+            repeatSyncFullInventory,
             repeatSync = repeatSync is null ? null : RepeatSyncReport(repeatSync),
             baselineSnapshot = SnapshotReport(baselineDocuments),
             finalSnapshot = SnapshotReport(remainingDocuments),
@@ -669,6 +681,7 @@ internal static class SmokeRunner
             var assembly = false;
             var placedAssembly = false;
             var maxComponents = 20;
+            var maxComponentsSpecified = false;
             for (var i = 0; i < args.Length; i++)
             {
                 switch (args[i])
@@ -703,6 +716,7 @@ internal static class SmokeRunner
                         designatorsValue = Next(args, ref i);
                         break;
                     case "--max-components":
+                        maxComponentsSpecified = true;
                         if (!int.TryParse(
                                 Next(args, ref i),
                                 System.Globalization.NumberStyles.None,
@@ -736,6 +750,10 @@ internal static class SmokeRunner
             if (repeatSyncRequested && !File.Exists(repeatSyncAssembly))
                 return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
                     ParseDesignators(designatorsValue), maxComponents, "Repeat-sync assembly does not exist.");
+            if (repeatSyncRequested && (designatorsValue is not null || maxComponentsSpecified))
+                return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
+                    ParseDesignators(designatorsValue), maxComponents,
+                    "Repeat sync requires the full inventory; --designators and --max-components are not supported.");
 
             output ??= Path.Combine(
                 Path.GetTempPath(),

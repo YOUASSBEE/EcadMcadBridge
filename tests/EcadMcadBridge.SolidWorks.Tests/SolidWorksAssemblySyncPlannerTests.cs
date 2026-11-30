@@ -35,12 +35,7 @@ public sealed class SolidWorksAssemblySyncPlannerTests
         var entity = Entity("component-1", 0, "R1", "asset-a.SLDPRT");
         var state = State(entity);
         var actual = Snapshot(entity);
-        var request = Request(
-            "component-1",
-            0,
-            "R1",
-            "asset-b.SLDPRT",
-            Matrix4x4D.CreateTranslation(99, 99, 1));
+        var request = Request("component-1", 0, "R1", "asset-b.SLDPRT", StoredTransform);
 
         var plan = SolidWorksAssemblySyncPlanner.Build(new[] { request }, state, actual, AssemblyFileName);
 
@@ -52,6 +47,7 @@ public sealed class SolidWorksAssemblySyncPlannerTests
         Assert.Equal(entity.OccurrenceName, decision.OccurrenceName);
         Assert.Equal("asset-a.SLDPRT", decision.CurrentPartFileName);
         Assert.Equal("asset-b.SLDPRT", decision.RequestedPartFileName);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-147");
     }
 
     [Fact]
@@ -135,6 +131,74 @@ public sealed class SolidWorksAssemblySyncPlannerTests
     }
 
     [Fact]
+    public void ChangedPackagePlacement_FailsClosed_InsteadOfBeingIgnored()
+    {
+        var entity = Entity("component-1", 0, "R1", "asset-a.SLDPRT");
+        var request = Request(
+            "component-1",
+            0,
+            "R1",
+            "asset-a.SLDPRT",
+            Matrix4x4D.CreateTranslation(99, 99, 1));
+
+        var plan = SolidWorksAssemblySyncPlanner.Build(
+            new[] { request },
+            State(entity),
+            Snapshot(entity),
+            AssemblyFileName);
+
+        Assert.False(plan.CanApply);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-143");
+        Assert.DoesNotContain(plan.Decisions, item =>
+            item.Action is SolidWorksSyncAction.Preserve or SolidWorksSyncAction.ReplaceGeometry);
+    }
+
+    [Fact]
+    public void StaleBridgeOwnedOccurrence_IsReactivated_WhenTheKeyReturns()
+    {
+        var stale = Entity(
+            "component-1",
+            0,
+            "R1",
+            "asset-a.SLDPRT",
+            BridgeAssemblyEntityStatus.Stale);
+        var request = Request("component-1", 0, "R1", "asset-a.SLDPRT", StoredTransform);
+
+        var plan = SolidWorksAssemblySyncPlanner.Build(
+            new[] { request },
+            State(stale),
+            Snapshot(stale),
+            AssemblyFileName);
+
+        Assert.True(plan.CanApply);
+        Assert.Equal(1, plan.Skipped);
+        var decision = Assert.Single(plan.Decisions);
+        Assert.Equal(SolidWorksSyncAction.Reactivate, decision.Action);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-146");
+    }
+
+    [Fact]
+    public void ForgedStateOccurrenceName_FailsClosed()
+    {
+        var entity = Entity("component-1", 0, "R1", "asset-a.SLDPRT") with
+        {
+            OccurrenceName = "USER-1",
+        };
+        var request = Request("component-1", 0, "R1", "asset-b.SLDPRT", StoredTransform);
+
+        var plan = SolidWorksAssemblySyncPlanner.Build(
+            new[] { request },
+            State(entity),
+            Snapshot(entity),
+            AssemblyFileName);
+
+        Assert.False(plan.CanApply);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-017");
+        Assert.DoesNotContain(plan.Decisions, item =>
+            item.Action is SolidWorksSyncAction.Preserve or SolidWorksSyncAction.ReplaceGeometry);
+    }
+
+    [Fact]
     public void MixedNewAndRemovedKeys_FailClosed()
     {
         var removed = Entity("component-1", 0, "R1", "asset-a.SLDPRT");
@@ -198,7 +262,8 @@ public sealed class SolidWorksAssemblySyncPlannerTests
         string componentId,
         int ordinal,
         string designator,
-        string partFileName) =>
+        string partFileName,
+        BridgeAssemblyEntityStatus status = BridgeAssemblyEntityStatus.Active) =>
         new(
             componentId,
             ordinal,
@@ -206,7 +271,7 @@ public sealed class SolidWorksAssemblySyncPlannerTests
             SolidWorksAssemblySyncPlanner.BuildOccurrenceName(componentId, ordinal),
             partFileName,
             StoredTransform,
-            BridgeAssemblyEntityStatus.Active);
+            status);
 
     private static BridgeAssemblyState State(params BridgeAssemblyEntity[] entities) =>
         new(

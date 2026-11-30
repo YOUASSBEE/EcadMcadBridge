@@ -5,11 +5,11 @@ status: ready_for_review
 from: local-agent
 to: operator
 created: 2026-11-30T11:31:45+03:00
-updated: 2026-11-30T11:31:45+03:00
+updated: 2026-11-30T11:35:00+03:00
 base: source
 branch: agent/BRIDGE-000064-repeat-sync
-commit: pending
-pr: none
+commit: 7b2b6453331c7345a4dc9a32bfb8d49184cd5d0c
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/33
 related: [BRIDGE-000035, BRIDGE-000058, BRIDGE-000063, D-010, D-022, D-025]
 task_file: absent
 runtime_cad_smoke: false
@@ -114,8 +114,10 @@ placement, удаление компонентов, изменение Altium ex
 
 ## 6. Commit и PR
 
-- Commit: `pending`
-- PR: `none`
+- Implementation commit: `7b2b6453331c7345a4dc9a32bfb8d49184cd5d0c`
+- PR head before report-only commit: `d0075855fb86a4db278072e72302303aee8596fe`
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/33
+- Merge: не выполнялось; PR ожидает проверки.
 
 ## 7. История изменений
 
@@ -123,3 +125,8 @@ placement, удаление компонентов, изменение Altium ex
 2. Усиление fail-closed: одновременные новые/отсутствующие ключи, stale/designator mismatch,
    зафиксированная occurrence перед заменой геометрии.
 3. State запись первичной сборки только после успешной верификации.
+4. Push ветки, создание PR #33, фиксация PR URL и commit SHA в отчёте.
+5. Post-review исправления BRIDGE-000066: полный inventory в smoke, exception boundary,
+   reopen-проверка после save, детерминированное имя из state, reactivation stale, отказ от
+   молчаливого игнорирования изменения placement. Подробности — в
+   `.agent/reports/BRIDGE-000066-report.md`.
