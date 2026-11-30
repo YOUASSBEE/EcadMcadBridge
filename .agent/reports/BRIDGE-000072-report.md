@@ -8,8 +8,8 @@ created: 2026-11-30T20:00:00+03:00
 updated: 2026-11-30T20:00:00+03:00
 base: source
 branch: agent/BRIDGE-000072-sync-preview
-commit: pending
-pr: pending
+commit: 158ff59
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/36
 related: [BRIDGE-000072, BRIDGE-000071, BRIDGE-000070, BRIDGE-000069, BRIDGE-000068]
 ---
 
@@ -84,9 +84,10 @@ related: [BRIDGE-000072, BRIDGE-000071, BRIDGE-000070, BRIDGE-000069, BRIDGE-000
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending`
-- PR: `pending`
+- Commit: `158ff59` (`BRIDGE-000072: add read-only sync preview and CLI`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/36
 
 ## 7. История изменений
 
-- 2026-11-30: первая реализация BRIDGE-000072 на базе BRIDGE-000071.
+- 2026-11-30: первая реализация BRIDGE-000072 на базе BRIDGE-000071 (`158ff59`).
+- 2026-11-30: добавлены URL PR #36 и commit SHA в отчёт.
