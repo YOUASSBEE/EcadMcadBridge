@@ -59,7 +59,14 @@ public static class BridgeOutputParser
                 item.Evidence,
                 item.MutatesAssembly,
                 item.WillChangeAssembly,
-                item.Reasons ?? Array.Empty<string>()))
+                item.Reasons ?? Array.Empty<string>(),
+                item.BodyCount,
+                item.AssetPath,
+                item.AssetSha256,
+                item.Suppressed,
+                item.GeometryFingerprint,
+                item.PlacementFingerprint,
+                item.IdentityFingerprint))
             .ToArray();
 
         var decisions = (dto.Incremental?.Decisions ?? new List<DecisionDto>())
@@ -107,7 +114,23 @@ public static class BridgeOutputParser
             .Select(item => new BridgePreviewDiagnostic(
                 Text(item.Code), Text(item.Severity), Text(item.Message), item.Subject))
             .ToArray(),
-            rawJsonPath);
+            rawJsonPath,
+            dto.ExcludedDesignators,
+            dto.PackageFingerprint,
+            dto.InventoryFingerprint,
+            dto.OwnershipFingerprint,
+            dto.PlanFingerprint,
+            (dto.Inventory ?? new List<InventoryDto>())
+            .Select(item => new BridgeInventoryEntry(
+                Text(item.OccurrenceName), Text(item.NativePartFileName),
+                item.Transform is null ? string.Empty : string.Join(",", item.Transform), item.IsFixed))
+            .ToArray(),
+            (dto.Ownership ?? new List<OwnershipDto>())
+            .Select(item => new BridgeOwnershipEntry(
+                item.ComponentId, item.BodyOrdinal, Text(item.Designator), Text(item.OccurrenceName),
+                Text(item.NativePartFileName),
+                item.Transform is null ? string.Empty : string.Join(",", item.Transform), Text(item.Status)))
+            .ToArray());
     }
 
     public static BridgePreparationData ParsePreparation(string json, string rawJsonPath)
@@ -139,7 +162,8 @@ public static class BridgeOutputParser
             dto.Reason,
             dto.PreviewId,
             dto.RejectionCode,
-            rawJsonPath);
+            rawJsonPath,
+            dto.ExecutionId);
     }
 
     public static BridgeReconcileData ParseReconcile(string json, string rawJsonPath)
@@ -196,11 +220,18 @@ public static class BridgeOutputParser
         public string? PreviewId { get; set; }
         public string? AssemblyPath { get; set; }
         public string? PackagePath { get; set; }
+        public string[]? ExcludedDesignators { get; set; }
+        public string? PackageFingerprint { get; set; }
+        public string? InventoryFingerprint { get; set; }
+        public string? OwnershipFingerprint { get; set; }
+        public string? PlanFingerprint { get; set; }
         public bool CanApply { get; set; }
         public string? Reason { get; set; }
         public bool InventoryVerified { get; set; }
         public string? InventoryStatus { get; set; }
         public List<PreviewComponentDto>? Components { get; set; }
+        public List<InventoryDto>? Inventory { get; set; }
+        public List<OwnershipDto>? Ownership { get; set; }
         public List<DiagnosticDto>? BlockingReasons { get; set; }
         public List<DiagnosticDto>? Warnings { get; set; }
         public PreviewSummaryDto? Summary { get; set; }
@@ -230,6 +261,13 @@ public static class BridgeOutputParser
         public bool? MutatesAssembly { get; set; }
         public bool WillChangeAssembly { get; set; }
         public string[]? Reasons { get; set; }
+        public int? BodyCount { get; set; }
+        public string? AssetPath { get; set; }
+        public string? AssetSha256 { get; set; }
+        public bool? Suppressed { get; set; }
+        public string? GeometryFingerprint { get; set; }
+        public string? PlacementFingerprint { get; set; }
+        public string? IdentityFingerprint { get; set; }
     }
 
     private sealed class PreviewIncrementalDto
@@ -279,6 +317,25 @@ public static class BridgeOutputParser
         public string? Subject { get; set; }
     }
 
+    private sealed class InventoryDto
+    {
+        public string? OccurrenceName { get; set; }
+        public string? NativePartFileName { get; set; }
+        public double[]? Transform { get; set; }
+        public bool IsFixed { get; set; }
+    }
+
+    private sealed class OwnershipDto
+    {
+        public string? ComponentId { get; set; }
+        public int? BodyOrdinal { get; set; }
+        public string? Designator { get; set; }
+        public string? OccurrenceName { get; set; }
+        public string? NativePartFileName { get; set; }
+        public double[]? Transform { get; set; }
+        public string? Status { get; set; }
+    }
+
     private sealed class PreparationDto
     {
         public bool ReadyForCadExecution { get; set; }
@@ -308,6 +365,7 @@ public static class BridgeOutputParser
         public string? Reason { get; set; }
         public string? PreviewId { get; set; }
         public string? RejectionCode { get; set; }
+        public string? ExecutionId { get; set; }
     }
 
     private sealed class ReconcileDto

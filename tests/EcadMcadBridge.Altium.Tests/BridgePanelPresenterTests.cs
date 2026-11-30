@@ -291,13 +291,17 @@ public sealed class BridgePanelPresenterTests
         var updates = 0;
         presenter.Changed += (_, _) => updates++;
         await presenter.RefreshAsync();
-        backend.Preview = Preview(Component("R1", "component-1", "NoOp", geometry: "unchanged"));
+        backend.PreviewAfterApply = Preview(Component("R1", "component-1", "NoOp", geometry: "unchanged"));
         await presenter.SynchronizeAsync();
 
         Assert.True(updates > 0);
         Assert.Equal(BridgePanelState.Synchronized, presenter.Snapshot.State);
         Assert.Contains(presenter.Snapshot.Log, item => item.Result == "Verified");
-        Assert.Equal(2, backend.PreviewCalls); // initial preview + refresh after apply
+        Assert.Equal("Passed", presenter.Snapshot.ExecutionResult);
+        Assert.Contains(presenter.Snapshot.Execution,
+            item => item.Name == "Save/Reopen verification" &&
+                    item.Status == BridgeExecutionStageStatus.Passed);
+        Assert.Equal(3, backend.PreviewCalls); // initial + freshness re-check + refresh after apply
     }
 
     [Fact]
@@ -365,6 +369,316 @@ public sealed class BridgePanelPresenterTests
         Assert.Null(presenter.Snapshot.PreviewId);
         Assert.Equal(BridgePanelState.Ready, presenter.Snapshot.State);
     }
+
+    [Fact]
+    public async Task ExcludeFromPreview_RegeneratesPlanAndMarksTheRow()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        var initial = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        backend.Preview = initial;
+        await presenter.RefreshAsync();
+        var excluded = initial with
+        {
+            ExcludedDesignators = new[] { "R1" },
+            Components = new[]
+            {
+                Component("R1", "component-1", "Preserve", geometry: "unchanged",
+                    reasons: new[] { "Excluded by operator; the current occurrence is preserved." }),
+            },
+        };
+        backend.PreviewHandler = _ => Task.FromResult(excluded);
+
+        await presenter.ExcludeFromPreviewAsync("R1");
+
+        Assert.Contains("R1", backend.LastExclusions!);
+        Assert.True(presenter.Snapshot.Changes.Single(item => item.Designator == "R1").Excluded);
+        Assert.Equal("Excluded", presenter.Snapshot.Components
+            .Single(item => item.Designator == "R1").SyncStatusText);
+        Assert.Contains(presenter.Snapshot.Log, item => item.Operation == "Exclude");
+    }
+
+    [Fact]
+    public async Task BlockedComponent_CannotBeExcluded()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(canApply: false,
+            Blocking("SW-SYNC-001", "Identity is unproven."),
+            Component("R1", "component-1", "Conflict", ownership: "unproven",
+                classification: "IdentityUnresolved"));
+        await presenter.RefreshAsync();
+        string? message = null;
+        presenter.Message += (_, value) => message = value;
+
+        await presenter.ExcludeFromPreviewAsync("R1");
+
+        Assert.Contains("Blocked components", message);
+        Assert.Equal(1, backend.PreviewCalls);
+    }
+
+    [Fact]
+    public async Task StalePreview_BlocksSynchronizeUntilRefreshed()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        await presenter.RefreshAsync();
+
+        backend.Preview = backend.Preview with { PreviewId = "preview-2", PlanFingerprint = "plan-2" };
+        await presenter.SynchronizeAsync();
+
+        Assert.Equal(0, backend.ApplyCalls);
+        Assert.Equal("preview-2", presenter.Snapshot.PreviewId);
+        Assert.Contains(presenter.Snapshot.Log, item => item.Result == "PreviewChanged");
+    }
+
+    [Fact]
+    public async Task DuplicateSynchronization_IsPrevented()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        await presenter.RefreshAsync();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource<BridgeApplyData>(
+            TaskCreationOptions.RunContinuationsAsynchronously);
+        backend.ApplyHandler = async cancellationToken =>
+        {
+            started.TrySetResult();
+            return await release.Task.WaitAsync(cancellationToken);
+        };
+        string? message = null;
+        presenter.Message += (_, value) => message = value;
+
+        var first = presenter.SynchronizeAsync();
+        await started.Task;
+        await presenter.SynchronizeAsync();
+
+        Assert.Equal(1, backend.ApplyCalls);
+        Assert.Contains("Another operation", message);
+        release.SetResult(new BridgeApplyData(
+            "Verified", true, true, Array.Empty<string>(), Array.Empty<string>(),
+            Array.Empty<string>(), "Verified.", "preview-1", null, "apply.json"));
+        await first;
+    }
+
+    [Fact]
+    public async Task Execution_ReportsPartialAndRecoveryRequired()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        await presenter.RefreshAsync();
+        backend.Apply = new BridgeApplyData(
+            "Uncertain", false, false, new[] { "Replace R1" },
+            new[] { "The assembly could not be verified." }, Array.Empty<string>(),
+            "The assembly could not be verified.", "preview-1", null, "apply.json");
+
+        await presenter.SynchronizeAsync();
+
+        Assert.Equal("RecoveryRequired", presenter.Snapshot.ExecutionResult);
+        Assert.Contains(presenter.Snapshot.Execution,
+            item => item.Name == "Final result" &&
+                    item.Status == BridgeExecutionStageStatus.RecoveryRequired);
+    }
+
+    [Fact]
+    public async Task AssemblyOverview_ShowsMappedMissingAndExtraOccurrences()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "NoOp", geometry: "unchanged")) with
+        {
+            Inventory = new[]
+            {
+                new BridgeInventoryEntry("BRIDGE-1", "PartA.SLDPRT", "1,0,0", false),
+                new BridgeInventoryEntry("USER-OCC", "user.SLDPRT", "1,0,0", false),
+            },
+            Ownership = new[]
+            {
+                new BridgeOwnershipEntry("component-1", 0, "R1", "BRIDGE-1", "PartA.SLDPRT", "1,0,0", "active"),
+                new BridgeOwnershipEntry("component-2", 0, "R2", "BRIDGE-2", "PartB.SLDPRT", "1,0,0", "active"),
+            },
+        };
+        await presenter.RefreshAsync();
+
+        var overview = presenter.Snapshot.Assembly;
+        Assert.Equal(2, overview.OccurrenceCount);
+        Assert.Equal(2, overview.EcadIdentityCount);
+        Assert.Contains("R2", overview.MissingEcad.Single());
+        Assert.Contains("USER-OCC", overview.ExtraOccurrences);
+        Assert.Contains(overview.Occurrences, item => item.Status.Contains("extra"));
+    }
+
+    [Fact]
+    public async Task MultiSelect_IsRetainedByThePresenter()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(
+            Component("R1", "component-1", "Replace", geometry: "changed"),
+            Component("R2", "component-2", "NoOp", side: "Bottom"));
+        await presenter.RefreshAsync();
+
+        presenter.SetSelection(new[] { "R1", "R2" });
+
+        Assert.Equal(new[] { "R1", "R2" }, presenter.SelectedDesignators);
+    }
+
+    [Fact]
+    public void Sorting_OrdersBrowserRowsByRequestedColumn()
+    {
+        var rows = new[]
+        {
+            Row("R2", "Bottom", "Prepared", "Synchronized"),
+            Row("R1", "Top", "Missing", "Blocked"),
+            Row("R3", "Top", "Stale", "Changed"),
+        };
+
+        Assert.Equal(new[] { "R1", "R2", "R3" },
+            BridgeUiSort.Apply(rows, "Designator", ascending: true).Select(item => item.Designator));
+        Assert.Equal(new[] { "R2", "R1", "R3" },
+            BridgeUiSort.Apply(rows, "Side", ascending: true).Select(item => item.Designator));
+        Assert.Equal(new[] { "R1", "R2", "R3" },
+            BridgeUiSort.Apply(rows, "Geometry", ascending: true).Select(item => item.Designator));
+        Assert.Equal(new[] { "R1", "R3", "R2" },
+            BridgeUiSort.Apply(rows, "Sync", ascending: true).Select(item => item.Designator));
+    }
+
+    [Fact]
+    public async Task PreviewSelected_ExcludesUnselectedComponents()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(
+            Component("R1", "component-1", "Replace", geometry: "changed"),
+            Component("R2", "component-2", "NoOp", side: "Bottom"));
+        await presenter.RefreshAsync();
+        presenter.SetSelection(new[] { "R1" });
+
+        await presenter.RefreshSelectedPreviewAsync();
+
+        Assert.Contains("R2", backend.LastExclusions!);
+        Assert.DoesNotContain("R1", backend.LastExclusions!);
+    }
+
+    [Fact]
+    public async Task ApplyProgress_UpdatesExecutionStagesDuringRun()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        await presenter.RefreshAsync();
+        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var release = new TaskCompletionSource<BridgeApplyData>(
+            TaskCreationOptions.RunContinuationsAsynchronously);
+        backend.ProgressToReport = new BridgeApplyProgress(
+            "assembly-change", "component-1", "BRIDGE-1", 1, 2, "Replace");
+        var progressSeen = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        presenter.Changed += (_, snapshot) =>
+        {
+            if (snapshot.ProgressText.Contains("1/2", StringComparison.Ordinal))
+                progressSeen.TrySetResult();
+        };
+        backend.ApplyHandler = async _ =>
+        {
+            started.TrySetResult();
+            return await release.Task;
+        };
+
+        var synchronize = presenter.SynchronizeAsync();
+        await started.Task;
+        await progressSeen.Task.WaitAsync(TimeSpan.FromSeconds(2));
+
+        Assert.Equal("In progress", presenter.Snapshot.ExecutionResult);
+        Assert.Contains("1/2", presenter.Snapshot.ProgressText);
+        Assert.Contains(presenter.Snapshot.Execution,
+            item => item.Name == "Part import/update" &&
+                    item.Status == BridgeExecutionStageStatus.Running);
+
+        release.SetResult(new BridgeApplyData(
+            "Verified", true, true, Array.Empty<string>(), Array.Empty<string>(),
+            Array.Empty<string>(), "Verified.", "preview-1", null, "apply.json"));
+        await synchronize;
+        Assert.Equal("Passed", presenter.Snapshot.ExecutionResult);
+    }
+
+    [Fact]
+    public async Task Execution_ReportsPartialWhenMutationsAreAppliedWithoutVerification()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        await presenter.RefreshAsync();
+        backend.Apply = new BridgeApplyData(
+            "Applied", true, false, new[] { "Replace R1" }, Array.Empty<string>(),
+            Array.Empty<string>(), "Applied without save/reopen verification.",
+            "preview-1", null, "apply.json");
+
+        await presenter.SynchronizeAsync();
+
+        Assert.Equal("Partial", presenter.Snapshot.ExecutionResult);
+        Assert.Contains(presenter.Snapshot.Execution,
+            item => item.Name == "Final result" &&
+                    item.Status == BridgeExecutionStageStatus.Partial);
+    }
+
+    [Fact]
+    public void ChangeFilter_ByGroupAndSearch()
+    {
+        var rows = new[]
+        {
+            ChangeRow(BridgeChangeGroup.Added, "R1", "new component"),
+            ChangeRow(BridgeChangeGroup.Changed, "R2", "geometry changed"),
+            ChangeRow(BridgeChangeGroup.Blocked, "R3", "placement policy"),
+        };
+
+        Assert.Equal(new[] { "R1" },
+            BridgeUiChangeFilter.Apply(rows, "Added", string.Empty).Select(item => item.Designator));
+        Assert.Equal(new[] { "R3" },
+            BridgeUiChangeFilter.Apply(rows, "All", "placement").Select(item => item.Designator));
+        Assert.Equal(new[] { "R2" },
+            BridgeUiChangeFilter.Apply(rows, "Changed", "R2").Select(item => item.Designator));
+    }
+
+    private static BridgeChangeRow ChangeRow(
+        BridgeChangeGroup group,
+        string designator,
+        string reason) =>
+        new(
+            group,
+            group == BridgeChangeGroup.Added ? "Added"
+                : group == BridgeChangeGroup.Changed ? "Changed"
+                : "Blocked",
+            designator,
+            "component-" + designator,
+            string.Empty,
+            "occ-" + designator,
+            "—",
+            "part.SLDPRT",
+            "—",
+            "1,0,0",
+            reason,
+            null,
+            group == BridgeChangeGroup.Blocked);
+
+    private static BridgeComponentRow Row(
+        string designator,
+        string side,
+        string geometry,
+        string sync) =>
+        new(
+            designator,
+            "component-" + designator,
+            "footprint",
+            side,
+            "0",
+            "0",
+            "0",
+            geometry == "Missing" ? BridgeGeometryStatus.Missing
+                : geometry == "Stale" ? BridgeGeometryStatus.Stale
+                : BridgeGeometryStatus.Prepared,
+            geometry,
+            "occ-" + designator,
+            sync == "Blocked" ? BridgeComponentSyncStatus.Blocked
+                : sync == "Changed" ? BridgeComponentSyncStatus.Changed
+                : BridgeComponentSyncStatus.Synchronized,
+            sync,
+            sync == "Blocked",
+            geometry == "Missing",
+            sync == "Changed",
+            string.Empty);
 
     private static (BridgePanelPresenter Presenter, FakeBackend Backend, FakeBoardSource Board)
         CreatePresenter()
@@ -519,6 +833,8 @@ public sealed class BridgePanelPresenterTests
         public BridgePreviewData Preview { get; set; } = BridgePanelPresenterTests.Preview(
             BridgePanelPresenterTests.Component("R1", "component-1", "NoOp"));
 
+        public BridgePreviewData? PreviewAfterApply { get; set; }
+
         public BridgePreparationData Preparation { get; set; } = new(
             true, 1, 0,
             new[] { new BridgePreparationTaskStatus("task:1", "fp", "Prepared", 5.0, null) },
@@ -536,6 +852,8 @@ public sealed class BridgePanelPresenterTests
 
         public Func<CancellationToken, Task<BridgeApplyData>>? ApplyHandler { get; set; }
 
+        public BridgeApplyProgress? ProgressToReport { get; set; }
+
         public int PreviewCalls { get; private set; }
 
         public int ApplyCalls { get; private set; }
@@ -543,6 +861,8 @@ public sealed class BridgePanelPresenterTests
         public int PrepareCalls { get; private set; }
 
         public int ReconcileCalls { get; private set; }
+
+        public string[]? LastExclusions { get; private set; }
 
         public Task<BridgeSolidWorksStatus> GetStatusAsync(
             string? assemblyPath,
@@ -552,9 +872,11 @@ public sealed class BridgePanelPresenterTests
         public Task<BridgePreviewData> GetPreviewAsync(
             string packageDirectory,
             string assemblyPath,
+            IReadOnlyList<string> excludedDesignators,
             CancellationToken cancellationToken)
         {
             PreviewCalls++;
+            LastExclusions = excludedDesignators.ToArray();
             return PreviewHandler is null
                 ? Task.FromResult(Preview)
                 : PreviewHandler(cancellationToken);
@@ -572,9 +894,16 @@ public sealed class BridgePanelPresenterTests
         public Task<BridgeApplyData> ApplyAsync(
             string assemblyPath,
             string previewJsonPath,
-            CancellationToken cancellationToken)
+            IReadOnlyList<string> excludedDesignators,
+            CancellationToken cancellationToken,
+            Action<BridgeApplyProgress>? progress = null)
         {
             ApplyCalls++;
+            LastExclusions = excludedDesignators.ToArray();
+            if (ProgressToReport is not null)
+                progress?.Invoke(ProgressToReport);
+            if (PreviewAfterApply is not null)
+                Preview = PreviewAfterApply;
             return ApplyHandler is null
                 ? Task.FromResult(Apply)
                 : ApplyHandler(cancellationToken);

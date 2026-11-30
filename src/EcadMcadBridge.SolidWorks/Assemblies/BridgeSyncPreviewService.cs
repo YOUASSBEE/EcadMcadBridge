@@ -97,7 +97,8 @@ public sealed class BridgeSyncPreviewService
         SolidWorksPlacementPlan? placementPlan,
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actualComponents = null,
         string? baselineError = null,
-        IReadOnlyList<string>? inspectionWarnings = null)
+        IReadOnlyList<string>? inspectionWarnings = null,
+        IReadOnlyList<string>? excludedDesignators = null)
     {
         var blockers = new List<BridgeSyncDiagnosticMessage>();
         var warnings = new List<BridgeSyncDiagnosticMessage>();
@@ -149,6 +150,7 @@ public sealed class BridgeSyncPreviewService
             inspectionWarnings);
         blockers.AddRange(diagnostics.BlockingReasons);
         warnings.AddRange(diagnostics.Warnings);
+        var excluded = BridgeSyncExclusionPlan.Normalize(excludedDesignators);
 
         if (package is null || !package.IsSuccess)
         {
@@ -219,16 +221,44 @@ public sealed class BridgeSyncPreviewService
                 statePath));
         }
 
-        var occurrences = placementPlan is { IsValid: true }
-            ? placementPlan.Requests
-                .Select(request => new SolidWorksPlacedOccurrence(
-                    request.ComponentId,
-                    request.Designator,
-                    request.BodyOrdinal,
-                    request.NativePartPath,
-                    request.Transform))
-                .ToArray()
-            : Array.Empty<SolidWorksPlacedOccurrence>();
+        if (excluded.Count > 0 && state is not null && placementPlan is { IsValid: true })
+        {
+            var unknown = BridgeSyncExclusionPlan.UnknownExclusions(placementPlan.Requests, state, excluded);
+            if (unknown.Count > 0)
+            {
+                blockers.Add(Block(
+                    "EMB-PREVIEW-011",
+                    BridgeSyncExclusionPlan.DescribeUnknownExclusions(unknown),
+                    "exclude"));
+            }
+
+            if (actualComponents is not null)
+            {
+                var blocked = BridgeSyncExclusionPlan.BlockedExclusions(
+                    placementPlan.Requests, state, actualComponents, excluded, path);
+                if (blocked.Count > 0)
+                {
+                    blockers.Add(Block(
+                        "EMB-PREVIEW-012",
+                        BridgeSyncExclusionPlan.DescribeBlockedExclusions(blocked),
+                        "exclude"));
+                }
+            }
+        }
+
+        var effectiveRequests = placementPlan is { IsValid: true }
+            ? state is null
+                ? placementPlan.Requests
+                : BridgeSyncExclusionPlan.EffectiveRequests(placementPlan.Requests, state, excluded)
+            : Array.Empty<SolidWorksPlacementRequest>();
+        var occurrences = effectiveRequests
+            .Select(request => new SolidWorksPlacedOccurrence(
+                request.ComponentId,
+                request.Designator,
+                request.BodyOrdinal,
+                request.NativePartPath,
+                request.Transform))
+            .ToArray();
 
         SolidWorksSyncPlan? plan = null;
         if (state is not null
@@ -253,7 +283,13 @@ public sealed class BridgeSyncPreviewService
         }
 
         if (state is not null)
-            components.AddRange(BuildComponents(state, occurrences, actualComponents, plan));
+        {
+            var built = BuildComponents(state, occurrences, actualComponents, plan);
+            components.AddRange(placementPlan is { IsValid: true }
+                ? BridgeSyncExclusionPlan.ApplyToComponents(
+                    built, placementPlan.Requests, state, excluded)
+                : built);
+        }
 
         var canApply = blockers.Count == 0
                        && diagnostics.RepeatSyncAllowed
@@ -289,10 +325,17 @@ public sealed class BridgeSyncPreviewService
 
         var incremental = BridgeIncrementalSyncPlanner.Build(
             state,
-            placementPlan.Requests,
+            effectiveRequests,
             actualComponents,
             package?.Models,
             ArtifactHashes(package, packagePath));
+        if (excluded.Count > 0)
+        {
+            var decisions = BridgeSyncExclusionPlan.ApplyToDecisions(
+                incremental.Decisions, effectiveRequests, state, excluded);
+            incremental = BridgeSyncExclusionPlan.Rebuild(incremental, decisions);
+        }
+
         return report with
         {
             TotalOccurrences = incremental.TotalOccurrences,

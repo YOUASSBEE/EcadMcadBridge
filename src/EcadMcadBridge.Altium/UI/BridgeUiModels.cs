@@ -39,6 +39,7 @@ public enum BridgeComponentSyncStatus
     MissingGeometry,
     IdentityConflict,
     Blocked,
+    Excluded,
 }
 
 /// <summary>Group of one change-set row.</summary>
@@ -95,7 +96,14 @@ public sealed record BridgePreviewComponent(
     string? Evidence,
     bool? MutatesAssembly,
     bool WillChangeAssembly,
-    IReadOnlyList<string> Reasons);
+    IReadOnlyList<string> Reasons,
+    int? BodyCount = null,
+    string? AssetPath = null,
+    string? AssetSha256 = null,
+    bool? Suppressed = null,
+    string? GeometryFingerprint = null,
+    string? PlacementFingerprint = null,
+    string? IdentityFingerprint = null);
 
 /// <summary>One incremental decision of the existing planner.</summary>
 public sealed record BridgePreviewDecision(
@@ -129,6 +137,23 @@ public sealed record BridgePreviewDiagnostic(
     string Message,
     string? Subject);
 
+/// <summary>One live assembly occurrence in the preview inventory.</summary>
+public sealed record BridgeInventoryEntry(
+    string OccurrenceName,
+    string NativePartFileName,
+    string Transform,
+    bool IsFixed);
+
+/// <summary>One proven Bridge identity and its occurrence mapping.</summary>
+public sealed record BridgeOwnershipEntry(
+    string? ComponentId,
+    int? BodyOrdinal,
+    string Designator,
+    string OccurrenceName,
+    string NativePartFileName,
+    string Transform,
+    string Status);
+
 /// <summary>Read-only preview produced by the existing synchronization services.</summary>
 public sealed record BridgePreviewData(
     string? Schema,
@@ -145,7 +170,14 @@ public sealed record BridgePreviewData(
     BridgePreviewSummary Summary,
     IReadOnlyList<BridgePreviewDiagnostic> BlockingReasons,
     IReadOnlyList<BridgePreviewDiagnostic> Warnings,
-    string RawJsonPath);
+    string RawJsonPath,
+    IReadOnlyList<string>? ExcludedDesignators = null,
+    string? PackageFingerprint = null,
+    string? InventoryFingerprint = null,
+    string? OwnershipFingerprint = null,
+    string? PlanFingerprint = null,
+    IReadOnlyList<BridgeInventoryEntry>? Inventory = null,
+    IReadOnlyList<BridgeOwnershipEntry>? Ownership = null);
 
 /// <summary>SOLIDWORKS status returned by the read-only UI status command.</summary>
 public sealed record BridgeSolidWorksStatus(
@@ -188,7 +220,8 @@ public sealed record BridgeApplyData(
     string? Reason,
     string? PreviewId,
     string? RejectionCode,
-    string RawJsonPath);
+    string RawJsonPath,
+    string? ExecutionId = null);
 
 /// <summary>Result of the existing reconciliation command.</summary>
 public sealed record BridgeReconcileData(
@@ -199,6 +232,57 @@ public sealed record BridgeReconcileData(
     string? Reason,
     string? PreviewId,
     string RawJsonPath);
+
+/// <summary>Status of one execution stage shown in the Execution area.</summary>
+public enum BridgeExecutionStageStatus
+{
+    Pending,
+    Running,
+    Passed,
+    Skipped,
+    Blocked,
+    Failed,
+    NoOp,
+    Partial,
+    RecoveryRequired,
+}
+
+/// <summary>Actual progress emitted by the existing apply service.</summary>
+public sealed record BridgeApplyProgress(
+    string Stage,
+    string? ComponentId,
+    string? OccurrenceName,
+    int Completed,
+    int Total,
+    string? Message);
+
+/// <summary>One stage of the actual synchronization execution.</summary>
+public sealed record BridgeExecutionStage(
+    string Name,
+    string Summary,
+    BridgeExecutionStageStatus Status);
+
+/// <summary>One occurrence row of the live SOLIDWORKS assembly overview.</summary>
+public sealed record BridgeAssemblyRow(
+    string OccurrenceName,
+    string PartFileName,
+    string Transform,
+    bool IsFixed,
+    bool Suppressed,
+    string Identity,
+    string Status);
+
+/// <summary>ECAD to MCAD assembly correspondence and verification state.</summary>
+public sealed record BridgeAssemblyOverview(
+    string AssemblyPath,
+    int OccurrenceCount,
+    int EcadIdentityCount,
+    IReadOnlyList<BridgeAssemblyRow> Occurrences,
+    IReadOnlyList<string> MissingEcad,
+    IReadOnlyList<string> ExtraOccurrences,
+    IReadOnlyList<string> IdentityConflicts,
+    string GeometryVerification,
+    string SaveReopenVerification);
 
 /// <summary>One row of the Component Browser.</summary>
 public sealed record BridgeComponentRow(
@@ -216,6 +300,7 @@ public sealed record BridgeComponentRow(
     string SyncStatusText,
     bool HasIdentityConflict,
     bool HasMissingGeometry,
+    bool IsChangedSinceLastSync,
     string Details);
 
 /// <summary>One row of the ChangeSet view.</summary>
@@ -232,7 +317,8 @@ public sealed record BridgeChangeRow(
     string ExpectedTransform,
     string Reason,
     string? ReasonCode,
-    bool Blocked);
+    bool Blocked,
+    bool Excluded = false);
 
 /// <summary>One operation-log entry.</summary>
 public sealed record BridgeOperationLogEntry(
@@ -242,7 +328,8 @@ public sealed record BridgeOperationLogEntry(
     string Result,
     string Message,
     string? ChangeSetId,
-    string RecoveryState)
+    string RecoveryState,
+    string? ReportPath = null)
 {
     public string TimeText => Timestamp.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
 }
@@ -257,7 +344,15 @@ public sealed record BridgePanelFilter(string Search, string Side, string SyncSt
 public sealed record BridgeUiSettings(
     string? PackageRoot = null,
     string? AssemblyPath = null,
-    string? CliPath = null);
+    string? CliPath = null,
+    string? SideFilter = null,
+    string? SyncFilter = null,
+    string? Search = null,
+    string? ChangeGroupFilter = null,
+    string? ChangeSearch = null,
+    int? SelectedTab = null,
+    int? PanelWidth = null,
+    int? PanelHeight = null);
 
 /// <summary>Immutable snapshot rendered by the WinForms view.</summary>
 public sealed record BridgePanelSnapshot(
@@ -270,6 +365,10 @@ public sealed record BridgePanelSnapshot(
     IReadOnlyList<BridgeComponentRow> Components,
     IReadOnlyList<BridgeComponentRow> FilteredComponents,
     IReadOnlyList<BridgeChangeRow> Changes,
+    IReadOnlyList<BridgeExecutionStage> Execution,
+    string ExecutionResult,
+    IReadOnlyList<BridgeComponentRow> UnpreparedGeometry,
+    BridgeAssemblyOverview Assembly,
     IReadOnlyList<BridgeOperationLogEntry> Log,
     bool IsBusy,
     string ProgressText,
@@ -292,6 +391,11 @@ public sealed record BridgePanelSnapshot(
         Array.Empty<BridgeComponentRow>(),
         Array.Empty<BridgeComponentRow>(),
         Array.Empty<BridgeChangeRow>(),
+        Array.Empty<BridgeExecutionStage>(),
+        "None",
+        Array.Empty<BridgeComponentRow>(),
+        new BridgeAssemblyOverview(string.Empty, 0, 0, Array.Empty<BridgeAssemblyRow>(),
+            Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), "not checked", "not checked"),
         Array.Empty<BridgeOperationLogEntry>(),
         false,
         string.Empty,
@@ -306,6 +410,52 @@ public sealed record BridgePanelSnapshot(
 
 /// <summary>Result of exporting the active PCB through the existing export pipeline.</summary>
 public sealed record BridgePackageExport(bool Success, string? PackageDirectory, string Message);
+
+/// <summary>Deterministic Component Browser sorting used by the panel and tests.</summary>
+public static class BridgeUiSort
+{
+    public static IReadOnlyList<BridgeComponentRow> Apply(
+        IReadOnlyList<BridgeComponentRow> rows,
+        string column,
+        bool ascending)
+    {
+        string Key(BridgeComponentRow row) => column switch
+        {
+            "Side" => row.Side,
+            "Geometry" => row.GeometryText,
+            "Sync" => row.SyncStatusText,
+            _ => row.Designator,
+        };
+
+        return ascending
+            ? rows.OrderBy(Key, StringComparer.OrdinalIgnoreCase).ToArray()
+            : rows.OrderByDescending(Key, StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+}
+
+/// <summary>Filtering for the interactive ChangeSet table.</summary>
+public static class BridgeUiChangeFilter
+{
+    public static IReadOnlyList<BridgeChangeRow> Apply(
+        IReadOnlyList<BridgeChangeRow> rows,
+        string? group,
+        string? search)
+    {
+        var groupValue = string.IsNullOrWhiteSpace(group) ? "All" : group;
+        var searchValue = search?.Trim() ?? string.Empty;
+        return rows
+            .Where(item =>
+                (string.Equals(groupValue, "All", StringComparison.OrdinalIgnoreCase)
+                 || string.Equals(item.GroupText, groupValue, StringComparison.OrdinalIgnoreCase))
+                && (searchValue.Length == 0
+                    || item.Designator.Contains(searchValue, StringComparison.OrdinalIgnoreCase)
+                    || item.ComponentId.Contains(searchValue, StringComparison.OrdinalIgnoreCase)
+                    || item.CurrentOccurrence.Contains(searchValue, StringComparison.OrdinalIgnoreCase)
+                    || item.ExpectedOccurrence.Contains(searchValue, StringComparison.OrdinalIgnoreCase)
+                    || item.Reason.Contains(searchValue, StringComparison.OrdinalIgnoreCase)))
+            .ToArray();
+    }
+}
 
 /// <summary>Raised when a user-facing UI operation cannot continue.</summary>
 public sealed class BridgeUiException : Exception

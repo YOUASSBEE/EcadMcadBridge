@@ -24,6 +24,15 @@ public sealed record SolidWorksAssemblySyncResult(
     SolidWorksDocumentLifecycle Lifecycle,
     BridgeSyncSummary? ChangeSummary = null);
 
+/// <summary>Actual progress emitted by the assembly synchronization service.</summary>
+public sealed record SolidWorksSyncProgress(
+    string Stage,
+    string? ComponentId,
+    string? OccurrenceName,
+    int Completed,
+    int Total,
+    string? Message);
+
 /// <summary>
 /// Applies a deterministic repeat-import plan to an assembly whose Bridge ownership state file
 /// is present. The assembly is opened, changed in place and saved; it is never recreated and
@@ -44,7 +53,9 @@ public sealed class SolidWorksAssemblySyncService
         SolidWorksImportPlan importPlan,
         SolidWorksPlacementPlan placementPlan,
         SolidWorksPlacedBoardOccurrence? board = null,
-        string? appliedPreviewId = null)
+        string? appliedPreviewId = null,
+        IReadOnlyList<string>? excludedDesignators = null,
+        Action<SolidWorksSyncProgress>? progress = null)
     {
         ArgumentNullException.ThrowIfNull(package);
         ArgumentNullException.ThrowIfNull(importPlan);
@@ -265,17 +276,14 @@ public sealed class SolidWorksAssemblySyncService
                 }
             }
 
-            var occurrences = placementPlan.Requests
-                .Select(request => new SolidWorksPlacedOccurrence(
-                    request.ComponentId,
-                    request.Designator,
-                    request.BodyOrdinal,
-                    request.NativePartPath,
-                    request.Transform))
-                .ToArray();
+            var excluded = BridgeSyncExclusionPlan.Normalize(excludedDesignators);
+            var occurrences = BridgeSyncExclusionPlan.EffectiveOccurrences(
+                placementPlan.Requests, state, excluded);
             var plan = SolidWorksAssemblySyncPlanner.Build(occurrences, state, actual, path);
             diagnostics.AddRange(plan.Diagnostics);
             var packageId = package.Manifest?.PackageId;
+            var totalMutations = plan.Updated + plan.Added;
+            var completedMutations = 0;
 
             var requestedInventory = BridgeSyncInventory.OfRequests(
                 occurrences,
@@ -399,6 +407,14 @@ public sealed class SolidWorksAssemblySyncService
             foreach (var decision in plan.Decisions)
             {
                 var request = requests[decision.Key];
+                if (decision.Action is SolidWorksSyncAction.Add or SolidWorksSyncAction.ReplaceGeometry)
+                {
+                    completedMutations++;
+                    progress?.Invoke(new SolidWorksSyncProgress(
+                        "assembly-change", decision.ComponentId, decision.OccurrenceName,
+                        completedMutations, totalMutations, decision.Action.ToString()));
+                }
+
                 switch (decision.Action)
                 {
                     case SolidWorksSyncAction.Add:
@@ -651,6 +667,12 @@ public sealed class SolidWorksAssemblySyncService
                 ConfirmedSyncId = verifiedEntry.SyncId,
                 ConfirmedPackageId = packageId,
             };
+            progress?.Invoke(new SolidWorksSyncProgress(
+                "save-reopen", null, null, completedMutations, totalMutations,
+                success ? "Verified" : "Not verified"));
+            progress?.Invoke(new SolidWorksSyncProgress(
+                "final", null, null, completedMutations, totalMutations,
+                success ? "Passed" : "Failed"));
             return new SolidWorksAssemblySyncResult(
                 path,
                 success ? plan.Status : "failed",
@@ -951,11 +973,22 @@ public sealed class SolidWorksAssemblySyncService
                 return null;
             }
 
+            var suppressed = false;
+            try
+            {
+                suppressed = component.IsSuppressed();
+            }
+            catch
+            {
+                // Suppression is diagnostic only; the sync decision never changes it.
+            }
+
             components.Add(new SolidWorksAssemblyComponentSnapshot(
                 name,
                 SolidWorksAssemblySyncPlanner.PartFileName(component.GetPathName()),
                 matrix,
-                fixedState));
+                fixedState,
+                suppressed));
         }
 
         return components;

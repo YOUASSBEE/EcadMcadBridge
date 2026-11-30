@@ -22,6 +22,7 @@ public interface IBridgeUiBackend
     Task<BridgePreviewData> GetPreviewAsync(
         string packageDirectory,
         string assemblyPath,
+        IReadOnlyList<string> excludedDesignators,
         CancellationToken cancellationToken);
 
     Task<BridgePreparationData> PrepareAsync(
@@ -32,7 +33,9 @@ public interface IBridgeUiBackend
     Task<BridgeApplyData> ApplyAsync(
         string assemblyPath,
         string previewJsonPath,
-        CancellationToken cancellationToken);
+        IReadOnlyList<string> excludedDesignators,
+        CancellationToken cancellationToken,
+        Action<BridgeApplyProgress>? progress = null);
 
     Task<BridgeReconcileData> ReconcileAsync(
         string assemblyPath,
@@ -49,7 +52,8 @@ public interface IBridgeCliRunner
     Task<BridgeCliResult> RunAsync(
         string executable,
         IReadOnlyList<string> arguments,
-        CancellationToken cancellationToken);
+        CancellationToken cancellationToken,
+        Action<string>? onLine = null);
 }
 
 /// <summary>Opens an operator report without touching CAD.</summary>

@@ -35,6 +35,7 @@
 | D-026 | Side-car ownership и in-place repeat sync для SOLIDWORKS `.SLDASM` | Accepted | 2026-11-30 |
 | D-027 | Persistent change journal и recovery повторной синхронизации в `.bridge-sync.json` | Proposed | 2026-11-30 |
 | D-028 | User interface ECAD-MCAD Bridge: WinForms panel, presentation layer, out-of-process MCAD command boundary | Accepted | 2026-12-01 |
+| D-029 | Interactive synchronization workflow: operator exclusions, stale-preview guard, real execution progress | Accepted | 2026-12-01 |
 
 ---
 
@@ -1177,6 +1178,16 @@ occurrence создал Bridge, и позволяет применять нов�
     host. Длительные операции асинхронны, отмена завершает процесс, ошибки/recovery видимы.
     D-024/D-026 не обходятся: blocked-операции показываются, Synchronize отключается. UI-настройки
     хранятся в LocalAppData; состояние синхронизации остаётся в side-car. Подробнее — D-028.
+24. Interactive workflow (BRIDGE-000089) расширяет D-028: сортировка/фильтры Browser,
+    multi-select и команды выбора, контекстное меню, карточка компонента, фильтрация ChangeSet,
+    исключение/включение компонентов из Preview, stale-preview guard, реальный прогресс выполнения,
+    Geometry preparation UX и Assembly Overview. Исключение выполняется в существующем pipeline:
+    исключённый существующий occurrence сохраняется через current state (Preserve/NoOp), исключённый
+    новый не добавляется; blocked-компоненты исключать нельзя. UI перед apply повторно строит preview
+    и блокирует устаревший план; apply service перепроверяет fingerprints. Прогресс приходит из
+    `BridgeSyncApplyService`/`SolidWorksAssemblySyncService` через CLI `progress|`-строки, а не
+    имитируется. Настройки (размер, вкладки, фильтры) сохраняются в LocalAppData. D-024/D-026,
+    suppression, production Bottom/Top-only и placement automation не ослабляются. Подробнее — D-029.
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,
@@ -1255,6 +1266,56 @@ preparation, apply и reconcile с JSON-контрактами.
 - Автоматические тесты панели используют fake board/backend и не являются доказательством реального
   Altium/SOLIDWORKS runtime; ручной smoke в AD и CAD остаётся отдельным шагом.
 - B-rep, production Bottom/Top-only, placement automation и reverse sync не затрагиваются.
+
+---
+
+## D-029 - Interactive synchronization workflow
+
+**Статус:** Accepted (code contract; ручной smoke в Altium/SOLIDWORKS остаётся operator-gated).
+
+**Контекст.** BRIDGE-000088 дал панель и команды, но инженеру нужен полный сценарий:
+выбор компонентов, понимание плана, исключение отдельных компонентов, фактический прогресс
+выполнения и проверка результата. Прямое редактирование UI-модели плана без сервисов дало бы
+ложный план; имитация прогресса запрещена.
+
+**Решение.**
+
+1. Исключение компонента (`--exclude`) выполняется в существующем preview/apply pipeline:
+   для исключённого существующего occurrence эффективный запрос берётся из подтверждённого state
+   (текущий Part и transform), поэтому planner выдаёт `Preserve`/NoOp; исключённый новый occurrence
+   не добавляется. Полный inventory пакета сохраняется, второй engine не создаётся.
+2. Blocked/identity-conflict компоненты исключать нельзя; preview возвращает blocker, UI не даёт
+   обойти D-024/D-026.
+3. Stale preview: перед Synchronize UI повторно строит preview и сравнивает previewId и fingerprints;
+   при расхождении план обновляется и применение не начинается. Apply service независимо
+   перепроверяет preview/package/inventory/ownership/plan.
+4. Реальный прогресс: `BridgeSyncApplyService` и `SolidWorksAssemblySyncService` испускают
+   stage/component/completed/total события; CLI печатает `progress|...`; UI stream-ит stdout процесса
+   и обновляет стадии Preflight → Geometry → Part import/update → Assembly changes → Verification →
+   Save/Reopen → Final. Прогресс не синтезируется UI.
+5. UI: сортировка/фильтры, multi-select и команды выбора, контекстное меню, карточка компонента,
+   фильтрация ChangeSet, исключение/включение, Execution и Assembly Overview, настройки размера,
+   вкладок и фильтров, защита от повторного запуска и подтверждение закрытия во время операции.
+6. Suppression читается только для отображения и не изменяется; production Bottom/Top-only,
+   placement automation и reverse sync не активируются.
+
+**Альтернативы.**
+
+- Исключение только в UI без изменения сервисного плана: отклонено — UI показывал бы ложный план,
+  а Synchronize применял бы исключённые операции.
+- Фильтрация `placementPlan.Requests` без сохранения full-inventory: отклонено — ломает проверки
+  полноты и verification.
+- Имитация прогресса по таймеру: отклонено — не отражает состояние сервисов.
+- Разрешить исключение blocked-компонентов: отклонено — обход D-024/D-026.
+
+**Последствия.**
+
+- CLI получает `--exclude` и `progress|`-строки; preview JSON содержит `excludedDesignators`,
+  fingerprints, inventory/ownership и расширенные geometry/SOLIDWORKS поля.
+- Исключение сохраняет текущий occurrence и не удаляет его из PCB/Assembly; последствия пропуска
+  видны в ChangeSet и Operation Log.
+- Реальный AD/CAD smoke остаётся отдельным operator-gated шагом; автоматические тесты используют
+  fake board/backend и helper-level проверки плана.
 
 ---
 

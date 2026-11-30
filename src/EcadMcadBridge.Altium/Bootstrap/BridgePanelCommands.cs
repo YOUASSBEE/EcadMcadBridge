@@ -13,6 +13,7 @@ namespace CSharpPlugin
         public const string RefreshCommand = "BridgeRefresh";
         public const string PrepareGeometryCommand = "BridgePrepareGeometry";
         public const string RefreshPreviewCommand = "BridgeRefreshPreview";
+        public const string PreviewSelectedCommand = "BridgePreviewSelected";
         public const string SynchronizeCommand = "BridgeSynchronize";
         public const string CancelCommand = "BridgeCancel";
         public const string ReconcileCommand = "BridgeReconcile";
@@ -26,6 +27,9 @@ namespace CSharpPlugin
 
         public static void ExecuteRefreshPreview(IServerDocumentView view, ref string parameters) =>
             BridgePanelHost.Run(presenter => presenter.RefreshPreviewAsync());
+
+        public static void ExecutePreviewSelected(IServerDocumentView view, ref string parameters) =>
+            BridgePanelHost.Run(presenter => presenter.RefreshSelectedPreviewAsync());
 
         public static void ExecuteSynchronize(IServerDocumentView view, ref string parameters) =>
             BridgePanelHost.Run(presenter =>

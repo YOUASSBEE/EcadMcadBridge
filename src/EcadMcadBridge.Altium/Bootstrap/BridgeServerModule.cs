@@ -42,6 +42,10 @@ namespace CSharpPlugin
                 BridgePanelCommands.ExecuteRefreshPreview,
                 BridgePanelCommands.GetState);
             launcher.RegisterCommand(
+                BridgePanelCommands.PreviewSelectedCommand,
+                BridgePanelCommands.ExecutePreviewSelected,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
                 BridgePanelCommands.SynchronizeCommand,
                 BridgePanelCommands.ExecuteSynchronize,
                 BridgePanelCommands.GetState);
@@ -65,6 +69,7 @@ namespace CSharpPlugin
                 BridgePanelCommands.RefreshCommand + "," +
                 BridgePanelCommands.PrepareGeometryCommand + "," +
                 BridgePanelCommands.RefreshPreviewCommand + "," +
+                BridgePanelCommands.PreviewSelectedCommand + "," +
                 BridgePanelCommands.SynchronizeCommand + "," +
                 BridgePanelCommands.CancelCommand + "," +
                 BridgePanelCommands.ReconcileCommand + "," +

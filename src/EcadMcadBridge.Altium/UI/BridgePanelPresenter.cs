@@ -14,6 +14,7 @@ public sealed class BridgePanelPresenter
     private readonly IBridgeReportLauncher _reports;
     private readonly Action<BridgeUiSettings>? _persistSettings;
     private readonly Func<DateTimeOffset> _now;
+    private readonly SynchronizationContext? _uiContext = SynchronizationContext.Current;
     private readonly List<BridgeOperationLogEntry> _log = new();
     private readonly Dictionary<string, BridgeGeometryStatus> _geometryOverrides =
         new(StringComparer.Ordinal);
@@ -22,9 +23,12 @@ public sealed class BridgePanelPresenter
     private BridgeUiSettings _settings;
     private BridgeBoardSnapshot? _boardSnapshot;
     private BridgePreviewData? _preview;
+    private BridgeSolidWorksStatus? _solidWorksStatus;
     private string? _packageDirectory;
     private CancellationTokenSource? _cts;
     private IReadOnlyList<string> _selectedDesignators = Array.Empty<string>();
+    private HashSet<string> _excludedDesignators = new(StringComparer.Ordinal);
+    private volatile bool _acceptApplyProgress;
 
     public IReadOnlyList<string> SelectedDesignators => _selectedDesignators;
 
@@ -63,6 +67,29 @@ public sealed class BridgePanelPresenter
 
     public Task RefreshPreviewAsync() => RunExclusiveAsync("Refresh Preview", LoadPreviewAsync);
 
+    public Task RefreshSelectedPreviewAsync() => RunExclusiveAsync("Refresh Selected Preview",
+        async cancellationToken =>
+        {
+            var selected = _selectedDesignators
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .ToHashSet(StringComparer.Ordinal);
+            if (selected.Count == 0)
+                throw new BridgeUiException("Select one or more components first.");
+            var all = (_boardSnapshot?.Components.Select(item => item.Designator)
+                       ?? Array.Empty<string>())
+                .Concat(_preview?.Components.Select(item => item.Designator) ?? Array.Empty<string>())
+                .Where(item => !string.IsNullOrWhiteSpace(item))
+                .Distinct(StringComparer.Ordinal)
+                .ToArray();
+            _excludedDesignators = all
+                .Where(item => !selected.Contains(item))
+                .ToHashSet(StringComparer.Ordinal);
+            AddLog("Preview Selected", string.Empty, "Requested",
+                "Preview limited to " + selected.Count + " selected component(s); " +
+                _excludedDesignators.Count + " excluded.", _snapshot.ChangeSetId, "None");
+            await LoadPreviewCoreAsync(cancellationToken).ConfigureAwait(true);
+        });
+
     public Task PrepareGeometryAsync(IReadOnlyList<string> designators) =>
         RunExclusiveAsync("Prepare Geometry", cancellationToken =>
             PrepareGeometryCoreAsync(designators, cancellationToken));
@@ -100,20 +127,26 @@ public sealed class BridgePanelPresenter
 
     public void OpenReport()
     {
-        if (string.IsNullOrWhiteSpace(_snapshot.LastReportPath))
+        OpenReport(null);
+    }
+
+    public void OpenReport(string? reportPath)
+    {
+        var path = string.IsNullOrWhiteSpace(reportPath) ? _snapshot.LastReportPath : reportPath;
+        if (string.IsNullOrWhiteSpace(path))
         {
             Notify("No report is available yet. Refresh the preview or run a synchronization first.");
             return;
         }
 
-        if (!_reports.TryOpen(_snapshot.LastReportPath, out var error))
+        if (!_reports.TryOpen(path, out var error))
         {
             Notify("The report could not be opened: " + error);
             AddLog("Open Report", string.Empty, "Failed", error, _snapshot.ChangeSetId, "None");
             return;
         }
 
-        AddLog("Open Report", string.Empty, "Succeeded", _snapshot.LastReportPath, _snapshot.ChangeSetId, "None");
+        AddLog("Open Report", string.Empty, "Succeeded", path, _snapshot.ChangeSetId, "None");
     }
 
     public void SetSelection(IReadOnlyList<string> designators)
@@ -133,6 +166,69 @@ public sealed class BridgePanelPresenter
             FilteredComponents = ApplyFilter(snapshot.Components, filter),
         });
     }
+
+    public Task ExcludeFromPreviewAsync(string designator) => SetExclusionAsync(designator, excluded: true);
+
+    public Task IncludeInPreviewAsync(string designator) => SetExclusionAsync(designator, excluded: false);
+
+    public async Task ClearExclusionsAsync()
+    {
+        if (_excludedDesignators.Count == 0)
+            return;
+        _excludedDesignators.Clear();
+        AddLog("Include", string.Empty, "Requested", "All exclusions cleared.", _snapshot.ChangeSetId, "None");
+        if (_preview is null || _packageDirectory is null || string.IsNullOrWhiteSpace(_settings.AssemblyPath))
+        {
+            Update(snapshot => snapshot with { StatusMessage = "Exclusions cleared. Refresh the preview." });
+            return;
+        }
+
+        await RunExclusiveAsync("Refresh Preview", LoadPreviewAsync).ConfigureAwait(true);
+    }
+
+    private async Task SetExclusionAsync(string designator, bool excluded)
+    {
+        if (string.IsNullOrWhiteSpace(designator))
+            return;
+        var row = _preview?.Components.FirstOrDefault(item =>
+            string.Equals(item.Designator, designator, StringComparison.Ordinal));
+        if (excluded && row is not null && IsBlocked(row))
+        {
+            Notify("Blocked components cannot be excluded. Resolve the blocker first.");
+            return;
+        }
+
+        var changed = excluded
+            ? _excludedDesignators.Add(designator)
+            : _excludedDesignators.Remove(designator);
+        if (!changed)
+            return;
+
+        AddLog(excluded ? "Exclude" : "Include", designator, "Requested",
+            excluded
+                ? "Component excluded from the current preview; package changes are not applied."
+                : "Component returned to the current preview.",
+            _snapshot.ChangeSetId, "None");
+        if (_preview is null || _packageDirectory is null || string.IsNullOrWhiteSpace(_settings.AssemblyPath))
+        {
+            Update(snapshot => snapshot with
+            {
+                StatusMessage = excluded
+                    ? "Exclusion recorded. Refresh the preview to apply it."
+                    : "Inclusion recorded. Refresh the preview to apply it.",
+            });
+            return;
+        }
+
+        await RunExclusiveAsync("Refresh Preview", LoadPreviewAsync).ConfigureAwait(true);
+    }
+
+    private static bool IsBlocked(BridgePreviewComponent component) =>
+        component.Ownership.Contains("unproven", StringComparison.OrdinalIgnoreCase)
+        || string.Equals(component.Classification, "IdentityUnresolved", StringComparison.Ordinal)
+        || string.Equals(component.Classification, "Conflict", StringComparison.Ordinal)
+        || string.Equals(component.Action, "Block", StringComparison.Ordinal)
+        || string.Equals(component.Action, "Conflict", StringComparison.Ordinal);
 
     public void UpdateAssemblyPath(string? assemblyPath)
     {
@@ -207,6 +303,7 @@ public sealed class BridgePanelPresenter
         }
         finally
         {
+            _acceptApplyProgress = false;
             _cts.Dispose();
             _cts = null;
             Update(snapshot => snapshot with { IsBusy = false, ProgressText = string.Empty });
@@ -238,6 +335,7 @@ public sealed class BridgePanelPresenter
 
         var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
             .ConfigureAwait(true);
+        _solidWorksStatus = status;
         var resolvedAssembly = ResolveAssemblyPath(status);
         if (!string.IsNullOrWhiteSpace(resolvedAssembly)
             && !string.Equals(resolvedAssembly, _settings.AssemblyPath, StringComparison.OrdinalIgnoreCase))
@@ -322,12 +420,20 @@ public sealed class BridgePanelPresenter
         await LoadPreviewCoreAsync(cancellationToken).ConfigureAwait(true);
     }
 
-    private async Task LoadPreviewCoreAsync(CancellationToken cancellationToken)
+    private async Task LoadPreviewCoreAsync(CancellationToken cancellationToken, bool resetExecution = true)
     {
         Update(snapshot => snapshot with { ProgressText = "Building the synchronization preview..." });
-        var preview = await _backend.GetPreviewAsync(_packageDirectory!, _settings.AssemblyPath!, cancellationToken)
+        var preview = await _backend.GetPreviewAsync(_packageDirectory!, _settings.AssemblyPath!,
+            _excludedDesignators.OrderBy(item => item, StringComparer.Ordinal).ToArray(), cancellationToken)
             .ConfigureAwait(true);
+        ApplyPreview(preview, resetExecution);
+    }
+
+    private void ApplyPreview(BridgePreviewData preview, bool resetExecution = true)
+    {
         _preview = preview;
+        _excludedDesignators = new HashSet<string>(
+            preview.ExcludedDesignators ?? Array.Empty<string>(), StringComparer.Ordinal);
         var components = BuildComponentRows(_boardSnapshot ?? EmptyBoard(), preview, _geometryOverrides);
         var changes = BuildChanges(preview, _boardSnapshot);
         var blocked = BuildBlockedReasons(preview);
@@ -356,12 +462,25 @@ public sealed class BridgePanelPresenter
             CanSynchronize = preview.CanApply && !noChanges,
             State = state,
             SyncSummary = summaryText,
+            Execution = resetExecution ? Array.Empty<BridgeExecutionStage>() : snapshot.Execution,
+            ExecutionResult = resetExecution ? "None" : snapshot.ExecutionResult,
             StatusMessage = preview.CanApply
                 ? noChanges ? "Synchronized (NoOp)." : "Preview available. Review the changes before synchronizing."
                 : "The preview contains blockers. Synchronization is disabled.",
         });
         AddLog("Refresh Preview", string.Empty, preview.CanApply ? "Succeeded" : "Blocked",
-            summaryText + " " + preview.Reason, preview.PreviewId, "None");
+            summaryText + " " + preview.Reason, preview.PreviewId, "None", preview.RawJsonPath);
+    }
+
+    private static bool SamePreview(BridgePreviewData? left, BridgePreviewData right)
+    {
+        if (left is null)
+            return false;
+        return string.Equals(left.PreviewId, right.PreviewId, StringComparison.Ordinal)
+               && string.Equals(left.PlanFingerprint, right.PlanFingerprint, StringComparison.Ordinal)
+               && string.Equals(left.PackageFingerprint, right.PackageFingerprint, StringComparison.Ordinal)
+               && string.Equals(left.InventoryFingerprint, right.InventoryFingerprint, StringComparison.Ordinal)
+               && string.Equals(left.OwnershipFingerprint, right.OwnershipFingerprint, StringComparison.Ordinal);
     }
 
     private async Task PrepareGeometryCoreAsync(
@@ -407,7 +526,8 @@ public sealed class BridgePanelPresenter
         {
             AddLog("Prepare Geometry", task.ArtifactFingerprint, task.Status,
                 task.Diagnostic ?? task.TaskId, _snapshot.ChangeSetId,
-                task.Status is "Failed" or "Invalid" ? "RecoveryRequired" : "None");
+                task.Status is "Failed" or "Invalid" ? "RecoveryRequired" : "None",
+                result.RawJsonPath);
         }
         if (failed)
             throw new BridgeUiException("Geometry preparation failed: " +
@@ -423,17 +543,43 @@ public sealed class BridgePanelPresenter
         if (string.IsNullOrWhiteSpace(_settings.AssemblyPath))
             throw new BridgeUiException("Select the SOLIDWORKS assembly path first.");
 
+        Update(snapshot => snapshot with { ProgressText = "Re-checking preview freshness..." });
+        var fresh = await _backend.GetPreviewAsync(_packageDirectory!, _settings.AssemblyPath!,
+            _excludedDesignators.OrderBy(item => item, StringComparer.Ordinal).ToArray(), cancellationToken)
+            .ConfigureAwait(true);
+        if (!SamePreview(_preview, fresh))
+        {
+            ApplyPreview(fresh);
+            AddLog("Synchronize", string.Empty, "PreviewChanged",
+                "The preview changed since it was reviewed; synchronization was not started.",
+                fresh.PreviewId, "None", fresh.RawJsonPath);
+            Notify("The preview changed. Review the refreshed plan before synchronizing.");
+            return;
+        }
+
+        _preview = fresh;
+        _acceptApplyProgress = true;
         Update(snapshot => snapshot with
         {
             State = BridgePanelState.Synchronizing,
             StatusMessage = "Synchronizing the assembly...",
             ProgressText = "Applying the change set...",
+            Execution = BuildPendingStages(),
+            ExecutionResult = "In progress",
         });
-        var apply = await _backend.ApplyAsync(_settings.AssemblyPath, _preview.RawJsonPath, cancellationToken)
+        var apply = await _backend.ApplyAsync(_settings.AssemblyPath, _preview.RawJsonPath,
+            _excludedDesignators.OrderBy(item => item, StringComparer.Ordinal).ToArray(), cancellationToken,
+            OnApplyProgress)
             .ConfigureAwait(true);
-        var changeSetId = apply.PreviewId ?? _preview.PreviewId;
+        _acceptApplyProgress = false;
+        var changeSetId = apply.ExecutionId ?? apply.PreviewId ?? _preview.PreviewId;
         foreach (var action in apply.AppliedActions)
             AddLog("Synchronize", action, "Applied", "Applied by the synchronization service.", changeSetId, "None");
+        Update(snapshot => snapshot with
+        {
+            Execution = BuildExecutionStages(apply),
+            ExecutionResult = ExecutionResultText(apply),
+        });
 
         if (apply.Verified || apply.Status.Contains("Verified", StringComparison.OrdinalIgnoreCase))
         {
@@ -486,7 +632,7 @@ public sealed class BridgePanelPresenter
     {
         try
         {
-            await LoadPreviewCoreAsync(cancellationToken).ConfigureAwait(true);
+            await LoadPreviewCoreAsync(cancellationToken, resetExecution: false).ConfigureAwait(true);
         }
         catch (Exception ex)
         {
@@ -555,10 +701,11 @@ public sealed class BridgePanelPresenter
         string result,
         string message,
         string? changeSetId,
-        string recoveryState)
+        string recoveryState,
+        string? reportPath = null)
     {
         _log.Insert(0, new BridgeOperationLogEntry(
-            _now(), operation, component, result, message, changeSetId, recoveryState));
+            _now(), operation, component, result, message, changeSetId, recoveryState, reportPath));
         if (_log.Count > 200)
             _log.RemoveAt(_log.Count - 1);
         Update(snapshot => snapshot with { Log = _log.ToArray() });
@@ -567,7 +714,18 @@ public sealed class BridgePanelPresenter
     private void Update(Func<BridgePanelSnapshot, BridgePanelSnapshot> change)
     {
         var next = change(_snapshot);
-        next = next with { FilteredComponents = ApplyFilter(next.Components, next.Filter) };
+        next = next with
+        {
+            FilteredComponents = ApplyFilter(next.Components, next.Filter),
+            UnpreparedGeometry = next.Components
+                .Where(item => item.Geometry is BridgeGeometryStatus.NotPrepared
+                    or BridgeGeometryStatus.Missing
+                    or BridgeGeometryStatus.Invalid
+                    or BridgeGeometryStatus.Stale
+                    or BridgeGeometryStatus.Failed)
+                .ToArray(),
+            Assembly = BuildAssemblyOverview(_preview, _solidWorksStatus, _settings.AssemblyPath),
+        };
         _snapshot = next;
         Changed?.Invoke(this, next);
     }
@@ -625,7 +783,8 @@ public sealed class BridgePanelPresenter
                     string.Equals(item.ComponentId, component.ComponentId, StringComparison.Ordinal)
                     || string.Equals(item.OccurrenceName, previewRows.FirstOrDefault()?.OccurrenceName,
                         StringComparison.Ordinal));
-            var identityConflict = previewRows.Any(item =>
+            var identityConflict = string.IsNullOrWhiteSpace(component.ComponentId)
+                                  || previewRows.Any(item =>
                                       item.Ownership.Contains("unproven", StringComparison.OrdinalIgnoreCase))
                                   || string.Equals(decision?.Classification, "IdentityUnresolved",
                                       StringComparison.Ordinal)
@@ -635,6 +794,10 @@ public sealed class BridgePanelPresenter
                 string.Equals(item.Geometry, "absent", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(item.PackageState, "absent", StringComparison.OrdinalIgnoreCase));
             var syncStatus = ClassifySyncStatus(preview, previewRows, decision, identityConflict, missing);
+            var isChanged = syncStatus is BridgeComponentSyncStatus.Added
+                or BridgeComponentSyncStatus.Changed
+                or BridgeComponentSyncStatus.Removed
+                or BridgeComponentSyncStatus.PlacementChanged;
             var geometry = overrides.TryGetValue(component.Designator, out var overridden)
                 ? overridden
                 : ClassifyGeometry(previewRows, missing, decision);
@@ -655,6 +818,7 @@ public sealed class BridgePanelPresenter
                 SyncText(syncStatus),
                 identityConflict,
                 missing,
+                isChanged,
                 BuildDetails(component, previewRows, decision)));
         }
 
@@ -694,6 +858,9 @@ public sealed class BridgePanelPresenter
     {
         if (preview is null || rows.Count == 0)
             return BridgeComponentSyncStatus.NotSynced;
+        if (preview.ExcludedDesignators is not null
+            && preview.ExcludedDesignators.Contains(rows[0].Designator, StringComparer.Ordinal))
+            return BridgeComponentSyncStatus.Excluded;
         if (identityConflict)
             return BridgeComponentSyncStatus.IdentityConflict;
         if (missing)
@@ -726,15 +893,21 @@ public sealed class BridgePanelPresenter
             .ToDictionary(group => group.Key, group => group.First().Designator, StringComparer.Ordinal)
             ?? new Dictionary<string, string>(StringComparer.Ordinal);
         var rows = new List<BridgeChangeRow>();
+        var excluded = new HashSet<string>(
+            preview.ExcludedDesignators ?? Array.Empty<string>(), StringComparer.Ordinal);
         foreach (var component in preview.Components)
         {
             var decision = preview.Decisions.FirstOrDefault(item =>
                 string.Equals(item.ComponentId, component.ComponentId, StringComparison.Ordinal)
                 && item.BodyOrdinal == component.BodyOrdinal);
             var group = ClassifyChangeGroup(component, decision);
+            var isExcluded = !string.IsNullOrWhiteSpace(component.Designator)
+                             && excluded.Contains(component.Designator);
             var reason = component.Reasons.Count > 0
                 ? string.Join("; ", component.Reasons)
                 : decision?.Evidence ?? decision?.ReasonCode ?? component.ReasonCode ?? string.Empty;
+            if (isExcluded)
+                reason = "Excluded by operator. " + reason;
             var designator = component.Designator;
             if (string.IsNullOrWhiteSpace(designator)
                 && component.ComponentId is not null
@@ -756,7 +929,8 @@ public sealed class BridgePanelPresenter
                 group is BridgeChangeGroup.Blocked
                     or BridgeChangeGroup.IdentityConflict
                     or BridgeChangeGroup.MissingGeometry
-                    || string.Equals(decision?.Action, "Block", StringComparison.Ordinal)));
+                    || string.Equals(decision?.Action, "Block", StringComparison.Ordinal),
+                isExcluded));
         }
 
         return rows
@@ -842,6 +1016,262 @@ public sealed class BridgePanelPresenter
         return reasonCode + ": " + reason;
     }
 
+    private static BridgeAssemblyOverview BuildAssemblyOverview(
+        BridgePreviewData? preview,
+        BridgeSolidWorksStatus? status,
+        string? configuredAssemblyPath)
+    {
+        var assemblyPath = preview?.AssemblyPath
+                           ?? status?.AssemblyPath
+                           ?? configuredAssemblyPath
+                           ?? string.Empty;
+        var inventory = preview?.Inventory ?? Array.Empty<BridgeInventoryEntry>();
+        var ownership = preview?.Ownership ?? Array.Empty<BridgeOwnershipEntry>();
+        var ownershipByName = ownership
+            .Where(item => !string.IsNullOrWhiteSpace(item.OccurrenceName))
+            .GroupBy(item => item.OccurrenceName, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var inventoryNames = inventory
+            .Select(item => item.OccurrenceName)
+            .ToHashSet(StringComparer.Ordinal);
+        var ownedNames = ownership
+            .Select(item => item.OccurrenceName)
+            .ToHashSet(StringComparer.Ordinal);
+        var suppressedByName = (preview?.Components ?? Array.Empty<BridgePreviewComponent>())
+            .Where(item => item.Suppressed is not null)
+            .GroupBy(item => item.OccurrenceName, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First().Suppressed!.Value,
+                StringComparer.Ordinal);
+        var rows = inventory.Select(item =>
+        {
+            ownershipByName.TryGetValue(item.OccurrenceName, out var owned);
+            var identity = owned?.ComponentId is { Length: > 0 } componentId
+                ? componentId + "/" + (owned.BodyOrdinal?.ToString(CultureInfo.InvariantCulture) ?? "?")
+                : "unproven";
+            var state = owned is null
+                ? "extra occurrence (no ECAD identity)"
+                : string.Equals(owned.OccurrenceName, item.OccurrenceName, StringComparison.Ordinal)
+                    ? "mapped"
+                    : "identity mismatch";
+            return new BridgeAssemblyRow(
+                item.OccurrenceName,
+                item.NativePartFileName,
+                ShortTransform(item.Transform),
+                item.IsFixed,
+                suppressedByName.GetValueOrDefault(item.OccurrenceName),
+                identity,
+                state);
+        }).ToArray();
+        var missing = ownership
+            .Where(item => !inventoryNames.Contains(item.OccurrenceName))
+            .Select(item => item.Designator + " / " + (item.ComponentId ?? "unproven"))
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        var extra = inventory
+            .Where(item => !ownedNames.Contains(item.OccurrenceName))
+            .Select(item => item.OccurrenceName)
+            .ToArray();
+        var conflicts = (preview?.Components ?? Array.Empty<BridgePreviewComponent>())
+            .Where(item => item.Ownership.Contains("unproven", StringComparison.OrdinalIgnoreCase)
+                           || string.Equals(item.Classification, "IdentityUnresolved", StringComparison.Ordinal)
+                           || string.Equals(item.Classification, "Conflict", StringComparison.Ordinal))
+            .Select(item => item.Designator + " / " + (item.ComponentId ?? "unproven"))
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+        return new BridgeAssemblyOverview(
+            assemblyPath,
+            inventory.Count,
+            ownership.Count,
+            rows,
+            missing,
+            extra,
+            conflicts,
+            preview is null ? "not checked" : preview.InventoryVerified ? "verified" : "unverified",
+            status?.Verification ?? "not checked");
+    }
+
+    private void OnApplyProgress(BridgeApplyProgress progress)
+    {
+        if (_uiContext is not null && SynchronizationContext.Current != _uiContext)
+        {
+            _uiContext.Post(_ => ApplyProgress(progress), null);
+            return;
+        }
+
+        ApplyProgress(progress);
+    }
+
+    private void ApplyProgress(BridgeApplyProgress progress)
+    {
+        if (!_acceptApplyProgress)
+            return;
+        var stages = (_snapshot.Execution.Count == StageNames.Length
+            ? _snapshot.Execution
+            : BuildPendingStages()).ToArray();
+        var target = progress.Stage switch
+        {
+            "preflight" or "preflight-completed" or "blocked" => 0,
+            "geometry-preparation" or "geometry-preparation-completed" => 1,
+            "assembly-change" => 2,
+            "assembly-changes" => 3,
+            "verification" => 4,
+            "save-reopen" => 5,
+            "final" => 6,
+            _ => -1,
+        };
+        if (target >= 0)
+        {
+            for (var index = 0; index < target; index++)
+            {
+                if (stages[index].Status is BridgeExecutionStageStatus.Pending
+                    or BridgeExecutionStageStatus.Running)
+                {
+                    stages[index] = stages[index] with
+                    {
+                        Status = BridgeExecutionStageStatus.Passed,
+                        Summary = "Completed",
+                    };
+                }
+            }
+
+            var status = progress.Stage switch
+            {
+                "preflight-completed" or "geometry-preparation-completed" => BridgeExecutionStageStatus.Passed,
+                "blocked" => BridgeExecutionStageStatus.Blocked,
+                "final" => BridgeExecutionStageStatus.Passed,
+                _ => BridgeExecutionStageStatus.Running,
+            };
+            if (progress.Stage == "assembly-changes")
+            {
+                if (stages[2].Status is BridgeExecutionStageStatus.Pending)
+                    stages[2] = stages[2] with { Status = BridgeExecutionStageStatus.Running };
+            }
+
+            stages[target] = stages[target] with
+            {
+                Status = status,
+                Summary = progress.Message ?? stages[target].Summary,
+            };
+        }
+
+        var text = progress.Stage switch
+        {
+            "preflight" => "Preflight...",
+            "preflight-completed" => "Preflight passed. Preparing geometry...",
+            "geometry-preparation" => "Preparing geometry...",
+            "geometry-preparation-completed" => "Geometry prepared. Applying assembly changes...",
+            "assembly-change" => "Assembly changes " + progress.Completed + "/" + progress.Total +
+                                 (string.IsNullOrWhiteSpace(progress.ComponentId)
+                                     ? string.Empty
+                                     : " — " + progress.ComponentId) +
+                                 " (" + Math.Max(0, progress.Total - progress.Completed) + " remaining)",
+            "assembly-changes" => "Applying assembly changes...",
+            "verification" => "Verifying the assembly...",
+            "save-reopen" => "Verifying after Save/Reopen...",
+            "final" => "Finalizing...",
+            "blocked" => "Preflight blocked: " + progress.Message,
+            _ => progress.Message ?? "In progress...",
+        };
+        Update(snapshot => snapshot with
+        {
+            Execution = stages,
+            ExecutionResult = "In progress",
+            ProgressText = text,
+            StatusMessage = text,
+        });
+    }
+
+    private static IReadOnlyList<BridgeExecutionStage> BuildPendingStages() =>
+        StageNames.Select((name, index) => new BridgeExecutionStage(
+            name,
+            index == 0 ? "Running" : "Pending",
+            index == 0 ? BridgeExecutionStageStatus.Running : BridgeExecutionStageStatus.Pending))
+        .ToArray();
+
+    private static IReadOnlyList<BridgeExecutionStage> BuildExecutionStages(BridgeApplyData apply)
+    {
+        var status = apply.Status;
+        var rejected = status.Contains("Rejected", StringComparison.OrdinalIgnoreCase)
+                       || status.Contains("Blocked", StringComparison.OrdinalIgnoreCase);
+        var preparationFailed = status.Contains("ImportFailed", StringComparison.OrdinalIgnoreCase)
+                                || status.Contains("Preparation", StringComparison.OrdinalIgnoreCase)
+                                || apply.Reason?.Contains("prepar", StringComparison.OrdinalIgnoreCase) == true;
+        var replaced = apply.AppliedActions.Count(item =>
+            item.Contains("Replace", StringComparison.OrdinalIgnoreCase));
+        var added = apply.AppliedActions.Count(item =>
+            item.Contains("Add", StringComparison.OrdinalIgnoreCase));
+        var mutations = replaced + added;
+        var recovery = status.Contains("Recovery", StringComparison.OrdinalIgnoreCase)
+                       || status.Contains("Uncertain", StringComparison.OrdinalIgnoreCase);
+        var verified = apply.Verified;
+        var final = ExecutionResultText(apply);
+        return new[]
+        {
+            new BridgeExecutionStage("Preflight", rejected ? "Blocked" : "Passed",
+                rejected ? BridgeExecutionStageStatus.Blocked : BridgeExecutionStageStatus.Passed),
+            new BridgeExecutionStage("Geometry preparation",
+                preparationFailed ? "Failed" : rejected ? "Not run" : "Passed",
+                preparationFailed ? BridgeExecutionStageStatus.Failed
+                    : rejected ? BridgeExecutionStageStatus.Skipped
+                    : BridgeExecutionStageStatus.Passed),
+            new BridgeExecutionStage("Part import/update",
+                mutations == 0 ? "No mutations" : replaced + " replaced, " + added + " added",
+                mutations > 0 ? BridgeExecutionStageStatus.Passed
+                    : preparationFailed ? BridgeExecutionStageStatus.Failed
+                    : BridgeExecutionStageStatus.Skipped),
+            new BridgeExecutionStage("Assembly changes",
+                mutations == 0 ? "No assembly mutation" : mutations + " operation(s) applied",
+                mutations > 0 ? BridgeExecutionStageStatus.Passed
+                    : rejected ? BridgeExecutionStageStatus.Blocked
+                    : BridgeExecutionStageStatus.NoOp),
+            new BridgeExecutionStage("Verification",
+                verified ? "Verified" : recovery ? "Recovery required" : "Not verified",
+                verified ? BridgeExecutionStageStatus.Passed
+                    : recovery ? BridgeExecutionStageStatus.RecoveryRequired
+                    : BridgeExecutionStageStatus.Failed),
+            new BridgeExecutionStage("Save/Reopen verification",
+                verified ? "Verified after reopen" : recovery ? "Recovery required" : "Not verified",
+                verified ? BridgeExecutionStageStatus.Passed
+                    : recovery ? BridgeExecutionStageStatus.RecoveryRequired
+                    : BridgeExecutionStageStatus.Failed),
+            new BridgeExecutionStage("Final result", final,
+                final switch
+                {
+                    "Passed" => BridgeExecutionStageStatus.Passed,
+                    "NoOp" => BridgeExecutionStageStatus.NoOp,
+                    "Partial" => BridgeExecutionStageStatus.Partial,
+                    "RecoveryRequired" => BridgeExecutionStageStatus.RecoveryRequired,
+                    _ => BridgeExecutionStageStatus.Failed,
+                }),
+        };
+    }
+
+    private static string ExecutionResultText(BridgeApplyData apply)
+    {
+        if (apply.Verified)
+            return apply.Status.Contains("NoOp", StringComparison.OrdinalIgnoreCase) ? "NoOp" : "Passed";
+        if (apply.Status.Contains("NoOp", StringComparison.OrdinalIgnoreCase))
+            return "NoOp";
+        if (apply.Status.Contains("Recovery", StringComparison.OrdinalIgnoreCase)
+            || apply.Status.Contains("Uncertain", StringComparison.OrdinalIgnoreCase))
+            return "RecoveryRequired";
+        if (apply.Status.Contains("Rejected", StringComparison.OrdinalIgnoreCase)
+            || apply.Status.Contains("Blocked", StringComparison.OrdinalIgnoreCase))
+            return "Failed";
+        return apply.AppliedActions.Count > 0 ? "Partial" : "Failed";
+    }
+
+    private static readonly string[] StageNames =
+    {
+        "Preflight",
+        "Geometry preparation",
+        "Part import/update",
+        "Assembly changes",
+        "Verification",
+        "Save/Reopen verification",
+        "Final result",
+    };
+
     private static string BuildDetails(
         BridgeBoardComponent component,
         IReadOnlyList<BridgePreviewComponent> rows,
@@ -849,26 +1279,85 @@ public sealed class BridgePanelPresenter
     {
         var lines = new List<string>
         {
-            "Designator: " + component.Designator,
-            "Component ID: " + component.ComponentId,
-            "Footprint: " + component.Footprint,
-            "Side: " + component.Side,
-            "Comment: " + component.Comment,
-            "SourceUniqueId: " + component.SourceUniqueId,
+            "ECAD",
+            "  Designator: " + component.Designator,
+            "  Component ID: " + (string.IsNullOrWhiteSpace(component.ComponentId)
+                ? "unresolved (no confirmed ComponentId)"
+                : component.ComponentId),
+            "  Footprint: " + component.Footprint,
+            "  Side: " + component.Side,
+            "  X: " + Format(component.XMm) + " mm",
+            "  Y: " + Format(component.YMm) + " mm",
+            "  Rotation: " + (component.RotationDeg is null
+                ? "unknown"
+                : component.RotationDeg.Value.ToString("0.###", CultureInfo.InvariantCulture) + " deg"),
+            "  SourceUniqueId: " + component.SourceUniqueId,
+            "  Comment: " + component.Comment,
+            string.Empty,
+            "GEOMETRY",
         };
-        if (decision is not null)
+
+        if (rows.Count == 0)
         {
-            lines.Add("Classification: " + decision.Classification);
-            lines.Add("Action: " + decision.Action);
-            lines.Add("Reason: " + decision.ReasonCode + " " + decision.Evidence);
+            lines.Add("  State: not present in the current preview/package.");
+            lines.Add("  STEP artifact: not reported.");
+        }
+        else
+        {
+            foreach (var row in rows)
+            {
+                lines.Add("  Body " + (row.BodyOrdinal?.ToString(CultureInfo.InvariantCulture) ?? "?") +
+                          ": " + (row.Geometry.Length == 0 ? "unknown" : row.Geometry));
+                lines.Add("    STEP artifact: " + (row.AssetPath ?? "not reported"));
+                lines.Add("    SHA-256: " + (row.AssetSha256 ?? "not reported"));
+                lines.Add("    Body count: " + (row.BodyCount?.ToString(CultureInfo.InvariantCulture) ?? "not reported"));
+                lines.Add("    Bounding box: not reported by the preview service");
+            }
+        }
+
+        lines.Add(string.Empty);
+        lines.Add("SOLIDWORKS");
+        if (rows.Count == 0)
+        {
+            lines.Add("  Occurrence: not synchronized.");
+        }
+        else
+        {
+            foreach (var row in rows)
+            {
+                lines.Add("  Occurrence: " + row.OccurrenceName);
+                lines.Add("    Part: " + (row.CurrentPart ?? "not reported"));
+                lines.Add("    Transform: " + (row.CurrentTransform ?? "not reported"));
+                lines.Add("    Geometry fingerprint: " + (row.GeometryFingerprint ?? "not reported"));
+                lines.Add("    Placement fingerprint: " + (row.PlacementFingerprint ?? "not reported"));
+                lines.Add("    Suppression: " + (row.Suppressed is null
+                    ? "not reported"
+                    : row.Suppressed.Value ? "suppressed" : "not suppressed"));
+                lines.Add("    Ownership: " + (row.Ownership.Length == 0 ? "unknown" : row.Ownership));
+            }
+        }
+
+        lines.Add(string.Empty);
+        lines.Add("SYNCHRONIZATION");
+        if (decision is null)
+        {
+            lines.Add("  Previous status: not available");
+            lines.Add("  Detected change: " + (rows.Count == 0 ? "not in preview" : "no planner decision"));
+            lines.Add("  Available operations: refresh preview");
+        }
+        else
+        {
+            lines.Add("  Previous status: " + decision.Classification);
+            lines.Add("  Action: " + decision.Action);
+            lines.Add("  Reason code: " + decision.ReasonCode);
+            lines.Add("  Reason: " + decision.Evidence);
+            lines.Add("  Mutates assembly: " + (decision.MutatesAssembly ? "yes" : "no"));
         }
 
         foreach (var row in rows)
         {
-            lines.Add("Body " + row.BodyOrdinal + ": occurrence=" + row.OccurrenceName +
-                      " action=" + row.Action + " geometry=" + row.Geometry +
-                      " placement=" + row.Placement + " ownership=" + row.Ownership);
-            lines.AddRange(row.Reasons.Select(reason => "  " + reason));
+            foreach (var reason in row.Reasons)
+                lines.Add("  Reason: " + reason);
         }
 
         return string.Join(Environment.NewLine, lines);
@@ -905,6 +1394,7 @@ public sealed class BridgePanelPresenter
         BridgeComponentSyncStatus.MissingGeometry => "Missing geometry",
         BridgeComponentSyncStatus.IdentityConflict => "Identity conflict",
         BridgeComponentSyncStatus.Blocked => "Blocked",
+        BridgeComponentSyncStatus.Excluded => "Excluded",
         _ => status.ToString(),
     };
 

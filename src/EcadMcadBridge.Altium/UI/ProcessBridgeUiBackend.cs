@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 
 namespace EcadMcadBridge.Altium.UI;
 
@@ -9,7 +10,8 @@ public sealed class ProcessBridgeCliRunner : IBridgeCliRunner
     public async Task<BridgeCliResult> RunAsync(
         string executable,
         IReadOnlyList<string> arguments,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        Action<string>? onLine = null)
     {
         if (string.IsNullOrWhiteSpace(executable) || !File.Exists(executable))
             throw new BridgeUiException("The Bridge command executable was not found: " + executable);
@@ -36,11 +38,50 @@ public sealed class ProcessBridgeCliRunner : IBridgeCliRunner
             throw new BridgeUiException("The Bridge command process could not be started: " + ex.Message);
         }
 
-        var stdout = process.StandardOutput.ReadToEndAsync(cancellationToken);
-        var stderr = process.StandardError.ReadToEndAsync(cancellationToken);
+        var stdout = new StringBuilder();
+        var stderr = new StringBuilder();
+        var stdoutTask = Task.Run(async () =>
+        {
+            try
+            {
+                while (await process.StandardOutput.ReadLineAsync(cancellationToken).ConfigureAwait(false)
+                       is { } line)
+                {
+                    stdout.AppendLine(line);
+                    try
+                    {
+                        onLine?.Invoke(line);
+                    }
+                    catch
+                    {
+                        // A malformed progress line must not abort the command.
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // The process is being stopped by the caller.
+            }
+        }, cancellationToken);
+        var stderrTask = Task.Run(async () =>
+        {
+            try
+            {
+                while (await process.StandardError.ReadLineAsync(cancellationToken).ConfigureAwait(false)
+                       is { } line)
+                {
+                    stderr.AppendLine(line);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // The process is being stopped by the caller.
+            }
+        }, cancellationToken);
         try
         {
             await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
+            await Task.WhenAll(stdoutTask, stderrTask).ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {
@@ -48,8 +89,7 @@ public sealed class ProcessBridgeCliRunner : IBridgeCliRunner
             throw;
         }
 
-        return new BridgeCliResult(process.ExitCode, await stdout.ConfigureAwait(false),
-            await stderr.ConfigureAwait(false));
+        return new BridgeCliResult(process.ExitCode, stdout.ToString(), stderr.ToString());
     }
 
     private static void TryKill(Process process)
@@ -141,18 +181,26 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
     public Task<BridgePreviewData> GetPreviewAsync(
         string packageDirectory,
         string assemblyPath,
+        IReadOnlyList<string> excludedDesignators,
         CancellationToken cancellationToken)
     {
         var output = NewOutputDirectory("preview");
+        var arguments = new List<string>
+        {
+            "--sync-preview",
+            "--package", packageDirectory,
+            "--assembly", assemblyPath,
+            "--output", output,
+        };
+        if (excludedDesignators.Count > 0)
+        {
+            arguments.Add("--exclude");
+            arguments.Add(string.Join(",", excludedDesignators));
+        }
+
         return RunAsync(
             "preview",
-            new[]
-            {
-                "--sync-preview",
-                "--package", packageDirectory,
-                "--assembly", assemblyPath,
-                "--output", output,
-            },
+            arguments,
             json => BridgeOutputParser.ParsePreview(json, Path.Combine(output, "smoke-result.json")),
             cancellationToken);
     }
@@ -180,20 +228,52 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
     public Task<BridgeApplyData> ApplyAsync(
         string assemblyPath,
         string previewJsonPath,
-        CancellationToken cancellationToken)
+        IReadOnlyList<string> excludedDesignators,
+        CancellationToken cancellationToken,
+        Action<BridgeApplyProgress>? progress = null)
     {
         var output = NewOutputDirectory("apply");
+        var arguments = new List<string>
+        {
+            "--sync-apply",
+            "--assembly", assemblyPath,
+            "--preview", previewJsonPath,
+            "--output", output,
+        };
+        if (excludedDesignators.Count > 0)
+        {
+            arguments.Add("--exclude");
+            arguments.Add(string.Join(",", excludedDesignators));
+        }
+
         return RunAsync(
             "apply",
-            new[]
-            {
-                "--sync-apply",
-                "--assembly", assemblyPath,
-                "--preview", previewJsonPath,
-                "--output", output,
-            },
+            arguments,
             json => BridgeOutputParser.ParseApply(json, Path.Combine(output, "smoke-result.json")),
-            cancellationToken);
+            cancellationToken,
+            line => ParseProgressLine(line, progress));
+    }
+
+    private static void ParseProgressLine(string line, Action<BridgeApplyProgress>? progress)
+    {
+        if (progress is null || !line.StartsWith("progress|", StringComparison.Ordinal))
+            return;
+        var parts = line.Split('|', 7);
+        if (parts.Length < 7)
+            return;
+        if (!int.TryParse(parts[4], System.Globalization.NumberStyles.Integer,
+                System.Globalization.CultureInfo.InvariantCulture, out var completed))
+            completed = 0;
+        if (!int.TryParse(parts[5], System.Globalization.NumberStyles.Integer,
+                System.Globalization.CultureInfo.InvariantCulture, out var total))
+            total = 0;
+        progress(new BridgeApplyProgress(
+            parts[1],
+            string.IsNullOrWhiteSpace(parts[2]) ? null : parts[2],
+            string.IsNullOrWhiteSpace(parts[3]) ? null : parts[3],
+            completed,
+            total,
+            string.IsNullOrWhiteSpace(parts[6]) ? null : parts[6]));
     }
 
     public Task<BridgeReconcileData> ReconcileAsync(
@@ -219,12 +299,14 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
         string label,
         IReadOnlyList<string> arguments,
         Func<string, T> parse,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        Action<string>? onLine = null)
     {
         BridgeCliResult result;
         try
         {
-            result = await _runner.RunAsync(_executable, arguments, cancellationToken).ConfigureAwait(false);
+            result = await _runner.RunAsync(_executable, arguments, cancellationToken, onLine)
+                .ConfigureAwait(false);
         }
         catch (OperationCanceledException)
         {

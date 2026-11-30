@@ -1,4 +1,4 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Security;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -35,6 +35,15 @@ public sealed record BridgeSyncApplyResult(
     string? RejectionCode = null,
     SolidWorksAssemblySyncResult? SyncResult = null,
     string? ExecutionId = null);
+
+/// <summary>Actual progress emitted by the existing apply pipeline.</summary>
+public sealed record BridgeSyncApplyProgress(
+    string Stage,
+    string? ComponentId,
+    string? OccurrenceName,
+    int Completed,
+    int Total,
+    string? Message);
 
 /// <summary>
 /// Applies only a saved, still-valid preview through the existing synchronization service.
@@ -167,7 +176,9 @@ public sealed class BridgeSyncApplyService
         Func<string, PackageReadResult, SolidWorksImportPlan, SolidWorksPlacementPlan,
             SolidWorksPlacedBoardOccurrence?, string?, SolidWorksAssemblySyncResult>? executor = null,
         string? journalDirectory = null,
-        BridgeGeometryPreparationScheduler? preparationScheduler = null)
+        BridgeGeometryPreparationScheduler? preparationScheduler = null,
+        IReadOnlyList<string>? excludedDesignators = null,
+        Action<BridgeSyncApplyProgress>? progress = null)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -176,6 +187,7 @@ public sealed class BridgeSyncApplyService
 
         var blockers = new List<string>();
         var rejectionCode = "InvalidPreview";
+        progress?.Invoke(new BridgeSyncApplyProgress("preflight", null, null, 0, 0, "Preflight"));
         var path = ResolvePath(assemblyPath, out var pathError);
         if (path is null)
         {
@@ -195,6 +207,21 @@ public sealed class BridgeSyncApplyService
         {
             blockers.Add(stateError);
             return Reject(preview, blockers, rejectionCode);
+        }
+
+        var excluded = BridgeSyncExclusionPlan.Normalize(excludedDesignators);
+        if (excluded.Count > 0)
+        {
+            var unknown = BridgeSyncExclusionPlan.UnknownExclusions(placementPlan.Requests, state, excluded);
+            if (unknown.Count > 0)
+                blockers.Add(BridgeSyncExclusionPlan.DescribeUnknownExclusions(unknown));
+            if (actualComponents is not null)
+            {
+                var blocked = BridgeSyncExclusionPlan.BlockedExclusions(
+                    placementPlan.Requests, state, actualComponents, excluded, path);
+                if (blocked.Count > 0)
+                    blockers.Add(BridgeSyncExclusionPlan.DescribeBlockedExclusions(blocked));
+            }
         }
 
         var packageId = package.IsSuccess ? package.Manifest?.PackageId.ToString("D") : null;
@@ -238,7 +265,8 @@ public sealed class BridgeSyncApplyService
                 placementPlan,
                 actualComponents,
                 baselineError,
-                inspectionWarnings);
+                inspectionWarnings,
+                excludedDesignators);
             if (!current.CanApply || current.Summary.Conflict > 0 || current.BlockingReasons.Count > 0)
             {
                 rejectionCode = "StalePreview";
@@ -262,11 +290,21 @@ public sealed class BridgeSyncApplyService
         }
 
         if (blockers.Count > 0)
+        {
+            progress?.Invoke(new BridgeSyncApplyProgress(
+                "blocked", null, null, 0, 0, blockers[0]));
             return Reject(preview, blockers, rejectionCode);
+        }
+
+        progress?.Invoke(new BridgeSyncApplyProgress(
+            "preflight-completed", null, null, 0, preview.EstimatedMutationCount, "Preflight passed"));
 
         string preparationManifest = string.Empty;
         if (preview.IncrementalDecisions is { Count: > 0 })
         {
+            progress?.Invoke(new BridgeSyncApplyProgress(
+                "geometry-preparation", null, null, 0, preview.EstimatedMutationCount,
+                "Preparing geometry"));
             var graph = BridgeSyncDependencyGraphBuilder.Build(
                 preview.IncrementalDecisions,
                 preview.PreviewId,
@@ -297,6 +335,10 @@ public sealed class BridgeSyncApplyService
             }
 
             preparationManifest = preparation.ManifestFingerprint;
+            progress?.Invoke(new BridgeSyncApplyProgress(
+                "geometry-preparation-completed", null, null,
+                preview.EstimatedMutationCount, preview.EstimatedMutationCount,
+                "Geometry prepared"));
         }
 
         var journal = new BridgeSyncExecutionJournalService(journalDirectory);
@@ -325,14 +367,7 @@ public sealed class BridgeSyncApplyService
         var allStepIds = planned.Select(item => item.StepId).ToArray();
         var expectedPostFingerprint = BridgeSyncPreviewFingerprints.Inventory(
             BridgeSyncInventory.OfRequests(
-                placementPlan.Requests
-                    .Select(request => new SolidWorksPlacedOccurrence(
-                        request.ComponentId,
-                        request.Designator,
-                        request.BodyOrdinal,
-                        request.NativePartPath,
-                        request.Transform))
-                    .ToArray(),
+                BridgeSyncExclusionPlan.EffectiveOccurrences(placementPlan.Requests, state, excluded),
                 board,
                 SolidWorksPlacedAssemblyService.BoardOccurrenceName));
         var journalFingerprint = BridgeSyncPreviewFingerprints.Hash(
@@ -465,18 +500,27 @@ public sealed class BridgeSyncApplyService
             }
         }
 
-        var apply = executor ?? ((target, read, plan, placement, requestedBoard, previewId) =>
-        {
-            if (solidWorks is null)
-                throw new InvalidOperationException("SOLIDWORKS is unavailable.");
-            return new SolidWorksAssemblySyncService(solidWorks).Sync(
-                target,
-                read,
-                plan,
-                placement,
-                requestedBoard,
-                previewId);
-        });
+        Func<string, PackageReadResult, SolidWorksImportPlan, SolidWorksPlacementPlan,
+            SolidWorksPlacedBoardOccurrence?, string?, SolidWorksAssemblySyncResult> defaultApply =
+            (target, read, plan, placement, requestedBoard, previewId) =>
+            {
+                if (solidWorks is null)
+                    throw new InvalidOperationException("SOLIDWORKS is unavailable.");
+                progress?.Invoke(new BridgeSyncApplyProgress(
+                    "assembly-changes", null, null, 0, preview.EstimatedMutationCount, "Applying"));
+                return new SolidWorksAssemblySyncService(solidWorks).Sync(
+                    target,
+                    read,
+                    plan,
+                    placement,
+                    requestedBoard,
+                    previewId,
+                    excludedDesignators,
+                    value => progress?.Invoke(new BridgeSyncApplyProgress(
+                        value.Stage, value.ComponentId, value.OccurrenceName,
+                        value.Completed, value.Total, value.Message)));
+            };
+        var apply = executor ?? defaultApply;
 
         SolidWorksAssemblySyncResult syncResult;
         try
@@ -1096,3 +1140,4 @@ public sealed class BridgeSyncApplyService
         public string? Status { get; set; }
     }
 }
+

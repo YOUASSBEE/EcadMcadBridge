@@ -41,6 +41,11 @@ public sealed class BridgeOutputParserTests
           "previewId": "preview-1",
           "assemblyPath": "C:\\work\\Main.SLDASM",
           "packagePath": "C:\\packages\\p1",
+          "excludedDesignators": ["R1"],
+          "packageFingerprint": "pkg-fp",
+          "inventoryFingerprint": "inv-fp",
+          "ownershipFingerprint": "own-fp",
+          "planFingerprint": "plan-fp",
           "canApply": false,
           "reason": "Blocked by placement policy.",
           "inventoryVerified": true,
@@ -62,6 +67,13 @@ public sealed class BridgeOutputParserTests
               "expectedPart": "new.SLDPRT",
               "currentTransform": "1,0,0,0",
               "expectedTransform": "0,1,0,0",
+              "bodyCount": 1,
+              "assetPath": "models/r1.step",
+              "assetSha256": "abc123",
+              "suppressed": false,
+              "geometryFingerprint": "geom-fp",
+              "placementFingerprint": "place-fp",
+              "identityFingerprint": "ident-fp",
               "classification": "PlacementChanged",
               "reasonCode": "SW-PLC-006",
               "evidence": "Placement change is not applied silently.",
@@ -74,6 +86,25 @@ public sealed class BridgeOutputParserTests
             "preserve": 0, "reactivate": 0, "replaceGeometry": 1, "add": 0,
             "markStale": 0, "conflict": 0, "unresolvedIdentity": 0
           },
+          "inventory": [
+            {
+              "occurrenceName": "BRIDGE-1",
+              "nativePartFileName": "old.SLDPRT",
+              "transform": [1, 0, 0, 0],
+              "isFixed": false
+            }
+          ],
+          "ownership": [
+            {
+              "componentId": "component-1",
+              "bodyOrdinal": 0,
+              "designator": "R1",
+              "occurrenceName": "BRIDGE-1",
+              "nativePartFileName": "old.SLDPRT",
+              "transform": [1, 0, 0, 0],
+              "status": "active"
+            }
+          ],
           "incremental": {
             "totalOccurrences": 1,
             "unchanged": 0,
@@ -116,6 +147,13 @@ public sealed class BridgeOutputParserTests
         Assert.Equal("new.SLDPRT", component.ExpectedPart);
         Assert.Equal("1,0,0,0", component.CurrentTransform);
         Assert.Equal("0,1,0,0", component.ExpectedTransform);
+        Assert.Equal(1, component.BodyCount);
+        Assert.Equal("models/r1.step", component.AssetPath);
+        Assert.Equal("abc123", component.AssetSha256);
+        Assert.False(component.Suppressed);
+        Assert.Equal("geom-fp", component.GeometryFingerprint);
+        Assert.Equal("place-fp", component.PlacementFingerprint);
+        Assert.Equal("ident-fp", component.IdentityFingerprint);
         Assert.Equal("PlacementChanged", component.Classification);
         Assert.Single(component.Reasons);
         Assert.Single(preview.Decisions);
@@ -123,6 +161,11 @@ public sealed class BridgeOutputParserTests
         Assert.Equal(1, preview.Summary.GeometryChanged);
         Assert.Single(preview.BlockingReasons);
         Assert.Equal(@"C:\work\preview.json", preview.RawJsonPath);
+        Assert.Contains("R1", preview.ExcludedDesignators!);
+        Assert.Equal("pkg-fp", preview.PackageFingerprint);
+        Assert.Equal("plan-fp", preview.PlanFingerprint);
+        Assert.Single(preview.Inventory!);
+        Assert.Single(preview.Ownership!);
     }
 
     [Fact]

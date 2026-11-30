@@ -937,7 +937,8 @@ internal static class SmokeRunner
             placementPlan,
             actual,
             baselineError,
-            warnings);
+            warnings,
+            options.ExcludeDesignators);
 
         static string KeyOf(string? componentId, int? bodyOrdinal) =>
             (componentId ?? string.Empty) + "\u001f" +
@@ -956,11 +957,21 @@ internal static class SmokeRunner
             .Where(item => item.ComponentId is not null)
             .GroupBy(item => KeyOf(item.ComponentId, item.BodyOrdinal), StringComparer.Ordinal)
             .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var actualByName = (actual ?? Array.Empty<SolidWorksAssemblyComponentSnapshot>())
+            .GroupBy(item => item.OccurrenceName, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var modelByKey = new Dictionary<string, (int BodyCount, ComponentBodyEntry? Body)>(StringComparer.Ordinal);
+        foreach (var model in read.Models?.Components ?? Array.Empty<ComponentModelEntry>())
+        {
+            foreach (var body in model.Bodies)
+                modelByKey[KeyOf(model.ComponentId, body.BodyOrdinal)] = (model.Bodies.Count, body);
+        }
 
         var report = new
         {
             mode = "sync-preview",
             timestampUtc = result.TimestampUtc,
+            excludedDesignators = options.ExcludeDesignators ?? Array.Empty<string>(),
             assemblyPath = result.AssemblyPath,
             packagePath = result.PackagePath,
             packageId = result.PackageId,
@@ -1024,6 +1035,19 @@ internal static class SmokeRunner
                         ? FormatTransform(ownership.Transform)
                         : inventory is not null ? FormatTransform(inventory.Transform) : null,
                     expectedTransform = request is null ? null : FormatMatrix(request.Transform),
+                    bodyCount = modelByKey.TryGetValue(key, out var model) ? model.BodyCount : (int?)null,
+                    assetPath = modelByKey.TryGetValue(key, out var bodyModel) ? bodyModel.Body?.AssetPath : null,
+                    assetSha256 = modelByKey.TryGetValue(key, out var shaModel)
+                                  && shaModel.Body?.AssetPath is { } assetPath
+                        ? read.Manifest?.Files.FirstOrDefault(file =>
+                            string.Equals(file.Path, assetPath, StringComparison.OrdinalIgnoreCase))?.Sha256
+                        : null,
+                    suppressed = actualByName.TryGetValue(item.OccurrenceName, out var live)
+                        ? live.Suppressed
+                        : (bool?)null,
+                    geometryFingerprint = decision?.GeometryFingerprint,
+                    placementFingerprint = decision?.PlacementFingerprint,
+                    identityFingerprint = decision?.IdentityFingerprint,
                     classification = decision?.Classification.ToString(),
                     reasonCode = decision?.ReasonCode,
                     evidence = decision?.Evidence,
@@ -1192,12 +1216,22 @@ internal static class SmokeRunner
             actual,
             baselineError,
             warnings,
-            solidWorks);
+            solidWorks,
+            excludedDesignators: options.ExcludeDesignators,
+            progress: progressEvent => Console.WriteLine(
+                "progress|" + progressEvent.Stage +
+                "|" + (progressEvent.ComponentId ?? string.Empty) +
+                "|" + (progressEvent.OccurrenceName ?? string.Empty) +
+                "|" + progressEvent.Completed.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                "|" + progressEvent.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                "|" + (progressEvent.Message ?? string.Empty).Replace('|', '/').Replace('\r', ' ').Replace('\n', ' ')));
 
         var report = new
         {
             mode = "sync-apply",
             previewId = result.PreviewId,
+            executionId = result.ExecutionId,
+            excludedDesignators = options.ExcludeDesignators ?? Array.Empty<string>(),
             packageId = result.PackageId,
             status = result.Status.ToString(),
             success = result.Verified,
@@ -2330,6 +2364,8 @@ internal static class SmokeRunner
 
         public string? UiAssembly { get; init; }
 
+        public IReadOnlyList<string>? ExcludeDesignators { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -2362,6 +2398,7 @@ internal static class SmokeRunner
             var diagnoseRequested = false;
             var uiStatus = false;
             string? uiAssembly = null;
+            string? excludeDesignatorsValue = null;
             var syncPreviewRequested = false;
             var syncApplyRequested = false;
             var repeatSyncRequested = false;
@@ -2430,6 +2467,9 @@ internal static class SmokeRunner
                         break;
                     case "--ui-assembly":
                         uiAssembly = Next(args, ref i);
+                        break;
+                    case "--exclude":
+                        excludeDesignatorsValue = Next(args, ref i);
                         break;
                     case "--diagnose":
                         diagnoseRequested = true;
@@ -2626,6 +2666,11 @@ internal static class SmokeRunner
                     "Package directory does not exist.");
 
             var applyOnly = syncApplyRequested || syncApplyAssembly is not null;
+            if (excludeDesignatorsValue is not null && !previewOnly && !applyOnly)
+            {
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--exclude is supported only with --sync-preview or --sync-apply.");
+            }
             var resolutionRequested = syncReconcileAssembly is not null
                 || syncConfirmAppliedAssembly is not null
                 || syncConfirmNotAppliedAssembly is not null;
@@ -2940,6 +2985,7 @@ internal static class SmokeRunner
                 return new SmokeOptions(package!, output, null, false, false, false, null, null, 0, null)
                 {
                     SyncPreviewAssembly = syncPreviewAssembly,
+                    ExcludeDesignators = ParseDesignators(excludeDesignatorsValue),
                 };
             }
 
@@ -2954,6 +3000,7 @@ internal static class SmokeRunner
                 {
                     SyncApplyAssembly = syncApplyAssembly,
                     SyncApplyPreviewPath = syncApplyPreview,
+                    ExcludeDesignators = ParseDesignators(excludeDesignatorsValue),
                 };
             }
 

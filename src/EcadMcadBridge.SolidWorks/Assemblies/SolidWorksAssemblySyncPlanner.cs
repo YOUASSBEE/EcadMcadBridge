@@ -23,7 +23,8 @@ public sealed record SolidWorksAssemblyComponentSnapshot(
     string OccurrenceName,
     string NativePartFileName,
     Matrix4x4D Transform,
-    bool IsFixed);
+    bool IsFixed,
+    bool Suppressed = false);
 
 /// <summary>One deterministic repeat-import decision.</summary>
 public sealed record SolidWorksSyncDecision(
