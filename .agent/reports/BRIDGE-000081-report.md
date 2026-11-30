@@ -8,17 +8,17 @@ created: 2026-12-01T08:00:00+03:00
 updated: 2026-12-01T08:00:00+03:00
 base: agent/BRIDGE-000080-step-geometry-pipeline
 branch: agent/BRIDGE-000081-step-solidworks-import
-commit: pending
-pr: null
+commit: 983e4a7
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/45
 related: [BRIDGE-000081, BRIDGE-000080, BRIDGE-000079]
 ---
 
 ## 1. Base / commits / PR
 
 - Base SHA: `c8b49f1` (BRIDGE-000080 report commit; carries PR #33–44 dependency commits and BRIDGE-000073…080).
-- Implementation commit: `pending`
-- Report commit: `pending`
-- PR: будет создан отдельным PR в `source`, без merge.
+- Implementation commit: `983e4a7` (`BRIDGE-000081: add prepared STEP import and verification`)
+- Report commit: pending (этот коммит)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/45 (открыт, base `source`, без merge)
 
 ## 2. Изменённые файлы
 
@@ -112,9 +112,10 @@ pre-import kernel-проверку без дополнительного ядр�
 
 ## 11. Commit SHA / PR (финализация)
 
-- Implementation commit: `pending`
-- Report commit: `pending`
-- PR: будет добавлен отдельным коммитом отчёта.
+- Implementation commit: `983e4a7`
+- Report commit: pending (этот коммит)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/45
+- Зависимость: ветка основана на `c8b49f1` (BRIDGE-000080). Порядок merge: #33 → … → BRIDGE-000080 → BRIDGE-000081.
 
 ## 12. История изменений
 
