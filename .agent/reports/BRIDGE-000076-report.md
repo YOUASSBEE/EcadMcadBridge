@@ -8,8 +8,8 @@ created: 2026-12-01T00:30:00+03:00
 updated: 2026-12-01T00:30:00+03:00
 base: agent/BRIDGE-000075-sync-execution-journal
 branch: agent/BRIDGE-000076-sync-checkpoints
-commit: pending
-pr: null
+commit: 5b2defc
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/40
 related: [BRIDGE-000076, BRIDGE-000075, BRIDGE-000074]
 ---
 
@@ -102,9 +102,11 @@ related: [BRIDGE-000076, BRIDGE-000075, BRIDGE-000074]
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source`.
+- Commit: `5b2defc` (`BRIDGE-000076: add sync apply checkpoints and resume recovery`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/40
+- Dependency: ветка основана на `a4643e1` (BRIDGE-000075). Порядок merge: #33 → #34 → #35 → #36 → #37 → BRIDGE-000074 → BRIDGE-000075 → BRIDGE-000076.
 
 ## 7. История изменений
 
-- 2026-12-01: реализация BRIDGE-000076 (checkpoint model, batch boundaries, recovery, CLI, 22 tests).
+- 2026-12-01: реализация BRIDGE-000076 (checkpoint model, batch boundaries, recovery, CLI, 22 tests) — `5b2defc`.
+- 2026-12-01: PR #40 создан; commit SHA и URL добавлены в отчёт.
