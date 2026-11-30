@@ -1367,6 +1367,25 @@ Runtime-граница: тесты используют детерминиров
 реальный SOLIDWORKS smoke не выполнялся. Операторская процедура controlled smoke описана в отчёте
 BRIDGE-000079 и требует отдельного разрешения.
 
+### 9.15 STEP geometry preparation pipeline (D-027 / BRIDGE-000080)
+
+`StepGeometryPreparationPipeline` заменяет metadata-only подготовку реальной обработкой STEP.
+`IStepGeometryParser` — изолированный adapter contract; в репозитории реализован
+`StepStructuralParser` (ISO-10303-21): envelope, FILE_SCHEMA/редакция (AP214/AP203/AP242), разбор
+сущностей и ссылок, единицы длины (SI_UNIT, mm/cm/um/m), наличие `MANIFOLD_SOLID_BREP`/
+`BREP_WITH_VOIDS`/`FACETED_BREP`, `CARTESIAN_POINT`, bounding box в mm, body count, representation
+types. Полная B-rep топологическая/watertight валидация требует геометрического ядра; adapter
+позволяет подключить его без изменения пайплайна, ограничение документировано и не выдаётся за
+kernel-проверку.
+
+Пайплайн: проверка наличия/размера файла, парсинг, детерминированная нормализация (LF, trim),
+SHA-256 source/prepared, geometry fingerprint, атомарная запись контента и metadata в
+`BridgePreparedGeometryArtifactStore`, проверка SHA повторным чтением, provenance и версия пайплайна.
+Reuse требует совпадения source/geometry fingerprints и версии; изменённая геометрия получает новый
+artifact. Apply использует только полностью подготовленный и проверенный artifact; metadata-only
+подготовка не считается успешной. Подготовленные STEP-артефакты не коммитятся в Git и не являются
+источником identity.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

@@ -42,7 +42,9 @@ public sealed class BridgeSyncExecutionJournalTests
             },
             journalDirectory: journalDirectory);
 
-        Assert.Equal(BridgeSyncApplyStatus.Verified, result.Status);
+        Assert.True(
+            result.Status == BridgeSyncApplyStatus.Verified,
+            result.Status + ": " + result.RejectionCode + " | " + string.Join("; ", result.BlockingReasons));
         Assert.NotNull(result.ExecutionId);
         var journal = new BridgeSyncExecutionJournalService(journalDirectory);
         var entry = journal.TryRead(result.ExecutionId!, out var error);

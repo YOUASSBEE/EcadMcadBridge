@@ -257,7 +257,17 @@ public sealed record BridgePreparedGeometryArtifact(
     BridgePreparationStatus Status,
     string CreatedAtUtc,
     string Provenance,
-    string? Diagnostic);
+    string? Diagnostic,
+    string SourceSha256 = "",
+    string PreparedSha256 = "",
+    long SourceSize = 0,
+    string KernelIdentity = "",
+    string KernelVersion = "",
+    string StepSchema = "",
+    string Units = "",
+    int BodyCount = 0,
+    string BoundingBox = "",
+    string ValidationStatus = "");
 
 /// <summary>Persists prepared artifacts and decides whether an existing result is reusable.</summary>
 public sealed class BridgePreparedGeometryArtifactStore
@@ -286,7 +296,7 @@ public sealed class BridgePreparedGeometryArtifactStore
     public string DirectoryPath => _directory;
 
     public static string IdFor(string artifactFingerprint) =>
-        "prepared:" + artifactFingerprint[..Math.Min(16, artifactFingerprint.Length)];
+        "prepared-" + artifactFingerprint[..Math.Min(16, artifactFingerprint.Length)];
 
     /// <summary>Reuse requires the same source/geometry fingerprints, preparation version and provenance.</summary>
     public static bool IsReusable(
@@ -342,6 +352,25 @@ public sealed class BridgePreparedGeometryArtifactStore
             return false;
         }
 
+        if (!string.IsNullOrWhiteSpace(artifact.PreparedSha256))
+        {
+            if (!TryGetContent(artifactId, out var content, out var contentError))
+            {
+                artifact = null;
+                error = contentError;
+                return false;
+            }
+
+            var actual = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(content))
+                .ToLowerInvariant();
+            if (!string.Equals(actual, artifact.PreparedSha256, StringComparison.OrdinalIgnoreCase))
+            {
+                artifact = null;
+                error = "The prepared artifact content hash does not match its metadata.";
+                return false;
+            }
+        }
+
         return true;
     }
 
@@ -374,7 +403,14 @@ public sealed class BridgePreparedGeometryArtifactStore
             .ToArray();
     }
 
-    public bool TryWrite(BridgePreparedGeometryArtifact artifact, out string error)
+    public bool TryWrite(BridgePreparedGeometryArtifact artifact, out string error) =>
+        TryWrite(artifact, null, out error);
+
+    /// <summary>
+    /// Writes the prepared STEP content and metadata atomically. Content is moved into place before
+    /// metadata, so a metadata record never points at a missing/incomplete content file.
+    /// </summary>
+    public bool TryWrite(BridgePreparedGeometryArtifact artifact, byte[]? content, out string error)
     {
         error = string.Empty;
         if (string.IsNullOrWhiteSpace(artifact.ArtifactId)
@@ -385,26 +421,89 @@ public sealed class BridgePreparedGeometryArtifactStore
             return false;
         }
 
+        if (content is not null && artifact.PreparedSha256.Length > 0)
+        {
+            var actual = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(content))
+                .ToLowerInvariant();
+            if (!string.Equals(actual, artifact.PreparedSha256, StringComparison.OrdinalIgnoreCase))
+            {
+                error = "The prepared content hash does not match the artifact metadata.";
+                return false;
+            }
+        }
+
+        var gate = WriteGates.GetOrAdd(artifact.ArtifactId, _ => new object());
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                lock (gate)
+                {
+                    Directory.CreateDirectory(_directory);
+                    if (content is not null)
+                    {
+                        var contentPath = ContentPathFor(artifact.ArtifactId);
+                        var temporaryContent = contentPath + ".tmp-" + Guid.NewGuid().ToString("N");
+                        File.WriteAllBytes(temporaryContent, content);
+                        File.Move(temporaryContent, contentPath, overwrite: true);
+                    }
+
+                    var path = Path.Combine(_directory, artifact.ArtifactId + ".json");
+                    var temporary = path + ".tmp-" + Guid.NewGuid().ToString("N");
+                    File.WriteAllText(temporary, JsonSerializer.Serialize(artifact, Options), Utf8);
+                    File.Move(temporary, path, overwrite: true);
+                }
+
+                return true;
+            }
+            catch (Exception ex) when ((ex is IOException or UnauthorizedAccessException) && attempt < 3)
+            {
+                Thread.Sleep(20);
+            }
+            catch (Exception ex) when (ex is IOException
+                                           or UnauthorizedAccessException
+                                           or System.Security.SecurityException
+                                           or ArgumentException
+                                           or NotSupportedException
+                                           or PathTooLongException)
+            {
+                error = "The prepared artifact could not be written: " + ex.GetType().Name + ".";
+                return false;
+            }
+        }
+    }
+
+    public bool TryGetContent(string artifactId, out byte[] content, out string error)
+    {
+        content = Array.Empty<byte>();
+        error = string.Empty;
+        var path = ContentPathFor(artifactId);
+        if (!File.Exists(path))
+        {
+            error = "The prepared artifact content is missing.";
+            return false;
+        }
+
         try
         {
-            Directory.CreateDirectory(_directory);
-            var path = Path.Combine(_directory, artifact.ArtifactId + ".json");
-            var temporary = path + ".tmp-" + Guid.NewGuid().ToString("N");
-            File.WriteAllText(temporary, JsonSerializer.Serialize(artifact, Options), Utf8);
-            File.Move(temporary, path, overwrite: true);
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var memory = new MemoryStream();
+            stream.CopyTo(memory);
+            content = memory.ToArray();
             return true;
         }
-        catch (Exception ex) when (ex is IOException
-                                       or UnauthorizedAccessException
-                                       or System.Security.SecurityException
-                                       or ArgumentException
-                                       or NotSupportedException
-                                       or PathTooLongException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            error = "The prepared artifact could not be written: " + ex.GetType().Name + ".";
+            error = "The prepared artifact content could not be read: " + ex.GetType().Name + ".";
             return false;
         }
     }
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, object> WriteGates =
+        new(StringComparer.Ordinal);
+
+    private string ContentPathFor(string artifactId) =>
+        Path.Combine(_directory, artifactId + ".step");
 }
 
 /// <summary>Outcome of one preparation task (shared artifacts fan out to every consumer).</summary>

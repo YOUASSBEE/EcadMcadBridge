@@ -295,7 +295,7 @@ public sealed class BridgeDependencyPreparationTests
         using var temp = new PlanTestFixture.TempDirectory();
         var directory = Path.Combine(temp.Path, "prepared");
         Directory.CreateDirectory(directory);
-        var id = "prepared:" + new string('a', 16);
+        var id = BridgePreparedGeometryArtifactStore.IdFor(new string('a', 64));
         File.WriteAllText(Path.Combine(directory, id + ".json"), "{ not json");
         var store = new BridgePreparedGeometryArtifactStore(directory);
 

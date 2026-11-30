@@ -1453,7 +1453,21 @@ internal static class SmokeRunner
                 }
             }
 
-            var scheduler = new BridgeGeometryPreparationScheduler();
+            var pipelineStore = new BridgePreparedGeometryArtifactStore();
+            var pipeline = new StepGeometryPreparationPipeline(
+                pipelineStore,
+                resolvePath: path =>
+                {
+                    if (string.IsNullOrWhiteSpace(path))
+                        return null;
+                    if (File.Exists(path))
+                        return path;
+                    var combined = Path.Combine(preview.PackagePath, path);
+                    return File.Exists(combined) ? combined : null;
+                });
+            var scheduler = new BridgeGeometryPreparationScheduler(
+                2,
+                (task, cancellationToken) => pipeline.Prepare(task, cancellationToken));
             run = scheduler.Run(toPrepare);
             foreach (var result in run.Results.Where(item =>
                          item.Status is BridgePreparationStatus.Prepared or BridgePreparationStatus.Reused))

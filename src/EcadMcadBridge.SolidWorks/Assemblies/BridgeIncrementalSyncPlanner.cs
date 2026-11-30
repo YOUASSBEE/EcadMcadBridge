@@ -45,7 +45,8 @@ public sealed record BridgeIncrementalDecision(
     string ReasonCode,
     string Evidence,
     bool MutatesAssembly,
-    string ArtifactFingerprint = "");
+    string ArtifactFingerprint = "",
+    string ArtifactSourcePath = "");
 
 /// <summary>
 /// Minimal deterministic mutation plan. Unchanged occurrences are NoOp and never enter the CAD
@@ -132,7 +133,8 @@ public static class BridgeIncrementalSyncPlanner
                     "added",
                     "The package contains a confirmed occurrence that is not in the Bridge state.",
                     true,
-                    artifactFp));
+                    artifactFp,
+                    request.AssetPath));
                 continue;
             }
 
@@ -151,7 +153,8 @@ public static class BridgeIncrementalSyncPlanner
                     "missing_occurrence",
                     "The confirmed occurrence is missing from the live assembly.",
                     false,
-                    artifactFp));
+                    artifactFp,
+                    request.AssetPath));
                 continue;
             }
 
@@ -192,7 +195,8 @@ public static class BridgeIncrementalSyncPlanner
                     ? "Geometry and placement fingerprints match the confirmed state; no CAD operation."
                     : "The occurrence differs from the confirmed state.",
                 action != BridgeIncrementalAction.NoOp,
-                artifactFp));
+                artifactFp,
+                request.AssetPath));
         }
 
         foreach (var entity in state.Entities)

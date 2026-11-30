@@ -422,7 +422,7 @@ public sealed class BridgeSyncApplyTests
             {
                 var assetKey = "a" + index.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 var step = Path.Combine(parent, name + "-" + assetKey + ".step");
-                File.WriteAllText(step, "ISO-10303-21;\nHEADER;\nENDSEC;\nEND-ISO-10303-21;\n");
+                File.WriteAllText(step, StepTestFixtures.OneBody);
                 return (assetKey, step);
             })
             .ToArray();

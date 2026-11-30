@@ -225,7 +225,7 @@ public sealed class SolidWorksAssemblySyncServiceTests
             {
                 var assetKey = "a" + index.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 var step = Path.Combine(directory, assetKey + ".step");
-                File.WriteAllText(step, "ISO-10303-21;\nHEADER;\nENDSEC;\nEND-ISO-10303-21;\n");
+                File.WriteAllText(step, StepTestFixtures.OneBody);
                 return (assetKey, step);
             })
             .ToArray();

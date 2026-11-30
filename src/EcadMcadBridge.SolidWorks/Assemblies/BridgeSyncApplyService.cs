@@ -280,7 +280,7 @@ public sealed class BridgeSyncApplyService
                     "DependencyBlocked");
             }
 
-            var scheduler = preparationScheduler ?? new BridgeGeometryPreparationScheduler();
+            var scheduler = preparationScheduler ?? CreatePipelineScheduler(preview.PackagePath, journalDirectory);
             var preparation = scheduler.Run(graph.PreparationTasks);
             if (!preparation.AllPrepared)
             {
@@ -289,7 +289,8 @@ public sealed class BridgeSyncApplyService
                     preparation.Results
                         .Where(item => item.Status is not BridgePreparationStatus.Prepared
                             and not BridgePreparationStatus.Reused)
-                        .Select(item => "Preparation failed for " + item.ArtifactFingerprint + ": " + item.Status)
+                        .Select(item => "Preparation failed for " + item.ArtifactFingerprint + ": " +
+                                        item.Status + (item.Diagnostic is null ? string.Empty : " (" + item.Diagnostic + ")"))
                         .Concat(new[] { "The preparation phase is incomplete; no CAD mutation was attempted." })
                         .ToArray(),
                     "PreparationIncomplete");
@@ -623,6 +624,34 @@ public sealed class BridgeSyncApplyService
                 .ToArray(),
             reason,
             ExecutionId: executionId);
+    }
+
+    /// <summary>
+    /// Default preparation gate: a real STEP pipeline, so a metadata-only result can never count as a
+    /// successful preparation for the apply path.
+    /// </summary>
+    private static BridgeGeometryPreparationScheduler CreatePipelineScheduler(
+        string packagePath,
+        string? journalDirectory)
+    {
+        var store = new BridgePreparedGeometryArtifactStore(
+            string.IsNullOrWhiteSpace(journalDirectory)
+                ? null
+                : Path.Combine(journalDirectory, "prepared"));
+        var pipeline = new StepGeometryPreparationPipeline(
+            store,
+            resolvePath: path =>
+            {
+                if (string.IsNullOrWhiteSpace(path))
+                    return null;
+                if (File.Exists(path))
+                    return path;
+                var combined = Path.Combine(packagePath, path);
+                return File.Exists(combined) ? combined : null;
+            });
+        return new BridgeGeometryPreparationScheduler(
+            2,
+            (task, cancellationToken) => pipeline.Prepare(task, cancellationToken));
     }
 
     private static BridgeSyncStepAction? JournalAction(string action) => action switch

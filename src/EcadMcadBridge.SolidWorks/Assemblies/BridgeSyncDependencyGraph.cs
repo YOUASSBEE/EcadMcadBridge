@@ -58,7 +58,8 @@ public sealed record BridgePreparationTask(
     string GeometryFingerprint,
     string PackageId,
     bool Idempotent,
-    string SourceArtifactFingerprint);
+    string SourceArtifactFingerprint,
+    string? SourcePath = null);
 
 /// <summary>
 /// Deterministic dependency graph over an incremental plan. Preparation tasks are independent of the
@@ -174,7 +175,8 @@ public static class BridgeSyncDependencyGraphBuilder
                     decision.GeometryFingerprint,
                     packageId,
                     idempotent,
-                    artifactFingerprint));
+                    artifactFingerprint,
+                    decision.ArtifactSourcePath));
                 nodes.Add(new BridgeDependencyNode(
                     prepId,
                     BridgeDependencyNodeType.PreparationTask,
