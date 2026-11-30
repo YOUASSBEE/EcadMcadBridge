@@ -8,8 +8,8 @@ created: 2026-11-30T23:30:00+03:00
 updated: 2026-11-30T23:30:00+03:00
 base: agent/BRIDGE-000074-sync-apply-recovery
 branch: agent/BRIDGE-000075-sync-execution-journal
-commit: pending
-pr: null
+commit: 65b028e
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/39
 related: [BRIDGE-000075, BRIDGE-000074, BRIDGE-000073, BRIDGE-000072]
 ---
 
@@ -105,9 +105,11 @@ related: [BRIDGE-000075, BRIDGE-000074, BRIDGE-000073, BRIDGE-000072]
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source` по существующему процессу.
+- Commit: `65b028e` (`BRIDGE-000075: add durable sync apply execution journal`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/39
+- Dependency: ветка основана на `9ced8e9` (BRIDGE-000074). Порядок merge: #33 → #34 → #35 → #36 → #37 → BRIDGE-000074 → BRIDGE-000075.
 
 ## 7. История изменений
 
-- 2026-11-30: реализация BRIDGE-000075 (execution journal, apply/reconciliation integration, CLI, 15 tests).
+- 2026-11-30: реализация BRIDGE-000075 (execution journal, apply/reconciliation integration, CLI, 15 tests) — `65b028e`.
+- 2026-11-30: PR #39 создан; commit SHA и URL добавлены в отчёт.
