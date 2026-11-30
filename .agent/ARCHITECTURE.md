@@ -1245,6 +1245,41 @@ Smoke CLI: `--sync-journal <execution-id>` и `--sync-journal-list <existing.SLD
 подключения к SOLIDWORKS; `--sync-reconcile` дополняет отчёт сведениями журнала. Пакеты и существующие
 sidecar/journal BRIDGE-000069–000074 читаются без изменений; отсутствие журнала не является ошибкой.
 
+### 9.11 Execution batches и checkpoint recovery (D-027 / BRIDGE-000076)
+
+`BridgeSyncCheckpoint` фиксирует подтверждённые границы выполнения apply. Checkpoint хранится
+append-only в `<executionId>.checkpoints.json` отдельно от side-car и execution journal и связан с ними
+через `executionId`/`previewId`. Поля: `checkpointId`, `executionId`, `previewId`, `packageId`,
+`ordinal`, `createdAtUtc`, `status`, `completedStepIds`, `remainingStepIds`,
+`assemblyInventoryFingerprint`, `executionJournalFingerprint`, `previousCheckpointId`, `reason`.
+Статусы: `Prepared`, `Applying`, `Completed`, `Interrupted`, `Uncertain`, `Invalidated`.
+`Completed` checkpoint неизменяем; переход — новая запись с монотонным `ordinal`.
+
+Планируемые операции делятся на последовательные `BridgeSyncExecutionBatch` со стабильным `batchId`,
+порядковым номером, списком `stepIds` и pre/post fingerprints. Порядок операций сохраняется, операция
+не переносится через зависимость, состав группы после старта не меняется. Группа — не ACID-транзакция:
+SOLIDWORKS не предоставляет подтверждённой атомарности для набора CAD-операций, поэтому checkpoint —
+книжная граница, а не гарантия отката.
+
+`BridgeSyncCheckpointRecoveryService` реализует `Inspect` (последняя подтверждённая точка),
+`Validate` (сверка checkpoint, journal, preview, package и live inventory), `Resume` (продолжение
+только с первой неподтверждённой группы через существующий apply) и `Abort` (закрытие без rollback).
+`Resume` запрещён при `Uncertain`/`Interrupted`, `Conflict`/`Unverifiable`, несовпадении fingerprints,
+отсутствии live inventory и повторном запуске завершённого execution. `Completed` действия не
+повторяются; `Started` не считается выполненным; частичная группа не компенсируется. Reconciliation
+дополняется `LastVerifiedCheckpoint`, `CurrentCheckpoint`, `CompletedBatchCount`,
+`RemainingBatchCount`, `CheckpointChainConsistent`, `ResumeAllowed`, `ResumeBlockers`; расхождение
+inventory с checkpoint даёт `Conflict`, неопределённое состояние не становится success.
+
+Execution journal расширен полями `CheckpointId`, `BatchId`, `BatchOrdinal`,
+`ExpectedPreStateFingerprint`, `ExpectedPostStateFingerprint`; journal остаётся источником
+последовательности действий, checkpoint — источником подтверждённых границ.
+
+Smoke CLI: `--sync-checkpoints <execution-id>`, `--sync-checkpoint-inspect <execution-id>`,
+`--sync-checkpoint-validate <execution-id> --preview <preview-json>`, `--sync-resume` (те же аргументы)
+и `--sync-abort <execution-id>`. Inspect/Validate read-only; Resume/Abort выполняются только по
+разрешению оператора.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

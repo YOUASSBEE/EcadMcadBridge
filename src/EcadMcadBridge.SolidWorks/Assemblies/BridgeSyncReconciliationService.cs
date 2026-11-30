@@ -49,6 +49,13 @@ public sealed record BridgeSyncReconciliationResult(
     string? ExecutionJournalStatus = null,
     bool ExecutionJournalConsistent = false,
     IReadOnlyList<string>? RecoveryEvidence = null,
+    string? LastVerifiedCheckpoint = null,
+    string? CurrentCheckpoint = null,
+    int CompletedBatchCount = 0,
+    int RemainingBatchCount = 0,
+    bool CheckpointChainConsistent = false,
+    bool ResumeAllowed = false,
+    IReadOnlyList<string>? ResumeBlockers = null,
     string ResolutionAction = "none");
 
 /// <summary>
@@ -74,7 +81,8 @@ public sealed class BridgeSyncReconciliationService
         SolidWorksPlacementPlan placementPlan,
         SolidWorksPlacedBoardOccurrence? board,
         IReadOnlyList<string>? inspectionWarnings,
-        BridgeSyncExecutionJournalEntry? journal = null)
+        BridgeSyncExecutionJournalEntry? journal = null,
+        IReadOnlyList<BridgeSyncCheckpoint>? checkpoints = null)
     {
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(preview);
@@ -176,6 +184,13 @@ public sealed class BridgeSyncReconciliationService
         else if (firstUncertain is not null)
             evidence.Add("The first unresolved step is not treated as completed.");
 
+        var checkpointEvidence = EvaluateCheckpoints(checkpoints, actualComponents, inventoryFingerprint);
+        if (checkpointEvidence.Conflict)
+        {
+            status = BridgeSyncReconciliationStatus.Conflict;
+            reason = checkpointEvidence.Reason;
+        }
+
         return new BridgeSyncReconciliationResult(
             status,
             preview.PreviewId,
@@ -194,7 +209,79 @@ public sealed class BridgeSyncReconciliationService
             DescribeStep(firstUncertain),
             journal?.Status.ToString(),
             journalConsistent,
-            evidence);
+            evidence,
+            checkpointEvidence.LastVerified,
+            checkpointEvidence.Current,
+            checkpointEvidence.CompletedBatches,
+            checkpointEvidence.RemainingBatches,
+            checkpointEvidence.Consistent,
+            checkpointEvidence.ResumeAllowed,
+            checkpointEvidence.ResumeBlockers);
+    }
+
+    private static (
+        bool Conflict,
+        string Reason,
+        string? LastVerified,
+        string? Current,
+        int CompletedBatches,
+        int RemainingBatches,
+        bool Consistent,
+        bool ResumeAllowed,
+        IReadOnlyList<string> ResumeBlockers) EvaluateCheckpoints(
+        IReadOnlyList<BridgeSyncCheckpoint>? checkpoints,
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actualComponents,
+        string liveFingerprint)
+    {
+        var blockers = new List<string>();
+        if (checkpoints is null || checkpoints.Count == 0)
+        {
+            return (false, string.Empty, null, null, 0, 0, false, false,
+                new[] { "No checkpoints are available." });
+        }
+
+        var ordered = checkpoints.OrderBy(item => item.Ordinal).ToArray();
+        var consistent = true;
+        for (var i = 1; i < ordered.Length; i++)
+        {
+            if (ordered[i].Ordinal <= ordered[i - 1].Ordinal
+                || !string.Equals(
+                    ordered[i].PreviousCheckpointId,
+                    ordered[i - 1].CheckpointId,
+                    StringComparison.Ordinal))
+            {
+                consistent = false;
+                blockers.Add("The checkpoint chain is not monotonic.");
+                break;
+            }
+        }
+
+        var lastVerified = ordered
+            .Where(item => item.Status == BridgeSyncCheckpointStatus.Completed)
+            .LastOrDefault();
+        var current = ordered[^1];
+        var completedBatches = ordered.Count(item => item.Status == BridgeSyncCheckpointStatus.Completed);
+        var remainingBatches = lastVerified?.RemainingStepIds.Count ?? 0;
+        var conflict = false;
+        var reason = string.Empty;
+        if (lastVerified is not null
+            && !string.Equals(lastVerified.AssemblyInventoryFingerprint, liveFingerprint, StringComparison.Ordinal)
+            && actualComponents is not null)
+        {
+            conflict = true;
+            reason = "The live inventory does not match the last verified checkpoint.";
+        }
+
+        if (lastVerified is null)
+            blockers.Add("No verified checkpoint is available to resume from.");
+        if (current.Status is BridgeSyncCheckpointStatus.Uncertain or BridgeSyncCheckpointStatus.Interrupted)
+            blockers.Add("The current checkpoint is " + current.Status + "; resume is refused.");
+        if (actualComponents is null)
+            blockers.Add("Live inventory is unavailable; resume is refused.");
+
+        var resumeAllowed = consistent && conflict == false && blockers.Count == 0;
+        return (conflict, reason, lastVerified?.CheckpointId, current.CheckpointId,
+            completedBatches, remainingBatches, consistent, resumeAllowed, blockers);
     }
 
     private static string? DescribeStep(BridgeSyncExecutionStep? step) =>

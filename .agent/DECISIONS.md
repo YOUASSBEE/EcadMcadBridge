@@ -1044,6 +1044,17 @@ occurrence создал Bridge, и позволяет применять нов�
     `Uncertain`; `Started`/`Uncertain` никогда не считаются `Completed`. Журнал — дополнительное
     evidence для reconciliation, но сам по себе не доказывает состояние CAD; расхождение с live
     inventory даёт `Conflict`/`Unverifiable`. Подтверждённая history задним числом не меняется.
+13. Границы выполнения apply (BRIDGE-000076) фиксируются `BridgeSyncCheckpoint` (append-only цепочка
+    `Prepared → Applying → Completed/Interrupted/Uncertain/Invalidated`). Checkpoint связан с execution
+    journal и preview через `executionId`/`previewId` и хранит `completedStepIds`, `remainingStepIds`,
+    fingerprints inventory и journal, `previousCheckpointId` и причину. Планируемые операции делятся
+    на последовательные batches с стабильными ID и pre/post fingerprints; группа — не ACID-транзакция,
+    SOLIDWORKS не гарантирует атомарность набора CAD-операций. `Resume` разрешён только при
+    согласованной цепочке, совпадении live inventory с последним `Completed` checkpoint и отсутствии
+    `Uncertain`/`Conflict`/`Unverifiable`; без live inventory resume запрещён. `Completed` actions не
+    повторяются, `Started` не считается выполненным, частичная группа не компенсируется автоматически.
+    `Abort` закрывает выполнение без rollback и сохраняет последнюю подтверждённую точку. Запись
+    checkpoint атомарная; `Completed` checkpoint неизменяем, предыдущие не переписываются.
 
 **Альтернативы.**
 

@@ -281,8 +281,79 @@ public sealed class BridgeSyncApplyService
                 ExecutionId: null);
         }
 
+        var checkpointService = new BridgeSyncCheckpointService(journalDirectory);
+        var planned = preview.Components
+            .Where(item => JournalAction(item.Action) is not null)
+            .Select(item => (StepId: Guid.NewGuid().ToString("D"), Component: item))
+            .ToArray();
+        var allStepIds = planned.Select(item => item.StepId).ToArray();
+        var expectedPostFingerprint = BridgeSyncPreviewFingerprints.Inventory(
+            BridgeSyncInventory.OfRequests(
+                placementPlan.Requests
+                    .Select(request => new SolidWorksPlacedOccurrence(
+                        request.ComponentId,
+                        request.Designator,
+                        request.BodyOrdinal,
+                        request.NativePartPath,
+                        request.Transform))
+                    .ToArray(),
+                board,
+                SolidWorksPlacedAssemblyService.BoardOccurrenceName));
+        var journalFingerprint = BridgeSyncPreviewFingerprints.Hash(
+            executionId,
+            preview.PreviewId,
+            string.Join(",", allStepIds));
+        if (!checkpointService.TryPrepare(
+                executionId,
+                preview,
+                packageId,
+                Array.Empty<string>(),
+                allStepIds,
+                preview.InventoryFingerprint,
+                journalFingerprint,
+                out var preparedCheckpoint,
+                out var checkpointError)
+            || preparedCheckpoint is null)
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Rejected,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                preview.Summary.Conflict,
+                preview.Warnings.Select(item => item.Message).ToArray(),
+                new[] { checkpointError },
+                "The execution checkpoint could not be prepared; no CAD mutation was attempted.",
+                "CheckpointWriteFailed",
+                ExecutionId: executionId);
+        }
+
+        if (!checkpointService.TryTransition(
+                executionId,
+                preparedCheckpoint.CheckpointId,
+                BridgeSyncCheckpointStatus.Applying,
+                null,
+                out var applyingCheckpoint,
+                out checkpointError)
+            || applyingCheckpoint is null)
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Rejected,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                preview.Summary.Conflict,
+                preview.Warnings.Select(item => item.Message).ToArray(),
+                new[] { checkpointError },
+                "The execution checkpoint could not be started; no CAD mutation was attempted.",
+                "CheckpointWriteFailed",
+                ExecutionId: executionId);
+        }
+
         var steps = new List<(string StepId, BridgeSyncPreviewComponent Component)>();
-        foreach (var component in preview.Components.Where(item => JournalAction(item.Action) is not null))
+        foreach (var (plannedStepId, component) in planned)
         {
             if (!journal.TryStartStep(
                     executionId,
@@ -294,8 +365,21 @@ public sealed class BridgeSyncApplyService
                     component.PackageState,
                     now,
                     out var stepId,
-                    out var stepError))
+                    out var stepError,
+                    checkpointId: applyingCheckpoint.CheckpointId,
+                    batchId: "batch-1",
+                    batchOrdinal: 1,
+                    expectedPreStateFingerprint: preview.InventoryFingerprint,
+                    expectedPostStateFingerprint: expectedPostFingerprint,
+                    stepIdOverride: plannedStepId))
             {
+                checkpointService.TryTransition(
+                    executionId,
+                    applyingCheckpoint.CheckpointId,
+                    BridgeSyncCheckpointStatus.Interrupted,
+                    "The execution journal step could not be recorded.",
+                    out _,
+                    out _);
                 return new BridgeSyncApplyResult(
                     BridgeSyncApplyStatus.Rejected,
                     preview.PreviewId,
@@ -334,6 +418,13 @@ public sealed class BridgeSyncApplyService
         catch (Exception ex)
         {
             RecordUncertain(journal, executionId, steps, ex.GetType().Name, DateTimeOffset.UtcNow, out _);
+            checkpointService.TryTransition(
+                executionId,
+                applyingCheckpoint.CheckpointId,
+                BridgeSyncCheckpointStatus.Interrupted,
+                "The synchronization service failed: " + ex.GetType().Name + ".",
+                out _,
+                out _);
             journal.TryFinish(
                 executionId,
                 BridgeSyncExecutionStatus.Uncertain,
@@ -396,6 +487,31 @@ public sealed class BridgeSyncApplyService
                 new[] { journalFailure },
                 "The CAD mutation ran, but the execution journal could not record the outcome.",
                 "JournalWriteFailed",
+                ExecutionId: executionId);
+        }
+
+        var checkpointStatus = status == BridgeSyncApplyStatus.Verified
+            ? BridgeSyncCheckpointStatus.Completed
+            : BridgeSyncCheckpointStatus.Uncertain;
+        if (!checkpointService.TryTransition(
+                executionId,
+                applyingCheckpoint.CheckpointId,
+                checkpointStatus,
+                reason,
+                out _,
+                out var checkpointFinishError))
+        {
+            return new BridgeSyncApplyResult(
+                BridgeSyncApplyStatus.Uncertain,
+                preview.PreviewId,
+                packageId,
+                AppliedActions(preview),
+                false,
+                syncResult.Conflicts,
+                warnings,
+                new[] { checkpointFinishError },
+                "The CAD mutation ran, but the execution checkpoint could not be confirmed.",
+                "CheckpointWriteFailed",
                 ExecutionId: executionId);
         }
 

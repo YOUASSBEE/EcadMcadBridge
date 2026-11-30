@@ -55,7 +55,12 @@ public sealed record BridgeSyncExecutionStep(
     string? CompletedAtUtc,
     BridgeSyncStepStatus Result,
     string? Error,
-    IReadOnlyList<string> Diagnostics);
+    IReadOnlyList<string> Diagnostics,
+    string? CheckpointId = null,
+    string? BatchId = null,
+    int? BatchOrdinal = null,
+    string? ExpectedPreStateFingerprint = null,
+    string? ExpectedPostStateFingerprint = null);
 
 /// <summary>One durable execution of a saved preview apply.</summary>
 public sealed record BridgeSyncExecutionJournalEntry(
@@ -201,6 +206,8 @@ public static class BridgeSyncExecutionJournalStore
         foreach (var path in Directory.EnumerateFiles(directory, "*.json"))
         {
             var executionId = Path.GetFileNameWithoutExtension(path);
+            if (!Guid.TryParseExact(executionId, "D", out _))
+                continue;
             var entry = TryRead(executionId, directory, out var readError);
             if (entry is null)
             {
@@ -339,9 +346,15 @@ public sealed class BridgeSyncExecutionJournalService
         string? expectedAfter,
         DateTimeOffset timestamp,
         out string stepId,
-        out string error)
+        out string error,
+        string? checkpointId = null,
+        string? batchId = null,
+        int? batchOrdinal = null,
+        string? expectedPreStateFingerprint = null,
+        string? expectedPostStateFingerprint = null,
+        string? stepIdOverride = null)
     {
-        stepId = Guid.NewGuid().ToString("D");
+        stepId = string.IsNullOrWhiteSpace(stepIdOverride) ? Guid.NewGuid().ToString("D") : stepIdOverride;
         var entry = LoadForUpdate(executionId, out error);
         if (entry is null)
             return false;
@@ -360,7 +373,12 @@ public sealed class BridgeSyncExecutionJournalService
             null,
             BridgeSyncStepStatus.Started,
             null,
-            Array.Empty<string>());
+            Array.Empty<string>(),
+            checkpointId,
+            batchId,
+            batchOrdinal,
+            expectedPreStateFingerprint,
+            expectedPostStateFingerprint);
         var updated = entry with { Steps = entry.Steps.Append(step).ToArray() };
         return BridgeSyncExecutionJournalStore.TryWrite(updated, _directory, out error);
     }

@@ -50,6 +50,11 @@ internal static class SmokeRunner
 
         Directory.CreateDirectory(options.OutputDirectory);
         var resultPath = Path.Combine(options.OutputDirectory, "smoke-result.json");
+        if (options.CheckpointCommand is not null)
+        {
+            return RunCheckpointOperation(options, resultPath);
+        }
+
         if (options.JournalExecutionId is not null)
         {
             return RunSyncJournalOperation(options, resultPath);
@@ -1099,6 +1104,10 @@ internal static class SmokeRunner
             .OrderBy(item => item.CreatedAtUtc, StringComparer.Ordinal)
             .LastOrDefault();
 
+        var checkpointChain = journalEntry is null
+            ? Array.Empty<BridgeSyncCheckpoint>()
+            : new BridgeSyncCheckpointService().Load(journalEntry.ExecutionId, out _);
+
         var service = new BridgeSyncReconciliationService();
         var reconciliation = service.Reconcile(
             state,
@@ -1110,7 +1119,8 @@ internal static class SmokeRunner
             placementPlan,
             board: null,
             warnings,
-            journalEntry);
+            journalEntry,
+            checkpointChain);
 
         BridgeSyncResolutionResult? resolution = null;
         if (options.SyncConfirmAppliedAssembly is not null)
@@ -1162,6 +1172,13 @@ internal static class SmokeRunner
             lastCompletedStep = reconciliation.LastCompletedStep,
             firstUncertainStep = reconciliation.FirstUncertainStep,
             recoveryEvidence = reconciliation.RecoveryEvidence,
+            lastVerifiedCheckpoint = reconciliation.LastVerifiedCheckpoint,
+            currentCheckpoint = reconciliation.CurrentCheckpoint,
+            completedBatchCount = reconciliation.CompletedBatchCount,
+            remainingBatchCount = reconciliation.RemainingBatchCount,
+            checkpointChainConsistent = reconciliation.CheckpointChainConsistent,
+            resumeAllowed = reconciliation.ResumeAllowed,
+            resumeBlockers = reconciliation.ResumeBlockers,
             recoveryActions,
             resolution = resolution is null
                 ? null
@@ -1263,6 +1280,191 @@ internal static class SmokeRunner
         Console.WriteLine("result=" + resultPath);
         return string.IsNullOrWhiteSpace(error) ? 0 : 1;
     }
+
+    /// <summary>
+    /// Checkpoint inspection/validation/resume/abort. Inspect and validate never mutate CAD or state;
+    /// resume runs only when validation allows it, through the existing apply service.
+    /// </summary>
+    private static int RunCheckpointOperation(SmokeOptions options, string resultPath)
+    {
+        var executionId = options.CheckpointExecutionId!;
+        var recovery = new BridgeSyncCheckpointRecoveryService();
+        var command = options.CheckpointCommand!;
+
+        if (command == "abort")
+        {
+            var aborted = recovery.TryAbort(executionId, out var abortError);
+            var abortReport = new
+            {
+                mode = "sync-abort",
+                executionId,
+                success = aborted,
+                error = string.IsNullOrWhiteSpace(abortError) ? null : abortError,
+            };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(abortReport, JsonOptions()));
+            Console.WriteLine("mode=sync-abort executionId=" + executionId + " success=" + aborted);
+            if (!aborted)
+                Console.Error.WriteLine(abortError);
+            return aborted ? 0 : 1;
+        }
+
+        if (command == "list")
+        {
+            var chain = recovery.LoadChain(executionId, out var chainError);
+            var listReport = new
+            {
+                mode = "sync-checkpoints",
+                executionId,
+                error = string.IsNullOrWhiteSpace(chainError) ? null : chainError,
+                checkpoints = chain.Select(CheckpointReport).ToArray(),
+            };
+            File.WriteAllText(resultPath, JsonSerializer.Serialize(listReport, JsonOptions()));
+            Console.WriteLine("mode=sync-checkpoints executionId=" + executionId);
+            foreach (var checkpoint in chain)
+                PrintCheckpoint(checkpoint);
+            return string.IsNullOrWhiteSpace(chainError) ? 0 : 1;
+        }
+
+        var inspection = recovery.Inspect(executionId);
+        BridgeSyncApplyResult? applyResult = null;
+        if (command is "validate" or "resume")
+        {
+            var loader = new BridgeSyncApplyService();
+            if (!loader.TryLoad(options.SyncResolutionPreviewPath!, out var preview, out var loadError)
+                || preview is null)
+            {
+                var loadReport = new { mode = "sync-" + command, status = "Rejected", error = loadError };
+                File.WriteAllText(resultPath, JsonSerializer.Serialize(loadReport, JsonOptions()));
+                Console.Error.WriteLine(loadError);
+                return 2;
+            }
+
+            var read = ExchangePackageReader.Read(preview.PackagePath);
+            var importPlan = SolidWorksImportPlanBuilder.Build(
+                read,
+                preview.PackagePath,
+                Path.Combine(options.OutputDirectory, "native"));
+            var placementPlan = SolidWorksPlacementRequestBuilder.Build(
+                read,
+                importPlan,
+                designators: null,
+                maxComponents: int.MaxValue);
+
+            IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null;
+            var warnings = new List<string>();
+            string? baselineError;
+            ISldWorks? solidWorks = null;
+            if (SolidWorksConnection.TryConnect(out var connected, out var connectionMessage) && connected is not null)
+            {
+                solidWorks = connected;
+                var inspectionRead = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(preview.AssemblyPath);
+                actual = inspectionRead.Success ? inspectionRead.Components : null;
+                baselineError = inspectionRead.Error;
+                warnings.AddRange(inspectionRead.Warnings);
+            }
+            else
+            {
+                baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
+            }
+
+            inspection = recovery.Validate(executionId, preview, actual, baselineError, read);
+            if (command == "resume")
+            {
+                var applyService = new BridgeSyncApplyService();
+                recovery.TryResume(
+                    executionId,
+                    preview,
+                    read,
+                    actual,
+                    baselineError,
+                    () => applyService.Apply(
+                        preview,
+                        preview.AssemblyPath,
+                        read,
+                        importPlan,
+                        placementPlan,
+                        actual,
+                        baselineError,
+                        warnings,
+                        solidWorks,
+                        board: null,
+                        executor: null,
+                        journalDirectory: null),
+                    out applyResult,
+                    out inspection);
+            }
+        }
+
+        var report = new
+        {
+            mode = "sync-" + command,
+            executionId,
+            previewId = inspection.PreviewId,
+            packageId = inspection.PackageId,
+            lastCheckpointId = inspection.LastCompleted?.CheckpointId,
+            currentCheckpointId = inspection.Current?.CheckpointId,
+            lastCheckpointOrdinal = inspection.LastCompleted?.Ordinal,
+            completedActions = inspection.LastCompleted?.CompletedStepIds,
+            remainingActions = inspection.LastCompleted?.RemainingStepIds,
+            assemblyInventoryFingerprint = inspection.LastCompleted?.AssemblyInventoryFingerprint,
+            executionJournalFingerprint = inspection.LastCompleted?.ExecutionJournalFingerprint,
+            completedBatches = inspection.CompletedBatches,
+            remainingBatches = inspection.RemainingBatches,
+            chainConsistent = inspection.ChainConsistent,
+            resumeAllowed = inspection.ResumeAllowed,
+            blockers = inspection.Blockers,
+            warnings = inspection.Warnings,
+            applyStatus = applyResult?.Status.ToString(),
+            applyVerified = applyResult?.Verified,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine("mode=sync-" + command);
+        Console.WriteLine("executionId=" + executionId);
+        Console.WriteLine("resumeAllowed=" + inspection.ResumeAllowed);
+        foreach (var checkpoint in inspection.LastCompleted is null
+                     ? Array.Empty<BridgeSyncCheckpoint>()
+                     : new[] { inspection.LastCompleted })
+        {
+            PrintCheckpoint(checkpoint);
+        }
+
+        foreach (var blocking in inspection.Blockers)
+            Console.WriteLine("blocking=" + blocking);
+        foreach (var warning in inspection.Warnings)
+            Console.WriteLine("warning=" + warning);
+        if (applyResult is not null)
+            Console.WriteLine("applyStatus=" + applyResult.Status + " verified=" + applyResult.Verified);
+        Console.WriteLine("result=" + resultPath);
+        return applyResult is not null
+            ? applyResult.Status is BridgeSyncApplyStatus.Verified or BridgeSyncApplyStatus.Applied ? 0 : 1
+            : inspection.ResumeAllowed || command is "inspect" or "validate" ? 0 : 1;
+    }
+
+    private static object CheckpointReport(BridgeSyncCheckpoint checkpoint) =>
+        new
+        {
+            checkpointId = checkpoint.CheckpointId,
+            executionId = checkpoint.ExecutionId,
+            previewId = checkpoint.PreviewId,
+            packageId = checkpoint.PackageId,
+            ordinal = checkpoint.Ordinal,
+            createdAtUtc = checkpoint.CreatedAtUtc,
+            status = checkpoint.Status.ToString(),
+            completedStepIds = checkpoint.CompletedStepIds,
+            remainingStepIds = checkpoint.RemainingStepIds,
+            assemblyInventoryFingerprint = checkpoint.AssemblyInventoryFingerprint,
+            executionJournalFingerprint = checkpoint.ExecutionJournalFingerprint,
+            previousCheckpointId = checkpoint.PreviousCheckpointId,
+            reason = checkpoint.Reason,
+        };
+
+    private static void PrintCheckpoint(BridgeSyncCheckpoint checkpoint) =>
+        Console.WriteLine(
+            "checkpointId=" + checkpoint.CheckpointId +
+            " ordinal=" + checkpoint.Ordinal +
+            " status=" + checkpoint.Status +
+            " completed=" + checkpoint.CompletedStepIds.Count +
+            " remaining=" + checkpoint.RemainingStepIds.Count);
 
     private static object JournalReport(BridgeSyncExecutionJournalEntry entry)
     {
@@ -1642,6 +1844,10 @@ internal static class SmokeRunner
 
         public string? JournalListAssembly { get; init; }
 
+        public string? CheckpointCommand { get; init; }
+
+        public string? CheckpointExecutionId { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -1667,6 +1873,8 @@ internal static class SmokeRunner
             string? syncConfirmNotAppliedAssembly = null;
             string? journalExecutionId = null;
             string? journalListAssembly = null;
+            string? checkpointCommand = null;
+            string? checkpointExecutionId = null;
             var diagnoseRequested = false;
             var syncPreviewRequested = false;
             var syncApplyRequested = false;
@@ -1760,6 +1968,26 @@ internal static class SmokeRunner
                         break;
                     case "--sync-journal-list":
                         journalListAssembly = Next(args, ref i);
+                        break;
+                    case "--sync-checkpoints":
+                        checkpointCommand = "list";
+                        checkpointExecutionId = Next(args, ref i);
+                        break;
+                    case "--sync-checkpoint-inspect":
+                        checkpointCommand = "inspect";
+                        checkpointExecutionId = Next(args, ref i);
+                        break;
+                    case "--sync-checkpoint-validate":
+                        checkpointCommand = "validate";
+                        checkpointExecutionId = Next(args, ref i);
+                        break;
+                    case "--sync-resume":
+                        checkpointCommand = "resume";
+                        checkpointExecutionId = Next(args, ref i);
+                        break;
+                    case "--sync-abort":
+                        checkpointCommand = "abort";
+                        checkpointExecutionId = Next(args, ref i);
                         break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
@@ -1940,6 +2168,52 @@ internal static class SmokeRunner
                         "Journal commands cannot be combined with other operations.");
                 }
             }
+
+            var checkpointRequested = checkpointCommand is not null;
+            if (checkpointRequested)
+            {
+                if (!Guid.TryParseExact(checkpointExecutionId, "D", out _))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Checkpoint commands require a GUID execution id.");
+                }
+
+                if (checkpointCommand is "validate" or "resume")
+                {
+                    if (string.IsNullOrWhiteSpace(syncApplyPreview))
+                    {
+                        return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                            "--sync-checkpoint-validate and --sync-resume require --preview <preview-json>.");
+                    }
+
+                    if (!File.Exists(syncApplyPreview))
+                    {
+                        return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                            "Preview file does not exist.");
+                    }
+                }
+
+                if (diagnoseOnly
+                    || previewOnly
+                    || applyOnly
+                    || resolutionRequested
+                    || journalOnly
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Checkpoint commands cannot be combined with other operations.");
+                }
+            }
             if (applyOnly && syncApplyAssembly is null)
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--sync-apply requires an assembly path.");
@@ -1991,6 +2265,21 @@ internal static class SmokeRunner
             if (cadRecoveryRequested && (designatorsValue is not null || maxComponentsSpecified))
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "Recovery requires the full inventory; --designators and --max-components are not supported.");
+
+            if (checkpointRequested)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000076",
+                    "checkpoint-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    CheckpointCommand = checkpointCommand,
+                    CheckpointExecutionId = checkpointExecutionId,
+                    SyncResolutionPreviewPath = syncApplyPreview,
+                };
+            }
 
             if (journalOnly)
             {

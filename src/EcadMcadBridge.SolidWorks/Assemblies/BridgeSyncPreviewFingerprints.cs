@@ -59,6 +59,22 @@ internal static class BridgeSyncPreviewFingerprints
             Numbers(item.Transform) + ":" + item.IsFixed)));
     }
 
+    /// <summary>Stable fingerprint of an expected/actual assembly inventory used by checkpoints.</summary>
+    internal static string Inventory(BridgeSyncInventory inventory)
+    {
+        var entities = string.Join("|", inventory.Entities
+            .OrderBy(item => item.OccurrenceName, StringComparer.Ordinal)
+            .Select(item =>
+                Escape(item.OccurrenceName) + ":" + Escape(item.NativePartFileName) + ":" +
+                Numbers(Flatten(item.AppliedTransform)) + ":" + Escape(item.Status.ToString())));
+        var board = inventory.Board is null
+            ? "board:none"
+            : "board:" + Escape(inventory.Board.OccurrenceName) + ":" +
+              Escape(inventory.Board.NativePartFileName) + ":" +
+              Numbers(Flatten(inventory.Board.AppliedTransform));
+        return Hash(entities, board);
+    }
+
     public static string Ownership(BridgeAssemblyState state) =>
         Hash(string.Join("|", OwnershipEntries(state).Select(item =>
             Escape(item.ComponentId) + ":" +
