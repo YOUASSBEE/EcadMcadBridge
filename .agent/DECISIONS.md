@@ -1126,6 +1126,21 @@ occurrence создал Bridge, и позволяет применять нов�
     (D-026). Production Bottom/Top-only не активируются. Реальный Assembly runtime smoke в рамках задачи
     не запускался (требуется отдельное разрешение оператора); автоматические тесты используют fake CAD
     boundary и не доказывают реальную интеграцию.
+20. Selective in-place update (BRIDGE-000084) выполняется `BridgeInPlaceComponentUpdateService`:
+    reconciliation существующей Assembly с incremental plan по доказанной identity (`ComponentId` +
+    `BodyOrdinal`, occurrence name выводится детерминированно), классификация
+    `Unchanged/Added/Changed/Removed/IdentityConflict/GeometryConflict/Unknown`. Замена одного
+    occurrence использует документированный `IAssemblyDoc.ReplaceComponents(newPart, config,
+    ReplaceAllInstance=false, ...)` для выбранного через `ModelDocExtension.SelectByID2` компонента;
+    удаление — `ModelDoc2.EditDelete()` по выбранному компоненту. `IComponent2` в SDK 34.3.2.3 не имеет
+    `ReplaceComponents`; используется assembly-level контракт. Успешный HRESULT не считается
+    доказательством: сервис повторно читает Assembly и проверяет состав, ссылки Part, geometry
+    fingerprint и transforms; неизменённые экземпляры обязаны сохранить прежний Part и transform.
+    Новая геометрия проверяется до замены. Итоговый `Verified` требует Save/Reopen и повторной проверки.
+    Повторный запуск с совпадающим состоянием даёт `NoOp`; частичный сбой диагностируется
+    (`RecoveryRequired`/`Blocked`), слепой повтор Replace не выполняется. Placement не расширяется
+    (D-026); production Bottom/Top-only не активируются. Реальный Assembly runtime smoke в рамках
+    задачи не запускался (нужно отдельное разрешение); тесты используют fake CAD boundary.
 18. Импорт подготовленного STEP в SOLIDWORKS Part (BRIDGE-000081) выполняет
     `BridgeStepPartImportService` через документированный API `ISldWorks.GetImportFileData`,
     `ISldWorks.LoadFile4`, `PartDoc.GetBodies2`, `IBody2.GetBodyBox`, `ModelDocExtension.SaveAs3`,

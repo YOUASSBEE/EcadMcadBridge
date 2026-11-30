@@ -1430,6 +1430,29 @@ Structural STEP validation (BRIDGE-000080) отделена от CAD geometry ve
 Bottom/Top-only не активируются. B-rep kernel validation отсутствует (известное ограничение).
 Реальный Assembly runtime smoke в рамках задачи не выполнялся.
 
+### 9.18 Selective in-place update существующей Assembly (D-027 / BRIDGE-000084)
+
+`BridgeInPlaceComponentUpdateService.Reconcile(...)` сопоставляет live occurrence inventory с
+incremental plan только по доказанной identity (`ComponentId` + `BodyOrdinal`; occurrence name
+детерминированно выводится из identity). Классификация: `Unchanged`, `Added`, `Changed`, `Removed`,
+`IdentityConflict`, `GeometryConflict`, `Unknown`. Дубликаты identity и неизвестные occurrence
+блокируют операцию до CAD mutation; `Removed` допускается только при подтверждённой identity.
+
+`Update(...)` выполняет `Preflight → Read → Reconcile → (Import/Verify new Part) → Replace →
+Verify Assembly → Save → Reopen → Verify Final State`. Замена единичного occurrence использует
+документированный `IAssemblyDoc.ReplaceComponents(newPart, config, ReplaceAllInstance=false, ...)` для
+компонента, выбранного через `ModelDocExtension.SelectByID2(name, "COMPONENT", ...)`; удаление —
+`ModelDoc2.EditDelete()` по выбранному компоненту. `IComponent2.ReplaceComponents` в SDK 34.3.2.3
+отсутствует, поэтому используется assembly-level контракт. Результат API не считается доказательством:
+сервис повторно читает Assembly и проверяет состав, ссылки Part, body count/bounding box и transforms.
+Новая геометрия проверяется до замены; при несовпадении старый компонент не заменяется.
+
+Неизменённые экземпляры обязаны сохранить прежний Part reference и transform — иначе итоговый статус
+не `Verified`. Повторный запуск с совпадающим состоянием даёт `NoOp`; повтор после частичного сбоя не
+создаёт дубликаты; неизвестное состояние → `RecoveryRequired`/`Blocked`, слепой Replace не выполняется.
+Placement не расширяется (D-026), production Bottom/Top-only не активируются. B-rep kernel validation
+по-прежнему отсутствует. Реальный Assembly runtime smoke в рамках задачи не выполнялся.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`
