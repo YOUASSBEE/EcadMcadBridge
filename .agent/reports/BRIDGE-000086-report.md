@@ -36,7 +36,7 @@ Bottom, любые merge/open PR. Runtime `Passed` не заявляется.
 - `src/EcadMcadBridge.SolidWorks/Assemblies/BridgeInPlaceComponentUpdateService.cs` — в
   `BridgeOccurrenceSnapshot` добавлено поле `Suppressed` (trailing optional), `SolidWorksAssemblyAccess`
   читает `IComponent2.IsSuppressed()`. Существующие вызовы совместимы.
-- `tests/EcadMcadBridge.SolidWorks.Tests/BridgeChangeSetExecutionTests.cs` — 27 E2E-тестов ChangeSet.
+- `tests/EcadMcadBridge.SolidWorks.Tests/BridgeChangeSetExecutionTests.cs` — 29 E2E-тестов ChangeSet.
 - `tools/EcadMcadBridge.ChangeSetRuntimeValidation/` — новый Stage B harness (Program.cs,
   TetrahedronStep.cs, .csproj).
 - `EcadMcadBridge.sln` — добавлен harness project.
@@ -114,7 +114,7 @@ Preflight до первой мутации:
 
 ## 6. Автоматические тесты
 
-`BridgeChangeSetExecutionTests` — 27 тестов на fake `IBridgeAssemblyAccess`:
+`BridgeChangeSetExecutionTests` — 29 тестов на fake `IBridgeAssemblyAccess`:
 
 - один Changed; два Changed; Changed+Added; Changed+Removed; Changed+Added+Removed;
 - Unchanged part reference/transform/suppression preservation;
@@ -122,6 +122,8 @@ Preflight до первой мутации:
 - duplicate identity, unknown occurrence, stale preview, отсутствие ExpectedTransform (D-024/D-026);
 - ошибка подготовки не вызывает мутаций;
 - ошибка первого Replace (последующие операции не выполняются), ошибка второго Replace после первого успешного, ошибка Add, ошибка Remove;
+- ambiguous new Part рядом со старым occurrence (потеря журнала) блокируется без мутации;
+- Add под фактическим именем Part распознаётся при повторе; повтор → `NoOp` без дубликата;
 - ошибка Save → `RecoveryRequired`, повтор → `NoOp`;
 - ошибка Reopen → `ImportedUnverified`;
 - reconciliation обнаруживает применённую операцию без журнала;
@@ -135,8 +137,8 @@ Fake CAD boundary — не доказательство реального multi
 ## 7. Проверки
 
 - `dotnet build -c Release --nologo` — **OK**, 0 warnings, 0 errors.
-- `dotnet test -c Release --no-build --nologo` — **OK**: 842 passed, 0 failed
-  (Core 229, Altium 249, SOLIDWORKS 364; +27 новых ChangeSet-тестов).
+- `dotnet test -c Release --no-build --nologo` — **OK**: 844 passed, 0 failed
+  (Core 229, Altium 249, SOLIDWORKS 366; +29 новых ChangeSet-тестов).
 - Harness guard: запуск без `--confirm-run` — exit code 2, сообщение
   `Stage B: Not run — awaiting explicit operator authorization.`, подключения к SOLIDWORKS нет.
 - Реальный SOLIDWORKS не запускался; smoke-тест Stage B не выполнялся.
@@ -181,9 +183,10 @@ Fake CAD boundary — не доказательство реального multi
 
 - Base: `8d8cbc8` (BRIDGE-000085 report commit).
 - Implementation commit: `d13c0f5` (`BRIDGE-000086: add multi-component change-set execution and recovery`).
-- Report commits: `7ac3d1f` (Stage A report), `bbd3183` (PR link), `6669e69` (first-Replace failure test and counts).
+- Report commits: `7ac3d1f`, `bbd3183`, `6669e69`, `1a62a1a` и последующие уточняющие коммиты.
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/50 (открыт, base `source`, без merge).
 
 ## 11. История изменений
 
 - Итерация 1: ChangeSet service, 27 tests, harness, decisions, report.
+- Итерация 2: first-Replace failure, ambiguous new Part, Add under actual Part name (29 tests).

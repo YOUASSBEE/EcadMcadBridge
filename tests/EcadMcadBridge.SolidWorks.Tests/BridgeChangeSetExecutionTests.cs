@@ -200,6 +200,37 @@ public sealed class BridgeChangeSetExecutionTests
     }
 
     [Fact]
+    public void AmbiguousNewPartAfterInterruption_IsBlocked()
+    {
+        var fixture = Fixture.Create();
+        fixture.Access.Occurrences["NewA-1"] =
+            new BridgeOccurrenceSnapshot("NewA-1", NewA, PlaceA1, 1, BoxNew);
+
+        var result = Execute(fixture, fixture.Set(replaceA1: true));
+
+        Assert.Equal(BridgeInPlaceUpdateStatus.Blocked, result.Status);
+        Assert.Equal(0, fixture.Access.Mutations);
+    }
+
+    [Fact]
+    public void AddUnderDifferentName_IsDetected_AndRepeatIsNoOp()
+    {
+        var fixture = Fixture.Create();
+        fixture.Access.RenameAddOnAdd = true;
+        var operations = fixture.Set(replaceA1: true, addD: true, removeC1: true);
+
+        var first = Execute(fixture, operations);
+        var mutations = fixture.Access.Mutations;
+        var second = Execute(fixture, operations);
+
+        Assert.Equal(BridgeInPlaceUpdateStatus.Verified, first.Status);
+        Assert.Equal(BridgeInPlaceUpdateStatus.NoOp, second.Status);
+        Assert.Equal(mutations, fixture.Access.Mutations);
+        Assert.Single(fixture.Access.Occurrences.Values, item =>
+            string.Equals(item.PartPath, NewD, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
     public void SecondReplaceFailure_IsRecoveredWithoutDuplicates()
     {
         var fixture = Fixture.Create();
@@ -555,6 +586,8 @@ public sealed class BridgeChangeSetExecutionTests
 
         public bool RenameOnReplace { get; set; } = true;
 
+        public bool RenameAddOnAdd { get; set; }
+
         public bool SaveSucceeds { get; set; } = true;
 
         public bool ReopenReadable { get; set; } = true;
@@ -610,8 +643,11 @@ public sealed class BridgeChangeSetExecutionTests
             if (FailAdd.Contains(occurrenceName)
                 || !Geometry.TryGetValue(partPath, out var geometry))
                 return false;
-            Occurrences[occurrenceName] = new BridgeOccurrenceSnapshot(
-                occurrenceName, partPath, PlaceD1, geometry.Solid, geometry.Box);
+            var name = RenameAddOnAdd
+                ? Path.GetFileNameWithoutExtension(partPath) + "-1"
+                : occurrenceName;
+            Occurrences[name] = new BridgeOccurrenceSnapshot(
+                name, partPath, PlaceD1, geometry.Solid, geometry.Box);
             return true;
         }
 

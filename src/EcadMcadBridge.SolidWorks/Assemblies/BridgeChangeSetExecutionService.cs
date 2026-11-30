@@ -573,13 +573,28 @@ public sealed class BridgeChangeSetExecutionService
         switch (operation.Type)
         {
             case BridgeChangeSetOperationType.AddOccurrence:
-                if (occurrence is null)
-                    return new Disposition(DispositionKind.Pending, "missing");
-                return string.Equals(occurrence.PartPath, operation.NewPartPath, StringComparison.OrdinalIgnoreCase)
-                       && occurrence.Suppressed == operation.ExpectedSuppressed
-                    ? new Disposition(DispositionKind.Applied, "already present")
-                    : new Disposition(DispositionKind.Inconsistent,
-                        "the target name already references a different part or suppression state");
+                if (occurrence is not null)
+                    return string.Equals(occurrence.PartPath, operation.NewPartPath, StringComparison.OrdinalIgnoreCase)
+                           && occurrence.Suppressed == operation.ExpectedSuppressed
+                        ? new Disposition(DispositionKind.Applied, "already present")
+                        : new Disposition(DispositionKind.Inconsistent,
+                            "the target name already references a different part or suppression state");
+
+                // AddComponent5 may name the occurrence from the part file. If the recorded locator is
+                // absent but exactly one occurrence already references the prepared part, it was added.
+                var added = live.Where(item =>
+                        string.Equals(item.PartPath, operation.NewPartPath, StringComparison.OrdinalIgnoreCase))
+                    .ToArray();
+                if (added.Length == 1
+                    && string.Equals(added[0].Transform, operation.ExpectedTransform, StringComparison.Ordinal)
+                    && string.Equals(Fingerprint(added[0]), operation.ExpectedGeometryFingerprint,
+                        StringComparison.Ordinal)
+                    && added[0].Suppressed == operation.ExpectedSuppressed)
+                    return new Disposition(DispositionKind.Applied, "already present under a different name");
+                if (added.Length > 0)
+                    return new Disposition(DispositionKind.Inconsistent,
+                        "the prepared part is already present under an ambiguous name");
+                return new Disposition(DispositionKind.Pending, "missing");
             case BridgeChangeSetOperationType.RemoveOccurrence:
                 if (occurrence is null)
                     return new Disposition(DispositionKind.Applied, "already removed");
@@ -623,6 +638,10 @@ public sealed class BridgeChangeSetExecutionService
                 if (occurrence is not null
                     && string.Equals(occurrence.PartPath, operation.PreviousPartPath, StringComparison.OrdinalIgnoreCase))
                 {
+                    if (live.Any(item => string.Equals(item.PartPath, operation.NewPartPath,
+                            StringComparison.OrdinalIgnoreCase)))
+                        return new Disposition(DispositionKind.Inconsistent,
+                            "the new part is already present alongside the old occurrence");
                     if (!string.Equals(Fingerprint(occurrence), operation.PreviousGeometryFingerprint,
                             StringComparison.Ordinal))
                         return new Disposition(DispositionKind.Inconsistent, "the preview is stale");
@@ -643,6 +662,9 @@ public sealed class BridgeChangeSetExecutionService
                         StringComparison.Ordinal)
                     && replaced[0].Suppressed == operation.ExpectedSuppressed)
                     return new Disposition(DispositionKind.Applied, "already replaced under a new name");
+                if (replaced.Length > 1)
+                    return new Disposition(DispositionKind.Inconsistent,
+                        "the new part is referenced by more than one occurrence");
                 if (occurrence is null)
                     return new Disposition(DispositionKind.Inconsistent, "the target occurrence is missing");
                 return new Disposition(DispositionKind.Inconsistent, "the target references an unexpected part");
