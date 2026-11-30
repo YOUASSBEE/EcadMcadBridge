@@ -131,6 +131,26 @@ public sealed class SolidWorksPlacedAssemblyService
                 "Duplicate component/body ordinal in the placement inventory.");
         }
 
+        var occurrenceNames = occurrences
+            .Select(item => SolidWorksAssemblySyncPlanner.BuildOccurrenceName(item.ComponentId, item.BodyOrdinal))
+            .ToArray();
+        if (occurrenceNames.Distinct(StringComparer.Ordinal).Count() != occurrenceNames.Length)
+        {
+            return Failure(
+                assemblyPath,
+                occurrences.Count,
+                0,
+                0,
+                false,
+                false,
+                false,
+                verified,
+                diagnostics,
+                tracker,
+                "SW-PLC-ASM-040",
+                "Bridge occurrence names are not unique for the placement inventory.");
+        }
+
         if (string.IsNullOrWhiteSpace(templatePath) || !File.Exists(templatePath))
         {
             return Failure(
@@ -266,6 +286,20 @@ public sealed class SolidWorksPlacedAssemblyService
                 }
 
                 added++;
+                try
+                {
+                    component.Name2 = SolidWorksAssemblySyncPlanner.BuildOccurrenceName(
+                        occurrence.ComponentId,
+                        occurrence.BodyOrdinal);
+                }
+                catch (Exception ex)
+                {
+                    diagnostics.Add(Error(
+                        "SW-PLC-ASM-041",
+                        occurrence.Designator,
+                        "The occurrence could not be named for repeat sync: " + ex.GetType().Name + "."));
+                }
+
                 TrackComponent(component, tracker, diagnostics);
                 var result = ApplyTransform(component, occurrence, diagnostics);
                 if (result is not null)
@@ -294,6 +328,18 @@ public sealed class SolidWorksPlacedAssemblyService
                 else
                 {
                     added++;
+                    try
+                    {
+                        boardComponent.Name2 = "BRIDGE-BOARD";
+                    }
+                    catch (Exception ex)
+                    {
+                        diagnostics.Add(Error(
+                            "SW-PLC-ASM-042",
+                            "BOARD",
+                            "The board occurrence could not be named for repeat sync: " + ex.GetType().Name + "."));
+                    }
+
                     TrackComponent(boardComponent, tracker, diagnostics);
                     boardResult = ApplyBoardOccurrence(boardComponent, board, assembly, diagnostics);
                 }
@@ -473,6 +519,15 @@ public sealed class SolidWorksPlacedAssemblyService
                 && boardReopened
                 && diagnostics.All(item => item.Severity != SolidWorksDiagnosticSeverity.Error)
                 && tracker.CleanupStatus == SolidWorksCleanupStatus.Verified;
+
+            if (success && !TryWriteBridgeState(
+                    assemblyPath,
+                    verified,
+                    board is null ? null : boardResult,
+                    diagnostics))
+            {
+                success = false;
+            }
 
             return new SolidWorksPlacedAssemblyResult(
                 assemblyPath,
@@ -919,6 +974,45 @@ public sealed class SolidWorksPlacedAssemblyService
 
     private static int CountComponents(AssemblyDoc assembly) =>
         (assembly.GetComponents(false) as object[])?.Length ?? 0;
+
+    private static bool TryWriteBridgeState(
+        string assemblyPath,
+        IReadOnlyList<SolidWorksPlacedOccurrenceResult> verified,
+        SolidWorksPlacedBoardResult? board,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var state = new BridgeAssemblyState(
+            BridgeAssemblyState.SchemaName,
+            BridgeAssemblyState.SchemaVersionValue,
+            Path.GetFileName(assemblyPath),
+            verified.Select(item => new BridgeAssemblyEntity(
+                item.ComponentId,
+                item.BodyOrdinal,
+                item.Designator,
+                item.OccurrenceName,
+                SolidWorksAssemblySyncPlanner.PartFileName(item.NativePartPath),
+                item.RequestedTransform,
+                BridgeAssemblyEntityStatus.Active)).ToArray(),
+            board is null
+                ? null
+                : new BridgeAssemblyBoardEntity(
+                    board.OccurrenceName,
+                    SolidWorksAssemblySyncPlanner.PartFileName(board.NativePartPath),
+                    board.RequestedTransform));
+        try
+        {
+            BridgeAssemblyStateStore.Write(BridgeAssemblyState.SidePathFor(assemblyPath), state);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            diagnostics.Add(Error(
+                "SW-PLC-ASM-043",
+                "assembly",
+                "The placed assembly was saved but its bridge state could not be written: " + ex.GetType().Name + "."));
+            return false;
+        }
+    }
 
     private SolidWorksPlacedAssemblyResult Failure(
         string assemblyPath,
