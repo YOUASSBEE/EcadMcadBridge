@@ -8,7 +8,7 @@ created: 2026-11-30T21:30:00+03:00
 updated: 2026-11-30T21:30:00+03:00
 base: source
 branch: agent/BRIDGE-000073-sync-apply
-commit: cf9d457
+commit: e57b41f
 pr: null
 related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 ---
@@ -104,4 +104,4 @@ related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 ## 7. История изменений
 
 - 2026-11-30: реализация BRIDGE-000073 (preview persistence, apply preflight, smoke `--sync-apply`, 10 regression tests).
-- 2026-11-30: отчёт BRIDGE-000073 создан (`.agent/reports/BRIDGE-000073-report.md`).
+- 2026-11-30: commit `e57b41f` добавлен в отчёт.
