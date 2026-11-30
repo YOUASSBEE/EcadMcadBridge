@@ -8,8 +8,8 @@ created: 2026-12-01T09:00:00+03:00
 updated: 2026-12-01T09:00:00+03:00
 base: agent/BRIDGE-000081-step-solidworks-import
 branch: agent/BRIDGE-000082-runtime-validation
-commit: pending
-pr: null
+commit: d493711
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/46
 related: [BRIDGE-000082, BRIDGE-000081, BRIDGE-000080]
 ---
 
@@ -92,6 +92,7 @@ related: [BRIDGE-000082, BRIDGE-000081, BRIDGE-000080]
 
 ## 11. Commit SHA / PR
 
-- Implementation commit: pending (этот PR содержит parser fix + regression test)
-- Report commit: pending
-- PR: будет создан отдельно, без merge.
+- Implementation commit: `d493711` (`BRIDGE-000082: fix complex STEP units and record runtime validation`)
+- Report commit: pending (этот коммит)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/46 (открыт, base `source`, без merge)
+- Зависимость: ветка основана на `9a7106d` (BRIDGE-000081). Порядок merge: #33 → … → BRIDGE-000081 → BRIDGE-000082.
