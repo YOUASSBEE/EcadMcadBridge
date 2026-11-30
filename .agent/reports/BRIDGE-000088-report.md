@@ -8,7 +8,7 @@ created: 2026-12-01T00:00:00+03:00
 updated: 2026-12-01T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000088-user-interface
-commit: 78fbe6d
+commit: ad5b4ee
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/51
 related: [BRIDGE-000072, BRIDGE-000083, BRIDGE-000084, BRIDGE-000085, BRIDGE-000086, BRIDGE-000088]
 ---
@@ -117,7 +117,7 @@ PCB, подключения к SOLIDWORKS и наличия пути к Assembly
 - `tools/EcadMcadBridge.SolidWorks.Smoke/Program.cs` — read-only `--ui-status`; expanded preview JSON
   (`expectedOccurrence`, current/expected part/transform, classification/reason); `--designators`
   filter for `--sync-prepare`.
-- `tests/EcadMcadBridge.Altium.Tests/BridgePanelPresenterTests.cs` — 17 presenter/UI tests.
+- `tests/EcadMcadBridge.Altium.Tests/BridgePanelPresenterTests.cs` — 18 presenter/UI tests.
 - `tests/EcadMcadBridge.Altium.Tests/BridgeOutputParserTests.cs` — 4 parser tests.
 - `.agent/DECISIONS.md` — D-028, item 23, O-003 closed.
 - `.agent/reports/BRIDGE-000088-report.md` — этот отчёт.
@@ -125,9 +125,9 @@ PCB, подключения к SOLIDWORKS и наличия пути к Assembly
 ## 7. Проверки
 
 - `dotnet build -c Release --nologo` — **OK**, 0 warnings, 0 errors.
-- `dotnet test -c Release --no-build --nologo` — **OK**: 865 passed, 0 failed
-  (Core 229, Altium 270, SOLIDWORKS 366).
-- Новые UI-тесты: 21 (Component Browser, поиск/фильтры, ChangeSet, Missing geometry, Identity
+- `dotnet test -c Release --no-build --nologo` — **OK**: 866 passed, 0 failed
+  (Core 229, Altium 271, SOLIDWORKS 366).
+- Новые UI-тесты: 22 (Component Browser, поиск/фильтры, ChangeSet, Missing geometry, Identity
   conflict, D-024/D-026, progress, cancel, errors, repeated preview, NoOp, RecoveryRequired,
   UI update after apply, prepare, reconcile, Not connected, parser contracts).
 - Read-only `--ui-status` выполнен: SOLIDWORKS не запущен → `connected=false`, exit 2,
@@ -157,11 +157,13 @@ PCB, подключения к SOLIDWORKS и наличия пути к Assembly
 ## 9. Git
 
 - Base: `d4d7840` (BRIDGE-000086 report commit).
-- Implementation commit: `78fbe6d` (`BRIDGE-000088: add ECAD-MCAD Bridge user interface`).
-- Report commit: `05acac6` (`BRIDGE-000088: record user interface report`); этот коммит добавляет PR URL.
+- Implementation commits: `78fbe6d` (`BRIDGE-000088: add ECAD-MCAD Bridge user interface`),
+  `ad5b4ee` (`BRIDGE-000088: require assembly and SOLIDWORKS before Ready`).
+- Report commits: `05acac6` (Stage 1 report), `31fbd3c` (PR link) и последующие уточняющие коммиты.
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/51 (открыт, base `source`, без merge).
 
 ## 10. История изменений
 
 - Итерация 1: panel/presenter/models, process boundary, 7 commands, CLI status/preview/prepare
   extensions, 21 tests, D-028, report.
+- Итерация 2: Ready requires connected SOLIDWORKS and a selected assembly; 22 tests, 866 total.
