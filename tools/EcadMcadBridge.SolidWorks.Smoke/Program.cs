@@ -50,6 +50,23 @@ internal static class SmokeRunner
 
         Directory.CreateDirectory(options.OutputDirectory);
         var resultPath = Path.Combine(options.OutputDirectory, "smoke-result.json");
+        if (options.DiagnoseAssembly is not null)
+        {
+            return RunDiagnoseOperation(options, resultPath);
+        }
+
+        if (options.SyncPreviewAssembly is not null)
+        {
+            return RunSyncPreviewOperation(options, resultPath);
+        }
+
+        if (options.HistoryAssembly is not null
+            || options.CompareAssembly is not null
+            || options.RejectAssembly is not null)
+        {
+            return RunHistoryOperation(options, resultPath);
+        }
+
         var total = Stopwatch.StartNew();
 
         if (!SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage)
@@ -86,13 +103,16 @@ internal static class SmokeRunner
         var baselineDocuments = ReadOpenDocuments(solidWorks);
         SolidWorksImportPlan selectedPlan = plan;
         SolidWorksPlacementPlan? placementPlan = null;
-        if (options.PlacedAssembly)
+        var repeatSyncRequested = options.RepeatSyncAssembly is not null
+            || options.RetryUnfinished is not null
+            || options.RollbackAssembly is not null;
+        if (options.PlacedAssembly || repeatSyncRequested)
         {
             placementPlan = SolidWorksPlacementRequestBuilder.Build(
                 read,
                 plan,
-                options.Designators,
-                options.MaxComponents);
+                repeatSyncRequested ? null : options.Designators,
+                repeatSyncRequested ? int.MaxValue : options.MaxComponents);
             var assetPaths = placementPlan.Requests
                 .Select(request => request.AssetPath)
                 .Distinct(StringComparer.Ordinal)
@@ -147,11 +167,14 @@ internal static class SmokeRunner
         }
 
         SolidWorksPlacedAssemblyResult? placedAssembly = null;
+        SolidWorksAssemblySyncResult? repeatSync = null;
+        BridgeSyncOperationResult? recovery = null;
         BoardPlacementTransformResult? boardTransform = null;
         SolidWorksPlacedBoardOccurrence? boardOccurrence = null;
-        if (options.PlacedAssembly)
+        SolidWorksPlacedOccurrence[] occurrences = Array.Empty<SolidWorksPlacedOccurrence>();
+        if (options.PlacedAssembly || repeatSyncRequested)
         {
-            var occurrences = placementPlan?.Requests
+            occurrences = placementPlan?.Requests
                 .Select(request => new SolidWorksPlacedOccurrence(
                     request.ComponentId,
                     request.Designator,
@@ -173,12 +196,58 @@ internal static class SmokeRunner
                         boardTransform.Transform!.Value);
                 }
             }
+        }
 
+        if (options.PlacedAssembly)
+        {
             placedAssembly = new SolidWorksPlacedAssemblyService(solidWorks).Create(
                 options.AssemblyTemplate!,
                 Path.Combine(options.OutputDirectory, "assembly", "smoke-placed-assembly.SLDASM"),
                 occurrences,
                 boardOccurrence);
+        }
+
+        if (repeatSyncRequested)
+        {
+            var recoveryService = new SolidWorksAssemblyRecoveryService(solidWorks);
+            if (options.RetryUnfinished is not null)
+            {
+                recovery = recoveryService.Retry(
+                    options.RetryUnfinished,
+                    read,
+                    selectedPlan,
+                    placementPlan!,
+                    boardOccurrence);
+            }
+            else if (options.RollbackAssembly is not null)
+            {
+                var resolveError = new BridgeSyncHistoryService().ResolveSync(
+                    options.RollbackAssembly,
+                    options.RollbackTo ?? "confirmed",
+                    out var rollbackTargetId);
+                if (resolveError is not null || rollbackTargetId is null)
+                {
+                    Console.Error.WriteLine(resolveError ?? "Rollback target could not be resolved.");
+                    return 2;
+                }
+
+                recovery = recoveryService.Rollback(
+                    options.RollbackAssembly,
+                    rollbackTargetId,
+                    read,
+                    selectedPlan,
+                    placementPlan!,
+                    boardOccurrence);
+            }
+            else
+            {
+                repeatSync = new SolidWorksAssemblySyncService(solidWorks).Sync(
+                    options.RepeatSyncAssembly!,
+                    read,
+                    selectedPlan,
+                    placementPlan!,
+                    boardOccurrence);
+            }
         }
 
         total.Stop();
@@ -209,6 +278,7 @@ internal static class SmokeRunner
             .Concat(importResult.Diagnostics)
             .Concat(assembly?.Diagnostics ?? Array.Empty<SolidWorksDiagnostic>())
             .Concat(placedAssembly?.Diagnostics ?? Array.Empty<SolidWorksDiagnostic>())
+            .Concat(repeatSync?.Diagnostics ?? Array.Empty<SolidWorksDiagnostic>())
             .ToArray();
         var importedAll = importResult.Assets.Count == selectedPlan.Assets.Count
             && importResult.Assets.All(asset =>
@@ -223,15 +293,24 @@ internal static class SmokeRunner
                 && importResult.Board.Geometry is { IsValid: true });
         var mappedAll = importResult.BodyParts.Count == selectedPlan.BodyReferences.Count;
         var assemblyOk = assembly is null || (assembly.Saved && assembly.Reopened);
-        var placementOk = !options.PlacedAssembly
+        var repeatSyncFullInventory = !repeatSyncRequested
+            || (placementPlan is not null
+                && placementPlan.RequestedDesignators.Count == 0
+                && placementPlan.MissingDesignators.Count == 0
+                && placementPlan.Requests.Count == placementPlan.SupportedBodyReferences);
+        var placementRequested = options.PlacedAssembly || repeatSyncRequested;
+        var placementOk = !placementRequested
             || (placementPlan is { IsValid: true }
-                && placedAssembly is { Saved: true, Reopened: true, TransformsVerified: true }
-                && (importResult.Board is null
-                    || (boardOccurrence is not null
-                        && placedAssembly.BoardOccurrence is { Verified: true, Fixed: true })));
+                && (repeatSyncRequested
+                    ? repeatSyncFullInventory && (repeatSync is { Success: true } || recovery is { Success: true })
+                    : placedAssembly is { Saved: true, Reopened: true, TransformsVerified: true }
+                        && (importResult.Board is null
+                            || (boardOccurrence is not null
+                                && placedAssembly.BoardOccurrence is { Verified: true, Fixed: true }))));
         var cleanupVerified = importResult.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified
             && (assembly is null || assembly.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified)
-            && (placedAssembly is null || placedAssembly.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified);
+            && (placedAssembly is null || placedAssembly.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified)
+            && (repeatSync is null || repeatSync.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified);
         var success = plan.IsValid
             && (placementPlan is null || placementPlan.IsValid)
             && importResult.Assets.Count == selectedPlan.Assets.Count
@@ -240,6 +319,8 @@ internal static class SmokeRunner
             && mappedAll
             && assemblyOk
             && placementOk
+            && repeatSyncFullInventory
+            && (recovery is null || recovery.Success)
             && baselineAvailable
             && finalAvailable
             && baselinePreserved == true
@@ -251,7 +332,13 @@ internal static class SmokeRunner
         var report = new
         {
             success,
-            mode = options.PlacedAssembly ? "placed" : options.Sample ? "sample" : "all",
+            mode = options.RetryUnfinished is not null
+                ? "retry-unfinished"
+                : options.RollbackAssembly is not null
+                    ? "rollback"
+                    : options.RepeatSyncAssembly is not null
+                        ? "repeat-sync"
+                        : options.PlacedAssembly ? "placed" : options.Sample ? "sample" : "all",
             solidWorksRevision = revision,
             solidWorksBuild = build,
             packageId = read.Manifest?.PackageId,
@@ -311,6 +398,40 @@ internal static class SmokeRunner
                     diagnostics = placementPlan.Diagnostics,
                 },
             placedAssembly = placedAssembly is null ? null : PlacedAssemblyReport(placedAssembly),
+            repeatSyncFullInventory,
+            repeatSync = repeatSync is null ? null : RepeatSyncReport(repeatSync),
+            recovery = recovery is null
+                ? null
+                : new
+                {
+                    operation = recovery.Operation,
+                    sourceSyncId = recovery.SourceSyncId,
+                    targetSyncId = recovery.TargetSyncId,
+                    success = recovery.Success,
+                    status = recovery.Status,
+                    verification = recovery.Verification,
+                    changeCount = recovery.ChangeCount,
+                    reason = recovery.Reason,
+                    changes = recovery.Changes.Select(item => new
+                    {
+                        category = item.Category.ToString(),
+                        key = item.Key,
+                        componentId = item.ComponentId,
+                        bodyOrdinal = item.BodyOrdinal,
+                        reason = item.Reason,
+                    }).ToArray(),
+                    changeSummary = recovery.Summary is null
+                        ? null
+                        : new
+                        {
+                            newChanges = recovery.Summary.NewChanges,
+                            appliedChanges = recovery.Summary.AppliedChanges,
+                            confirmedChanges = recovery.Summary.ConfirmedChanges,
+                            conflicts = recovery.Summary.Conflicts,
+                            unresolved = recovery.Summary.Unresolved,
+                            incompleteOperations = recovery.Summary.IncompleteOperations,
+                        },
+                },
             baselineSnapshot = SnapshotReport(baselineDocuments),
             finalSnapshot = SnapshotReport(remainingDocuments),
             baselineDocuments = baselineAvailable ? baselineDocuments.Identities : null,
@@ -322,6 +443,7 @@ internal static class SmokeRunner
                 import = importResult.Lifecycle.CleanupStatus.ToString(),
                 assembly = assembly?.Lifecycle.CleanupStatus.ToString(),
                 placedAssembly = placedAssembly?.Lifecycle.CleanupStatus.ToString(),
+                repeatSync = repeatSync?.Lifecycle.CleanupStatus.ToString(),
                 verified = cleanupVerified,
             },
             documentLifecycle = new
@@ -329,6 +451,7 @@ internal static class SmokeRunner
                 import = importResult.Lifecycle,
                 assembly = assembly?.Lifecycle,
                 placedAssembly = placedAssembly?.Lifecycle,
+                repeatSync = repeatSync?.Lifecycle,
             },
             diagnostics,
         };
@@ -368,6 +491,43 @@ internal static class SmokeRunner
             }
         }
 
+        if (repeatSync is not null)
+        {
+            Console.WriteLine(
+                "repeatSyncStatus=" + repeatSync.Status +
+                " updated=" + repeatSync.Updated +
+                " added=" + repeatSync.Added +
+                " stale=" + repeatSync.MarkedStale +
+                " skipped=" + repeatSync.Skipped +
+                " conflicts=" + repeatSync.Conflicts +
+                " warnings=" + repeatSync.Warnings.Count);
+            if (repeatSync.ChangeSummary is not null)
+            {
+                Console.WriteLine(
+                    "changeSummary new=" + repeatSync.ChangeSummary.NewChanges +
+                    " applied=" + repeatSync.ChangeSummary.AppliedChanges +
+                    " confirmed=" + repeatSync.ChangeSummary.ConfirmedChanges +
+                    " conflicts=" + repeatSync.ChangeSummary.Conflicts +
+                    " unresolved=" + repeatSync.ChangeSummary.Unresolved +
+                    " incomplete=" + repeatSync.ChangeSummary.IncompleteOperations);
+            }
+            foreach (var warning in repeatSync.Warnings)
+                Console.WriteLine("warning " + warning);
+        }
+
+        if (recovery is not null)
+        {
+            Console.WriteLine(
+                "recovery=" + recovery.Operation +
+                " source=" + (recovery.SourceSyncId ?? "none") +
+                " target=" + (recovery.TargetSyncId ?? "none") +
+                " status=" + recovery.Status +
+                " verification=" + recovery.Verification +
+                " changes=" + recovery.ChangeCount);
+            if (recovery.Reason is not null)
+                Console.WriteLine("reason=" + recovery.Reason);
+        }
+
         Console.WriteLine("success=" + success);
         Console.WriteLine(
             "baseline=" + baselineDocuments.Status + "/" + baselineDocuments.Count +
@@ -376,8 +536,350 @@ internal static class SmokeRunner
             " baselinePreserved=" + (baselinePreserved is null ? "unknown" : baselinePreserved.Value.ToString()) +
             " cleanup=" + importResult.Lifecycle.CleanupStatus +
             (assembly is null ? string.Empty : "/" + assembly.Lifecycle.CleanupStatus) +
-            (placedAssembly is null ? string.Empty : "/" + placedAssembly.Lifecycle.CleanupStatus));
+            (placedAssembly is null ? string.Empty : "/" + placedAssembly.Lifecycle.CleanupStatus) +
+            (repeatSync is null ? string.Empty : "/" + repeatSync.Lifecycle.CleanupStatus));
         return success ? 0 : 1;
+    }
+
+    /// <summary>Journal operations intentionally run without connecting to SOLIDWORKS.</summary>
+    private static int RunHistoryOperation(SmokeOptions options, string resultPath)
+    {
+        var service = new BridgeSyncHistoryService();
+        BridgeSyncOperationResult result;
+        if (options.HistoryAssembly is not null)
+            result = service.List(options.HistoryAssembly);
+        else if (options.CompareAssembly is not null)
+            result = service.Compare(
+                options.CompareAssembly,
+                options.CompareFrom ?? "confirmed",
+                options.CompareTo ?? "confirmed");
+        else
+            result = service.Reject(options.RejectAssembly!, options.RejectReason);
+
+        var report = new
+        {
+            mode = result.Operation,
+            success = result.Success,
+            status = result.Status,
+            verification = result.Verification,
+            sourceSyncId = result.SourceSyncId,
+            targetSyncId = result.TargetSyncId,
+            changeCount = result.ChangeCount,
+            reason = result.Reason,
+            history = result.History,
+            comparison = result.Comparison is null
+                ? null
+                : new
+                {
+                    sourceSyncId = result.Comparison.SourceSyncId,
+                    targetSyncId = result.Comparison.TargetSyncId,
+                    sourceState = result.Comparison.SourceState,
+                    targetState = result.Comparison.TargetState,
+                    changeCounts = result.Comparison.ChangeCounts,
+                    conflicts = result.Comparison.Conflicts,
+                    unresolved = result.Comparison.Unresolved,
+                    changes = result.Comparison.Changes.Select(item => new
+                    {
+                        category = item.Category.ToString(),
+                        key = item.Key,
+                        componentId = item.ComponentId,
+                        bodyOrdinal = item.BodyOrdinal,
+                        reason = item.Reason,
+                        before = item.Before,
+                        after = item.After,
+                        boardBefore = item.BoardBefore,
+                        boardAfter = item.BoardAfter,
+                    }).ToArray(),
+                },
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine("mode=" + report.mode);
+        Console.WriteLine("status=" + report.status + " verification=" + report.verification);
+        Console.WriteLine("source=" + (report.sourceSyncId ?? "none") + " target=" + (report.targetSyncId ?? "none"));
+        Console.WriteLine("changes=" + report.changeCount);
+        if (result.History is not null)
+        {
+            foreach (var row in result.History.Rows)
+            {
+                Console.WriteLine(
+                    "sync " + row.SyncId +
+                    " package=" + (row.PackageId ?? "none") +
+                    " utc=" + row.TimestampUtc +
+                    " previous=" + (row.PreviousConfirmedSyncId ?? "none") +
+                    " status=" + row.Status +
+                    " changes=" + row.ChangeCount +
+                    " conflicts=" + row.Conflicts +
+                    " unresolved=" + row.Unresolved +
+                    (row.IsConfirmed ? " confirmed" : string.Empty));
+            }
+        }
+
+        if (result.Reason is not null)
+            Console.WriteLine("reason=" + result.Reason);
+        Console.WriteLine("result=" + resultPath);
+        return result.Success ? 0 : 1;
+    }
+
+    /// <summary>Read-only health report: no imports, state writes, recovery or CAD mutations.</summary>
+    private static int RunDiagnoseOperation(SmokeOptions options, string resultPath)
+    {
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null;
+        var warnings = new List<string>();
+        string? baselineError;
+        if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage)
+            && solidWorks is not null)
+        {
+            var read = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(options.DiagnoseAssembly!);
+            actual = read.Components;
+            warnings.AddRange(read.Warnings);
+            baselineError = read.Error;
+            if (read.Lifecycle is not null)
+                warnings.AddRange(read.Lifecycle.Warnings);
+        }
+        else
+        {
+            baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
+        }
+
+        var result = new BridgeSyncDiagnosticsService().Diagnose(
+            options.DiagnoseAssembly!,
+            actual,
+            baselineError,
+            warnings);
+
+        var report = new
+        {
+            mode = "diagnose",
+            timestampUtc = result.TimestampUtc,
+            assemblyPath = result.AssemblyPath,
+            statePath = result.StatePath,
+            schemaVersion = result.SchemaVersion,
+            overallStatus = result.OverallStatus.ToString(),
+            confirmedSyncId = result.ConfirmedSyncId,
+            confirmedPackageId = result.ConfirmedPackageId,
+            reason = result.Reason,
+            components = result.Components.Select(item => new
+            {
+                componentId = item.ComponentId,
+                bodyOrdinal = item.BodyOrdinal,
+                packageState = item.PackageState,
+                assemblyState = item.AssemblyState,
+                ownership = item.Ownership,
+                hasChanges = item.HasChanges,
+                canUpdateSafely = item.CanUpdateSafely,
+                reasons = item.Reasons,
+            }).ToArray(),
+            history = new
+            {
+                confirmedSyncId = result.History.ConfirmedSyncId,
+                confirmedPackageId = result.History.ConfirmedPackageId,
+                activeSyncId = result.History.ActiveSyncId,
+                hasUnfinished = result.History.HasUnfinished,
+                confirmedEntryValid = result.History.ConfirmedEntryValid,
+                changeCount = result.History.ChangeCount,
+                conflicts = result.History.Conflicts,
+                unresolved = result.History.Unresolved,
+                issues = result.History.Issues,
+            },
+            recovery = new
+            {
+                hasUnfinished = result.Recovery.HasUnfinished,
+                retryAvailable = result.Recovery.RetryAvailable,
+                retryReason = result.Recovery.RetryReason,
+                rejectAvailable = result.Recovery.RejectAvailable,
+                rejectReason = result.Recovery.RejectReason,
+                rollbackAvailable = result.Recovery.RollbackAvailable,
+                rollbackReason = result.Recovery.RollbackReason,
+            },
+            actualAssemblyVerified = result.ActualAssemblyVerified,
+            repeatSyncAllowed = result.RepeatSyncAllowed,
+            blockingReasons = result.BlockingReasons,
+            warnings = result.Warnings,
+            uncertainties = result.Uncertainties,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+
+        Console.WriteLine("mode=diagnose");
+        Console.WriteLine("timestampUtc=" + result.TimestampUtc.ToString("O"));
+        Console.WriteLine("assembly=" + result.AssemblyPath);
+        Console.WriteLine("state=" + result.StatePath);
+        Console.WriteLine("schemaVersion=" + (result.SchemaVersion ?? "unknown"));
+        Console.WriteLine("status=" + result.OverallStatus);
+        Console.WriteLine(
+            "confirmedSync=" + (result.ConfirmedSyncId ?? "none") +
+            " confirmedPackage=" + (result.ConfirmedPackageId ?? "none"));
+        Console.WriteLine("reason=" + result.Reason);
+        foreach (var component in result.Components)
+        {
+            Console.WriteLine(
+                "component id=" + (component.ComponentId ?? "unproven") +
+                " body=" + (component.BodyOrdinal?.ToString() ?? "unproven") +
+                " package=" + component.PackageState +
+                " assembly=" + component.AssemblyState +
+                " ownership=" + component.Ownership +
+                " changes=" + component.HasChanges +
+                " safeUpdate=" + component.CanUpdateSafely);
+            foreach (var reason in component.Reasons)
+                Console.WriteLine("  reason=" + reason);
+        }
+
+        Console.WriteLine(
+            "history unfinished=" + result.History.HasUnfinished +
+            " changes=" + result.History.ChangeCount +
+            " conflicts=" + result.History.Conflicts +
+            " unresolved=" + result.History.Unresolved);
+        Console.WriteLine(
+            "recovery retry=" + result.Recovery.RetryAvailable +
+            "/" + result.Recovery.RetryReason +
+            " reject=" + result.Recovery.RejectAvailable +
+            "/" + result.Recovery.RejectReason +
+            " rollback=" + result.Recovery.RollbackAvailable +
+            "/" + result.Recovery.RollbackReason);
+        foreach (var blocking in result.BlockingReasons)
+            Console.WriteLine("blocking=" + blocking.Code + " " + blocking.Message);
+        foreach (var warning in result.Warnings)
+            Console.WriteLine("warning=" + warning.Code + " " + warning.Message);
+        foreach (var uncertain in result.Uncertainties)
+            Console.WriteLine("uncertain=" + uncertain.Code + " " + uncertain.Message);
+        Console.WriteLine("assemblyVerified=" + result.ActualAssemblyVerified);
+        Console.WriteLine("repeatSyncAllowed=" + result.RepeatSyncAllowed);
+        Console.WriteLine("result=" + resultPath);
+        return result.OverallStatus is BridgeSyncHealthStatus.Healthy or BridgeSyncHealthStatus.Warning ? 0 : 1;
+    }
+
+    /// <summary>
+    /// Read-only repeat-import preview: loads the package, inspects the live assembly and runs the
+    /// existing planner. It never imports, saves, adds, replaces, deletes or writes side-car state.
+    /// </summary>
+    private static int RunSyncPreviewOperation(SmokeOptions options, string resultPath)
+    {
+        var read = ExchangePackageReader.Read(options.PackageDirectory);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            read,
+            options.PackageDirectory,
+            Path.Combine(options.OutputDirectory, "native"));
+        var placementPlan = SolidWorksPlacementRequestBuilder.Build(
+            read,
+            importPlan,
+            designators: null,
+            maxComponents: int.MaxValue);
+
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null;
+        var warnings = new List<string>();
+        string? baselineError;
+        if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage)
+            && solidWorks is not null)
+        {
+            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(options.SyncPreviewAssembly!);
+            actual = inspection.Success ? inspection.Components : null;
+            baselineError = inspection.Error;
+            warnings.AddRange(inspection.Warnings);
+            if (inspection.Lifecycle is not null)
+                warnings.AddRange(inspection.Lifecycle.Warnings);
+        }
+        else
+        {
+            baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
+        }
+
+        var result = new BridgeSyncPreviewService().Preview(
+            options.SyncPreviewAssembly!,
+            options.PackageDirectory,
+            read,
+            importPlan,
+            placementPlan,
+            actual,
+            baselineError,
+            warnings);
+
+        var report = new
+        {
+            mode = "sync-preview",
+            timestampUtc = result.TimestampUtc,
+            assemblyPath = result.AssemblyPath,
+            packagePath = result.PackagePath,
+            packageId = result.PackageId,
+            confirmedSyncId = result.ConfirmedSyncId,
+            confirmedPackageId = result.ConfirmedPackageId,
+            inventoryVerified = result.InventoryVerified,
+            inventoryStatus = result.InventoryStatus,
+            canApply = result.CanApply,
+            reason = result.Reason,
+            components = result.Components.Select(item => new
+            {
+                componentId = item.ComponentId,
+                bodyOrdinal = item.BodyOrdinal,
+                designator = item.Designator,
+                occurrenceName = item.OccurrenceName,
+                currentState = item.CurrentState,
+                packageState = item.PackageState,
+                ownership = item.Ownership,
+                action = item.Action,
+                placement = item.Placement,
+                geometry = item.Geometry,
+                willChangeAssembly = item.WillChangeAssembly,
+                reasons = item.Reasons,
+            }).ToArray(),
+            summary = new
+            {
+                preserve = result.Summary.Preserve,
+                reactivate = result.Summary.Reactivate,
+                replaceGeometry = result.Summary.ReplaceGeometry,
+                add = result.Summary.Add,
+                markStale = result.Summary.MarkStale,
+                conflict = result.Summary.Conflict,
+                unresolvedIdentity = result.Summary.UnresolvedIdentity,
+            },
+            blockingReasons = result.BlockingReasons,
+            warnings = result.Warnings,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+
+        Console.WriteLine("mode=sync-preview");
+        Console.WriteLine("timestampUtc=" + result.TimestampUtc.ToString("O"));
+        Console.WriteLine("assembly=" + result.AssemblyPath);
+        Console.WriteLine("package=" + result.PackagePath);
+        Console.WriteLine("packageId=" + (result.PackageId ?? "none"));
+        Console.WriteLine(
+            "confirmedSync=" + (result.ConfirmedSyncId ?? "none") +
+            " confirmedPackage=" + (result.ConfirmedPackageId ?? "none"));
+        Console.WriteLine(
+            "inventory=" + result.InventoryStatus +
+            " verified=" + result.InventoryVerified);
+        foreach (var component in result.Components)
+        {
+            Console.WriteLine(
+                "component id=" + (component.ComponentId ?? "unproven") +
+                " body=" + (component.BodyOrdinal?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "unproven") +
+                " designator=" + component.Designator +
+                " occurrence=" + component.OccurrenceName +
+                " current=" + component.CurrentState +
+                " package=" + component.PackageState +
+                " ownership=" + component.Ownership +
+                " action=" + component.Action +
+                " placement=" + component.Placement +
+                " geometry=" + component.Geometry +
+                " changesAssembly=" + component.WillChangeAssembly);
+            foreach (var reason in component.Reasons)
+                Console.WriteLine("  reason=" + reason);
+        }
+
+        Console.WriteLine(
+            "summary preserve=" + result.Summary.Preserve +
+            " reactivate=" + result.Summary.Reactivate +
+            " replaceGeometry=" + result.Summary.ReplaceGeometry +
+            " add=" + result.Summary.Add +
+            " markStale=" + result.Summary.MarkStale +
+            " conflict=" + result.Summary.Conflict +
+            " unresolvedIdentity=" + result.Summary.UnresolvedIdentity);
+        foreach (var blocking in result.BlockingReasons)
+            Console.WriteLine("blocking=" + blocking.Code + " " + blocking.Message);
+        foreach (var warning in result.Warnings)
+            Console.WriteLine("warning=" + warning.Code + " " + warning.Message);
+        Console.WriteLine("canApply=" + result.CanApply);
+        Console.WriteLine("reason=" + result.Reason);
+        Console.WriteLine("result=" + resultPath);
+        return result.CanApply ? 0 : 1;
     }
 
     private static object PlacementRequestReport(SolidWorksPlacementRequest request) =>
@@ -450,6 +952,33 @@ internal static class SmokeRunner
                     determinant = result.BoardOccurrence.Determinant,
                     fixedFlag = result.BoardOccurrence.Fixed,
                     verified = result.BoardOccurrence.Verified,
+                },
+        };
+
+    private static object RepeatSyncReport(SolidWorksAssemblySyncResult result) =>
+        new
+        {
+            assemblyPath = result.AssemblyPath,
+            status = result.Status,
+            success = result.Success,
+            updated = result.Updated,
+            added = result.Added,
+            markedStale = result.MarkedStale,
+            skipped = result.Skipped,
+            conflicts = result.Conflicts,
+            warnings = result.Warnings,
+            diagnostics = result.Diagnostics,
+            lifecycle = result.Lifecycle,
+            changeSummary = result.ChangeSummary is null
+                ? null
+                : new
+                {
+                    newChanges = result.ChangeSummary.NewChanges,
+                    appliedChanges = result.ChangeSummary.AppliedChanges,
+                    confirmedChanges = result.ChangeSummary.ConfirmedChanges,
+                    conflicts = result.ChangeSummary.Conflicts,
+                    unresolved = result.ChangeSummary.Unresolved,
+                    incompleteOperations = result.ChangeSummary.IncompleteOperations,
                 },
         };
 
@@ -602,17 +1131,57 @@ internal static class SmokeRunner
         int MaxComponents,
         string? Error)
     {
+        public string? RepeatSyncAssembly { get; init; }
+
+        public string? HistoryAssembly { get; init; }
+
+        public string? CompareAssembly { get; init; }
+
+        public string? CompareFrom { get; init; }
+
+        public string? CompareTo { get; init; }
+
+        public string? RejectAssembly { get; init; }
+
+        public string? RejectReason { get; init; }
+
+        public string? RetryUnfinished { get; init; }
+
+        public string? RollbackAssembly { get; init; }
+
+        public string? RollbackTo { get; init; }
+
+        public string? DiagnoseAssembly { get; init; }
+
+        public string? SyncPreviewAssembly { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
             string? output = null;
             string? template = null;
             string? onlyAsset = null;
+            string? repeatSyncAssembly = null;
+            string? historyAssembly = null;
+            string? compareAssembly = null;
+            string? compareFrom = null;
+            string? compareTo = null;
+            string? rejectAssembly = null;
+            string? rejectReason = null;
+            string? retryUnfinished = null;
+            string? rollbackAssembly = null;
+            string? rollbackTo = null;
+            string? diagnoseAssembly = null;
+            string? syncPreviewAssembly = null;
+            var diagnoseRequested = false;
+            var syncPreviewRequested = false;
+            var repeatSyncRequested = false;
             string? designatorsValue = null;
             var sample = false;
             var assembly = false;
             var placedAssembly = false;
             var maxComponents = 20;
+            var maxComponentsSpecified = false;
             for (var i = 0; i < args.Length; i++)
             {
                 switch (args[i])
@@ -639,10 +1208,47 @@ internal static class SmokeRunner
                     case "--placed-assembly":
                         placedAssembly = true;
                         break;
+                    case "--repeat-sync":
+                        repeatSyncRequested = true;
+                        repeatSyncAssembly = Next(args, ref i);
+                        break;
+                    case "--history":
+                        historyAssembly = Next(args, ref i);
+                        break;
+                    case "--compare":
+                        compareAssembly = Next(args, ref i);
+                        break;
+                    case "--from":
+                        compareFrom = Next(args, ref i);
+                        break;
+                    case "--to":
+                        compareTo = Next(args, ref i);
+                        break;
+                    case "--reject-unfinished":
+                        rejectAssembly = Next(args, ref i);
+                        break;
+                    case "--reason":
+                        rejectReason = Next(args, ref i);
+                        break;
+                    case "--retry-unfinished":
+                        retryUnfinished = Next(args, ref i);
+                        break;
+                    case "--rollback":
+                        rollbackAssembly = Next(args, ref i);
+                        break;
+                    case "--diagnose":
+                        diagnoseRequested = true;
+                        diagnoseAssembly = Next(args, ref i);
+                        break;
+                    case "--sync-preview":
+                        syncPreviewRequested = true;
+                        syncPreviewAssembly = Next(args, ref i);
+                        break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
                         break;
                     case "--max-components":
+                        maxComponentsSpecified = true;
                         if (!int.TryParse(
                                 Next(args, ref i),
                                 System.Globalization.NumberStyles.None,
@@ -661,6 +1267,127 @@ internal static class SmokeRunner
                 }
             }
 
+            var historyOnly = historyAssembly is not null || compareAssembly is not null || rejectAssembly is not null;
+            var cadRecoveryRequested = retryUnfinished is not null || rollbackAssembly is not null;
+            var diagnoseOnly = diagnoseRequested;
+            if (diagnoseRequested && diagnoseAssembly is null)
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--diagnose requires an assembly path.");
+            if (diagnoseAssembly is not null && !File.Exists(diagnoseAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Diagnose assembly does not exist.");
+            if (diagnoseOnly
+                && (historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || package is not null
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified))
+            {
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Diagnose is read-only and cannot be combined with other operations.");
+            }
+
+            var previewOnly = syncPreviewRequested || syncPreviewAssembly is not null;
+            if (syncPreviewRequested && syncPreviewAssembly is null)
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--sync-preview requires an assembly path.");
+            if (previewOnly
+                && (diagnoseOnly
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || placedAssembly
+                    || assembly
+                    || sample
+                    || template is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified))
+            {
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Sync preview is read-only and cannot be combined with other operations.");
+            }
+            if (previewOnly && !File.Exists(syncPreviewAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Sync preview assembly does not exist.");
+            if (previewOnly && string.IsNullOrWhiteSpace(package))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--sync-preview requires --package <package-path>.");
+            if (previewOnly && !Directory.Exists(package))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Package directory does not exist.");
+            if (historyAssembly is not null && !File.Exists(historyAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "History assembly does not exist.");
+            if (compareAssembly is not null && !File.Exists(compareAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Comparison assembly does not exist.");
+            if (rejectAssembly is not null && !File.Exists(rejectAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Reject assembly does not exist.");
+            if (historyOnly && (repeatSyncRequested || cadRecoveryRequested || placedAssembly || assembly || sample))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "History operations cannot be combined with CAD mutation options.");
+            if (retryUnfinished is not null && !File.Exists(retryUnfinished))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Retry assembly does not exist.");
+            if (rollbackAssembly is not null && !File.Exists(rollbackAssembly))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Rollback assembly does not exist.");
+            if (cadRecoveryRequested && (designatorsValue is not null || maxComponentsSpecified))
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "Recovery requires the full inventory; --designators and --max-components are not supported.");
+
+            if (diagnoseOnly)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000071",
+                    "diagnose-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    DiagnoseAssembly = diagnoseAssembly,
+                };
+            }
+
+            if (previewOnly)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000072",
+                    "sync-preview-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions(package!, output, null, false, false, false, null, null, 0, null)
+                {
+                    SyncPreviewAssembly = syncPreviewAssembly,
+                };
+            }
+
+            if (historyOnly)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000070",
+                    "history-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, null, false, false, false, null, null, 0, null)
+                {
+                    HistoryAssembly = historyAssembly,
+                    CompareAssembly = compareAssembly,
+                    CompareFrom = compareFrom,
+                    CompareTo = compareTo,
+                    RejectAssembly = rejectAssembly,
+                    RejectReason = rejectReason,
+                };
+            }
+
             if (string.IsNullOrWhiteSpace(package))
                 return new SmokeOptions("", "", template, sample, assembly, placedAssembly, onlyAsset,
                     ParseDesignators(designatorsValue), maxComponents, "--package is required.");
@@ -670,14 +1397,34 @@ internal static class SmokeRunner
             if (placedAssembly && string.IsNullOrWhiteSpace(template))
                 return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
                     ParseDesignators(designatorsValue), maxComponents, "--placed-assembly requires --template <asmdot>.");
+            if (repeatSyncRequested && string.IsNullOrWhiteSpace(repeatSyncAssembly))
+                return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
+                    ParseDesignators(designatorsValue), maxComponents, "--repeat-sync requires an assembly path.");
+            if (repeatSyncRequested && !File.Exists(repeatSyncAssembly))
+                return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
+                    ParseDesignators(designatorsValue), maxComponents, "Repeat-sync assembly does not exist.");
+            if (repeatSyncRequested && (designatorsValue is not null || maxComponentsSpecified))
+                return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
+                    ParseDesignators(designatorsValue), maxComponents,
+                    "Repeat sync requires the full inventory; --designators and --max-components are not supported.");
 
             output ??= Path.Combine(
                 Path.GetTempPath(),
                 "EcadMcadBridge",
-                placedAssembly ? "BRIDGE-000019" : "BRIDGE-000015",
+                placedAssembly
+                    ? "BRIDGE-000019"
+                    : retryUnfinished is not null || rollbackAssembly is not null
+                        ? "BRIDGE-000070"
+                        : repeatSyncAssembly is not null ? "BRIDGE-000064" : "BRIDGE-000015",
                 "smoke-" + Guid.NewGuid().ToString("N"));
             return new SmokeOptions(package, output, template, sample, assembly, placedAssembly, onlyAsset,
-                ParseDesignators(designatorsValue), maxComponents, null);
+                ParseDesignators(designatorsValue), maxComponents, null)
+            {
+                RepeatSyncAssembly = repeatSyncRequested ? repeatSyncAssembly : null,
+                RetryUnfinished = retryUnfinished,
+                RollbackAssembly = rollbackAssembly,
+                RollbackTo = rollbackTo,
+            };
         }
 
         private static IReadOnlyList<string>? ParseDesignators(string? value)
