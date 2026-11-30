@@ -8,8 +8,8 @@ created: 2026-11-30T14:23:00+03:00
 updated: 2026-11-30T14:23:00+03:00
 base: source
 branch: agent/BRIDGE-000070-history-operations
-commit: pending
-pr: pending
+commit: cfdcab64006328b167dab0788ffab3e7be18ebe0
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/35
 related: [BRIDGE-000064, BRIDGE-000067, BRIDGE-000068, BRIDGE-000069]
 ---
 
@@ -123,9 +123,9 @@ Docs:
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending` (будет заполнен после коммита).
-- PR: `pending` (будет создан отдельным коммитом отчёта после push).
-- База: `source` @ `0549a80ce42d61b5c66d4158cc33c83524d1f3d1`.
+- Commit (implementation): `cfdcab64006328b167dab0788ffab3e7be18ebe0`.
+- PR: [#35](https://github.com/YOUASSBEE/EcadMcadBridge/pull/35) → `source`.
+- База PR: `source` @ `0549a80ce42d61b5c66d4158cc33c83524d1f3d1`.
 
 ## 7. История изменений
 
