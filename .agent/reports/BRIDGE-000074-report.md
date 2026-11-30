@@ -8,8 +8,8 @@ created: 2026-11-30T22:30:00+03:00
 updated: 2026-11-30T22:30:00+03:00
 base: agent/BRIDGE-000073-sync-apply
 branch: agent/BRIDGE-000074-sync-apply-recovery
-commit: pending
-pr: null
+commit: d7f6711
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/38
 related: [BRIDGE-000074, BRIDGE-000073, BRIDGE-000072, BRIDGE-000071]
 ---
 
@@ -110,9 +110,11 @@ related: [BRIDGE-000074, BRIDGE-000073, BRIDGE-000072, BRIDGE-000071]
 
 ## 6. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source` по существующему процессу.
+- Commit: `d7f6711` (`BRIDGE-000074: add sync apply reconciliation and recovery`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/38
+- Dependency: ветка основана на `e57b41f` (BRIDGE-000073 implementation; содержит dependency commits PR #33–37). Перед merge нужен порядок #33 → #34 → #35 → #36 → #37 → BRIDGE-000074.
 
 ## 7. История изменений
 
-- 2026-11-30: реализация BRIDGE-000074 (reconciliation service, recovery actions, CLI, 13 tests).
+- 2026-11-30: реализация BRIDGE-000074 (reconciliation service, recovery actions, CLI, 13 tests) — `d7f6711`.
+- 2026-11-30: PR #38 создан; commit SHA и URL добавлены в отчёт.
