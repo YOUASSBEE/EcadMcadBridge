@@ -8,8 +8,8 @@ created: 2026-12-01T06:30:00+03:00
 updated: 2026-12-01T06:30:00+03:00
 base: agent/BRIDGE-000079-e2e-component-sync
 branch: agent/BRIDGE-000080-step-geometry-pipeline
-commit: pending
-pr: null
+commit: 248ba16
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/44
 related: [BRIDGE-000080, BRIDGE-000079, BRIDGE-000078]
 ---
 
@@ -106,9 +106,11 @@ related: [BRIDGE-000080, BRIDGE-000079, BRIDGE-000078]
 
 ## 7. Commit SHA и PR
 
-- Commit: `pending`
-- PR: будет создан отдельным PR в `source`.
+- Commit: `248ba16` (`BRIDGE-000080: add real STEP geometry preparation pipeline`)
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/44
+- Dependency: ветка основана на `12711a2` (BRIDGE-000079). Порядок merge: #33 → … → BRIDGE-000079 → BRIDGE-000080.
 
 ## 8. История изменений
 
-- 2026-12-01: реализация BRIDGE-000080 (STEP pipeline, parser adapter, prepared artifact content, 16 tests, docs).
+- 2026-12-01: реализация BRIDGE-000080 (STEP pipeline, parser adapter, prepared artifact content, 16 tests, docs) — `248ba16`.
+- 2026-12-01: PR #44 создан; commit SHA и URL добавлены в отчёт.
