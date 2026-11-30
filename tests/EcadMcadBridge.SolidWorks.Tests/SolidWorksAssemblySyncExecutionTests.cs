@@ -227,6 +227,36 @@ public sealed class SolidWorksAssemblySyncExecutionTests
     }
 
     [Fact]
+    public void UnverifiedCleanup_FailsAfterSaveInsteadOfClaimingSuccess()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 1);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        var state = State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null);
+        WriteState(setup.AssemblyPath, state);
+        var before = File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath));
+        var unknown = new FakePartDocument(Path.Combine(temp.Path, "user-open.SLDPRT"));
+        var (solidWorks, _) = SolidWorksFor(
+            assembly,
+            postBaselineDocuments: new object[] { unknown.Proxy },
+            postBaselineFromCall: 4);
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            setup.AssemblyPath,
+            setup.Read,
+            setup.ImportPlan,
+            setup.Placement);
+
+        Assert.False(result.Success);
+        Assert.True(
+            result.Status == "failed",
+            result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code + "=" + item.Message)));
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-CLEANUP-STATUS");
+        Assert.Equal(1, assembly.SaveCalls);
+        Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+    }
+
+    [Fact]
     public void UnavailableBaseline_FailsBeforeOpeningTheTarget()
     {
         using var temp = new PlanTestFixture.TempDirectory();
@@ -289,16 +319,24 @@ public sealed class SolidWorksAssemblySyncExecutionTests
     private static (ISldWorks Proxy, RecordingSldWorksProxy Recorder) SolidWorksFor(
         FakeAssemblyDocument assembly,
         Func<int, bool>? allowAssemblyOpen = null,
-        object? baseline = null)
+        object? baseline = null,
+        object[]? postBaselineDocuments = null,
+        int postBaselineFromCall = int.MaxValue)
     {
         var mathUtility = new FakeMathUtility();
         var assemblyOpens = 0;
+        var documentReads = 0;
         return RecordingSldWorksProxy.Create((method, args) =>
         {
             switch (method)
             {
                 case "GetDocuments":
-                    return baseline ?? Array.Empty<object>();
+                    documentReads++;
+                    if (documentReads == 1)
+                        return baseline ?? Array.Empty<object>();
+                    return documentReads >= postBaselineFromCall
+                        ? postBaselineDocuments ?? Array.Empty<object>()
+                        : Array.Empty<object>();
                 case "GetOpenDocument":
                     return null;
                 case "OpenDoc6":
