@@ -1055,6 +1055,20 @@ occurrence создал Bridge, и позволяет применять нов�
     повторяются, `Started` не считается выполненным, частичная группа не компенсируется автоматически.
     `Abort` закрывает выполнение без rollback и сохраняет последнюю подтверждённую точку. Запись
     checkpoint атомарная; `Completed` checkpoint неизменяем, предыдущие не переписываются.
+14. Incremental sync (BRIDGE-000077) вычисляет минимальный mutation set между подтверждённым
+    state, live inventory и текущим package через `BridgeIncrementalSyncPlanner`. Классификация:
+    `Unchanged`/`Preserved` (NoOp), `GeometryChanged` (Replace), `PlacementChanged` (Transform),
+    `GeometryAndPlacementChanged` (Replace с проверкой placement), `Added` (Add), `Removed` (Remove),
+    `IdentityUnresolved` (Block), `Conflict`. Незаменённые компоненты не входят в CAD-mutation set.
+    Fingerprints разделены: geometry (artifact SHA-256 + model metadata + native part, provenance
+    из package), placement (нормализованный transform в mm) и identity (только `ComponentId` +
+    `BodyOrdinal`). Filename/Pattern/checksum платы/PackageSpecificHash/непроверенный instance ID не
+    заменяют identity; недоказанная provenance даёт `IdentityUnresolved`/`Conflict`. Содержимое
+    artifact может определять неизменность, но не личность. `BridgeGeometryArtifactCache` —
+    content-addressed SHA-256 кеш metadata с проверкой целостности, атомарной записью и отказом при
+    неизвестной версии/непроверенной provenance; кеш не является источником identity. NoOp шаги
+    фиксируются в execution journal как `Skipped` и не попадают в checkpoint mutation set;
+    подтверждённое состояние обновляется только после полной верификации.
 
 **Альтернативы.**
 

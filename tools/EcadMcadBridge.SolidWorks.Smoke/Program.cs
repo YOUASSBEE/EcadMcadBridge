@@ -892,10 +892,53 @@ internal static class SmokeRunner
             },
             blockingReasons = result.BlockingReasons,
             warnings = result.Warnings,
+            incremental = new
+            {
+                totalOccurrences = result.TotalOccurrences,
+                unchanged = result.UnchangedCount,
+                added = result.AddedCount,
+                removed = result.RemovedCount,
+                geometryChanged = result.GeometryChangedCount,
+                placementChanged = result.PlacementChangedCount,
+                identityUnresolved = result.IdentityUnresolvedCount,
+                conflict = result.ConflictCount,
+                estimatedMutationCount = result.EstimatedMutationCount,
+                noOpCount = result.NoOpCount,
+                planFingerprint = result.IncrementalPlanFingerprint,
+                geometryFingerprint = result.GeometryPlanFingerprint,
+                placementFingerprint = result.PlacementPlanFingerprint,
+                decisions = (result.IncrementalDecisions ?? Array.Empty<BridgeIncrementalDecision>())
+                    .Select(item => new
+                    {
+                        key = item.Key,
+                        componentId = item.ComponentId,
+                        bodyOrdinal = item.BodyOrdinal,
+                        occurrenceName = item.OccurrenceName,
+                        classification = item.Classification.ToString(),
+                        action = item.Action.ToString(),
+                        geometryFingerprint = item.GeometryFingerprint,
+                        placementFingerprint = item.PlacementFingerprint,
+                        identityFingerprint = item.IdentityFingerprint,
+                        reasonCode = item.ReasonCode,
+                        evidence = item.Evidence,
+                        mutatesAssembly = item.MutatesAssembly,
+                    }).ToArray(),
+            },
         };
         File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
 
         Console.WriteLine("mode=sync-preview");
+        Console.WriteLine(
+            "incremental total=" + result.TotalOccurrences +
+            " unchanged=" + result.UnchangedCount +
+            " added=" + result.AddedCount +
+            " removed=" + result.RemovedCount +
+            " geometryChanged=" + result.GeometryChangedCount +
+            " placementChanged=" + result.PlacementChangedCount +
+            " unresolved=" + result.IdentityUnresolvedCount +
+            " conflict=" + result.ConflictCount +
+            " mutations=" + result.EstimatedMutationCount +
+            " noOp=" + result.NoOpCount);
         Console.WriteLine("timestampUtc=" + result.TimestampUtc.ToString("O"));
         Console.WriteLine("assembly=" + result.AssemblyPath);
         Console.WriteLine("package=" + result.PackagePath);
@@ -1179,6 +1222,9 @@ internal static class SmokeRunner
             checkpointChainConsistent = reconciliation.CheckpointChainConsistent,
             resumeAllowed = reconciliation.ResumeAllowed,
             resumeBlockers = reconciliation.ResumeBlockers,
+            incrementalEstimatedMutationCount = preview.EstimatedMutationCount,
+            incrementalNoOpCount = preview.NoOpCount,
+            incrementalPlanFingerprint = preview.IncrementalPlanFingerprint,
             recoveryActions,
             resolution = resolution is null
                 ? null

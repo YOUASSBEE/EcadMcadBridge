@@ -61,7 +61,21 @@ public sealed record BridgeSyncPreviewReport(
     string OwnershipFingerprint,
     string PlanFingerprint,
     IReadOnlyList<BridgeSyncPreviewInventoryEntry> Inventory,
-    IReadOnlyList<BridgeSyncPreviewOwnershipEntry> Ownership);
+    IReadOnlyList<BridgeSyncPreviewOwnershipEntry> Ownership,
+    int TotalOccurrences = 0,
+    int UnchangedCount = 0,
+    int AddedCount = 0,
+    int RemovedCount = 0,
+    int GeometryChangedCount = 0,
+    int PlacementChangedCount = 0,
+    int IdentityUnresolvedCount = 0,
+    int ConflictCount = 0,
+    int EstimatedMutationCount = 0,
+    int NoOpCount = 0,
+    string IncrementalPlanFingerprint = "",
+    string GeometryPlanFingerprint = "",
+    string PlacementPlanFingerprint = "",
+    IReadOnlyList<BridgeIncrementalDecision>? IncrementalDecisions = null);
 
 /// <summary>
 /// Builds an operator-facing preview of a repeat import without changing the assembly, the side-car
@@ -252,7 +266,7 @@ public sealed class BridgeSyncPreviewService
                 ? warnings[0].Message
                 : "The package preview is complete and no blocking issue was found.";
 
-        return Build(
+        var report = Build(
             path,
             ResolvePackagePath(packagePath),
             packageId,
@@ -269,6 +283,55 @@ public sealed class BridgeSyncPreviewService
             package,
             actualComponents,
             state);
+
+        if (state is null || actualComponents is null || placementPlan is not { IsValid: true })
+            return report;
+
+        var incremental = BridgeIncrementalSyncPlanner.Build(
+            state,
+            placementPlan.Requests,
+            actualComponents,
+            package?.Models,
+            ArtifactHashes(package, packagePath));
+        return report with
+        {
+            TotalOccurrences = incremental.TotalOccurrences,
+            UnchangedCount = incremental.Unchanged,
+            AddedCount = incremental.Added,
+            RemovedCount = incremental.Removed,
+            GeometryChangedCount = incremental.GeometryChanged,
+            PlacementChangedCount = incremental.PlacementChanged,
+            IdentityUnresolvedCount = incremental.IdentityUnresolved,
+            ConflictCount = incremental.Conflicts,
+            EstimatedMutationCount = incremental.EstimatedMutationCount,
+            NoOpCount = incremental.NoOpCount,
+            IncrementalPlanFingerprint = incremental.PlanFingerprint,
+            GeometryPlanFingerprint = incremental.GeometryFingerprint,
+            PlacementPlanFingerprint = incremental.PlacementFingerprint,
+            IncrementalDecisions = incremental.Decisions,
+        };
+    }
+
+    private static IReadOnlyDictionary<string, string> ArtifactHashes(
+        PackageReadResult? package,
+        string packagePath)
+    {
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (package?.Manifest?.Files is null)
+            return map;
+        foreach (var file in package.Manifest.Files)
+        {
+            try
+            {
+                map[Path.GetFullPath(Path.Combine(packagePath, file.Path))] = file.Sha256;
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
+            {
+                // An unusable artifact path is treated as unproven provenance.
+            }
+        }
+
+        return map;
     }
 
     private static IReadOnlyList<BridgeSyncPreviewComponent> BuildComponents(

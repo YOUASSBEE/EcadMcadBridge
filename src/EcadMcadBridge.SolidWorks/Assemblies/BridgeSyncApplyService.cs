@@ -397,6 +397,37 @@ public sealed class BridgeSyncApplyService
             steps.Add((stepId, component));
         }
 
+        // Unchanged occurrences are recorded as Skipped NoOp steps and never enter the checkpoint
+        // mutation set or trigger a CAD operation.
+        foreach (var component in preview.Components.Where(item =>
+                     string.Equals(item.Action, nameof(SolidWorksSyncAction.Preserve), StringComparison.Ordinal)))
+        {
+            if (journal.TryStartStep(
+                    executionId,
+                    BridgeSyncStepAction.NoOp,
+                    component.ComponentId,
+                    component.BodyOrdinal,
+                    component.OccurrenceName,
+                    component.CurrentState + ";placement=" + component.Placement + ";geometry=" + component.Geometry,
+                    component.PackageState,
+                    now,
+                    out var noOpStepId,
+                    out _,
+                    checkpointId: applyingCheckpoint.CheckpointId,
+                    expectedPreStateFingerprint: preview.InventoryFingerprint,
+                    expectedPostStateFingerprint: expectedPostFingerprint))
+            {
+                journal.TryCompleteStep(
+                    executionId,
+                    noOpStepId,
+                    BridgeSyncStepStatus.Skipped,
+                    "noop_unchanged",
+                    new[] { "Geometry and placement fingerprints match the confirmed state; no CAD operation." },
+                    now,
+                    out _);
+            }
+        }
+
         var apply = executor ?? ((target, read, plan, placement, requestedBoard, previewId) =>
         {
             if (solidWorks is null)

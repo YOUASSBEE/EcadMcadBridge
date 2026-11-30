@@ -1280,6 +1280,39 @@ Smoke CLI: `--sync-checkpoints <execution-id>`, `--sync-checkpoint-inspect <exec
 и `--sync-abort <execution-id>`. Inspect/Validate read-only; Resume/Abort выполняются только по
 разрешению оператора.
 
+### 9.12 Incremental sync planner и geometry cache (D-027 / BRIDGE-000077)
+
+`BridgeIncrementalSyncPlanner.Build(...)` вычисляет минимальный детерминированный mutation set из
+подтверждённого state, текущего package placement и live inventory. Классификация:
+`Unchanged`/`Preserved` → `NoOp`; `GeometryChanged` → `Replace`; `PlacementChanged` → `Transform`;
+`GeometryAndPlacementChanged` → `Replace` (с последующей проверкой placement); `Added` → `Add`;
+`Removed` → `Remove`; `IdentityUnresolved` → `Block`; `Conflict`. Неизменившиеся occurrence не входят
+в CAD mutation set. Порядок детерминирован, каждая decision несёт reason code и evidence.
+
+Fingerprints независимы: geometry — artifact SHA-256 из package manifest + model metadata
+(representation/source/acquisition/format/projection/standheights) + native part; placement —
+нормализованный transform в mm; identity — только `ComponentId` + `BodyOrdinal`. Filename, Pattern,
+checksum всей платы, PackageSpecificHash и непроверенный instance ID не являются identity. Пропущенная
+provenance даёт `IdentityUnresolved`/`Conflict`; checksum artifact может доказывать неизменность
+содержимого, но не личность.
+
+`BridgeGeometryArtifactCache` — content-addressed SHA-256 кеш metadata (format, size, provenance,
+package id, component/body evidence). Запись атомарная, чтение проверяет целостность и версию,
+повреждённые записи и неизвестная schema отклоняются, кеш не используется при непроверенной
+provenance. Кеш ускоряет повторную обработку неизменившихся artifact, но не заменяет identity и не
+хранит CAD/STEP binaries в Git.
+
+Preview расширяется сводкой incremental plan: общее число occurrence, Unchanged/Added/Removed/
+GeometryChanged/PlacementChanged/IdentityUnresolved/Conflict, estimated mutation count, NoOp count,
+plan/geometry/placement fingerprints, per-occurrence classification/action/reason/evidence.
+`--sync-preview` показывает сводку, `--sync-apply` выполняет только mutation set, `--sync-journal`
+показывает NoOp Skipped шаги, `--sync-reconcile` учитывает incremental plan.
+
+Apply: NoOp не создаёт CAD-мутацию и фиксируется в execution journal как `Skipped`; checkpoint
+учитывает только реальные CAD-операции; перед группой проверяется pre-state, после — post-state;
+расхождение fingerprints останавливает выполнение с `Conflict`/`Uncertain`; confirmed state
+обновляется только после полной верификации. SOLIDWORKS не гарантирует атомарность набора операций.
+
 ## 10. Установка и загрузка Altium Add-in
 
 ### 10.1 Архитектура InteractiveBom по `BRIDGE-BOOTSTRAP-004`

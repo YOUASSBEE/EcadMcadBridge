@@ -123,7 +123,9 @@ public sealed class BridgeSyncExecutionJournalTests
     {
         using var temp = new PlanTestFixture.TempDirectory();
         var fixture = Setup(temp.Path, componentCount: 2);
-        var entities = fixture.Placement.Requests.Select(request => Entity(request)).ToArray();
+        var entities = fixture.Placement.Requests
+            .Select(request => Entity(request, "old-part.SLDPRT"))
+            .ToArray();
         WriteState(fixture.AssemblyPath, entities);
         var preview = Preview(fixture, entities.Select(item => Snapshot(item)).SelectMany(item => item).ToArray());
         var journalDirectory = Path.Combine(temp.Path, "journal");

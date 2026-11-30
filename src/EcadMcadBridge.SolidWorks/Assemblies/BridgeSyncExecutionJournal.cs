@@ -26,6 +26,7 @@ public enum BridgeSyncStepAction
     Save,
     Reopen,
     Verify,
+    NoOp,
 }
 
 /// <summary>Result of one durable execution step.</summary>
