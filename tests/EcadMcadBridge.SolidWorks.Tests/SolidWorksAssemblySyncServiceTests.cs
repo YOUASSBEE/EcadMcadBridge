@@ -209,9 +209,12 @@ public sealed class SolidWorksAssemblySyncServiceTests
         Assert.Equal("state_update_required", SolidWorksAssemblySyncService.SyncFailureStatus(true, false, 2));
         Assert.Equal("uncertain", SolidWorksAssemblySyncService.SyncFailureStatus(false, false, 1));
         Assert.Equal("failed", SolidWorksAssemblySyncService.SyncFailureStatus(false, false, 0));
+        Assert.Equal(
+            "verification_failed",
+            SolidWorksAssemblySyncService.SyncFailureStatus(true, false, 1, verificationFailed: true));
     }
 
-    private static (PackageReadResult Read, string Directory) WritePackage(string directory, int componentCount)
+    internal static (PackageReadResult Read, string Directory) WritePackage(string directory, int componentCount)
     {
         var ids = Enumerable.Range(1, componentCount)
             .Select(index => "component-" + index.ToString(System.Globalization.CultureInfo.InvariantCulture))

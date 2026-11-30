@@ -233,8 +233,31 @@ public sealed class SolidWorksAssemblySyncPlannerTests
             AssemblyFileName);
 
         Assert.False(plan.CanApply);
-        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-011");
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-149");
         Assert.DoesNotContain(plan.Decisions, item => item.Action == SolidWorksSyncAction.Add);
+    }
+
+    [Fact]
+    public void UnrelatedUserOccurrence_FailsClosed()
+    {
+        var entity = Entity("component-1", 0, "R1", "asset-a.SLDPRT");
+        var user = new SolidWorksAssemblyComponentSnapshot(
+            "USER-1",
+            "unrelated.SLDPRT",
+            Matrix4x4D.CreateTranslation(50, 50, 1),
+            false);
+        var request = Request("component-1", 0, "R1", "asset-a.SLDPRT", StoredTransform);
+
+        var plan = SolidWorksAssemblySyncPlanner.Build(
+            new[] { request },
+            State(entity),
+            new[] { Snapshot(entity)[0], user },
+            AssemblyFileName);
+
+        Assert.False(plan.CanApply);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-SYNC-149");
+        Assert.DoesNotContain(plan.Decisions, item =>
+            item.Action is SolidWorksSyncAction.Preserve or SolidWorksSyncAction.ReplaceGeometry);
     }
 
     [Fact]
