@@ -1074,11 +1074,7 @@ public sealed class SolidWorksPlacedAssemblyService
         SolidWorksPlacedBoardResult? board,
         List<SolidWorksDiagnostic> diagnostics)
     {
-        var state = new BridgeAssemblyState(
-            BridgeAssemblyState.SchemaName,
-            BridgeAssemblyState.SchemaVersionValue,
-            Path.GetFileName(assemblyPath),
-            verified.Select(item => new BridgeAssemblyEntity(
+        var entities = verified.Select(item => new BridgeAssemblyEntity(
                 item.ComponentId,
                 item.BodyOrdinal,
                 item.Designator,
@@ -1087,13 +1083,64 @@ public sealed class SolidWorksPlacedAssemblyService
                     item.BodyOrdinal),
                 SolidWorksAssemblySyncPlanner.PartFileName(item.NativePartPath),
                 item.RequestedTransform,
-                BridgeAssemblyEntityStatus.Active)).ToArray(),
-            board is null
-                ? null
-                : new BridgeAssemblyBoardEntity(
-                    BoardOccurrenceName,
-                    SolidWorksAssemblySyncPlanner.PartFileName(board.NativePartPath),
-                    board.RequestedTransform));
+                BridgeAssemblyEntityStatus.Active)).ToArray();
+        var boardEntity = board is null
+            ? null
+            : new BridgeAssemblyBoardEntity(
+                BoardOccurrenceName,
+                SolidWorksAssemblySyncPlanner.PartFileName(board.NativePartPath),
+                board.RequestedTransform);
+        var inventory = new BridgeSyncInventory(entities, boardEntity);
+        var changes = entities
+            .Select(item => new BridgeSyncChange(
+                BridgeSyncChangeCategory.Added,
+                SolidWorksAssemblySyncPlanner.BuildKey(item.ComponentId, item.BodyOrdinal),
+                item.ComponentId,
+                item.BodyOrdinal,
+                "Initial verified placement.",
+                null,
+                item,
+                null,
+                null))
+            .ToList();
+        if (boardEntity is not null)
+        {
+            changes.Add(new BridgeSyncChange(
+                BridgeSyncChangeCategory.BoardChanged,
+                "board",
+                null,
+                null,
+                "Initial verified board placement.",
+                null,
+                null,
+                null,
+                boardEntity));
+        }
+
+        var entry = BridgeSyncHistory.Create(
+            null,
+            null,
+            new BridgeSyncInventory(Array.Empty<BridgeAssemblyEntity>(), null),
+            changes,
+            DateTimeOffset.UtcNow) with
+        {
+            Status = BridgeSyncStatus.Verified,
+            ResultStatus = "created",
+            Verified = true,
+            After = inventory,
+        };
+        var state = new BridgeAssemblyState(
+            BridgeAssemblyState.SchemaName,
+            BridgeAssemblyState.SchemaVersionValue,
+            Path.GetFileName(assemblyPath),
+            entities,
+            boardEntity)
+        {
+            History = new[] { entry },
+            ActiveSyncId = null,
+            ConfirmedSyncId = entry.SyncId,
+            ConfirmedPackageId = null,
+        };
         try
         {
             BridgeAssemblyStateStore.Write(BridgeAssemblyState.SidePathFor(assemblyPath), state);

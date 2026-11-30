@@ -21,7 +21,8 @@ public sealed record SolidWorksAssemblySyncResult(
     int Conflicts,
     IReadOnlyList<string> Warnings,
     IReadOnlyList<SolidWorksDiagnostic> Diagnostics,
-    SolidWorksDocumentLifecycle Lifecycle);
+    SolidWorksDocumentLifecycle Lifecycle,
+    BridgeSyncSummary? ChangeSummary = null);
 
 /// <summary>
 /// Applies a deterministic repeat-import plan to an assembly whose Bridge ownership state file
@@ -51,6 +52,9 @@ public sealed class SolidWorksAssemblySyncService
         var diagnostics = new List<SolidWorksDiagnostic>();
         var warnings = new List<string>();
         var path = string.Empty;
+        var statePath = string.Empty;
+        BridgeSyncHistoryEntry? journalEntry = null;
+        BridgeAssemblyState? journalState = null;
         ModelDoc2? document = null;
         var appliedUpdated = 0;
         var appliedAdded = 0;
@@ -130,7 +134,7 @@ public sealed class SolidWorksAssemblySyncService
                 return Failure(path, diagnostics, warnings, tracker);
             }
 
-            var statePath = BridgeAssemblyState.SidePathFor(path);
+            statePath = BridgeAssemblyState.SidePathFor(path);
             var state = BridgeAssemblyStateStore.TryLoad(statePath, out var stateError);
             if (state is null)
             {
@@ -200,6 +204,66 @@ public sealed class SolidWorksAssemblySyncService
                 return Failure(path, diagnostics, warnings, tracker);
             }
 
+            var incomplete = BridgeSyncHistory.FindIncomplete(state);
+            if (incomplete is not null)
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-SYNC-151",
+                    SolidWorksDiagnosticSeverity.Warning,
+                    statePath,
+                    "An unfinished synchronization was found after restart; it is not treated as successful."));
+                var recoveryProbe = new List<SolidWorksDiagnostic>();
+                var recoveredState = state with
+                {
+                    Entities = incomplete.After?.Entities ?? state.Entities,
+                    Board = incomplete.After?.Board ?? state.Board,
+                };
+                if (incomplete.After is null
+                    || !VerifyPersistedState(recoveredState, actual, null, recoveryProbe))
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-152",
+                        statePath,
+                        "The unfinished synchronization does not match the saved assembly; automatic recovery is refused."));
+                    CloseAndReport(diagnostics, tracker, document);
+                    return Failure(
+                        path,
+                        diagnostics,
+                        warnings,
+                        tracker,
+                        status: "uncertain",
+                        journalState: state,
+                        journalEntry: incomplete with
+                        {
+                            Status = BridgeSyncStatus.Uncertain,
+                            ResultStatus = "uncertain",
+                        },
+                        journalStatePath: statePath);
+                }
+
+                var recoveredPackageId = Guid.TryParseExact(incomplete.PackageId ?? string.Empty, "D", out var parsedPackageId)
+                    ? parsedPackageId
+                    : (Guid?)null;
+                state = recoveredState with
+                {
+                    ConfirmedSyncId = incomplete.SyncId,
+                    ConfirmedPackageId = recoveredPackageId,
+                };
+                var recoveredEntry = incomplete with
+                {
+                    Status = BridgeSyncStatus.Verified,
+                    ResultStatus = "recovered",
+                    Verified = true,
+                    Recovered = true,
+                    After = incomplete.After,
+                };
+                if (!TryCommitJournal(statePath, state, recoveredEntry, diagnostics))
+                {
+                    CloseAndReport(diagnostics, tracker, document);
+                    return Failure(path, diagnostics, warnings, tracker, status: "uncertain");
+                }
+            }
+
             var occurrences = placementPlan.Requests
                 .Select(request => new SolidWorksPlacedOccurrence(
                     request.ComponentId,
@@ -210,18 +274,99 @@ public sealed class SolidWorksAssemblySyncService
                 .ToArray();
             var plan = SolidWorksAssemblySyncPlanner.Build(occurrences, state, actual, path);
             diagnostics.AddRange(plan.Diagnostics);
+            var packageId = package.Manifest?.PackageId;
+
+            var requestedInventory = BridgeSyncInventory.OfRequests(
+                occurrences,
+                board,
+                SolidWorksPlacedAssemblyService.BoardOccurrenceName);
+            var detected = BridgeSyncChangeDetector.Detect(BridgeSyncInventory.Of(state), requestedInventory).ToList();
+            detected.AddRange(plan.Decisions
+                .Where(item => item.Action == SolidWorksSyncAction.Conflict)
+                .Select(item => new BridgeSyncChange(
+                    BridgeSyncChangeCategory.Conflict,
+                    item.Key,
+                    item.ComponentId,
+                    item.BodyOrdinal,
+                    item.Reason,
+                    state.Entities.FirstOrDefault(entity =>
+                        string.Equals(entity.OccurrenceName, item.OccurrenceName, StringComparison.Ordinal)),
+                    null,
+                    null,
+                    null)));
+            foreach (var diagnostic in plan.Diagnostics.Where(item =>
+                         item.Code is "SW-SYNC-149" or "SW-SYNC-147"))
+            {
+                detected.Add(new BridgeSyncChange(
+                    BridgeSyncChangeCategory.IdentityUnresolved,
+                    diagnostic.Path,
+                    null,
+                    null,
+                    diagnostic.Message,
+                    null,
+                    null,
+                    null,
+                    null));
+            }
+
+            var detectedEntry = BridgeSyncHistory.Create(
+                packageId,
+                state.ConfirmedSyncId,
+                BridgeSyncInventory.Of(state),
+                detected,
+                DateTimeOffset.UtcNow) with
+            {
+                After = requestedInventory,
+            };
+
             if (!plan.CanApply)
             {
                 diagnostics.Add(Error("SW-SYNC-111", path, "Repeat import was blocked before any assembly change."));
                 CloseAndReport(diagnostics, tracker, document);
-                return Failure(path, diagnostics, warnings, tracker, conflicts: plan.Conflicts);
+                return Failure(
+                    path,
+                    diagnostics,
+                    warnings,
+                    tracker,
+                    conflicts: plan.Conflicts,
+                    journalState: state,
+                    journalEntry: detectedEntry,
+                    journalStatePath: statePath);
             }
 
             var boardConflict = CheckBoard(state, actual, board, diagnostics);
             if (boardConflict)
             {
                 CloseAndReport(diagnostics, tracker, document);
-                return Failure(path, diagnostics, warnings, tracker);
+                return Failure(
+                    path,
+                    diagnostics,
+                    warnings,
+                    tracker,
+                    conflicts: 1,
+                    journalState: state,
+                    journalEntry: detectedEntry,
+                    journalStatePath: statePath);
+            }
+
+            if (packageId is not null
+                && state.ConfirmedPackageId == packageId
+                && detected.All(item => item.Category == BridgeSyncChangeCategory.Preserved))
+            {
+                CloseAndReport(diagnostics, tracker, document);
+                return new SolidWorksAssemblySyncResult(
+                    path,
+                    plan.Status,
+                    true,
+                    plan.Updated,
+                    plan.Added,
+                    plan.MarkedStale,
+                    plan.Skipped,
+                    plan.Conflicts,
+                    warnings,
+                    diagnostics,
+                    tracker.Snapshot(),
+                    BridgeSyncHistory.Summarize(state, 0, plan.Conflicts) with { NewChanges = 0 });
             }
 
             var requests = occurrences.ToDictionary(
@@ -233,6 +378,18 @@ public sealed class SolidWorksAssemblySyncService
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToArray();
             if (!LoadUniqueParts(neededParts, tracker, diagnostics))
+            {
+                CloseAndReport(diagnostics, tracker, document);
+                return Failure(path, diagnostics, warnings, tracker);
+            }
+
+            journalState = state;
+            journalEntry = detectedEntry with
+            {
+                Status = BridgeSyncStatus.Planned,
+                ResultStatus = "planned",
+            };
+            if (!TryCommitJournal(statePath, state, journalEntry, diagnostics))
             {
                 CloseAndReport(diagnostics, tracker, document);
                 return Failure(path, diagnostics, warnings, tracker);
@@ -258,6 +415,16 @@ public sealed class SolidWorksAssemblySyncService
             }
 
             var applied = appliedUpdated + appliedAdded;
+            if (applied > 0 && journalEntry is not null && journalState is not null)
+            {
+                journalEntry = journalEntry with
+                {
+                    Status = BridgeSyncStatus.Applied,
+                    ResultStatus = "applied",
+                };
+                TryCommitJournal(statePath, journalState, journalEntry, diagnostics);
+            }
+
             var expectedMutations = plan.Updated + plan.Added;
             if (applied != expectedMutations)
             {
@@ -277,7 +444,10 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
             }
 
             var saveErrors = 0;
@@ -305,7 +475,10 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
             }
 
             assemblySaved = true;
@@ -342,7 +515,10 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
             }
 
             if (document is null
@@ -366,7 +542,10 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
             }
 
             tracker.Track(document, reopenWarnings);
@@ -395,22 +574,55 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied, verificationFailed),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
             }
 
             CloseAndReport(diagnostics, tracker, document);
             document = null;
-            try
+
+            warnings.AddRange(plan.Diagnostics
+                .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Warning)
+                .Select(item => item.Message));
+            warnings.AddRange(tracker.Warnings);
+
+            var assemblyVerified = !diagnostics.Any(item =>
+                item.Severity == SolidWorksDiagnosticSeverity.Error
+                && item.Code is not ("SW-SYNC-CLEANUP-STATUS" or "SW-SYNC-CLEANUP-EXCEPTION"));
+            var cleanupVerified = tracker.CleanupStatus == SolidWorksCleanupStatus.Verified;
+            var success = assemblyVerified && cleanupVerified;
+            if (!success && assemblyVerified && !diagnostics.Any(item => item.Code == "SW-SYNC-CLEANUP-STATUS"))
             {
-                BridgeAssemblyStateStore.Write(statePath, nextState);
-                stateCommitted = true;
+                diagnostics.Add(Error(
+                    "SW-SYNC-CLEANUP-STATUS",
+                    "documents",
+                    "Document cleanup is " + tracker.CleanupStatus + "; repeat import cannot be considered successful."));
             }
-            catch (Exception ex)
+
+            if (journalEntry is null || journalState is null)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-145",
+                    statePath,
+                    "The synchronization journal entry is missing after verification."));
+                return Failure(path, diagnostics, warnings, tracker);
+            }
+
+            var verifiedEntry = journalEntry with
+            {
+                Status = BridgeSyncStatus.Verified,
+                ResultStatus = success ? plan.Status : "failed",
+                Verified = assemblyVerified,
+                After = BridgeSyncInventory.Of(nextState),
+            };
+            if (!TryCommitJournal(statePath, nextState, verifiedEntry, diagnostics))
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-114",
                     statePath,
-                    "The assembly was saved but its bridge state could not be updated: " + ex.GetType().Name + "."));
+                    "The assembly was saved but its bridge state and journal could not be updated."));
                 return Failure(
                     path,
                     diagnostics,
@@ -421,24 +633,20 @@ public sealed class SolidWorksAssemblySyncService
                     plan.MarkedStale,
                     plan.Skipped,
                     plan.Conflicts,
-                    SyncFailureStatus(assemblySaved, stateCommitted, applied));
+                    SyncFailureStatus(assemblySaved, stateCommitted, applied),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
             }
 
-            warnings.AddRange(plan.Diagnostics
-                .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Warning)
-                .Select(item => item.Message));
-            warnings.AddRange(tracker.Warnings);
-
-            var success = diagnostics.All(item => item.Severity != SolidWorksDiagnosticSeverity.Error)
-                && tracker.CleanupStatus == SolidWorksCleanupStatus.Verified;
-            if (!success && !diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
+            stateCommitted = true;
+            var committedState = nextState with
             {
-                diagnostics.Add(Error(
-                    "SW-SYNC-CLEANUP-STATUS",
-                    "documents",
-                    "Document cleanup is " + tracker.CleanupStatus + "; repeat import cannot be considered successful."));
-            }
-
+                History = BridgeSyncHistory.Replace(journalState.History, verifiedEntry),
+                ActiveSyncId = null,
+                ConfirmedSyncId = verifiedEntry.SyncId,
+                ConfirmedPackageId = packageId,
+            };
             return new SolidWorksAssemblySyncResult(
                 path,
                 success ? plan.Status : "failed",
@@ -450,7 +658,8 @@ public sealed class SolidWorksAssemblySyncService
                 plan.Conflicts,
                 warnings,
                 diagnostics,
-                tracker.Snapshot());
+                tracker.Snapshot(),
+                BridgeSyncHistory.Summarize(committedState, applied, plan.Conflicts));
         }
         catch (Exception ex)
         {
@@ -481,7 +690,10 @@ public sealed class SolidWorksAssemblySyncService
                     assemblySaved,
                     stateCommitted,
                     appliedUpdated + appliedAdded,
-                    verificationFailed));
+                    verificationFailed),
+                journalState: journalState,
+                journalEntry: journalEntry,
+                journalStatePath: statePath);
         }
     }
 
@@ -983,9 +1195,38 @@ public sealed class SolidWorksAssemblySyncService
         int markedStale = 0,
         int skipped = 0,
         int conflicts = 0,
-        string? status = null)
+        string? status = null,
+        BridgeAssemblyState? journalState = null,
+        BridgeSyncHistoryEntry? journalEntry = null,
+        string? journalStatePath = null)
     {
+        BridgeSyncHistoryEntry? terminalEntry = null;
+        if (journalEntry is not null && journalState is not null && !string.IsNullOrEmpty(journalStatePath))
+        {
+            var terminalStatus = status is "uncertain" or "verification_failed" or "state_update_required"
+                ? BridgeSyncStatus.Uncertain
+                : BridgeSyncStatus.Rejected;
+            terminalEntry = journalEntry with
+            {
+                Status = terminalStatus,
+                ResultStatus = status ?? "failed",
+                Verified = false,
+                After = terminalStatus == BridgeSyncStatus.Uncertain ? journalEntry.After : null,
+            };
+            TryCommitJournal(journalStatePath, journalState, terminalEntry, diagnostics);
+        }
+
         warnings.AddRange(tracker.Warnings);
+        var summaryState = journalState is null || terminalEntry is null
+            ? journalState
+            : journalState with
+            {
+                History = BridgeSyncHistory.Replace(journalState.History, terminalEntry),
+                ActiveSyncId = null,
+            };
+        var summary = summaryState is null
+            ? null
+            : BridgeSyncHistory.Summarize(summaryState, updated + added, conflicts);
         return new SolidWorksAssemblySyncResult(
             path,
             status ?? "failed",
@@ -997,7 +1238,42 @@ public sealed class SolidWorksAssemblySyncService
             conflicts,
             warnings,
             diagnostics,
-            tracker.Snapshot());
+            tracker.Snapshot(),
+            summary);
+    }
+
+    private static bool TryCommitJournal(
+        string statePath,
+        BridgeAssemblyState state,
+        BridgeSyncHistoryEntry entry,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var packageId = Guid.TryParseExact(entry.PackageId ?? string.Empty, "D", out var parsedPackageId)
+            ? parsedPackageId
+            : (Guid?)null;
+        var committed = state with
+        {
+            History = BridgeSyncHistory.Replace(state.History, entry),
+            ActiveSyncId = BridgeSyncHistory.IsIncomplete(entry) ? entry.SyncId : null,
+            ConfirmedSyncId = entry.Status == BridgeSyncStatus.Verified ? entry.SyncId : state.ConfirmedSyncId,
+            ConfirmedPackageId = entry.Status == BridgeSyncStatus.Verified && packageId is not null
+                ? packageId
+                : state.ConfirmedPackageId,
+        };
+
+        try
+        {
+            BridgeAssemblyStateStore.Write(statePath, committed);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-145",
+                statePath,
+                "The synchronization journal could not be committed: " + ex.GetType().Name + "."));
+            return false;
+        }
     }
 
     private static SolidWorksAssemblySyncResult FailureWithoutTracker(

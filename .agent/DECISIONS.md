@@ -33,6 +33,7 @@
 | D-022 | Первый Top placed assembly: Core transform → SOLIDWORKS occurrence, board-local XY, ±T/2, save/reopen verification | Accepted | 2026-11-26 |
 | D-025 | Repeatable Top-only selected-package workflow with fresh request IDs | Accepted | 2026-11-27 |
 | D-026 | Side-car ownership и in-place repeat sync для SOLIDWORKS `.SLDASM` | Accepted | 2026-11-30 |
+| D-027 | Persistent change journal и recovery повторной синхронизации в `.bridge-sync.json` | Proposed | 2026-11-30 |
 
 ---
 
@@ -946,6 +947,62 @@ occurrence создал Bridge, и позволяет применять нов�
 - Добавлен и проверен только code-level контракт повторной синхронизации; production Top-only,
   Bottom/Native/External, registry, установщик и полноценный Add-in не активируются.
 - Изменения D-024, S-014/S-019/S-020/S-021 и границ Core/Altium/SOLIDWORKS нет.
+- Реальный CAD smoke с подготовленной bridge-сборкой остаётся отдельным разрешением оператора.
+
+---
+
+## D-027 — Persistent change journal и recovery повторной синхронизации
+
+**Статус:** Proposed (code contract; production activation и CAD smoke остаются operator-gated).
+
+**Контекст.** D-026 фиксирует владение occurrence и in-place повторный импорт, но side-car
+`1.0.0` хранит только последний inventory без истории попыток. После перезапуска нельзя доказать,
+была ли операция завершена, какие изменения уже подтверждены и почему предыдущая попытка
+отклонена. Раздельный файл журнала создал бы риск расхождения журнала, сборки и подтверждённого
+состояния.
+
+**Решение.**
+
+1. История хранится в том же локальном side-car `<assembly>.bridge-sync.json` (D-026), схема
+   эволюционирует до `1.1.0` без нового файла. Добавляются необязательные поля `history`,
+   `activeSyncId`, `confirmedSyncId`, `confirmedPackageId`. Файлы `1.0.0` читаются и мигрируются
+   в памяти как пустая история; неизвестные версии явно отклоняются до CAD-мутаций. Запись
+   остаётся атомарной через временный файл и `File.Move(overwrite: true)`.
+2. Идентичность объекта — `ComponentId + BodyOrdinal` внутри пакета (D-010); контрольные суммы и
+   имена native part не являются идентификатором. Категории журнала: `Added`, `Removed`,
+   `GeometryChanged`, `PlacementChanged`, `BoardChanged`, `IdentityUnresolved`, `Conflict`,
+   `Preserved`. Неразрешённая идентичность и дубликаты ключа не сливаются автоматически: они
+   фиксируются как `IdentityUnresolved` / `Conflict` и блокируют мутацию CAD. Для каждой записи
+   сохраняются подтверждённые inventory до и после, где они доступны.
+3. Статусы попытки: `Detected`, `Planned`, `Applied`, `Verified`, `Rejected`, `Uncertain`.
+   `Verified` выставляется только после сохранения, закрытия, повторного открытия и сверки
+   assembly; `Planned` фиксируется до первой CAD-мутации, `Applied` — после фактических мутаций,
+   `Rejected` — для блокировок до мутации, `Uncertain` — для частичной мутации, ошибки сохранения,
+   провала верификации и сбоя записи состояния. Ошибка до CAD-мутации не превращает попытку в успешную.
+4. При обнаружении `activeSyncId` после перезапуска незавершённая попытка не считается успешной.
+   Если её ожидаемый inventory совпадает с сохранённой сборкой, запись помечается
+   `Verified` + `Recovered`; если нет — `Uncertain` и автоматическая реконструкция отклоняется.
+   Повтор пакета с тем же `packageId` и набором `Preserved` не применяется повторно.
+5. Оператору возвращается сводка: новые изменения, применённые изменения, подтверждённые
+   изменения, конфликты, неразрешённые объекты и незавершённые операции. Сводка доступна в
+   `SolidWorksAssemblySyncResult.ChangeSummary` и в smoke-отчёте.
+6. Initial placement создаёт первую `Verified`-запись с `Added`/`BoardChanged`; пользовательские
+   occurrence не удаляются. D-026,fail-closed preflight и запрет production Top-only/Bottom
+   остаются в силе.
+
+**Альтернативы.**
+
+- Отдельный файл журнала рядом с side-car: отклонено — увеличивает риск расхождения журнала и
+  подтверждённого состояния.
+- Идентичность по checksum/size/имени part: отклонено — нарушает D-010 и допускает подмену.
+- Считать перезапущенную операцию успешной без сверки: отклонено — теряется доказательство
+  сохранения и владения.
+- Автоматически удалять или сливать неопознанные occurrence: отклонено — данные пользователя.
+
+**Последствия.**
+
+- Изменения остаются в `EcadMcadBridge.SolidWorks`; границы Core/Altium/SOLIDWORKS и TFM не меняются.
+- Требуется ревью Operator до перевода статуса в `Accepted` и до любой production-активации.
 - Реальный CAD smoke с подготовленной bridge-сборкой остаётся отдельным разрешением оператора.
 
 ---

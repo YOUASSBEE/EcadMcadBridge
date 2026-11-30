@@ -411,6 +411,16 @@ internal static class SmokeRunner
                 " skipped=" + repeatSync.Skipped +
                 " conflicts=" + repeatSync.Conflicts +
                 " warnings=" + repeatSync.Warnings.Count);
+            if (repeatSync.ChangeSummary is not null)
+            {
+                Console.WriteLine(
+                    "changeSummary new=" + repeatSync.ChangeSummary.NewChanges +
+                    " applied=" + repeatSync.ChangeSummary.AppliedChanges +
+                    " confirmed=" + repeatSync.ChangeSummary.ConfirmedChanges +
+                    " conflicts=" + repeatSync.ChangeSummary.Conflicts +
+                    " unresolved=" + repeatSync.ChangeSummary.Unresolved +
+                    " incomplete=" + repeatSync.ChangeSummary.IncompleteOperations);
+            }
             foreach (var warning in repeatSync.Warnings)
                 Console.WriteLine("warning " + warning);
         }
@@ -515,6 +525,17 @@ internal static class SmokeRunner
             warnings = result.Warnings,
             diagnostics = result.Diagnostics,
             lifecycle = result.Lifecycle,
+            changeSummary = result.ChangeSummary is null
+                ? null
+                : new
+                {
+                    newChanges = result.ChangeSummary.NewChanges,
+                    appliedChanges = result.ChangeSummary.AppliedChanges,
+                    confirmedChanges = result.ChangeSummary.ConfirmedChanges,
+                    conflicts = result.ChangeSummary.Conflicts,
+                    unresolved = result.ChangeSummary.Unresolved,
+                    incompleteOperations = result.ChangeSummary.IncompleteOperations,
+                },
         };
 
     private static double[] MatrixArray(Matrix4x4D matrix) =>

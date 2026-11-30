@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Security;
 using System.Text;
 using System.Text.Json;
@@ -43,13 +44,28 @@ public sealed record BridgeAssemblyState(
 {
     public const string SchemaName = "ecad-mcad-bridge/solidworks-bridge-assembly";
 
-    public const string SchemaVersionValue = "1.0.0";
+    /// <summary>Current schema; 1.0.0 files are read and migrated in memory (D-027).</summary>
+    public const string SchemaVersionValue = "1.1.0";
+
+    public const string LegacySchemaVersionValue = "1.0.0";
+
+    /// <summary>Persistent synchronization history; empty for legacy 1.0.0 side-car files.</summary>
+    public IReadOnlyList<BridgeSyncHistoryEntry> History { get; init; } = Array.Empty<BridgeSyncHistoryEntry>();
+
+    /// <summary>Sync id of an unfinished attempt, or null when no attempt is open.</summary>
+    public string? ActiveSyncId { get; init; }
+
+    /// <summary>Sync id of the last attempt verified after save and reopen.</summary>
+    public string? ConfirmedSyncId { get; init; }
+
+    /// <summary>Package id of the last verified attempt; prevents replay of a confirmed package.</summary>
+    public Guid? ConfirmedPackageId { get; init; }
 
     public static string SidePathFor(string assemblyPath) =>
         Path.ChangeExtension(assemblyPath, ".bridge-sync.json");
 }
 
-/// <summary>Reads and writes the local Bridge assembly state file.</summary>
+/// <summary>Reads and writes the local Bridge assembly state file, including its sync history.</summary>
 public static class BridgeAssemblyStateStore
 {
     private static readonly UTF8Encoding Utf8 = new(false, true);
@@ -98,7 +114,8 @@ public static class BridgeAssemblyStateStore
         }
 
         if (!string.Equals(dto.Schema, BridgeAssemblyState.SchemaName, StringComparison.Ordinal)
-            || !string.Equals(dto.SchemaVersion, BridgeAssemblyState.SchemaVersionValue, StringComparison.Ordinal))
+            || (dto.SchemaVersion != BridgeAssemblyState.SchemaVersionValue
+                && dto.SchemaVersion != BridgeAssemblyState.LegacySchemaVersionValue))
         {
             error = "Bridge assembly state schema or version is unsupported.";
             return null;
@@ -113,42 +130,44 @@ public static class BridgeAssemblyStateStore
         var entities = new List<BridgeAssemblyEntity>();
         foreach (var item in dto.Entities ?? Array.Empty<EntityDto>())
         {
-            if (item is null
-                || string.IsNullOrWhiteSpace(item.ComponentId)
-                || string.IsNullOrWhiteSpace(item.OccurrenceName)
-                || string.IsNullOrWhiteSpace(item.NativePartFileName)
-                || !TryReadMatrix(item.AppliedTransform, out var transform)
-                || !Enum.TryParse<BridgeAssemblyEntityStatus>(item.Status, ignoreCase: false, out var status))
+            if (!TryReadEntity(item, out var entity))
             {
                 error = "Bridge assembly state contains an invalid entity.";
                 return null;
             }
 
-            entities.Add(new BridgeAssemblyEntity(
-                item.ComponentId,
-                item.BodyOrdinal,
-                item.Designator ?? string.Empty,
-                item.OccurrenceName,
-                item.NativePartFileName,
-                transform,
-                status));
+            entities.Add(entity);
         }
 
         BridgeAssemblyBoardEntity? board = null;
-        if (dto.Board is not null)
+        if (dto.Board is not null && !TryReadBoard(dto.Board, out board))
         {
-            if (string.IsNullOrWhiteSpace(dto.Board.OccurrenceName)
-                || string.IsNullOrWhiteSpace(dto.Board.NativePartFileName)
-                || !TryReadMatrix(dto.Board.AppliedTransform, out var boardTransform))
+            error = "Bridge assembly state contains an invalid board entity.";
+            return null;
+        }
+
+        var history = new List<BridgeSyncHistoryEntry>();
+        foreach (var item in dto.History ?? Array.Empty<HistoryDto>())
+        {
+            if (!TryReadHistoryEntry(item, out var entry))
             {
-                error = "Bridge assembly state contains an invalid board entity.";
+                error = "Bridge assembly state contains an invalid synchronization history entry.";
                 return null;
             }
 
-            board = new BridgeAssemblyBoardEntity(
-                dto.Board.OccurrenceName,
-                dto.Board.NativePartFileName,
-                boardTransform);
+            history.Add(entry);
+        }
+
+        Guid? confirmedPackageId = null;
+        if (!string.IsNullOrWhiteSpace(dto.ConfirmedPackageId)
+            && Guid.TryParseExact(dto.ConfirmedPackageId, "D", out var parsedPackageId))
+        {
+            confirmedPackageId = parsedPackageId;
+        }
+        else if (!string.IsNullOrWhiteSpace(dto.ConfirmedPackageId))
+        {
+            error = "Bridge assembly state has an invalid confirmed package id.";
+            return null;
         }
 
         return new BridgeAssemblyState(
@@ -156,7 +175,13 @@ public static class BridgeAssemblyStateStore
             BridgeAssemblyState.SchemaVersionValue,
             dto.AssemblyFileName,
             entities,
-            board);
+            board)
+        {
+            History = history,
+            ActiveSyncId = string.IsNullOrWhiteSpace(dto.ActiveSyncId) ? null : dto.ActiveSyncId,
+            ConfirmedSyncId = string.IsNullOrWhiteSpace(dto.ConfirmedSyncId) ? null : dto.ConfirmedSyncId,
+            ConfirmedPackageId = confirmedPackageId,
+        };
     }
 
     public static void Write(string path, BridgeAssemblyState state)
@@ -169,33 +194,221 @@ public static class BridgeAssemblyStateStore
             Schema = state.Schema,
             SchemaVersion = state.SchemaVersion,
             AssemblyFileName = state.AssemblyFileName,
-            Entities = state.Entities.Select(item => new EntityDto
-            {
-                ComponentId = item.ComponentId,
-                BodyOrdinal = item.BodyOrdinal,
-                Designator = item.Designator,
-                OccurrenceName = item.OccurrenceName,
-                NativePartFileName = item.NativePartFileName,
-                AppliedTransform = Flatten(item.AppliedTransform),
-                Status = item.Status.ToString(),
-            }).ToArray(),
-            Board = state.Board is null
-                ? null
-                : new BoardDto
-                {
-                    OccurrenceName = state.Board.OccurrenceName,
-                    NativePartFileName = state.Board.NativePartFileName,
-                    AppliedTransform = Flatten(state.Board.AppliedTransform),
-                },
+            Entities = state.Entities.Select(ToEntityDto).ToArray(),
+            Board = state.Board is null ? null : ToBoardDto(state.Board),
+            History = state.History.Select(ToHistoryDto).ToArray(),
+            ActiveSyncId = state.ActiveSyncId,
+            ConfirmedSyncId = state.ConfirmedSyncId,
+            ConfirmedPackageId = state.ConfirmedPackageId?.ToString("D"),
         };
 
         var directory = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(directory))
             Directory.CreateDirectory(directory);
 
-        var temporary = path + ".tmp";
+        var temporary = path + ".tmp-" + Guid.NewGuid().ToString("N");
         File.WriteAllText(temporary, JsonSerializer.Serialize(dto, Options), Utf8);
         File.Move(temporary, path, overwrite: true);
+    }
+
+    private static EntityDto ToEntityDto(BridgeAssemblyEntity item) =>
+        new()
+        {
+            ComponentId = item.ComponentId,
+            BodyOrdinal = item.BodyOrdinal,
+            Designator = item.Designator,
+            OccurrenceName = item.OccurrenceName,
+            NativePartFileName = item.NativePartFileName,
+            AppliedTransform = Flatten(item.AppliedTransform),
+            Status = item.Status.ToString(),
+        };
+
+    private static BoardDto ToBoardDto(BridgeAssemblyBoardEntity item) =>
+        new()
+        {
+            OccurrenceName = item.OccurrenceName,
+            NativePartFileName = item.NativePartFileName,
+            AppliedTransform = Flatten(item.AppliedTransform),
+        };
+
+    private static InventoryDto ToInventoryDto(BridgeSyncInventory item) =>
+        new()
+        {
+            Entities = item.Entities.Select(ToEntityDto).ToArray(),
+            Board = item.Board is null ? null : ToBoardDto(item.Board),
+        };
+
+    private static HistoryDto ToHistoryDto(BridgeSyncHistoryEntry item) =>
+        new()
+        {
+            SyncId = item.SyncId,
+            PackageId = item.PackageId,
+            PreviousConfirmedSyncId = item.PreviousConfirmedSyncId,
+            TimestampUtc = item.TimestampUtc,
+            Status = item.Status.ToString(),
+            ResultStatus = item.ResultStatus,
+            Verified = item.Verified,
+            Recovered = item.Recovered,
+            Changes = item.Changes.Select(change => new ChangeDto
+            {
+                Category = change.Category.ToString(),
+                Key = change.Key,
+                ComponentId = change.ComponentId,
+                BodyOrdinal = change.BodyOrdinal,
+                Reason = change.Reason,
+                Before = change.Before is null ? null : ToEntityDto(change.Before),
+                After = change.After is null ? null : ToEntityDto(change.After),
+                BoardBefore = change.BoardBefore is null ? null : ToBoardDto(change.BoardBefore),
+                BoardAfter = change.BoardAfter is null ? null : ToBoardDto(change.BoardAfter),
+            }).ToArray(),
+            Before = ToInventoryDto(item.Before),
+            After = item.After is null ? null : ToInventoryDto(item.After),
+        };
+
+    private static bool TryReadEntity(EntityDto? item, out BridgeAssemblyEntity entity)
+    {
+        entity = default!;
+        if (item is null
+            || string.IsNullOrWhiteSpace(item.ComponentId)
+            || string.IsNullOrWhiteSpace(item.OccurrenceName)
+            || string.IsNullOrWhiteSpace(item.NativePartFileName)
+            || !TryReadMatrix(item.AppliedTransform, out var transform)
+            || !Enum.TryParse<BridgeAssemblyEntityStatus>(item.Status, ignoreCase: false, out var status))
+        {
+            return false;
+        }
+
+        entity = new BridgeAssemblyEntity(
+            item.ComponentId,
+            item.BodyOrdinal,
+            item.Designator ?? string.Empty,
+            item.OccurrenceName,
+            item.NativePartFileName,
+            transform,
+            status);
+        return true;
+    }
+
+    private static bool TryReadBoard(BoardDto? item, out BridgeAssemblyBoardEntity? board)
+    {
+        board = null;
+        if (item is null)
+            return true;
+        if (string.IsNullOrWhiteSpace(item.OccurrenceName)
+            || string.IsNullOrWhiteSpace(item.NativePartFileName)
+            || !TryReadMatrix(item.AppliedTransform, out var transform))
+        {
+            return false;
+        }
+
+        board = new BridgeAssemblyBoardEntity(item.OccurrenceName, item.NativePartFileName, transform);
+        return true;
+    }
+
+    private static bool TryReadInventory(InventoryDto? item, out BridgeSyncInventory inventory)
+    {
+        inventory = default!;
+        if (item is null)
+            return false;
+
+        var entities = new List<BridgeAssemblyEntity>();
+        foreach (var entityDto in item.Entities ?? Array.Empty<EntityDto>())
+        {
+            if (!TryReadEntity(entityDto, out var entity))
+                return false;
+            entities.Add(entity);
+        }
+
+        if (!TryReadBoard(item.Board, out var board))
+            return false;
+
+        inventory = new BridgeSyncInventory(entities, board);
+        return true;
+    }
+
+    private static bool TryReadHistoryEntry(HistoryDto? item, out BridgeSyncHistoryEntry entry)
+    {
+        entry = default!;
+        if (item is null
+            || string.IsNullOrWhiteSpace(item.SyncId)
+            || string.IsNullOrWhiteSpace(item.TimestampUtc)
+            || !DateTimeOffset.TryParse(
+                item.TimestampUtc,
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind,
+                out _)
+            || string.IsNullOrWhiteSpace(item.ResultStatus)
+            || !Enum.TryParse<BridgeSyncStatus>(item.Status, ignoreCase: false, out var status)
+            || !TryReadInventory(item.Before, out var before))
+        {
+            return false;
+        }
+
+        string? packageId = null;
+        if (!string.IsNullOrWhiteSpace(item.PackageId))
+        {
+            if (!Guid.TryParseExact(item.PackageId, "D", out _))
+                return false;
+            packageId = item.PackageId;
+        }
+
+        BridgeSyncInventory? after = null;
+        if (item.After is not null)
+        {
+            if (!TryReadInventory(item.After, out var afterInventory))
+                return false;
+            after = afterInventory;
+        }
+
+        var changes = new List<BridgeSyncChange>();
+        foreach (var changeDto in item.Changes ?? Array.Empty<ChangeDto>())
+        {
+            if (changeDto is null
+                || string.IsNullOrWhiteSpace(changeDto.Key)
+                || !Enum.TryParse<BridgeSyncChangeCategory>(changeDto.Category, ignoreCase: false, out var category))
+            {
+                return false;
+            }
+
+            BridgeAssemblyEntity? changeBefore = null;
+            BridgeAssemblyEntity? changeAfter = null;
+            BridgeAssemblyBoardEntity? boardBefore = null;
+            BridgeAssemblyBoardEntity? boardAfter = null;
+            if (changeDto.Before is not null && !TryReadEntity(changeDto.Before, out changeBefore))
+                return false;
+            if (changeDto.After is not null && !TryReadEntity(changeDto.After, out changeAfter))
+                return false;
+            if (!TryReadBoard(changeDto.BoardBefore, out boardBefore)
+                || !TryReadBoard(changeDto.BoardAfter, out boardAfter))
+            {
+                return false;
+            }
+
+            changes.Add(new BridgeSyncChange(
+                category,
+                changeDto.Key,
+                changeDto.ComponentId,
+                changeDto.BodyOrdinal,
+                changeDto.Reason ?? string.Empty,
+                changeBefore,
+                changeAfter,
+                boardBefore,
+                boardAfter));
+        }
+
+        entry = new BridgeSyncHistoryEntry(
+            item.SyncId,
+            packageId,
+            string.IsNullOrWhiteSpace(item.PreviousConfirmedSyncId) ? null : item.PreviousConfirmedSyncId,
+            item.TimestampUtc,
+            status,
+            item.ResultStatus,
+            item.Verified,
+            changes,
+            before,
+            after,
+            item.Recovered);
+        return true;
     }
 
     private static double[] Flatten(Matrix4x4D transform)
@@ -247,6 +460,18 @@ public static class BridgeAssemblyStateStore
 
         [JsonPropertyName("board")]
         public BoardDto? Board { get; set; }
+
+        [JsonPropertyName("history")]
+        public HistoryDto[]? History { get; set; }
+
+        [JsonPropertyName("activeSyncId")]
+        public string? ActiveSyncId { get; set; }
+
+        [JsonPropertyName("confirmedSyncId")]
+        public string? ConfirmedSyncId { get; set; }
+
+        [JsonPropertyName("confirmedPackageId")]
+        public string? ConfirmedPackageId { get; set; }
     }
 
     private sealed class EntityDto
@@ -283,5 +508,80 @@ public static class BridgeAssemblyStateStore
 
         [JsonPropertyName("appliedTransform")]
         public double[]? AppliedTransform { get; set; }
+    }
+
+    private sealed class InventoryDto
+    {
+        [JsonPropertyName("entities")]
+        public EntityDto[]? Entities { get; set; }
+
+        [JsonPropertyName("board")]
+        public BoardDto? Board { get; set; }
+    }
+
+    private sealed class HistoryDto
+    {
+        [JsonPropertyName("syncId")]
+        public string? SyncId { get; set; }
+
+        [JsonPropertyName("packageId")]
+        public string? PackageId { get; set; }
+
+        [JsonPropertyName("previousConfirmedSyncId")]
+        public string? PreviousConfirmedSyncId { get; set; }
+
+        [JsonPropertyName("timestampUtc")]
+        public string? TimestampUtc { get; set; }
+
+        [JsonPropertyName("status")]
+        public string? Status { get; set; }
+
+        [JsonPropertyName("resultStatus")]
+        public string? ResultStatus { get; set; }
+
+        [JsonPropertyName("verified")]
+        public bool Verified { get; set; }
+
+        [JsonPropertyName("recovered")]
+        public bool Recovered { get; set; }
+
+        [JsonPropertyName("changes")]
+        public ChangeDto[]? Changes { get; set; }
+
+        [JsonPropertyName("before")]
+        public InventoryDto? Before { get; set; }
+
+        [JsonPropertyName("after")]
+        public InventoryDto? After { get; set; }
+    }
+
+    private sealed class ChangeDto
+    {
+        [JsonPropertyName("category")]
+        public string? Category { get; set; }
+
+        [JsonPropertyName("key")]
+        public string? Key { get; set; }
+
+        [JsonPropertyName("componentId")]
+        public string? ComponentId { get; set; }
+
+        [JsonPropertyName("bodyOrdinal")]
+        public int? BodyOrdinal { get; set; }
+
+        [JsonPropertyName("reason")]
+        public string? Reason { get; set; }
+
+        [JsonPropertyName("before")]
+        public EntityDto? Before { get; set; }
+
+        [JsonPropertyName("after")]
+        public EntityDto? After { get; set; }
+
+        [JsonPropertyName("boardBefore")]
+        public BoardDto? BoardBefore { get; set; }
+
+        [JsonPropertyName("boardAfter")]
+        public BoardDto? BoardAfter { get; set; }
     }
 }

@@ -94,7 +94,13 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Equal(1, result.Added);
         Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-112");
         Assert.Equal(0, assembly.SaveCalls);
-        Assert.Equal(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        var after = BridgeAssemblyStateStore.TryLoad(BridgeAssemblyState.SidePathFor(setup.AssemblyPath), out _);
+        Assert.NotNull(after);
+        Assert.Empty(after.Entities);
+        Assert.Null(after.ActiveSyncId);
+        Assert.Contains(after.History, item => item.Status == BridgeSyncStatus.Uncertain);
+        Assert.NotNull(result.ChangeSummary);
     }
 
     [Fact]
@@ -120,7 +126,13 @@ public sealed class SolidWorksAssemblySyncExecutionTests
             result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
         Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-144");
         Assert.Equal(1, assembly.SaveCalls);
-        Assert.Equal(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        var after = BridgeAssemblyStateStore.TryLoad(BridgeAssemblyState.SidePathFor(setup.AssemblyPath), out _);
+        Assert.NotNull(after);
+        Assert.Empty(after.Entities);
+        Assert.Null(after.ActiveSyncId);
+        Assert.Contains(after.History, item => item.Status == BridgeSyncStatus.Uncertain);
+        Assert.NotNull(result.ChangeSummary);
     }
 
     [Fact]
@@ -174,7 +186,20 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-148");
         Assert.Equal(0, component.ReplaceCalls);
         Assert.Equal(0, assembly.SaveCalls);
-        Assert.Equal(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        var after = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(after);
+        Assert.Single(after.Entities);
+        Assert.NotNull(after.Board);
+        Assert.Null(after.ActiveSyncId);
+        var entry = Assert.Single(after.History);
+        Assert.Equal(BridgeSyncStatus.Rejected, entry.Status);
+        Assert.Contains(entry.Changes, item => item.Category == BridgeSyncChangeCategory.BoardChanged);
+        Assert.NotNull(result.ChangeSummary);
+        Assert.True(result.ChangeSummary.NewChanges > 0);
+        Assert.True(result.ChangeSummary.Conflicts > 0);
     }
 
     [Fact]
@@ -223,7 +248,18 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Equal(0, component.ReplaceCalls);
         Assert.Equal(0, assembly.SaveCalls);
         Assert.Equal(3, assembly.Components.Count);
-        Assert.Equal(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        var after = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(after);
+        Assert.Single(after.Entities);
+        Assert.Null(after.ActiveSyncId);
+        var entry = Assert.Single(after.History);
+        Assert.Equal(BridgeSyncStatus.Rejected, entry.Status);
+        Assert.Contains(entry.Changes, item => item.Category == BridgeSyncChangeCategory.IdentityUnresolved);
+        Assert.NotNull(result.ChangeSummary);
+        Assert.True(result.ChangeSummary.Unresolved > 0);
     }
 
     [Fact]
@@ -254,6 +290,16 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-CLEANUP-STATUS");
         Assert.Equal(1, assembly.SaveCalls);
         Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        var after = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(after);
+        var entry = Assert.Single(after.History);
+        Assert.Equal(BridgeSyncStatus.Verified, entry.Status);
+        Assert.Equal("failed", entry.ResultStatus);
+        Assert.Equal(entry.SyncId, after.ConfirmedSyncId);
+        Assert.NotNull(result.ChangeSummary);
+        Assert.Equal(0, result.ChangeSummary.IncompleteOperations);
     }
 
     [Fact]
@@ -278,6 +324,171 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.DoesNotContain("OpenDoc6", recorder.Calls);
         Assert.DoesNotContain("Save3", recorder.Calls);
     }
+
+    [Fact]
+    public void SuccessfulSync_CommitsVerifiedJournalEntryAndSummary()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 1);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        var state = State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null);
+        WriteState(setup.AssemblyPath, state);
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            setup.AssemblyPath,
+            setup.Read,
+            setup.ImportPlan,
+            setup.Placement);
+
+        Assert.True(result.Success);
+        var loaded = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(loaded);
+        var entry = Assert.Single(loaded.History);
+        Assert.Equal(BridgeSyncStatus.Verified, entry.Status);
+        Assert.True(entry.Verified);
+        Assert.Equal(result.Status, entry.ResultStatus);
+        Assert.Null(loaded.ActiveSyncId);
+        Assert.Equal(entry.SyncId, loaded.ConfirmedSyncId);
+        Assert.Equal(setup.Read.Manifest!.PackageId, loaded.ConfirmedPackageId);
+        Assert.Empty(entry.Before.Entities);
+        Assert.Single(entry.After!.Entities);
+        Assert.NotNull(result.ChangeSummary);
+        Assert.True(result.ChangeSummary.NewChanges > 0);
+        Assert.True(result.ChangeSummary.ConfirmedChanges > 0);
+        Assert.Equal(0, result.ChangeSummary.IncompleteOperations);
+    }
+
+    [Fact]
+    public void IncompleteSync_IsRecoveredWithoutDuplicatingOccurrences()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 1);
+        var request = setup.Placement.Requests[0];
+        var requestEntity = RequestEntity(request);
+        var component = new FakeComponent(
+            requestEntity.OccurrenceName,
+            request.NativePartPath,
+            request.Transform);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath, new[] { component });
+        var emptyInventory = new BridgeSyncInventory(Array.Empty<BridgeAssemblyEntity>(), null);
+        var entry = BridgeSyncHistory.Create(
+            setup.Read.Manifest!.PackageId,
+            null,
+            emptyInventory,
+            Array.Empty<BridgeSyncChange>(),
+            DateTimeOffset.UtcNow) with
+        {
+            Status = BridgeSyncStatus.Planned,
+            After = new BridgeSyncInventory(new[] { requestEntity }, null),
+        };
+        var state = State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null) with
+        {
+            History = new[] { entry },
+            ActiveSyncId = entry.SyncId,
+        };
+        WriteState(setup.AssemblyPath, state);
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            setup.AssemblyPath,
+            setup.Read,
+            setup.ImportPlan,
+            setup.Placement);
+
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-151");
+        Assert.True(
+            assembly.AddCalls == 0,
+            "status=" + result.Status + "; diagnostics=" +
+            string.Join(",", result.Diagnostics.Select(item => item.Code)));
+        var loaded = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(loaded);
+        var recovered = Assert.Single(loaded.History);
+        Assert.True(recovered.Recovered);
+        Assert.Equal(BridgeSyncStatus.Verified, recovered.Status);
+        Assert.Equal("recovered", recovered.ResultStatus);
+        Assert.Null(loaded.ActiveSyncId);
+        Assert.Single(loaded.Entities);
+        Assert.NotNull(result.ChangeSummary);
+        Assert.Equal(0, result.ChangeSummary.NewChanges);
+    }
+
+    [Fact]
+    public void AlreadyConfirmedPackage_IsNotAppliedAgain()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 1);
+        var request = setup.Placement.Requests[0];
+        var requestEntity = RequestEntity(request);
+        var component = new FakeComponent(
+            requestEntity.OccurrenceName,
+            request.NativePartPath,
+            request.Transform);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath, new[] { component });
+        var entry = BridgeSyncHistory.Create(
+            setup.Read.Manifest!.PackageId,
+            null,
+            new BridgeSyncInventory(new[] { requestEntity }, null),
+            new[]
+            {
+                new BridgeSyncChange(
+                    BridgeSyncChangeCategory.Added,
+                    SolidWorksAssemblySyncPlanner.BuildKey(request.ComponentId, request.BodyOrdinal),
+                    request.ComponentId,
+                    request.BodyOrdinal,
+                    "Previously confirmed.",
+                    null,
+                    requestEntity,
+                    null,
+                    null),
+            },
+            DateTimeOffset.UtcNow) with
+        {
+            Status = BridgeSyncStatus.Verified,
+            ResultStatus = "ok",
+            Verified = true,
+            After = new BridgeSyncInventory(new[] { requestEntity }, null),
+        };
+        var state = State(setup.AssemblyPath, new[] { requestEntity }, null) with
+        {
+            History = new[] { entry },
+            ConfirmedSyncId = entry.SyncId,
+            ConfirmedPackageId = setup.Read.Manifest.PackageId,
+        };
+        WriteState(setup.AssemblyPath, state);
+        var before = File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            setup.AssemblyPath,
+            setup.Read,
+            setup.ImportPlan,
+            setup.Placement);
+
+        Assert.True(result.Success);
+        Assert.True(
+            assembly.AddCalls == 0 && assembly.SaveCalls == 0,
+            "status=" + result.Status + " new=" + result.ChangeSummary?.NewChanges +
+            "; diagnostics=" + string.Join(",", result.Diagnostics.Select(item => item.Code)));
+        Assert.Equal(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
+        Assert.NotNull(result.ChangeSummary);
+        Assert.Equal(0, result.ChangeSummary.NewChanges);
+        Assert.True(result.ChangeSummary.ConfirmedChanges > 0);
+    }
+
+    private static BridgeAssemblyEntity RequestEntity(SolidWorksPlacementRequest request) =>
+        new(
+            request.ComponentId,
+            request.BodyOrdinal,
+            request.Designator,
+            SolidWorksAssemblySyncPlanner.BuildOccurrenceName(request.ComponentId, request.BodyOrdinal),
+            SolidWorksAssemblySyncPlanner.PartFileName(request.NativePartPath),
+            request.Transform,
+            BridgeAssemblyEntityStatus.Active);
 
     private static SetupData Setup(string directory, int componentCount)
     {
