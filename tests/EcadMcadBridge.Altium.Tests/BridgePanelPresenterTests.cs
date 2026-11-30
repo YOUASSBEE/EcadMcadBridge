@@ -318,6 +318,25 @@ public sealed class BridgePanelPresenterTests
     }
 
     [Fact]
+    public async Task PrepareGeometryFailure_ShowsInvalidOrFailed()
+    {
+        var (presenter, backend, _) = CreatePresenter();
+        backend.Preview = Preview(Component("R1", "component-1", "Replace", geometry: "changed"));
+        backend.Preparation = new BridgePreparationData(
+            false, 0, 0,
+            new[] { new BridgePreparationTaskStatus("task:1", "fp", "Invalidated", 1.0, "invalid STEP") },
+            new[] { "invalid STEP" }, "prepare.json");
+        await presenter.RefreshAsync();
+
+        await presenter.PrepareGeometryAsync(new[] { "R1" });
+
+        Assert.Equal("Invalid", presenter.Snapshot.Components
+            .Single(item => item.Designator == "R1").GeometryText);
+        Assert.Equal(BridgePanelState.Error, presenter.Snapshot.State);
+        Assert.Contains(presenter.Snapshot.Log, item => item.Result == "Invalidated");
+    }
+
+    [Fact]
     public async Task Reconcile_ConfirmedStateReturnsToReady()
     {
         var (presenter, backend, _) = CreatePresenter();

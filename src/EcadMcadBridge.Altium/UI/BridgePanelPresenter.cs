@@ -387,14 +387,11 @@ public sealed class BridgePanelPresenter
 
         var result = await _backend.PrepareAsync(_preview.RawJsonPath, selected, cancellationToken)
             .ConfigureAwait(true);
-        var succeeded = result.PreparedCount + result.ReusedCount;
-        var failed = succeeded == 0 && (result.Blockers.Count > 0 || !result.ReadyForCadExecution);
+        var preparedStatus = ClassifyPreparationStatus(result);
         foreach (var designator in selected)
-        {
-            _geometryOverrides[designator] = failed
-                ? BridgeGeometryStatus.Failed
-                : BridgeGeometryStatus.Prepared;
-        }
+            _geometryOverrides[designator] = preparedStatus;
+        var failed = preparedStatus is BridgeGeometryStatus.Failed or BridgeGeometryStatus.Invalid;
+        var succeeded = result.PreparedCount + result.ReusedCount;
 
         var components = BuildComponentRows(_boardSnapshot ?? EmptyBoard(), _preview, _geometryOverrides);
         Update(snapshot => snapshot with
@@ -523,6 +520,21 @@ public sealed class BridgePanelPresenter
             LastReportPath = result.RawJsonPath,
             CanSynchronize = false,
         });
+    }
+
+    private static BridgeGeometryStatus ClassifyPreparationStatus(BridgePreparationData result)
+    {
+        if (result.Tasks.Any(item => string.Equals(item.Status, "Invalidated", StringComparison.Ordinal)))
+            return BridgeGeometryStatus.Invalid;
+        if (result.Tasks.Any(item => string.Equals(item.Status, "Failed", StringComparison.Ordinal)
+                                     || string.Equals(item.Status, "Uncertain", StringComparison.Ordinal)))
+            return BridgeGeometryStatus.Failed;
+        if (result.Tasks.Any(item => string.Equals(item.Status, "Prepared", StringComparison.Ordinal)
+                                     || string.Equals(item.Status, "Reused", StringComparison.Ordinal)))
+            return BridgeGeometryStatus.Prepared;
+        return result.ReadyForCadExecution
+            ? BridgeGeometryStatus.Prepared
+            : result.Blockers.Count > 0 ? BridgeGeometryStatus.Failed : BridgeGeometryStatus.NotPrepared;
     }
 
     private void Fail(string operation, string message)
