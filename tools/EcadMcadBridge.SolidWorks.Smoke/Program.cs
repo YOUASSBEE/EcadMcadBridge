@@ -86,7 +86,7 @@ internal static class SmokeRunner
         var baselineDocuments = ReadOpenDocuments(solidWorks);
         SolidWorksImportPlan selectedPlan = plan;
         SolidWorksPlacementPlan? placementPlan = null;
-        if (options.PlacedAssembly)
+        if (options.PlacedAssembly || options.RepeatSyncAssembly is not null)
         {
             placementPlan = SolidWorksPlacementRequestBuilder.Build(
                 read,
@@ -147,9 +147,10 @@ internal static class SmokeRunner
         }
 
         SolidWorksPlacedAssemblyResult? placedAssembly = null;
+        SolidWorksAssemblySyncResult? repeatSync = null;
         BoardPlacementTransformResult? boardTransform = null;
         SolidWorksPlacedBoardOccurrence? boardOccurrence = null;
-        if (options.PlacedAssembly)
+        if (options.PlacedAssembly || options.RepeatSyncAssembly is not null)
         {
             var occurrences = placementPlan?.Requests
                 .Select(request => new SolidWorksPlacedOccurrence(
@@ -181,6 +182,16 @@ internal static class SmokeRunner
                 boardOccurrence);
         }
 
+        if (options.RepeatSyncAssembly is not null)
+        {
+            repeatSync = new SolidWorksAssemblySyncService(solidWorks).Sync(
+                options.RepeatSyncAssembly,
+                read,
+                selectedPlan,
+                placementPlan!,
+                boardOccurrence);
+        }
+
         total.Stop();
         var remainingDocuments = ReadOpenDocuments(solidWorks);
         var baselineAvailable = baselineDocuments.IsAvailable;
@@ -209,6 +220,7 @@ internal static class SmokeRunner
             .Concat(importResult.Diagnostics)
             .Concat(assembly?.Diagnostics ?? Array.Empty<SolidWorksDiagnostic>())
             .Concat(placedAssembly?.Diagnostics ?? Array.Empty<SolidWorksDiagnostic>())
+            .Concat(repeatSync?.Diagnostics ?? Array.Empty<SolidWorksDiagnostic>())
             .ToArray();
         var importedAll = importResult.Assets.Count == selectedPlan.Assets.Count
             && importResult.Assets.All(asset =>
@@ -223,15 +235,19 @@ internal static class SmokeRunner
                 && importResult.Board.Geometry is { IsValid: true });
         var mappedAll = importResult.BodyParts.Count == selectedPlan.BodyReferences.Count;
         var assemblyOk = assembly is null || (assembly.Saved && assembly.Reopened);
-        var placementOk = !options.PlacedAssembly
+        var placementRequested = options.PlacedAssembly || options.RepeatSyncAssembly is not null;
+        var placementOk = !placementRequested
             || (placementPlan is { IsValid: true }
-                && placedAssembly is { Saved: true, Reopened: true, TransformsVerified: true }
-                && (importResult.Board is null
-                    || (boardOccurrence is not null
-                        && placedAssembly.BoardOccurrence is { Verified: true, Fixed: true })));
+                && (options.RepeatSyncAssembly is not null
+                    ? repeatSync is { Success: true }
+                    : placedAssembly is { Saved: true, Reopened: true, TransformsVerified: true }
+                        && (importResult.Board is null
+                            || (boardOccurrence is not null
+                                && placedAssembly.BoardOccurrence is { Verified: true, Fixed: true }))));
         var cleanupVerified = importResult.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified
             && (assembly is null || assembly.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified)
-            && (placedAssembly is null || placedAssembly.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified);
+            && (placedAssembly is null || placedAssembly.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified)
+            && (repeatSync is null || repeatSync.Lifecycle.CleanupStatus == SolidWorksCleanupStatus.Verified);
         var success = plan.IsValid
             && (placementPlan is null || placementPlan.IsValid)
             && importResult.Assets.Count == selectedPlan.Assets.Count
@@ -251,7 +267,9 @@ internal static class SmokeRunner
         var report = new
         {
             success,
-            mode = options.PlacedAssembly ? "placed" : options.Sample ? "sample" : "all",
+            mode = options.RepeatSyncAssembly is not null
+                ? "repeat-sync"
+                : options.PlacedAssembly ? "placed" : options.Sample ? "sample" : "all",
             solidWorksRevision = revision,
             solidWorksBuild = build,
             packageId = read.Manifest?.PackageId,
@@ -311,6 +329,7 @@ internal static class SmokeRunner
                     diagnostics = placementPlan.Diagnostics,
                 },
             placedAssembly = placedAssembly is null ? null : PlacedAssemblyReport(placedAssembly),
+            repeatSync = repeatSync is null ? null : RepeatSyncReport(repeatSync),
             baselineSnapshot = SnapshotReport(baselineDocuments),
             finalSnapshot = SnapshotReport(remainingDocuments),
             baselineDocuments = baselineAvailable ? baselineDocuments.Identities : null,
@@ -322,6 +341,7 @@ internal static class SmokeRunner
                 import = importResult.Lifecycle.CleanupStatus.ToString(),
                 assembly = assembly?.Lifecycle.CleanupStatus.ToString(),
                 placedAssembly = placedAssembly?.Lifecycle.CleanupStatus.ToString(),
+                repeatSync = repeatSync?.Lifecycle.CleanupStatus.ToString(),
                 verified = cleanupVerified,
             },
             documentLifecycle = new
@@ -329,6 +349,7 @@ internal static class SmokeRunner
                 import = importResult.Lifecycle,
                 assembly = assembly?.Lifecycle,
                 placedAssembly = placedAssembly?.Lifecycle,
+                repeatSync = repeatSync?.Lifecycle,
             },
             diagnostics,
         };
@@ -368,6 +389,20 @@ internal static class SmokeRunner
             }
         }
 
+        if (repeatSync is not null)
+        {
+            Console.WriteLine(
+                "repeatSyncStatus=" + repeatSync.Status +
+                " updated=" + repeatSync.Updated +
+                " added=" + repeatSync.Added +
+                " stale=" + repeatSync.MarkedStale +
+                " skipped=" + repeatSync.Skipped +
+                " conflicts=" + repeatSync.Conflicts +
+                " warnings=" + repeatSync.Warnings.Count);
+            foreach (var warning in repeatSync.Warnings)
+                Console.WriteLine("warning " + warning);
+        }
+
         Console.WriteLine("success=" + success);
         Console.WriteLine(
             "baseline=" + baselineDocuments.Status + "/" + baselineDocuments.Count +
@@ -376,7 +411,8 @@ internal static class SmokeRunner
             " baselinePreserved=" + (baselinePreserved is null ? "unknown" : baselinePreserved.Value.ToString()) +
             " cleanup=" + importResult.Lifecycle.CleanupStatus +
             (assembly is null ? string.Empty : "/" + assembly.Lifecycle.CleanupStatus) +
-            (placedAssembly is null ? string.Empty : "/" + placedAssembly.Lifecycle.CleanupStatus));
+            (placedAssembly is null ? string.Empty : "/" + placedAssembly.Lifecycle.CleanupStatus) +
+            (repeatSync is null ? string.Empty : "/" + repeatSync.Lifecycle.CleanupStatus));
         return success ? 0 : 1;
     }
 
@@ -451,6 +487,22 @@ internal static class SmokeRunner
                     fixedFlag = result.BoardOccurrence.Fixed,
                     verified = result.BoardOccurrence.Verified,
                 },
+        };
+
+    private static object RepeatSyncReport(SolidWorksAssemblySyncResult result) =>
+        new
+        {
+            assemblyPath = result.AssemblyPath,
+            status = result.Status,
+            success = result.Success,
+            updated = result.Updated,
+            added = result.Added,
+            markedStale = result.MarkedStale,
+            skipped = result.Skipped,
+            conflicts = result.Conflicts,
+            warnings = result.Warnings,
+            diagnostics = result.Diagnostics,
+            lifecycle = result.Lifecycle,
         };
 
     private static double[] MatrixArray(Matrix4x4D matrix) =>
@@ -602,12 +654,16 @@ internal static class SmokeRunner
         int MaxComponents,
         string? Error)
     {
+        public string? RepeatSyncAssembly { get; init; }
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
             string? output = null;
             string? template = null;
             string? onlyAsset = null;
+            string? repeatSyncAssembly = null;
+            var repeatSyncRequested = false;
             string? designatorsValue = null;
             var sample = false;
             var assembly = false;
@@ -638,6 +694,10 @@ internal static class SmokeRunner
                         break;
                     case "--placed-assembly":
                         placedAssembly = true;
+                        break;
+                    case "--repeat-sync":
+                        repeatSyncRequested = true;
+                        repeatSyncAssembly = Next(args, ref i);
                         break;
                     case "--designators":
                         designatorsValue = Next(args, ref i);
@@ -670,14 +730,23 @@ internal static class SmokeRunner
             if (placedAssembly && string.IsNullOrWhiteSpace(template))
                 return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
                     ParseDesignators(designatorsValue), maxComponents, "--placed-assembly requires --template <asmdot>.");
+            if (repeatSyncRequested && string.IsNullOrWhiteSpace(repeatSyncAssembly))
+                return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
+                    ParseDesignators(designatorsValue), maxComponents, "--repeat-sync requires an assembly path.");
+            if (repeatSyncRequested && !File.Exists(repeatSyncAssembly))
+                return new SmokeOptions(package, output ?? "", template, sample, assembly, placedAssembly, onlyAsset,
+                    ParseDesignators(designatorsValue), maxComponents, "Repeat-sync assembly does not exist.");
 
             output ??= Path.Combine(
                 Path.GetTempPath(),
                 "EcadMcadBridge",
-                placedAssembly ? "BRIDGE-000019" : "BRIDGE-000015",
+                placedAssembly ? "BRIDGE-000019" : repeatSyncAssembly is not null ? "BRIDGE-000064" : "BRIDGE-000015",
                 "smoke-" + Guid.NewGuid().ToString("N"));
             return new SmokeOptions(package, output, template, sample, assembly, placedAssembly, onlyAsset,
-                ParseDesignators(designatorsValue), maxComponents, null);
+                ParseDesignators(designatorsValue), maxComponents, null)
+            {
+                RepeatSyncAssembly = repeatSyncRequested ? repeatSyncAssembly : null,
+            };
         }
 
         private static IReadOnlyList<string>? ParseDesignators(string? value)
