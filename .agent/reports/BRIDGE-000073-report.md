@@ -8,7 +8,7 @@ created: 2026-11-30T21:30:00+03:00
 updated: 2026-11-30T21:30:00+03:00
 base: source
 branch: agent/BRIDGE-000073-sync-apply
-commit: eda9f6d
+commit: 11d19b8
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/37
 related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 ---
@@ -106,3 +106,4 @@ related: [BRIDGE-000073, BRIDGE-000072, BRIDGE-000071, BRIDGE-000070]
 - 2026-11-30: реализация BRIDGE-000073 (preview persistence, apply preflight, smoke `--sync-apply`, 10 regression tests).
 - 2026-11-30: commit `e57b41f` добавлен в отчёт.
 - 2026-11-30: commit `eda9f6d` — финальный SHA, PR #37 (`https://github.com/YOUASSBEE/EcadMcadBridge/pull/37`) создан.
+- 2026-11-30: commit `11d19b8` — финальное обновление отчёта (commit SHA и PR URL).
