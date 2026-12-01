@@ -9,7 +9,7 @@ updated: 2026-12-01T22:10:00+03:00
 base: source
 branch: agent/BRIDGE-000097-step-import-hang-recovery
 commit: d655858acb2a29876e76f9e94440ee630348eb62
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/60
 related: [BRIDGE-000096, BRIDGE-000095, BRIDGE-000094, BRIDGE-000093]
 ---
 
@@ -307,5 +307,7 @@ BRIDGE-000093, bounded loading BRIDGE-000094, identity BRIDGE-000096 РЅРµ С
 ## 14. Commit SHA Рё PR
 
 - Р‘Р°Р·Р°: `d655858acb2a29876e76f9e94440ee630348eb62` (PR #59).
-- PR: pending.
+- Commit: `e014d3363be92ce388704c743291dc0adcb05103` (диагностика, guard, тесты, отчёт).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/60 → `source`. Не смержен.
+
 
