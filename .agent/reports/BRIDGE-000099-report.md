@@ -9,7 +9,7 @@ updated: 2026-12-02T00:20:00+03:00
 base: source
 branch: agent/BRIDGE-000099-full-assembly-acceptance
 commit: 639ef37e86743304a782feeff4fef0871e01b43a
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/62
 related: [BRIDGE-000098, BRIDGE-000097, BRIDGE-000096]
 ---
 
@@ -183,5 +183,5 @@ related: [BRIDGE-000098, BRIDGE-000097, BRIDGE-000096]
 - Ветка: `agent/BRIDGE-000099-full-assembly-acceptance`.
 - Base SHA: `639ef37e86743304a782feeff4fef0871e01b43a` (PR #61).
 - Implementation SHA: нет изменений продукта (только отчёт).
-- Report SHA: добавляется коммитом отчёта.
-- PR: pending.
+- Report SHA: `627d415721217266a6173025755641024c72c961`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/62 → `source`. Не смержен.
