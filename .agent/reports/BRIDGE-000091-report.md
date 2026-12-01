@@ -8,8 +8,8 @@ created: 2026-12-01T12:20:00+03:00
 updated: 2026-12-01T12:20:00+03:00
 base: 724d897
 branch: agent/BRIDGE-000091-simplified-exchange
-commit: pending
-pr: pending
+commit: e69c1dd
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/54
 related: [BRIDGE-000088, BRIDGE-000089, BRIDGE-000090, BRIDGE-000091]
 ---
 
@@ -174,9 +174,9 @@ apply) проверен тестами, а не ручным CAD-прогоно�
 
 ## 6. Commit SHA и PR
 
-- Implementation commit: `pending`.
-- Report commit: `pending`.
-- PR: `pending` (base `source`, без merge).
+- Implementation commit: `e69c1dd` (`BRIDGE-000091: simplified exchange screen with snapshot revisions`).
+- Report commit: финальный коммит отчёта — см. историю PR.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/54 (base `source`, без merge).
 
 ## 7. История изменений
 
