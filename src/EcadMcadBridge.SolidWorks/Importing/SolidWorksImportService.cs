@@ -54,10 +54,12 @@ public sealed record SolidWorksImportResult(
 public sealed class SolidWorksImportService
 {
     private readonly ISldWorks _solidWorks;
+    private readonly BridgeComCallGuard _comGuard;
 
-    public SolidWorksImportService(ISldWorks solidWorks)
+    public SolidWorksImportService(ISldWorks solidWorks, BridgeComCallGuard? comGuard = null)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
+        _comGuard = comGuard ?? new BridgeComCallGuard();
     }
 
     public SolidWorksImportResult Import(SolidWorksImportPlan plan)
@@ -87,7 +89,19 @@ public sealed class SolidWorksImportService
         {
             foreach (var asset in plan.Assets)
             {
-                var imported = ImportAsset(asset, diagnostics, tracker);
+                if (!_comGuard.CanCall)
+                {
+                    diagnostics.Add(new SolidWorksDiagnostic(
+                        "SW-IMP-RPC-LOST",
+                        SolidWorksDiagnosticSeverity.Error,
+                        asset.AssetPath,
+                        "Native part import stopped: the SOLIDWORKS COM session was abandoned after an RPC failure."));
+                    break;
+                }
+
+                var imported = _comGuard.Execute(
+                    "ImportAsset",
+                    () => ImportAsset(asset, diagnostics, tracker));
                 if (imported is null)
                     continue;
 
@@ -143,7 +157,19 @@ public sealed class SolidWorksImportService
         }
         finally
         {
-            CloseAndReport(diagnostics, tracker);
+            if (_comGuard.CanCall)
+            {
+                CloseAndReport(diagnostics, tracker);
+            }
+            else
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-IMP-RPC-LOST",
+                    SolidWorksDiagnosticSeverity.Warning,
+                    "documents",
+                    "Document cleanup was skipped because the SOLIDWORKS COM session was abandoned; " +
+                    "the open documents are reported as unconfirmed."));
+            }
         }
 
         return new SolidWorksImportResult(parts, assets, diagnostics, tracker.Snapshot())
