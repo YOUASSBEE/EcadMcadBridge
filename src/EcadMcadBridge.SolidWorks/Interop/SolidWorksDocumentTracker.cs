@@ -73,6 +73,9 @@ public sealed class SolidWorksDocumentTracker
 
     public int BaselineCount => _baseline.Count;
 
+    public bool IsBaselinePath(string path) =>
+        !string.IsNullOrWhiteSpace(path) && _baselinePaths.Contains(path);
+
     public int CreatedCount => _createdCount;
 
     public int ClosedCount => _closedCount;
@@ -80,6 +83,8 @@ public sealed class SolidWorksDocumentTracker
     public int RemainingCreatedCount => _owned.Count;
 
     public SolidWorksCleanupStatus CleanupStatus => _cleanupStatus;
+
+    public bool ComUnavailable => _comUnavailable;
 
     public IReadOnlyList<string> Warnings => _warnings;
 
@@ -357,7 +362,7 @@ public sealed class SolidWorksDocumentTracker
 
         var label = Path.GetFileName(current.Path ?? current.Title);
         var lastError = string.Empty;
-        for (var attempt = 0; attempt < 5; attempt++)
+        for (var attempt = 0; attempt < 10; attempt++)
         {
             var outcome = TryCloseDocument(current, out lastError, out verification);
             if (outcome == SolidWorksDocumentCheckResult.Closed)
@@ -370,8 +375,8 @@ public sealed class SolidWorksDocumentTracker
                 return outcome;
             }
 
-            if (attempt < 4)
-                Thread.Sleep(50);
+            if (attempt < 9)
+                Thread.Sleep(250);
         }
 
         warnings.Add("A Bridge document (" + label + ") could not be closed: " + lastError + ".");
