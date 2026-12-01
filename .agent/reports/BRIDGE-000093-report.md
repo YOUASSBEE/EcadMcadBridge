@@ -8,8 +8,8 @@ created: 2026-12-01T15:00:00+03:00
 updated: 2026-12-01T15:10:00+03:00
 base: source
 branch: agent/BRIDGE-000093-native-body-normalization
-commit: pending
-pr: pending
+commit: 3a0b39aa87ff758b884836a054410b736601a9f9
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/56
 related: [BRIDGE-000091, BRIDGE-000092]
 ---
 
@@ -140,5 +140,6 @@ Assembly insertion, Save/Reopen сборки и повторный `NoOp`.
 
 ## 8. Commit SHA и PR
 
-- Implementation commit: pending.
-- PR: pending; merge не выполняется.
+- Implementation commit: `3a0b39a` (`BRIDGE-000093: normalize native STEP bodies and import parts`).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/56 (base `source`, без merge).
+- Финальный commit отчёта — см. историю PR.
