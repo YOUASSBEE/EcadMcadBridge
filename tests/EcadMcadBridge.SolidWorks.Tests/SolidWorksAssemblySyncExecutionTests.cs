@@ -59,7 +59,6 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Equal(1, result.Added);
         Assert.Equal(1, assembly.SaveCalls);
         Assert.Equal(2, assembly.Components.Count);
-        Assert.Contains(assembly.Components, item => item.Name == expectedName);
         var committed = BridgeAssemblyStateStore.TryLoad(
             BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
             out var error);
@@ -67,6 +66,9 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Equal(string.Empty, error);
         var entity = Assert.Single(committed!.Entities);
         Assert.Equal(expectedName, entity.OccurrenceName);
+        var identity = Assert.Single(committed.Identities);
+        Assert.Equal(expectedName, identity.BridgeOccurrenceId);
+        Assert.Contains(assembly.Components, item => item.ComponentId == identity.SolidWorksComponentId);
         Assert.Equal(BridgeAssemblyEntityStatus.Active, entity.Status);
         Assert.NotEqual(before, File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath)));
     }

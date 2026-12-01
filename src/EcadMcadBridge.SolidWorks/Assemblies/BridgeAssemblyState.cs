@@ -82,6 +82,16 @@ public sealed record BridgeAssemblyState(
     /// <summary>Operator or evidence reason for the recorded reconciliation decision.</summary>
     public string? ReconciliationReason { get; init; }
 
+    /// <summary>Schema version of the optional GetID-based occurrence identity map.</summary>
+    public string IdentitySchemaVersion { get; init; } = BridgeOccurrenceIdentityCatalog.CurrentSchemaVersion;
+
+    /// <summary>
+    /// Durable GetID mapping. Empty for legacy 1.1.0 state; production integration is gated by
+    /// explicit verification. Names remain diagnostic only.
+    /// </summary>
+    public IReadOnlyList<BridgeOccurrenceIdentity> Identities { get; init; } =
+        Array.Empty<BridgeOccurrenceIdentity>();
+
     public static string SidePathFor(string assemblyPath) =>
         Path.ChangeExtension(assemblyPath, ".bridge-sync.json");
 }
@@ -179,6 +189,31 @@ public static class BridgeAssemblyStateStore
             history.Add(entry);
         }
 
+        var identities = new List<BridgeOccurrenceIdentity>();
+        foreach (var item in dto.Identities ?? Array.Empty<IdentityDto>())
+        {
+            if (!TryReadIdentity(item, out var identity))
+            {
+                error = "Bridge assembly state contains an invalid occurrence identity.";
+                return null;
+            }
+
+            identities.Add(identity);
+        }
+
+        var identityCatalog = new BridgeOccurrenceIdentityCatalog(
+            BridgeOccurrenceIdentityCatalog.SchemaName,
+            string.IsNullOrWhiteSpace(dto.IdentitySchemaVersion)
+                ? BridgeOccurrenceIdentityCatalog.CurrentSchemaVersion
+                : dto.IdentitySchemaVersion,
+            identities);
+        var identityErrors = identityCatalog.Validate();
+        if (identityErrors.Count > 0)
+        {
+            error = "Bridge assembly identity map is invalid: " + string.Join("; ", identityErrors);
+            return null;
+        }
+
         Guid? confirmedPackageId = null;
         if (!string.IsNullOrWhiteSpace(dto.ConfirmedPackageId)
             && Guid.TryParseExact(dto.ConfirmedPackageId, "D", out var parsedPackageId))
@@ -213,6 +248,8 @@ public static class BridgeAssemblyStateStore
                 ? null
                 : dto.ActualInventoryFingerprint,
             ReconciliationReason = string.IsNullOrWhiteSpace(dto.ReconciliationReason) ? null : dto.ReconciliationReason,
+            IdentitySchemaVersion = identityCatalog.SchemaVersion,
+            Identities = identities,
         };
     }
 
@@ -239,6 +276,8 @@ public static class BridgeAssemblyStateStore
             ResolvedAtUtc = state.ResolvedAtUtc,
             ActualInventoryFingerprint = state.ActualInventoryFingerprint,
             ReconciliationReason = state.ReconciliationReason,
+            IdentitySchemaVersion = state.IdentitySchemaVersion,
+            Identities = state.Identities.Select(ToIdentityDto).ToArray(),
         };
 
         var directory = Path.GetDirectoryName(path);
@@ -261,6 +300,41 @@ public static class BridgeAssemblyStateStore
             AppliedTransform = Flatten(item.AppliedTransform),
             Status = item.Status.ToString(),
         };
+
+    private static IdentityDto ToIdentityDto(BridgeOccurrenceIdentity item) =>
+        new()
+        {
+            SolidWorksComponentId = item.SolidWorksComponentId,
+            BridgeOccurrenceId = item.BridgeOccurrenceId,
+            BridgeComponentId = item.BridgeComponentId,
+            BodyOrdinal = item.BodyOrdinal,
+            BridgeSyncId = item.BridgeSyncId,
+            PartFileName = item.PartFileName,
+        };
+
+    private static bool TryReadIdentity(IdentityDto? item, out BridgeOccurrenceIdentity identity)
+    {
+        identity = default!;
+        if (item is null
+            || item.SolidWorksComponentId <= 0
+            || string.IsNullOrWhiteSpace(item.BridgeOccurrenceId)
+            || string.IsNullOrWhiteSpace(item.BridgeComponentId)
+            || item.BodyOrdinal < 0
+            || string.IsNullOrWhiteSpace(item.BridgeSyncId)
+            || string.IsNullOrWhiteSpace(item.PartFileName))
+        {
+            return false;
+        }
+
+        identity = new BridgeOccurrenceIdentity(
+            item.SolidWorksComponentId,
+            item.BridgeOccurrenceId,
+            item.BridgeComponentId,
+            item.BodyOrdinal,
+            item.BridgeSyncId,
+            item.PartFileName);
+        return true;
+    }
 
     private static BoardDto ToBoardDto(BridgeAssemblyBoardEntity item) =>
         new()
@@ -547,6 +621,33 @@ public static class BridgeAssemblyStateStore
 
         [JsonPropertyName("reconciliationReason")]
         public string? ReconciliationReason { get; set; }
+
+        [JsonPropertyName("identitySchemaVersion")]
+        public string? IdentitySchemaVersion { get; set; }
+
+        [JsonPropertyName("identities")]
+        public IdentityDto[]? Identities { get; set; }
+    }
+
+    private sealed class IdentityDto
+    {
+        [JsonPropertyName("solidWorksComponentId")]
+        public int SolidWorksComponentId { get; set; }
+
+        [JsonPropertyName("bridgeOccurrenceId")]
+        public string? BridgeOccurrenceId { get; set; }
+
+        [JsonPropertyName("bridgeComponentId")]
+        public string? BridgeComponentId { get; set; }
+
+        [JsonPropertyName("bodyOrdinal")]
+        public int BodyOrdinal { get; set; }
+
+        [JsonPropertyName("bridgeSyncId")]
+        public string? BridgeSyncId { get; set; }
+
+        [JsonPropertyName("partFileName")]
+        public string? PartFileName { get; set; }
     }
 
     private sealed class EntityDto

@@ -66,13 +66,16 @@ internal sealed class FakeMathTransform
 
 internal sealed class FakeComponent
 {
+    private static int _nextId = 100;
+
     public FakeComponent(
         string name,
         string pathName,
         Matrix4x4D? transform = null,
         bool isFixed = false,
         bool failReplaceReference = false,
-        bool ignoreRename = false)
+        bool ignoreRename = false,
+        int componentId = 0)
     {
         Name = name;
         PathName = pathName;
@@ -80,8 +83,13 @@ internal sealed class FakeComponent
         IsFixed = isFixed;
         FailReplaceReference = failReplaceReference;
         IgnoreRename = ignoreRename;
+        ComponentId = componentId > 0
+            ? componentId
+            : Interlocked.Increment(ref _nextId);
         Proxy = InteropFakes.Create<Component2>(Handle);
     }
+
+    public int ComponentId { get; }
 
     public string Name { get; private set; }
 
@@ -120,6 +128,8 @@ internal sealed class FakeComponent
                 if (!IgnoreRename)
                     Name = args?[0] as string ?? Name;
                 return null;
+            case "GetID":
+                return ComponentId;
             case "GetPathName":
                 return PathName;
             case "GetTotalTransform":
@@ -231,6 +241,9 @@ internal sealed class FakeAssemblyDocument
                 var componentName = args?[0] as string;
                 return Components.FirstOrDefault(item =>
                     string.Equals(item.Name, componentName, StringComparison.Ordinal))?.Proxy;
+            case "GetComponentByID":
+                var componentId = args?[0] is int id ? id : 0;
+                return Components.FirstOrDefault(item => item.ComponentId == componentId)?.Proxy;
             case "AddComponent5":
                 AddCalls++;
                 if (AddCalls == AddFailureAtCall)

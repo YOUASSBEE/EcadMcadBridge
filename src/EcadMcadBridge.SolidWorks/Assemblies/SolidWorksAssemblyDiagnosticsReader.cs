@@ -121,6 +121,26 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
             }
 
             warnings.AddRange(tracker.CloseCreated());
+            if (closeDocument && tracker.CleanupStatus != SolidWorksCleanupStatus.Verified
+                && _solidWorks.GetOpenDocument(path) is not null)
+            {
+                // Fail-closed cleanup closes nothing while any post-baseline document lacks proven
+                // ownership. A read-only inspection must still not leave the assembly it opened in
+                // the session, so the root document is closed on its own; remaining references stay
+                // open and are reported.
+                try
+                {
+                    _solidWorks.CloseDoc(document.GetTitle());
+                }
+                catch (Exception ex)
+                {
+                    warnings.Add("The inspected assembly could not be closed: " + ex.GetType().Name + ".");
+                }
+
+                if (_solidWorks.GetOpenDocument(path) is not null)
+                    warnings.Add("The inspected assembly is still open after the read-only inspection.");
+            }
+
             return new SolidWorksAssemblyReadResult(
                 true,
                 components,

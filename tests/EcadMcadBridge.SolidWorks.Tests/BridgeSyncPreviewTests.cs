@@ -288,6 +288,80 @@ public sealed class BridgeSyncPreviewTests
         Assert.Equal(stateWrite, File.GetLastWriteTimeUtc(statePath));
     }
 
+    [Fact]
+    public void ReopenedAssembly_ResolvesOccurrenceNameByPersistedComponentId()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var fixture = Setup(temp.Path, componentCount: 2);
+        var requests = fixture.Placement.Requests;
+        var entities = requests.Select(request => Entity(request)).ToArray();
+        var identities = entities.Select((entity, index) =>
+            new BridgeOccurrenceIdentity(
+                500 + index,
+                entity.OccurrenceName,
+                entity.ComponentId,
+                entity.BodyOrdinal,
+                "sync-1",
+                entity.NativePartFileName)).ToArray();
+        WriteState(fixture.AssemblyPath, entities, identities);
+
+        // SOLIDWORKS reverts occurrence names to the part name after Save/Close/Reopen.
+        var actual = entities
+            .Select((entity, index) => new SolidWorksAssemblyComponentSnapshot(
+                entity.NativePartFileName,
+                entity.NativePartFileName,
+                entity.AppliedTransform,
+                false,
+                false,
+                500 + index))
+            .ToArray();
+
+        var report = RunPreview(fixture, actual);
+
+        Assert.True(report.CanApply, string.Join("; ", report.BlockingReasons.Select(item => item.Code + " " + item.Message)));
+        Assert.Equal(2, report.Summary.Preserve);
+        Assert.Equal(0, report.Summary.Conflict);
+        Assert.Equal(
+            entities.Select(item => item.OccurrenceName).OrderBy(item => item, StringComparer.Ordinal),
+            report.Components.Select(item => item.OccurrenceName).OrderBy(item => item, StringComparer.Ordinal));
+    }
+
+    [Fact]
+    public void UnknownPersistedComponentId_BlocksPreview()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var fixture = Setup(temp.Path, componentCount: 1);
+        var request = Assert.Single(fixture.Placement.Requests);
+        var entity = Entity(request);
+        WriteState(fixture.AssemblyPath, new[] { entity }, new[]
+        {
+            new BridgeOccurrenceIdentity(
+                27,
+                entity.OccurrenceName,
+                entity.ComponentId,
+                entity.BodyOrdinal,
+                "sync-1",
+                entity.NativePartFileName),
+        });
+
+        var report = RunPreview(fixture, new[]
+        {
+            new SolidWorksAssemblyComponentSnapshot(
+                entity.NativePartFileName,
+                entity.NativePartFileName,
+                entity.AppliedTransform,
+                false,
+                false,
+                99),
+        });
+
+        Assert.False(report.CanApply);
+        Assert.Contains(report.BlockingReasons, item =>
+            item.Code == "EMB-DIAG-013" && item.Message.Contains("missing", StringComparison.Ordinal));
+        Assert.Contains(report.BlockingReasons, item =>
+            item.Code == "EMB-DIAG-013" && item.Message.Contains("not recorded", StringComparison.Ordinal));
+    }
+
     private static BridgeSyncPreviewReport RunPreview(
         Fixture fixture,
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot> actual) =>
@@ -360,7 +434,8 @@ public sealed class BridgeSyncPreviewTests
 
     private static void WriteState(
         string assemblyPath,
-        IReadOnlyList<BridgeAssemblyEntity> entities)
+        IReadOnlyList<BridgeAssemblyEntity> entities,
+        IReadOnlyList<BridgeOccurrenceIdentity>? identities = null)
     {
         var inventory = new BridgeSyncInventory(entities, null);
         var entry = BridgeSyncHistory.Create(
@@ -388,6 +463,7 @@ public sealed class BridgeSyncPreviewTests
                 History = new[] { entry },
                 ConfirmedSyncId = "sync-1",
                 ConfirmedPackageId = PackageId,
+                Identities = identities ?? Array.Empty<BridgeOccurrenceIdentity>(),
             });
     }
 

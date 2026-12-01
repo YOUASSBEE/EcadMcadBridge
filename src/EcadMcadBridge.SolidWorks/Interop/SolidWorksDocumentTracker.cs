@@ -141,6 +141,46 @@ public sealed class SolidWorksDocumentTracker
     }
 
     /// <summary>
+    /// Registers already-open documents whose path is in <paramref name="paths"/> without loading
+    /// anything. This is used after an assembly is opened: its references are open documents that
+    /// Bridge caused to load and must close again.
+    /// </summary>
+    public int TrackOpenDocuments(IReadOnlyCollection<string> paths)
+    {
+        if (!BaselineAvailable || paths.Count == 0)
+            return 0;
+
+        var wanted = new HashSet<string>(
+            paths.Where(item => !string.IsNullOrWhiteSpace(item)),
+            StringComparer.OrdinalIgnoreCase);
+        if (wanted.Count == 0)
+            return 0;
+
+        var current = ReadCurrentDocuments();
+        if (current.Status != SolidWorksDocumentSnapshotStatus.Available)
+            return 0;
+
+        var tracked = 0;
+        foreach (var document in current.Documents)
+        {
+            if (document.Path is null
+                || !wanted.Contains(document.Path)
+                || IsBaseline(document)
+                || FindOwned(document) is not null)
+            {
+                continue;
+            }
+
+            if (!_owned.ContainsKey(document.Identity))
+                _createdCount++;
+            _owned[document.Identity] = document;
+            tracked++;
+        }
+
+        return tracked;
+    }
+
+    /// <summary>
     /// Closes only documents positively tracked as Bridge-owned. Any post-baseline document
     /// whose ownership cannot be established is left open and recorded as a warning.
     /// </summary>

@@ -1603,6 +1603,21 @@ Part, имени occurrence, порядка вставки и filename.
 - Delete occurrence 28 + reinsert: новый ID 30; старый 28 отсутствует, новый 30 присутствует.
 - `GetPersistReference3` round-trip вернул те же component IDs.
 
+**Реализация (BRIDGE-000096, integration в production-контур).**
+
+- Side-car `1.1.0` получил опциональный блок `identitySchemaVersion` (`1.0.0`) и `identities`;
+  загрузка отклоняет side-car с дубликатами, пустыми полями или неизвестной версией identity-схемы.
+- Planner, bounded apply и diagnostics читают фактический состав через `GetID`; имя occurrence
+  заменяется на `BridgeOccurrenceId` из mapping, поэтому Save/Close/Reopen больше не ломает
+  повторный импорт (D-034 blocker снят на уровне данных).
+- Mapping сохраняется атомарно вместе с состоянием; проверка группы и финальная проверка после
+  reopen сравнивают component ID; `Replace` ищет occurrence через `GetComponentByID`.
+- Preview и diagnostics блокируют missing/unknown/duplicate component ID (`EMB-DIAG-013`).
+- Legacy side-car без `identities` читается, но apply для уже существующих occurrence
+  блокируется `SW-SYNC-149`: identity нельзя доказать без миграции.
+- Статус остаётся `Proposed`: production activation, миграция существующих side-car и включение
+  для пользовательских сборок — решение Оператора.
+
 **Последствия.** Это кандидат на новый identity contract; нужен отдельный production ADR,
 migration старых side-car и интеграция в planner/apply. D-024/D-026, `IsFullInventory`,
 BodyOrdinal, geometry tolerance, Bottom policy и stale-preview не меняются; filename/checksum

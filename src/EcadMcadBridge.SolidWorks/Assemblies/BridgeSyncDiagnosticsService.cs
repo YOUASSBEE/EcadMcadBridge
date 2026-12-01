@@ -612,6 +612,8 @@ public sealed class BridgeSyncDiagnosticsService
             }
         }
 
+        AddIdentityFindings(state, actualComponents, blockers);
+
         foreach (var entity in state.Entities)
         {
             if (!byName.TryGetValue(entity.OccurrenceName, out var component))
@@ -691,6 +693,59 @@ public sealed class BridgeSyncDiagnosticsService
                     "The board occurrence does not match the recorded part, placement or fixed state.",
                     state.Board.OccurrenceName));
             }
+        }
+    }
+
+    private static void AddIdentityFindings(
+        BridgeAssemblyState state,
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot> actualComponents,
+        List<BridgeSyncDiagnosticMessage> blockers)
+    {
+        if (state.Identities.Count == 0)
+            return;
+
+        var actualIds = actualComponents
+            .Where(item => item.SolidWorksComponentId > 0)
+            .Select(item => item.SolidWorksComponentId)
+            .ToArray();
+        if (actualIds.Length != actualComponents.Count)
+        {
+            blockers.Add(Block(
+                "EMB-DIAG-013",
+                "At least one assembly occurrence has no SOLIDWORKS component ID.",
+                "assembly"));
+            return;
+        }
+
+        var catalog = new BridgeOccurrenceIdentityCatalog(
+            BridgeOccurrenceIdentityCatalog.SchemaName,
+            state.IdentitySchemaVersion,
+            state.Identities);
+        var reconciliation = catalog.Reconcile(actualIds);
+        foreach (var componentId in reconciliation.DuplicateComponentIds)
+        {
+            blockers.Add(Block(
+                "EMB-DIAG-013",
+                "The assembly contains a duplicated SOLIDWORKS component ID: " + componentId + ".",
+                componentId.ToString(CultureInfo.InvariantCulture)));
+        }
+
+        foreach (var componentId in reconciliation.MissingComponentIds)
+        {
+            blockers.Add(Block(
+                "EMB-DIAG-013",
+                "A recorded bridge-owned occurrence is missing from the assembly (component ID " +
+                componentId + ").",
+                componentId.ToString(CultureInfo.InvariantCulture)));
+        }
+
+        foreach (var componentId in reconciliation.UnknownComponentIds)
+        {
+            blockers.Add(Block(
+                "EMB-DIAG-013",
+                "The assembly contains an occurrence whose SOLIDWORKS component ID is not recorded " +
+                "in the bridge identity map: " + componentId + ".",
+                componentId.ToString(CultureInfo.InvariantCulture)));
         }
     }
 

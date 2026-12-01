@@ -216,12 +216,17 @@ public sealed class SolidWorksAssemblySyncService
             var actual = ReadComponents(
                 assembly,
                 diagnostics,
-                StateConfirmsEmptyInventory(state));
+                StateConfirmsEmptyInventory(state),
+                state.Identities);
             if (actual is null || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
             {
                 CloseAndReport(diagnostics, tracker, document);
                 return Failure(path, diagnostics, warnings, tracker);
             }
+
+            // Opening the assembly loaded its component documents; they are Bridge-owned for this
+            // operation and must be closed again by the bounded cleanup.
+            TrackReopenedComponents(assembly, tracker);
 
             var incomplete = BridgeSyncHistory.FindIncomplete(state);
             if (incomplete is not null)
@@ -369,6 +374,7 @@ public sealed class SolidWorksAssemblySyncService
                 && state.ConfirmedPackageId == packageId
                 && detected.All(item => item.Category == BridgeSyncChangeCategory.Preserved))
             {
+                TrackReopenedComponents(assembly, tracker);
                 CloseAndReport(diagnostics, tracker, document);
                 return new SolidWorksAssemblySyncResult(
                     path,
@@ -396,6 +402,7 @@ public sealed class SolidWorksAssemblySyncService
                 ? 0
                 : partGroups.Max(group => group.PartPaths.Count);
             var liveAdded = new Dictionary<string, Component2>(StringComparer.Ordinal);
+            var appliedIds = new Dictionary<string, int>(StringComparer.Ordinal);
             diagnostics.Add(new SolidWorksDiagnostic(
                 "SW-SYNC-149",
                 SolidWorksDiagnosticSeverity.Info,
@@ -463,8 +470,33 @@ public sealed class SolidWorksAssemblySyncService
                                 diagnostics);
                             if (addedComponent is not null)
                             {
-                                appliedAdded++;
-                                groupComponents[decision.OccurrenceName] = addedComponent;
+                                var componentId = 0;
+                                try
+                                {
+                                    componentId = addedComponent.GetID();
+                                }
+                                catch (Exception ex)
+                                {
+                                    diagnostics.Add(Error(
+                                        "SW-SYNC-120",
+                                        decision.OccurrenceName,
+                                        "The inserted occurrence ID could not be read: " +
+                                        ex.GetType().Name + "."));
+                                }
+
+                                if (componentId <= 0)
+                                {
+                                    diagnostics.Add(Error(
+                                        "SW-SYNC-120",
+                                        decision.OccurrenceName,
+                                        "The inserted occurrence has no valid component ID."));
+                                }
+                                else
+                                {
+                                    appliedAdded++;
+                                    groupComponents[decision.OccurrenceName] = addedComponent;
+                                    appliedIds[decision.OccurrenceName] = componentId;
+                                }
                             }
                             break;
                         case SolidWorksSyncAction.ReplaceGeometry:
@@ -506,6 +538,7 @@ public sealed class SolidWorksAssemblySyncService
                         requests,
                         state,
                         liveAdded,
+                        appliedIds,
                         diagnostics))
                 {
                     if (!tracker.ComUnavailable)
@@ -635,6 +668,37 @@ public sealed class SolidWorksAssemblySyncService
 
             assemblySaved = true;
             var nextState = BuildNextState(state, plan, requests);
+            var identities = BuildIdentities(
+                nextState,
+                plan,
+                requests,
+                appliedIds,
+                journalEntry?.SyncId ?? string.Empty,
+                diagnostics);
+            if (identities is null)
+            {
+                CloseAndReport(diagnostics, tracker, document);
+                return Failure(
+                    path,
+                    diagnostics,
+                    warnings,
+                    tracker,
+                    appliedUpdated,
+                    appliedAdded,
+                    plan.MarkedStale,
+                    plan.Skipped,
+                    plan.Conflicts,
+                    SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                    journalState: journalState,
+                    journalEntry: journalEntry,
+                    journalStatePath: statePath);
+            }
+
+            nextState = nextState with
+            {
+                IdentitySchemaVersion = BridgeOccurrenceIdentityCatalog.CurrentSchemaVersion,
+                Identities = identities,
+            };
 
             CloseAndReport(diagnostics, tracker, document);
             document = null;
@@ -701,7 +765,11 @@ public sealed class SolidWorksAssemblySyncService
             }
 
             tracker.Track(document, reopenWarnings);
-            var reopenedActual = ReadComponents(reopenedAssembly, diagnostics);
+            TrackReopenedComponents(reopenedAssembly, tracker);
+            var reopenedActual = ReadComponents(
+                reopenedAssembly,
+                diagnostics,
+                identities: nextState.Identities);
             if (reopenedActual is null
                 || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
                 || !VerifyPersistedState(nextState, reopenedActual, board, diagnostics))
@@ -1091,9 +1159,14 @@ public sealed class SolidWorksAssemblySyncService
     internal static List<SolidWorksAssemblyComponentSnapshot>? ReadComponents(
         AssemblyDoc assembly,
         List<SolidWorksDiagnostic> diagnostics,
-        bool allowEmptyAssembly = false)
+        bool allowEmptyAssembly = false,
+        IReadOnlyList<BridgeOccurrenceIdentity>? identities = null)
     {
         var components = new List<SolidWorksAssemblyComponentSnapshot>();
+        var identitiesByComponent = identities?
+            .GroupBy(item => item.SolidWorksComponentId)
+            .ToDictionary(group => group.Key, group => group.First());
+        var seenComponentIds = new HashSet<int>();
         var rawComponents = assembly.GetComponents(false);
         if (rawComponents is not object[] items)
         {
@@ -1115,7 +1188,40 @@ public sealed class SolidWorksAssemblySyncService
                 return null;
             }
 
-            var name = component.Name2 ?? component.Name ?? string.Empty;
+            int componentId;
+            try
+            {
+                componentId = component.GetID();
+            }
+            catch (Exception ex)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-120",
+                    "assembly",
+                    "An assembly component ID could not be read: " + ex.GetType().Name + "."));
+                return null;
+            }
+
+            if (componentId <= 0)
+            {
+                diagnostics.Add(Error("SW-SYNC-120", "assembly", "An assembly component has no valid component ID."));
+                return null;
+            }
+
+            if (!seenComponentIds.Add(componentId))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-120",
+                    "assembly",
+                    "The assembly contains a duplicate SOLIDWORKS component ID."));
+                return null;
+            }
+
+            var actualName = component.Name2 ?? component.Name ?? string.Empty;
+            var name = identitiesByComponent is not null
+                       && identitiesByComponent.TryGetValue(componentId, out var identity)
+                ? identity.BridgeOccurrenceId
+                : actualName;
             if (string.IsNullOrWhiteSpace(name))
             {
                 diagnostics.Add(Error("SW-SYNC-120", "assembly", "An assembly component has no occurrence name."));
@@ -1154,7 +1260,8 @@ public sealed class SolidWorksAssemblySyncService
                 SolidWorksAssemblySyncPlanner.PartFileName(component.GetPathName()),
                 matrix,
                 fixedState,
-                suppressed));
+                suppressed,
+                componentId));
         }
 
         return components;
@@ -1282,6 +1389,7 @@ public sealed class SolidWorksAssemblySyncService
         IReadOnlyDictionary<string, SolidWorksPlacedOccurrence> requests,
         BridgeAssemblyState state,
         IReadOnlyDictionary<string, Component2> liveAdded,
+        IReadOnlyDictionary<string, int> appliedIds,
         List<SolidWorksDiagnostic> diagnostics)
     {
         var verified = true;
@@ -1302,12 +1410,14 @@ public sealed class SolidWorksAssemblySyncService
             if (decision.Action == SolidWorksSyncAction.Add)
             {
                 expectedTransform = request.RequestedTransform;
-                if (!liveAdded.TryGetValue(decision.OccurrenceName, out component))
+                if (!liveAdded.TryGetValue(decision.OccurrenceName, out component)
+                    || !appliedIds.TryGetValue(decision.OccurrenceName, out var expectedComponentId)
+                    || component.GetID() != expectedComponentId)
                 {
                     diagnostics.Add(Error(
                         "SW-SYNC-142",
                         decision.OccurrenceName,
-                        "The added occurrence is missing after a bounded Part group."));
+                        "The added occurrence ID is missing or changed after a bounded Part group."));
                     verified = false;
                     continue;
                 }
@@ -1327,7 +1437,20 @@ public sealed class SolidWorksAssemblySyncService
                 }
 
                 expectedTransform = previous.AppliedTransform;
-                component = assembly.GetComponentByName(decision.OccurrenceName);
+                var identity = state.Identities.FirstOrDefault(item =>
+                    string.Equals(item.BridgeOccurrenceId, decision.OccurrenceName, StringComparison.Ordinal));
+                component = identity is null
+                    ? null
+                    : assembly.GetComponentByID(identity.SolidWorksComponentId) as Component2;
+                if (identity is null)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-142",
+                        decision.OccurrenceName,
+                        "The replaced occurrence has no persistent identity."));
+                    verified = false;
+                    continue;
+                }
             }
 
             if (component is null)
@@ -1336,6 +1459,21 @@ public sealed class SolidWorksAssemblySyncService
                     "SW-SYNC-142",
                     decision.OccurrenceName,
                     "The occurrence is missing after a bounded Part group."));
+                verified = false;
+                continue;
+            }
+
+            var expectedId = decision.Action == SolidWorksSyncAction.Add
+                ? appliedIds.GetValueOrDefault(decision.OccurrenceName)
+                : state.Identities.FirstOrDefault(item =>
+                    string.Equals(item.BridgeOccurrenceId, decision.OccurrenceName, StringComparison.Ordinal))
+                    ?.SolidWorksComponentId ?? 0;
+            if (expectedId <= 0 || component.GetID() != expectedId)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    decision.OccurrenceName,
+                    "The occurrence SOLIDWORKS component ID changed after a bounded Part group."));
                 verified = false;
                 continue;
             }
@@ -1446,18 +1584,24 @@ public sealed class SolidWorksAssemblySyncService
         if (assembly.GetComponents(false) is not object[] items)
             return;
 
+        var paths = new List<string>();
         foreach (var item in items.OfType<Component2>())
         {
             try
             {
-                if (item.GetModelDoc2() is ModelDoc2 part)
-                    tracker.Track(part);
+                // Track by path only: the component's own document may still be lightweight and
+                // loading it here would make inspection and cleanup needlessly slow.
+                var path = item.GetPathName();
+                if (!string.IsNullOrWhiteSpace(path))
+                    paths.Add(path);
             }
             catch
             {
                 // A lightweight component has no open document to track.
             }
         }
+
+        tracker.TrackOpenDocuments(paths);
     }
 
     private static bool SaveAssemblyGroup(
@@ -1523,12 +1667,18 @@ public sealed class SolidWorksAssemblySyncService
         BridgeAssemblyState state,
         List<SolidWorksDiagnostic> diagnostics)
     {
-        var component = (assembly.GetComponents(false) as object[])?
-            .OfType<Component2>()
-            .FirstOrDefault(item => string.Equals(
-                item.Name2 ?? item.Name ?? string.Empty,
+        var identity = state.Identities.FirstOrDefault(item =>
+            string.Equals(item.BridgeOccurrenceId, decision.OccurrenceName, StringComparison.Ordinal));
+        if (identity is null)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-127",
                 decision.OccurrenceName,
-                StringComparison.Ordinal));
+                "The bridge-owned occurrence has no persistent identity before geometry replacement."));
+            return 0;
+        }
+
+        var component = assembly.GetComponentByID(identity.SolidWorksComponentId) as Component2;
         if (component is null)
         {
             diagnostics.Add(Error(
@@ -1620,6 +1770,103 @@ public sealed class SolidWorksAssemblySyncService
         }
 
         return true;
+    }
+
+    private static IReadOnlyList<BridgeOccurrenceIdentity>? BuildIdentities(
+        BridgeAssemblyState state,
+        SolidWorksSyncPlan plan,
+        IReadOnlyDictionary<string, SolidWorksPlacedOccurrence> requests,
+        IReadOnlyDictionary<string, int> appliedIds,
+        string syncId,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        if (string.IsNullOrWhiteSpace(syncId))
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-149",
+                "state",
+                "A sync id is required to persist occurrence identity."));
+            return null;
+        }
+
+        var existing = state.Identities
+            .GroupBy(item => item.BridgeOccurrenceId, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var identities = new List<BridgeOccurrenceIdentity>();
+        foreach (var decision in plan.Decisions)
+        {
+            if (decision.Action is not (SolidWorksSyncAction.Add
+                or SolidWorksSyncAction.ReplaceGeometry
+                or SolidWorksSyncAction.Preserve
+                or SolidWorksSyncAction.Reactivate))
+            {
+                continue;
+            }
+
+            if (!requests.TryGetValue(decision.Key, out var request))
+            {
+                diagnostics.Add(Error("SW-SYNC-149", decision.Key, "The identity has no placement request."));
+                return null;
+            }
+
+            int componentId;
+            if (decision.Action == SolidWorksSyncAction.Add)
+            {
+                if (!appliedIds.TryGetValue(decision.OccurrenceName, out componentId))
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-149",
+                        decision.OccurrenceName,
+                        "The added occurrence has no persisted SOLIDWORKS component ID."));
+                    return null;
+                }
+            }
+            else if (!existing.TryGetValue(decision.OccurrenceName, out var previous))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-149",
+                    decision.OccurrenceName,
+                    "The existing occurrence has no persistent SOLIDWORKS component identity."));
+                return null;
+            }
+            else
+            {
+                componentId = previous.SolidWorksComponentId;
+            }
+
+            if (identities.Any(item =>
+                    item.SolidWorksComponentId == componentId
+                    || string.Equals(item.BridgeOccurrenceId, decision.OccurrenceName, StringComparison.Ordinal)))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-149",
+                    decision.OccurrenceName,
+                    "The occurrence identity is duplicated."));
+                return null;
+            }
+
+            identities.Add(new BridgeOccurrenceIdentity(
+                componentId,
+                decision.OccurrenceName,
+                request.ComponentId,
+                request.BodyOrdinal,
+                syncId,
+                SolidWorksAssemblySyncPlanner.PartFileName(request.NativePartPath)));
+        }
+
+        var catalog = new BridgeOccurrenceIdentityCatalog(
+            BridgeOccurrenceIdentityCatalog.SchemaName,
+            BridgeOccurrenceIdentityCatalog.CurrentSchemaVersion,
+            identities);
+        var errors = catalog.Validate();
+        if (errors.Count > 0)
+        {
+            foreach (var error in errors)
+                diagnostics.Add(Error("SW-SYNC-149", "state", error));
+            return null;
+        }
+
+        return identities;
     }
 
     internal static BridgeAssemblyState BuildNextState(

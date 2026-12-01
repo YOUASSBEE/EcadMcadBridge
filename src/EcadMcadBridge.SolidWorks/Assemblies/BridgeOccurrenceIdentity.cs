@@ -1,7 +1,7 @@
 namespace EcadMcadBridge.SolidWorks.Assemblies;
 
 /// <summary>
-/// PoC-only identity record for one Bridge-owned SOLIDWORKS occurrence. The SOLIDWORKS component
+/// Durable identity record for one Bridge-owned SOLIDWORKS occurrence. The SOLIDWORKS component
 /// ID is the durable key; Bridge identity remains in the side-car mapping, not in the name.
 /// </summary>
 public sealed record BridgeOccurrenceIdentity(
@@ -19,8 +19,8 @@ public sealed record BridgeOccurrenceIdentityReconciliation(
     IReadOnlyList<int> DuplicateComponentIds);
 
 /// <summary>
-/// Minimal proposed identity catalog. It is intentionally not connected to the production side-car
-/// yet; BRIDGE-000095 only proves the mechanism and its failure modes.
+/// Identity catalog persisted in the assembly side-car (schema 1.0.0). It validates and reconciles
+/// the durable GetID mapping that replaced occurrence names as the ownership key.
 /// </summary>
 public sealed record BridgeOccurrenceIdentityCatalog(
     string Schema,

@@ -143,6 +143,7 @@ public sealed class BridgeSyncPreviewService
                 stateError);
         }
 
+        actualComponents = ApplyPersistentIdentities(actualComponents, state);
         var diagnostics = new BridgeSyncDiagnosticsService().Diagnose(
             assemblyPath,
             actualComponents,
@@ -635,6 +636,23 @@ public sealed class BridgeSyncPreviewService
         }
 
         return result;
+    }
+
+    private static IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? ApplyPersistentIdentities(
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual,
+        BridgeAssemblyState state)
+    {
+        if (actual is null || state.Identities.Count == 0)
+            return actual;
+
+        var byComponentId = state.Identities
+            .GroupBy(item => item.SolidWorksComponentId)
+            .ToDictionary(group => group.Key, group => group.First());
+        return actual
+            .Select(component => byComponentId.TryGetValue(component.SolidWorksComponentId, out var identity)
+                ? component with { OccurrenceName = identity.BridgeOccurrenceId }
+                : component)
+            .ToArray();
     }
 
     private static BridgeSyncPreviewReport Build(

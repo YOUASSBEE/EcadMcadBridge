@@ -81,6 +81,42 @@ public sealed class BridgeOccurrenceIdentityTests
     }
 
     [Fact]
+    public void StateStore_RoundTripsIdentityMapAndRejectsUnknownVersion()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var assemblyPath = Path.Combine(temp.Path, "identity.SLDASM");
+        File.WriteAllText(assemblyPath, "SLDASM");
+        var statePath = BridgeAssemblyState.SidePathFor(assemblyPath);
+        var state = new BridgeAssemblyState(
+            BridgeAssemblyState.SchemaName,
+            BridgeAssemblyState.SchemaVersionValue,
+            Path.GetFileName(assemblyPath),
+            Array.Empty<BridgeAssemblyEntity>(),
+            null)
+        {
+            Identities = new[] { Entry(27, "BRIDGE-a", "component-a", 0, "part-a.SLDPRT") },
+        };
+
+        BridgeAssemblyStateStore.Write(statePath, state);
+        var loaded = BridgeAssemblyStateStore.TryLoad(statePath, out var error);
+
+        Assert.NotNull(loaded);
+        Assert.Equal(string.Empty, error);
+        Assert.Equal(BridgeOccurrenceIdentityCatalog.CurrentSchemaVersion, loaded!.IdentitySchemaVersion);
+        var identity = Assert.Single(loaded.Identities);
+        Assert.Equal(27, identity.SolidWorksComponentId);
+        Assert.Equal("BRIDGE-a", identity.BridgeOccurrenceId);
+
+        var json = File.ReadAllText(statePath);
+        File.WriteAllText(statePath, json.Replace(
+            "\"identitySchemaVersion\": \"" + BridgeOccurrenceIdentityCatalog.CurrentSchemaVersion + "\"",
+            "\"identitySchemaVersion\": \"9.9.9\"",
+            StringComparison.Ordinal));
+        Assert.Null(BridgeAssemblyStateStore.TryLoad(statePath, out error));
+        Assert.Contains("identity", error, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public void DeleteAndReinsert_DoesNotReuseOldIdentity()
     {
         var catalog = Catalog(

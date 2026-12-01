@@ -311,10 +311,23 @@ public sealed class BridgeSyncHistoryOperationsTests
         var component = new FakeComponent(
             currentEntity.OccurrenceName,
             Path.Combine(temp.Path, "current-part.SLDPRT"),
-            currentEntity.AppliedTransform);
+            currentEntity.AppliedTransform,
+            componentId: 500);
         var assembly = new FakeAssemblyDocument(setup.AssemblyPath, new[] { component });
         WriteState(setup.AssemblyPath, State(setup.AssemblyPath, new[] { currentEntity }, null,
-            new[] { oldEntry, currentEntry }, confirmed: "current"));
+            new[] { oldEntry, currentEntry }, confirmed: "current") with
+        {
+            Identities = new[]
+            {
+                new BridgeOccurrenceIdentity(
+                    500,
+                    currentEntity.OccurrenceName,
+                    currentEntity.ComponentId,
+                    currentEntity.BodyOrdinal,
+                    "current",
+                    "current-part.SLDPRT"),
+            },
+        });
         var (solidWorks, _) = SolidWorksFor(assembly);
 
         var result = new SolidWorksAssemblyRecoveryService(solidWorks).Rollback(
