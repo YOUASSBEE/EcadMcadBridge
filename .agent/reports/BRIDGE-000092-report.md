@@ -8,8 +8,8 @@ created: 2026-12-01T13:30:00+03:00
 updated: 2026-12-01T13:30:00+03:00
 base: source
 branch: agent/BRIDGE-000092-first-owned-assembly
-commit: pending
-pr: pending
+commit: 0b6d3eb068b5aad2f189a43d5528856024915fa7
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/55
 related: [BRIDGE-000091]
 ---
 
@@ -196,8 +196,9 @@ related: [BRIDGE-000091]
 
 ## 6. Commit SHA и ссылка на PR
 
-- Implementation commit: будет указан после коммита.
-- PR: будет указан после создания PR в `source`; merge не выполняется.
+- Implementation commit: `0b6d3eb` (`BRIDGE-000092: bootstrap first Bridge-owned empty assembly`).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/55 (base `source`, без merge).
+- Финальный commit отчёта — см. историю PR.
 
 ## 7. История изменений
 
