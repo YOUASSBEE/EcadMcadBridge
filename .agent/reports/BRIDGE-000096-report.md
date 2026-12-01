@@ -165,9 +165,9 @@ Runtime (SOLIDWORKS 2026 SP3.2, Bridge-owned сборка):
 
 ## 6. Commit SHA и PR
 
-- Commit: `c9cd176a0b113e07d12e3ed472d85ad2167a54d4` (base, PR #58 HEAD) — финальный SHA
-  добавляется отдельным коммитом после создания PR.
-- PR: pending.
+- Commit: `6fc30fb61701ad2007e623b9df047fe2c71d4f1d` (реализация, тесты, отчёт);
+  base ветки — `c9cd176a0b113e07d12e3ed472d85ad2167a54d4` (PR #58 HEAD).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/59 → `source`. Не смержен.
 
 ## 7. История изменений
 
