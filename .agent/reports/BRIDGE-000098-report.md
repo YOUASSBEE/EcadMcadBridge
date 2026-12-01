@@ -9,7 +9,7 @@ updated: 2026-12-01T23:05:00+03:00
 base: source
 branch: agent/BRIDGE-000098-step-import-fix
 commit: b8bf44083452625508b954b50a4eca2ca8d37f92
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/61
 related: [BRIDGE-000097, BRIDGE-000096, BRIDGE-000095]
 ---
 
@@ -163,5 +163,5 @@ cleanup не выполняется (`BridgeComCallGuard`, BRIDGE-000097).
 - Ветка: `agent/BRIDGE-000098-step-import-fix`.
 - Base SHA: `f3abb1622378342e407abac03e7ddcafac826cd2` (HEAD BRIDGE-000097).
 - Implementation SHA: `b8bf44083452625508b954b50a4eca2ca8d37f92`.
-- Report SHA: добавляется коммитом отчёта.
-- PR: pending.
+- Report SHA: `6871c27358b8c1463fb8281ce160846e6e35f39b`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/61 → `source`. Не смержен.
