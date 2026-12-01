@@ -8,8 +8,8 @@ created: 2026-12-01T16:30:00+03:00
 updated: 2026-12-01T16:30:00+03:00
 base: source
 branch: agent/BRIDGE-000094-bounded-part-loading
-commit: pending
-pr: pending
+commit: 5a78d987d7491542e0a074e503817f0c695ddb53
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/57
 related: [BRIDGE-000091, BRIDGE-000092, BRIDGE-000093]
 ---
 
@@ -142,5 +142,6 @@ Assembly не создавались; пользовательские доку�
 
 ## 9. Commit SHA и PR
 
-- Implementation commit: будет указан после коммита.
-- PR: будет указан после создания PR в `source`; merge не выполняется.
+- Implementation commit: `5a78d98` (`BRIDGE-000094: bound part loading for assembly sync`).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/57 (base `source`, без merge).
+- Финальный commit отчёта — см. историю PR.
