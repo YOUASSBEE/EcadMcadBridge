@@ -69,6 +69,21 @@ public sealed class StepGeometryPipelineTests
     }
 
     [Fact]
+    public void AutomotiveDesignCc2_IsParsed()
+    {
+        var step = StepTestFixtures.OneBody.Replace(
+            "AUTOMOTIVE_DESIGN",
+            "AUTOMOTIVE_DESIGN_CC2",
+            StringComparison.Ordinal);
+
+        var result = new StepStructuralParser().Parse(step);
+
+        Assert.True(result.Success, string.Join("; ", result.Errors));
+        Assert.Equal("AUTOMOTIVE_DESIGN_CC2", result.Geometry!.Schema);
+        Assert.Equal(1, result.Geometry.BodyCount);
+    }
+
+    [Fact]
     public void MissingUnits_IsRejected()
     {
         var result = new StepStructuralParser().Parse(StepTestFixtures.MissingUnits);
@@ -103,6 +118,26 @@ public sealed class StepGeometryPipelineTests
         Assert.False(string.IsNullOrWhiteSpace(artifact.PreparedSha256));
         Assert.True(store.TryGetContent(artifact.ArtifactId, out var content, out var error), error);
         Assert.Equal(artifact.PreparedSha256, Sha256(content));
+    }
+
+    [Fact]
+    public void Prepare_SourceWithBomAndCrlf_UsesRawFileFingerprint()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var path = Path.Combine(temp.Path, "bom-crlf.step");
+        var body = StepTestFixtures.OneBody.Replace("\n", "\r\n", StringComparison.Ordinal);
+        var content = new byte[] { 0xEF, 0xBB, 0xBF }
+            .Concat(Encoding.UTF8.GetBytes(body))
+            .ToArray();
+        File.WriteAllBytes(path, content);
+        var store = new BridgePreparedGeometryArtifactStore(Path.Combine(temp.Path, "prepared"));
+        var pipeline = new StepGeometryPreparationPipeline(store);
+
+        var artifact = pipeline.Prepare(TaskFor(path));
+
+        Assert.Equal(BridgePreparationStatus.Prepared, artifact.Status);
+        Assert.Equal(Sha256(content), artifact.SourceSha256);
+        Assert.Equal(1, artifact.BodyCount);
     }
 
     [Fact]

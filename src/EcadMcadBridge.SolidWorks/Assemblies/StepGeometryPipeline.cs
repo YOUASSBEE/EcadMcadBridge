@@ -54,6 +54,7 @@ public sealed class StepStructuralParser : IStepGeometryParser
     private static readonly HashSet<string> SupportedSchemas = new(StringComparer.OrdinalIgnoreCase)
     {
         "AUTOMOTIVE_DESIGN",
+        "AUTOMOTIVE_DESIGN_CC2",
         "CONFIG_CONTROL_DESIGN",
         "AP242_MANAGED_MODEL_BASED_3D_ENGINEERING",
     };
@@ -339,10 +340,12 @@ public sealed class StepGeometryPreparationPipeline
             return Failed(artifactId, task, timestamp, "source_step_too_large");
 
         string text;
+        byte[] sourceBytes;
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
-            text = File.ReadAllText(sourcePath, Encoding.UTF8);
+            sourceBytes = File.ReadAllBytes(sourcePath);
+            text = DecodeUtf8(sourceBytes);
         }
         catch (OperationCanceledException)
         {
@@ -362,7 +365,6 @@ public sealed class StepGeometryPreparationPipeline
 
         cancellationToken.ThrowIfCancellationRequested();
         var normalized = Normalize(text);
-        var sourceBytes = Encoding.UTF8.GetBytes(text);
         var preparedBytes = Encoding.UTF8.GetBytes(normalized);
         var sourceSha = Sha256(sourceBytes);
         var preparedSha = Sha256(preparedBytes);
@@ -410,6 +412,19 @@ public sealed class StepGeometryPreparationPipeline
             return Failed(artifactId, task, timestamp, "artifact_checksum_mismatch");
 
         return stored;
+    }
+
+    private static string DecodeUtf8(byte[] content)
+    {
+        if (content.Length >= 3
+            && content[0] == 0xEF
+            && content[1] == 0xBB
+            && content[2] == 0xBF)
+        {
+            return Encoding.UTF8.GetString(content, 3, content.Length - 3);
+        }
+
+        return Encoding.UTF8.GetString(content);
     }
 
     private static string Normalize(string text)

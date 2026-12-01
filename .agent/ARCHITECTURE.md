@@ -592,17 +592,22 @@ active PCB / IPCB_Board
 - Тела перечисляются typed board iterator (`eComponentBodyObject`); каждое тело
   даёт отдельную запись `bodies[]`. `bodyOrdinal` считается отдельно для каждого
   `componentId` в порядке enumeration и не является стабильным между сессиями.
-- `GetState_ModelType` → `representation` (`Generic` → generic, `Extruded` /
+- `GetState_ModelType` → raw `representation` (`Generic` → generic, `Extruded` /
   `Cylinder` / `Sphere` → native, иначе unknown). `GetEmbed=true` → embedded;
   procedural type без внешних признаков → native; `GetEmbed=false` не даёт
   linked; при противоречиях — unknown. Linked не извлекается.
+- Native procedural body перед экспортом реально нормализуется через
+  `IPCB_Model.I_ReplicateToGeneric`; только после проверки `Generic`, `Embed`,
+  `GetDataSize>0` и валидного STEP body entry получает generic/embedded
+  (D-032). Исходная `.PcbDoc` не изменяется.
 - `GetOrigin` X/Y сохраняются парой IU/мм, Z — null. `GetState` углы
   сохраняются без нормализации, `dz` — IU/мм. `GetRotation` сохраняется
   отдельно. `T_B_S`, Bottom reflection, Euler composition и SOLIDWORKS
   placement не вычисляются.
 - Per-body `IPCB_ComponentBody.SaveModelToFile` — основной экспорт STEP AP214;
-  fallback `IPCB_Model.ExportToStep` только для модели этого тела. Component-level
-  export, объединяющий multi-body, не используется.
+  fallback `IPCB_Model.ExportToStep` только для модели этого тела. Для
+  native procedural body используется `ExportToStep` уже преобразованной
+  Generic-копии. Component-level export, объединяющий multi-body, не используется.
 - Missing/empty/stale model или неудачный export — non-fatal: body entry
   остаётся с `not-acquired`, warning; успешный export получает
   `assetAcquisition=sdk-export` и уникальный `assetKey`.

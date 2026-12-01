@@ -37,6 +37,8 @@
 | D-028 | User interface ECAD-MCAD Bridge: WinForms panel, presentation layer, out-of-process MCAD command boundary | Accepted | 2026-12-01 |
 | D-029 | Interactive synchronization workflow: operator exclusions, stale-preview guard, real execution progress | Accepted | 2026-12-01 |
 | D-031 | Bootstrap Bridge-owned пустой сборки SOLIDWORKS без присвоения существующих документов | Accepted | 2026-12-01 |
+| D-032 | Native procedural STEP bodies нормализуются в Generic/Embedded до экспорта; D-024 не расширяется | Accepted | 2026-12-01 |
+| D-033 | Apply импортирует отсутствующие native SLDPRT из STEP до assembly sync; AP214 CC2 и raw-byte fingerprint | Accepted | 2026-12-01 |
 
 ---
 
@@ -1429,6 +1431,87 @@ ChangeSet, execution stages. Инженеру нужен простой инст
   `SaveAs3`, `OpenDoc6`, `GetComponents` и существующие guard/tracker/store.
 - Реальный импорт в созданную сборку, Save/Reopen и повторный NoOp остаются отдельнымиruntime-
   проверками BRIDGE-000092; автоматические тесты покрывают только fail-closed границы bootstrap.
+
+---
+
+## D-032 — Native procedural STEP bodies нормализуются в Generic/Embedded
+
+**Статус:** Accepted (`BRIDGE-000093`; runtime export подтверждён).
+
+**Контекст.** BRIDGE-000091/000092 показали, что Altium помечает procedural-модели
+(`Extruded`, `Cylinder`, `Sphere`) как `native`, а SOLIDWORKS placement принимает только
+`Generic` (`SW-PLC-008`). Экспорт при этом уже создавал реальный STEP через
+`IPCB_ComponentBody.SaveModelToFile`. Проблема была в metadata/representation, а не в
+отсутствии геометрии. Простое переименование `native` в `generic` запрещено: это было бы
+ложное доказательство преобразования.
+
+**Решение.**
+
+1. Для каждого тела с `representation=native` перед экспортом вызывается
+   `IPCB_Model.I_ReplicateToGeneric()`. Успехом считается только модель, которая после
+   преобразования имеет `GetState_ModelType()==Generic`, `GetEmbed()==true` и
+   `GetDataSize()>0`; при необходимости embed выставляется на **копии** модели.
+2. STEP экспортируется из преобразованной модели через `IPCB_Model.ExportToStep`, файл
+   проверяется как непустой. Только после этого body entry получает
+   `Generic`/`Embedded`, `sdk-export`, `step-ap214` и `placed-body-effective`.
+3. Если преобразование или экспорт не удались, body entry остаётся без asset и с исходной
+   классификацией; пакет остаётся fail-closed. Заглушки и подмена metadata запрещены.
+4. Исходная `.PcbDoc` не изменяется: преобразуется только временная копия модели. Identity,
+   `BodyOrdinal`, `sdkOrigin`, `sdkState`, `modelRotationDegRaw`, `bodyProjection`,
+   `standoffHeight` и `overallHeight` берутся из исходного тела без изменений.
+5. Многотельные компоненты остаются одним компонентом: каждое тело экспортируется отдельно,
+   ordinal и общая структура сохраняются (например, `R48` — 3 тела, `J13` — 2 тела).
+6. D-024/D-026 не расширяются: Native/External placement по-прежнему не активируется;
+   normalization приводит тела к уже разрешённому Generic/Embedded pipeline.
+
+**Последствия.**
+
+- В текущем пакете BRIDGE-000091 преобразованы 8 native-тел; все 371 тело стали
+  `generic/embedded`, `unsupported=0`.
+- `IsFullInventory` не ослаблен: `supported=371`, `requests=371`.
+- Новый SDK-вызов `I_ReplicateToGeneric` подлежит записи в `SDK_API_LEDGER.md` с runtime-
+  доказательством.
+
+---
+
+## D-033 — Apply импортирует отсутствующие native SLDPRT до assembly sync
+
+**Статус:** Accepted (`BRIDGE-000093`).
+
+**Контекст.** После успешного preview полного пакета apply выполнял geometry preparation, но
+не создавал native `.SLDPRT`, которые ожидает assembly sync. Первый реальный apply падал на
+`SW-SYNC-123` / `Native SLDPRT is missing`. Дополнительно сохранённый preview JSON не
+восстанавливал `IncrementalDecisions`, STEP-парсер не принимал `AUTOMOTIVE_DESIGN_CC2`, а
+fingerprint источника считался по декодированному/перекодированному тексту и мог не совпадать
+с raw SHA файла.
+
+**Решение.**
+
+1. После preflight и geometry preparation, но до `SolidWorksAssemblySyncService.Sync`, для
+   каждого используемого placement-запроса с отсутствующим `NativePartPath` выполняется
+   импорт соответствующего STEP через существующий `SolidWorksImportService` на выбранном
+   подплане. Импорт считается успешным только при отсутствии error-диагностик, успешном
+   Save/Reopen каждого asset и полном mapping всех body references.
+2. Существующие native parts не перезаписываются; repeat/NoOp оставляет их sync-пути.
+   Частичная вставка в assembly не начинается, если импорт или mapping неполны.
+3. Если сохранённый preview JSON не содержит `IncrementalDecisions`, apply использует
+   decisions из заново рассчитанного и уже сверенного current preview; stale/identity/full-
+   inventory проверки не ослабляются.
+4. `StepStructuralParser` принимает `AUTOMOTIVE_DESIGN_CC2`; source fingerprint считается по
+   raw bytes файла, а не по UTF-8 тексту после декодирования/нормализации.
+5. Native/External placement, reverse sync и production Bottom по-прежнему вне scope.
+
+**Последствия.**
+
+- Реальный apply теперь включает импорт/обновление Part, вставку компонентов, Save/Reopen и
+  повторный NoOp.
+- Новые native parts остаются в выделенном runtime-каталоге и не попадают в Git.
+- Добавлены тесты на AP214 CC2 и raw-byte fingerprint с BOM/CRLF.
+- **Известное ограничение BRIDGE-000093:** полный пакет 371/105 на стенде импортирует Part,
+  но существующий `SolidWorksAssemblySyncService` preload-ит все native parts одновременно и
+  SOLIDWORKS завершается с `COMException 0x800706BA` после ~67 открытых документов. Для
+  завершения нужна пакетная/lazy загрузка Part без удержания всех документов; это отдельное
+  изменение sync.
 
 ---
 

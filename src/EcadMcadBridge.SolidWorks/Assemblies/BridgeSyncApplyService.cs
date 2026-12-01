@@ -249,6 +249,7 @@ public sealed class BridgeSyncApplyService
         if (preview.BlockingReasons.Count > 0)
             blockers.Add(preview.BlockingReasons[0].Message);
 
+        BridgeSyncPreviewReport? currentPreview = null;
         if (actualComponents is null || !string.IsNullOrWhiteSpace(baselineError))
         {
             blockers.Add(string.IsNullOrWhiteSpace(baselineError)
@@ -267,6 +268,7 @@ public sealed class BridgeSyncApplyService
                 baselineError,
                 inspectionWarnings,
                 excludedDesignators);
+            currentPreview = current;
             if (!current.CanApply || current.Summary.Conflict > 0 || current.BlockingReasons.Count > 0)
             {
                 rejectionCode = "StalePreview";
@@ -300,16 +302,21 @@ public sealed class BridgeSyncApplyService
             "preflight-completed", null, null, 0, preview.EstimatedMutationCount, "Preflight passed"));
 
         string preparationManifest = string.Empty;
-        if (preview.IncrementalDecisions is { Count: > 0 })
+        var incrementalDecisions = preview.IncrementalDecisions is { Count: > 0 }
+            ? preview.IncrementalDecisions
+            : currentPreview?.IncrementalDecisions;
+        if (incrementalDecisions is { Count: > 0 })
         {
             progress?.Invoke(new BridgeSyncApplyProgress(
                 "geometry-preparation", null, null, 0, preview.EstimatedMutationCount,
                 "Preparing geometry"));
             var graph = BridgeSyncDependencyGraphBuilder.Build(
-                preview.IncrementalDecisions,
+                incrementalDecisions,
                 preview.PreviewId,
                 packageId ?? string.Empty,
-                preview.IncrementalPlanFingerprint);
+                string.IsNullOrWhiteSpace(preview.IncrementalPlanFingerprint)
+                    ? currentPreview?.IncrementalPlanFingerprint ?? preview.PlanFingerprint
+                    : preview.IncrementalPlanFingerprint);
             if (!graph.CanExecute)
             {
                 return Reject(
@@ -506,6 +513,11 @@ public sealed class BridgeSyncApplyService
             {
                 if (solidWorks is null)
                     throw new InvalidOperationException("SOLIDWORKS is unavailable.");
+                ImportMissingNativeParts(
+                    solidWorks,
+                    plan,
+                    placement,
+                    progress);
                 progress?.Invoke(new BridgeSyncApplyProgress(
                     "assembly-changes", null, null, 0, preview.EstimatedMutationCount, "Applying"));
                 return new SolidWorksAssemblySyncService(solidWorks).Sync(
@@ -529,19 +541,20 @@ public sealed class BridgeSyncApplyService
         }
         catch (Exception ex)
         {
-            RecordUncertain(journal, executionId, steps, ex.GetType().Name, DateTimeOffset.UtcNow, out _);
+            var failure = "The synchronization service failed: " + ex.GetType().Name + ": " + ex.Message;
+            RecordUncertain(journal, executionId, steps, failure, DateTimeOffset.UtcNow, out _);
             checkpointService.TryTransition(
                 executionId,
                 applyingCheckpoint.CheckpointId,
                 BridgeSyncCheckpointStatus.Interrupted,
-                "The synchronization service failed: " + ex.GetType().Name + ".",
+                failure,
                 out _,
                 out _);
             journal.TryFinish(
                 executionId,
                 BridgeSyncExecutionStatus.Uncertain,
                 "cad_mutation_failed",
-                "The synchronization service failed: " + ex.GetType().Name + ".",
+                failure,
                 DateTimeOffset.UtcNow,
                 out _);
             return new BridgeSyncApplyResult(
@@ -552,7 +565,7 @@ public sealed class BridgeSyncApplyService
                 false,
                 preview.Summary.Conflict,
                 preview.Warnings.Select(item => item.Message).ToArray(),
-                new[] { "The synchronization service failed: " + ex.GetType().Name + "." },
+                new[] { failure },
                 "The preview was accepted but the CAD mutation could not be completed.",
                 "CadMutationFailed",
                 ExecutionId: executionId);
@@ -668,6 +681,59 @@ public sealed class BridgeSyncApplyService
                 .ToArray(),
             reason,
             ExecutionId: executionId);
+    }
+
+    /// <summary>
+    /// Imports each STEP asset that has no native SLDPRT yet, using the existing verified import
+    /// pipeline. Existing parts are left untouched for the sync/repeat path.
+    /// </summary>
+    private static void ImportMissingNativeParts(
+        ISldWorks solidWorks,
+        SolidWorksImportPlan importPlan,
+        SolidWorksPlacementPlan placementPlan,
+        Action<BridgeSyncApplyProgress>? progress)
+    {
+        var neededAssets = placementPlan.Requests
+            .Select(item => item.AssetPath)
+            .ToHashSet(StringComparer.Ordinal);
+        var missingAssets = importPlan.Assets
+            .Where(item => neededAssets.Contains(item.AssetPath))
+            .GroupBy(item => item.NativePartPath, StringComparer.OrdinalIgnoreCase)
+            .Select(group => group.First())
+            .Where(item => !File.Exists(item.NativePartPath))
+            .Select(item => item.AssetPath)
+            .ToHashSet(StringComparer.Ordinal);
+        if (missingAssets.Count == 0)
+            return;
+
+        var selected = importPlan.SelectAssets(missingAssets);
+        selected = selected with { BoardAsset = null, Snapshot = null };
+        progress?.Invoke(new BridgeSyncApplyProgress(
+            "part-import", null, null, 0, selected.Assets.Count, "Importing native parts"));
+        var result = new SolidWorksImportService(solidWorks).Import(selected);
+        var errors = result.Diagnostics
+            .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
+            .ToArray();
+        var failedAssets = result.Assets
+            .Where(item => !item.SaveSucceeded || !item.ReopenSucceeded)
+            .ToArray();
+        var missingBodies = selected.BodyReferences.Count - result.BodyParts.Count;
+        if (errors.Length > 0 || failedAssets.Length > 0 || missingBodies > 0)
+        {
+            var details = errors
+                .Select(item => item.Code + " " + item.Path + ": " + item.Message)
+                .Concat(failedAssets.Select(item =>
+                    "SW-IMP-ASSET " + item.AssetPath + ": save/reopen verification failed."))
+                .Concat(missingBodies > 0
+                    ? new[] { "SW-IMP-MAPPING " + missingBodies + " body reference(s) were not mapped." }
+                    : Array.Empty<string>());
+            throw new InvalidOperationException(
+                "Native part import failed: " + string.Join("; ", details));
+        }
+
+        progress?.Invoke(new BridgeSyncApplyProgress(
+            "part-import-completed", null, null, selected.Assets.Count, selected.Assets.Count,
+            "Native parts imported"));
     }
 
     /// <summary>
