@@ -33,9 +33,15 @@ public sealed record StepAssetDiagnostic(
     string Description,
     long EntityCount,
     int SolidBodyCount,
+    int ShellCount,
     int FaceCount,
     int LoopCount,
     int MinimumLoopEdgeCount,
+    int EdgeCurveCount,
+    int VertexCount,
+    int ProductCount,
+    int ProductDefinitionCount,
+    int DegenerateEdgeCount,
     int UnresolvedReferenceCount,
     int DuplicateEntityIdCount,
     string Units,
@@ -82,6 +88,9 @@ public static class StepAssetDiagnostics
         var duplicateIds = 0;
         var minimumLoopEdges = int.MaxValue;
         var loopCount = 0;
+        var points = new Dictionary<int, (double X, double Y, double Z)>();
+        var vertices = new Dictionary<int, int>();
+        var edges = new List<(int Start, int End)>();
         double minX = double.PositiveInfinity, minY = double.PositiveInfinity, minZ = double.PositiveInfinity;
         double maxX = double.NegativeInfinity, maxY = double.NegativeInfinity, maxZ = double.NegativeInfinity;
         var pointCount = 0;
@@ -111,6 +120,7 @@ public static class StepAssetDiagnostics
             counts[typeName] = counts.TryGetValue(typeName, out var existing) ? existing + 1 : 1;
 
             var entityReferences = 0;
+            var statementReferences = new List<int>(4);
             for (var i = 0; i < rest.Length; i++)
             {
                 if (rest[i] != '#')
@@ -130,6 +140,7 @@ public static class StepAssetDiagnostics
                     continue;
 
                 references.Add(value);
+                statementReferences.Add(value);
                 entityReferences++;
                 i += digits;
             }
@@ -144,12 +155,43 @@ public static class StepAssetDiagnostics
                      && TryReadPoint(trimmed, out var x, out var y, out var z))
             {
                 pointCount++;
+                if (!points.TryAdd(id, (x, y, z)))
+                    points[id] = (x, y, z);
                 if (x < minX) minX = x;
                 if (y < minY) minY = y;
                 if (z < minZ) minZ = z;
                 if (x > maxX) maxX = x;
                 if (y > maxY) maxY = y;
                 if (z > maxZ) maxZ = z;
+            }
+            else if (string.Equals(typeName, "VERTEX_POINT", StringComparison.Ordinal)
+                     && statementReferences.Count > 0)
+            {
+                vertices[id] = statementReferences[0];
+            }
+            else if (string.Equals(typeName, "EDGE_CURVE", StringComparison.Ordinal)
+                     && statementReferences.Count >= 2)
+            {
+                edges.Add((statementReferences[0], statementReferences[1]));
+            }
+        }
+
+        var degenerateEdges = 0;
+        foreach (var (start, end) in edges)
+        {
+            if (!vertices.TryGetValue(start, out var startPoint)
+                || !vertices.TryGetValue(end, out var endPoint)
+                || !points.TryGetValue(startPoint, out var startCoordinate)
+                || !points.TryGetValue(endPoint, out var endCoordinate))
+            {
+                continue;
+            }
+
+            if (startCoordinate.X.Equals(endCoordinate.X)
+                && startCoordinate.Y.Equals(endCoordinate.Y)
+                && startCoordinate.Z.Equals(endCoordinate.Z))
+            {
+                degenerateEdges++;
             }
         }
 
@@ -189,6 +231,9 @@ public static class StepAssetDiagnostics
                          LargeEntityCount.ToString(CultureInfo.InvariantCulture) + " entity instances.");
         if (pointCount > 0 && minX == maxX && minY == maxY && minZ == maxZ)
             findings.Add("All cartesian points collapse to a single coordinate.");
+        if (degenerateEdges > 0)
+            findings.Add(degenerateEdges.ToString(CultureInfo.InvariantCulture) +
+                         " edge curve(s) connect vertices at identical coordinates.");
 
         var isSuspect = unresolved > 0
                         || duplicateIds > 0
@@ -208,9 +253,15 @@ public static class StepAssetDiagnostics
             description,
             entityCount,
             solidBodies,
+            Count(counts, "CLOSED_SHELL"),
             faces,
             loopCount,
             loopCount == 0 ? 0 : minimumLoopEdges,
+            edges.Count,
+            vertices.Count,
+            Count(counts, "PRODUCT"),
+            Count(counts, "PRODUCT_DEFINITION"),
+            degenerateEdges,
             unresolved,
             duplicateIds,
             units,

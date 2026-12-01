@@ -19,9 +19,12 @@ public sealed class StepAssetDiagnosticsTests
         Assert.Equal("part.step", diagnostic.FileName);
         Assert.Contains("AUTOMOTIVE_DESIGN", diagnostic.Schema, StringComparison.Ordinal);
         Assert.Equal(1, diagnostic.SolidBodyCount);
+        Assert.Equal(1, diagnostic.ShellCount);
         Assert.Equal(1, diagnostic.FaceCount);
         Assert.Equal(1, diagnostic.LoopCount);
         Assert.Equal(3, diagnostic.MinimumLoopEdgeCount);
+        Assert.Equal(3, diagnostic.EdgeCurveCount);
+        Assert.Equal(0, diagnostic.DegenerateEdgeCount);
         Assert.Equal("mm", diagnostic.Units);
         Assert.Equal(0, diagnostic.UnresolvedReferenceCount);
         Assert.Equal(0, diagnostic.DuplicateEntityIdCount);
@@ -199,6 +202,52 @@ public sealed class StepAssetDiagnosticsTests
         Assert.Equal(10d, diagnostic.Bounds!.SizeX);
         Assert.Equal(10d, diagnostic.Bounds.SizeY);
         Assert.False(diagnostic.IsSuspect);
+    }
+
+    [Fact]
+    public void Analyze_DetectsDegenerateEdgeCurves()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var path = WriteStep(
+            temp.Path,
+            "degenerate.step",
+            """
+            ISO-10303-21;
+            HEADER;
+            FILE_DESCRIPTION (( 'STEP AP214' ), '1' );
+            FILE_NAME ('degenerate.step','2026-12-01T00:00:00',('a'),('o'),'p','s','');
+            FILE_SCHEMA (( 'AUTOMOTIVE_DESIGN' ));
+            ENDSEC;
+            DATA;
+            #1 = MANIFOLD_SOLID_BREP ( 'body', #2 ) ;
+            #2 = CLOSED_SHELL ( 'NONE', ( #3 ) ) ;
+            #3 = ADVANCED_FACE ( 'NONE', ( #4 ), #5, .T. ) ;
+            #4 = FACE_BOUND ( 'NONE', #6, .T. ) ;
+            #5 = PLANE ( 'NONE', #13 ) ;
+            #6 = EDGE_LOOP ( 'NONE', ( #7, #8, #9 ) ) ;
+            #7 = ORIENTED_EDGE ( 'NONE', *, *, #10, .T. ) ;
+            #8 = ORIENTED_EDGE ( 'NONE', *, *, #11, .T. ) ;
+            #9 = ORIENTED_EDGE ( 'NONE', *, *, #12, .T. ) ;
+            #10 = EDGE_CURVE ( 'NONE', #13, #14, #15, .T. ) ;
+            #11 = EDGE_CURVE ( 'NONE', #14, #14, #15, .T. ) ;
+            #12 = EDGE_CURVE ( 'NONE', #14, #13, #15, .T. ) ;
+            #13 = VERTEX_POINT ( 'NONE', #17 ) ;
+            #14 = VERTEX_POINT ( 'NONE', #18 ) ;
+            #15 = CARTESIAN_POINT ( 'NONE',  ( 5., 5., 0. ) ) ;
+            #17 = CARTESIAN_POINT ( 'NONE',  ( 0., 0., 0. ) ) ;
+            #18 = CARTESIAN_POINT ( 'NONE',  ( 10., 0., 0. ) ) ;
+            #19 = ( LENGTH_UNIT ( ) NAMED_UNIT ( * ) SI_UNIT ( .MILLI., .METRE. ) ) ;
+            ENDSEC;
+            END-ISO-10303-21;
+            """);
+
+        var diagnostic = StepAssetDiagnostics.Analyze(path);
+
+        Assert.Equal(3, diagnostic.EdgeCurveCount);
+        Assert.Equal(2, diagnostic.VertexCount);
+        Assert.Equal(1, diagnostic.DegenerateEdgeCount);
+        Assert.Contains(diagnostic.Findings, item =>
+            item.Contains("identical coordinates", StringComparison.Ordinal));
     }
 
     private static string WriteStep(string directory, string name, string content)

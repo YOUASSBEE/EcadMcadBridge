@@ -103,22 +103,30 @@ public sealed class SolidWorksImportService
                     "ImportAsset",
                     () => ImportAsset(asset, diagnostics, tracker));
                 if (imported is null)
+                {
+                    ReleaseAssetDocuments(diagnostics, tracker);
                     continue;
+                }
 
                 assets.Add(imported.Asset);
-                if (!imported.Asset.SaveSucceeded || !imported.Asset.ReopenSucceeded)
-                    continue;
-
-                foreach (var body in asset.BodyReferences)
+                if (imported.Asset.SaveSucceeded && imported.Asset.ReopenSucceeded)
                 {
-                    parts.Add(new ImportedBodyPart(
-                        body.ComponentId,
-                        body.Designator,
-                        body.BodyOrdinal,
-                        asset.AssetPath,
-                        imported.Asset.NativePartPath,
-                        imported.Asset.ReopenedBodyCount));
+                    foreach (var body in asset.BodyReferences)
+                    {
+                        parts.Add(new ImportedBodyPart(
+                            body.ComponentId,
+                            body.Designator,
+                            body.BodyOrdinal,
+                            asset.AssetPath,
+                            imported.Asset.NativePartPath,
+                            imported.Asset.ReopenedBodyCount));
+                    }
                 }
+
+                // Release the documents of this asset before the next one starts. Keeping every
+                // imported part open for the whole batch degrades the session (memory and per-call
+                // time grow with the number of open documents) and BRIDGE-000097 stalled that way.
+                ReleaseAssetDocuments(diagnostics, tracker);
             }
 
             if (plan.BoardAsset is not null)
@@ -847,6 +855,13 @@ public sealed class SolidWorksImportService
                 "Open warning " + flag.Name + " (" +
                 flag.Value.ToString(CultureInfo.InvariantCulture) + ")."));
         }
+    }
+
+    private static void ReleaseAssetDocuments(
+        List<SolidWorksDiagnostic> diagnostics,
+        SolidWorksDocumentTracker tracker)
+    {
+        AddCleanupWarnings(diagnostics, tracker.CloseCreated());
     }
 
     private static void CloseAndReport(
