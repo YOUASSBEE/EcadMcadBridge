@@ -27,7 +27,7 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
         _solidWorks = solidWorks;
     }
 
-    public SolidWorksAssemblyReadResult Read(string assemblyPath)
+    public SolidWorksAssemblyReadResult Read(string assemblyPath, bool allowEmptyAssembly = false)
     {
         var warnings = new List<string>();
         SolidWorksDocumentTracker tracker;
@@ -106,7 +106,10 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
                     CloseIfNeeded(tracker, document, closeDocument));
             }
 
-            var components = SolidWorksAssemblySyncService.ReadComponents(assembly, diagnostics);
+            var components = SolidWorksAssemblySyncService.ReadComponents(
+                assembly,
+                diagnostics,
+                allowEmptyAssembly);
             if (components is null || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
             {
                 var reason = diagnostics.FirstOrDefault(item => item.Severity == SolidWorksDiagnosticSeverity.Error);

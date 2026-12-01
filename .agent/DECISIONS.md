@@ -36,6 +36,7 @@
 | D-027 | Persistent change journal и recovery повторной синхронизации в `.bridge-sync.json` | Proposed | 2026-11-30 |
 | D-028 | User interface ECAD-MCAD Bridge: WinForms panel, presentation layer, out-of-process MCAD command boundary | Accepted | 2026-12-01 |
 | D-029 | Interactive synchronization workflow: operator exclusions, stale-preview guard, real execution progress | Accepted | 2026-12-01 |
+| D-031 | Bootstrap Bridge-owned пустой сборки SOLIDWORKS без присвоения существующих документов | Accepted | 2026-12-01 |
 
 ---
 
@@ -1379,6 +1380,55 @@ ChangeSet, execution stages. Инженеру нужен простой инст
   добавляется side-car история.
 - Автоматические тесты покрывают store, fingerprint, presenter exchange flow и CLI-порядок
   аргументов; реальный CAD apply остаётся operator-gated.
+
+---
+
+## D-031 — Bootstrap Bridge-владения для первой пустой сборки SOLIDWORKS
+
+**Статус:** Accepted (operator-authorized для BRIDGE-000092; CAD runtime подтверждается отдельно).
+
+**Контекст.** D-026/D-027 определяют side-car владения и in-place repeat sync, но не описывают
+первую инициализацию: `--sync-preview`/`--sync-apply` и диагностика fail closed без
+`<assembly>.bridge-sync.json`. BRIDGE-000091 stop-conditionally дошёл до `EMB-PREVIEW-007` и показал,
+что новая сборка не может быть импортирована без отдельного безопасного шага. Создание state
+«вручную» или ослабление проверок ownership дало бы ложное доказательство владения.
+
+**Решение.**
+
+1. Разрешается bootstrap только для **новой пустой** `.SLDASM`, созданной Bridge из шаблона SOLIDWORKS
+   в отдельном каталоге. Существующие сборки, любые уже открытые документы и сборки с хотя бы одним
+   component остаются вне контракта и блокируются до мутации CAD.
+2. Bootstrap проверяет SOLIDWORKS, базис открытых документов, отсутствие целевого файла и side-car,
+   создаёт assembly из шаблона, проверяет нулевой component count до сохранения, сохраняет файл,
+   закрывает и повторно открывает его, снова доказывает нулевой component count, закрывает только
+   созданные Bridge документы и только затем записывает side-car.
+3. Side-car содержит одну `Verified`-запись с пустым `After`, `ResultStatus=bootstrapped-empty-assembly`,
+   `ConfirmedSyncId`, равный этой записи, `ActiveSyncId=null` и `ConfirmedPackageId=null`. Это
+   подтверждённый факт пустой сборки, а не подтверждённый импорт пакета. Имя сборки в state
+   сверяется с точным именем созданного файла.
+4. После записи state повторно читается и прогоняется существующий `BridgeSyncDiagnosticsService`
+   с фактическим пустым inventory. Успех означается только при `RepeatSyncAllowed`, подтверждённом
+   actual inventory, отсутствии blocker/uncertainty и точном совпадении всех полей baseline.
+5. Первый импорт после bootstrap обязан идти через существующий `--sync-preview` → `--sync-apply`;
+   bootstrap не импортирует package, не меняет planner, preview, apply, reconcile и D-024/D-026
+   проверки. Production Bottom/Native/External, Add-in host и обратная запись в PCB не активируются.
+
+**Альтернативы.**
+
+- Писать side-car для существующей сборки без доказательства пустоты: отклонено — можно присвоить
+  Bridge-владение пользовательским occurrence.
+- Вызвать `--placed-assembly` с пустым набором: отклонено — текущий контракт запрещает пустой
+  placement (`SW-PLC-ASM-001`) и не является bootstrap.
+- Обойти `EMB-PREVIEW-007` в preview/apply: отклонено — это снятие fail-closed проверки владения.
+
+**Последствия.**
+
+- Добавлен отдельный CLI-режим bootstrap и сервис только для новой пустой сборки; side-car остаётся
+  локальным файлом рядом с `.SLDASM` и не попадает в Git/Exchange Package.
+- Новые SDK-вызовы не вводятся: используются уже подтверждённые `NewDocument`, `ActivateDoc3`,
+  `SaveAs3`, `OpenDoc6`, `GetComponents` и существующие guard/tracker/store.
+- Реальный импорт в созданную сборку, Save/Reopen и повторный NoOp остаются отдельнымиruntime-
+  проверками BRIDGE-000092; автоматические тесты покрывают только fail-closed границы bootstrap.
 
 ---
 

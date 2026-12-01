@@ -209,7 +209,10 @@ public sealed class SolidWorksAssemblySyncService
                 return Failure(path, diagnostics, warnings, tracker);
             }
 
-            var actual = ReadComponents(assembly, diagnostics);
+            var actual = ReadComponents(
+                assembly,
+                diagnostics,
+                StateConfirmsEmptyInventory(state));
             if (actual is null || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
             {
                 CloseAndReport(diagnostics, tracker, document);
@@ -743,6 +746,19 @@ public sealed class SolidWorksAssemblySyncService
         && placementPlan.MissingDesignators.Count == 0
         && placementPlan.Requests.Count == placementPlan.SupportedBodyReferences;
 
+    /// <summary>
+    /// SOLIDWORKS reports null from GetComponents for an empty assembly. Only a state whose confirmed
+    /// history proves an empty baseline may turn that result into an empty inventory.
+    /// </summary>
+    internal static bool StateConfirmsEmptyInventory(BridgeAssemblyState state) =>
+        state.Entities.Count == 0
+        && state.Board is null
+        && state.ConfirmedSyncId is not null
+        && state.History.Any(item =>
+            item.SyncId == state.ConfirmedSyncId
+            && item.Verified
+            && item.After is { Entities.Count: 0, Board: null });
+
     internal static bool VerifyPersistedState(
         BridgeAssemblyState expected,
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot> actual,
@@ -932,11 +948,19 @@ public sealed class SolidWorksAssemblySyncService
 
     internal static List<SolidWorksAssemblyComponentSnapshot>? ReadComponents(
         AssemblyDoc assembly,
-        List<SolidWorksDiagnostic> diagnostics)
+        List<SolidWorksDiagnostic> diagnostics,
+        bool allowEmptyAssembly = false)
     {
         var components = new List<SolidWorksAssemblyComponentSnapshot>();
-        if (assembly.GetComponents(false) is not object[] items)
+        var rawComponents = assembly.GetComponents(false);
+        if (rawComponents is not object[] items)
         {
+            // SOLIDWORKS returns null (not an empty array) for a genuinely empty assembly.
+            // Only the explicit bootstrap/preview path may accept that as an empty inventory;
+            // every other caller still fails closed because the inventory cannot be proven.
+            if (allowEmptyAssembly && rawComponents is null)
+                return components;
+
             diagnostics.Add(Error("SW-SYNC-118", "assembly", "GetComponents returned no components."));
             return null;
         }

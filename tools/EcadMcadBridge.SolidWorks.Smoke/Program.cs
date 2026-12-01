@@ -56,6 +56,11 @@ internal static class SmokeRunner
             return RunUiStatusOperation(options, resultPath);
         }
 
+        if (options.BootstrapAssembly is not null)
+        {
+            return RunBootstrapOperation(options, resultPath);
+        }
+
         if (options.PreparationCommand is not null)
         {
             return RunPreparationOperation(options, resultPath);
@@ -666,6 +671,18 @@ internal static class SmokeRunner
         return result.Success ? 0 : 1;
     }
 
+    private static bool StateConfirmsEmptyInventory(string assemblyPath)
+    {
+        var state = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(assemblyPath),
+            out _);
+        return state is { Entities.Count: 0, Board: null, ConfirmedSyncId: not null }
+            && state.History.Any(item =>
+                item.SyncId == state.ConfirmedSyncId
+                && item.Verified
+                && item.After is { Entities.Count: 0, Board: null });
+    }
+
     /// <summary>Read-only health report: no imports, state writes, recovery or CAD mutations.</summary>
     private static int RunDiagnoseOperation(SmokeOptions options, string resultPath)
     {
@@ -675,7 +692,9 @@ internal static class SmokeRunner
         if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage)
             && solidWorks is not null)
         {
-            var read = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(options.DiagnoseAssembly!);
+            var read = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
+                options.DiagnoseAssembly!,
+                StateConfirmsEmptyInventory(options.DiagnoseAssembly!));
             actual = read.Components;
             warnings.AddRange(read.Warnings);
             baselineError = read.Error;
@@ -791,6 +810,74 @@ internal static class SmokeRunner
         Console.WriteLine("repeatSyncAllowed=" + result.RepeatSyncAllowed);
         Console.WriteLine("result=" + resultPath);
         return result.OverallStatus is BridgeSyncHealthStatus.Healthy or BridgeSyncHealthStatus.Warning ? 0 : 1;
+    }
+
+    /// <summary>Creates a new empty assembly and writes its verified empty Bridge ownership baseline.</summary>
+    private static int RunBootstrapOperation(SmokeOptions options, string resultPath)
+    {
+        SolidWorksBootstrapResult result;
+        string? connectionMessage = null;
+        if (!SolidWorksConnection.TryConnect(out var solidWorks, out connectionMessage) || solidWorks is null)
+        {
+            result = new SolidWorksBootstrapResult(
+                false,
+                options.BootstrapAssembly ?? string.Empty,
+                BridgeAssemblyState.SidePathFor(options.BootstrapAssembly ?? string.Empty),
+                Path.GetFileName(options.BootstrapAssembly ?? string.Empty),
+                0,
+                null,
+                null,
+                false,
+                false,
+                "SOLIDWORKS is unavailable: " + connectionMessage,
+                Array.Empty<SolidWorksDiagnostic>(),
+                Array.Empty<string>());
+        }
+        else
+        {
+            result = new SolidWorksAssemblyBootstrapService(solidWorks).CreateEmpty(
+                options.AssemblyTemplate!,
+                options.BootstrapAssembly!);
+        }
+
+        var report = new
+        {
+            mode = "bootstrap",
+            result.Success,
+            result.AssemblyPath,
+            result.SideCarPath,
+            result.AssemblyFileName,
+            result.ComponentCount,
+            result.ConfirmedSyncId,
+            result.SchemaVersion,
+            result.LiveInventoryVerified,
+            result.StateVerified,
+            result.Error,
+            diagnostics = result.Diagnostics.Select(item => new
+            {
+                code = item.Code,
+                severity = item.Severity.ToString(),
+                path = item.Path,
+                message = item.Message,
+            }).ToArray(),
+            warnings = result.Warnings,
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine(
+            "mode=bootstrap success=" + (result.Success ? "true" : "false") +
+            " assembly=" + result.AssemblyPath +
+            " sideCar=" + result.SideCarPath +
+            " components=" + result.ComponentCount.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+            " confirmedSyncId=" + (result.ConfirmedSyncId ?? "none") +
+            " reason=" + (result.Error ?? "ok"));
+        foreach (var diagnostic in result.Diagnostics.Where(item =>
+                     item.Severity == SolidWorksDiagnosticSeverity.Error))
+        {
+            Console.Error.WriteLine("error=" + diagnostic.Code + " " + diagnostic.Message);
+        }
+
+        Console.WriteLine("result=" + resultPath);
+        return result.Success ? 0 : 1;
     }
 
     /// <summary>Read-only SOLIDWORKS and assembly status for the Bridge panel. Never saves or mutates.</summary>
@@ -917,7 +1004,9 @@ internal static class SmokeRunner
         if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage)
             && solidWorks is not null)
         {
-            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(options.SyncPreviewAssembly!);
+            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
+                options.SyncPreviewAssembly!,
+                StateConfirmsEmptyInventory(options.SyncPreviewAssembly!));
             actual = inspection.Success ? inspection.Components : null;
             baselineError = inspection.Error;
             warnings.AddRange(inspection.Warnings);
@@ -1195,7 +1284,9 @@ internal static class SmokeRunner
         if (SolidWorksConnection.TryConnect(out var connected, out var connectionMessage) && connected is not null)
         {
             solidWorks = connected;
-            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(options.SyncApplyAssembly!);
+            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
+                options.SyncApplyAssembly!,
+                StateConfirmsEmptyInventory(options.SyncApplyAssembly!));
             actual = inspection.Success ? inspection.Components : null;
             baselineError = inspection.Error;
             warnings.AddRange(inspection.Warnings);
@@ -1314,7 +1405,9 @@ internal static class SmokeRunner
         string? baselineError;
         if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage) && solidWorks is not null)
         {
-            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(assembly);
+            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
+                assembly,
+                StateConfirmsEmptyInventory(assembly));
             actual = inspection.Success ? inspection.Components : null;
             baselineError = inspection.Error;
             warnings.AddRange(inspection.Warnings);
@@ -1845,7 +1938,9 @@ internal static class SmokeRunner
             if (SolidWorksConnection.TryConnect(out var connected, out var connectionMessage) && connected is not null)
             {
                 solidWorks = connected;
-                var inspectionRead = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(preview.AssemblyPath);
+                var inspectionRead = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
+                    preview.AssemblyPath,
+                    StateConfirmsEmptyInventory(preview.AssemblyPath));
                 actual = inspectionRead.Success ? inspectionRead.Components : null;
                 baselineError = inspectionRead.Error;
                 warnings.AddRange(inspectionRead.Warnings);
@@ -2334,6 +2429,8 @@ internal static class SmokeRunner
 
         public string? DiagnoseAssembly { get; init; }
 
+        public string? BootstrapAssembly { get; init; }
+
         public string? SyncPreviewAssembly { get; init; }
 
         public string? SyncApplyAssembly { get; init; }
@@ -2383,6 +2480,8 @@ internal static class SmokeRunner
             string? rollbackAssembly = null;
             string? rollbackTo = null;
             string? diagnoseAssembly = null;
+            string? bootstrapAssembly = null;
+            var bootstrapRequested = false;
             string? syncPreviewAssembly = null;
             string? syncApplyAssembly = null;
             string? syncApplyPreview = null;
@@ -2474,6 +2573,10 @@ internal static class SmokeRunner
                     case "--diagnose":
                         diagnoseRequested = true;
                         diagnoseAssembly = Next(args, ref i);
+                        break;
+                    case "--bootstrap":
+                        bootstrapRequested = true;
+                        bootstrapAssembly = Next(args, ref i);
                         break;
                     case "--sync-preview":
                         syncPreviewRequested = true;
@@ -2567,6 +2670,53 @@ internal static class SmokeRunner
             var historyOnly = historyAssembly is not null || compareAssembly is not null || rejectAssembly is not null;
             var cadRecoveryRequested = retryUnfinished is not null || rollbackAssembly is not null;
             var diagnoseOnly = diagnoseRequested;
+            var bootstrapOnly = bootstrapRequested || bootstrapAssembly is not null;
+            if (bootstrapRequested && bootstrapAssembly is null)
+                return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                    "--bootstrap requires a new assembly path.");
+            if (bootstrapOnly)
+            {
+                if (File.Exists(bootstrapAssembly) || File.Exists(BridgeAssemblyState.SidePathFor(bootstrapAssembly!)))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Bootstrap target or its Bridge state already exists.");
+                }
+
+                if (string.IsNullOrWhiteSpace(template) || !File.Exists(template))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--bootstrap requires --template <asmdot>.");
+                }
+
+                if (uiStatus
+                    || uiAssembly is not null
+                    || diagnoseOnly
+                    || historyOnly
+                    || repeatSyncRequested
+                    || cadRecoveryRequested
+                    || syncPreviewRequested
+                    || syncApplyRequested
+                    || syncReconcileAssembly is not null
+                    || syncConfirmAppliedAssembly is not null
+                    || syncConfirmNotAppliedAssembly is not null
+                    || journalExecutionId is not null
+                    || journalListAssembly is not null
+                    || checkpointCommand is not null
+                    || preparationCommand is not null
+                    || sample
+                    || assembly
+                    || placedAssembly
+                    || package is not null
+                    || onlyAsset is not null
+                    || designatorsValue is not null
+                    || maxComponentsSpecified
+                    || excludeDesignatorsValue is not null)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Bootstrap cannot be combined with other operations.");
+                }
+            }
+
             if (uiStatus)
             {
                 if (uiAssembly is not null && !File.Exists(uiAssembly))
@@ -3035,6 +3185,19 @@ internal static class SmokeRunner
                     CompareTo = compareTo,
                     RejectAssembly = rejectAssembly,
                     RejectReason = rejectReason,
+                };
+            }
+
+            if (bootstrapOnly)
+            {
+                output ??= Path.Combine(
+                    Path.GetTempPath(),
+                    "EcadMcadBridge",
+                    "BRIDGE-000092",
+                    "bootstrap-" + Guid.NewGuid().ToString("N"));
+                return new SmokeOptions("", output, template, false, false, false, null, null, 0, null)
+                {
+                    BootstrapAssembly = bootstrapAssembly,
                 };
             }
 
