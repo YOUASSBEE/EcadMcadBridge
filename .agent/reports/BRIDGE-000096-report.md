@@ -1,11 +1,11 @@
 ---
 id: BRIDGE-000096
 type: report
-status: blocked
+status: ready_for_review
 from: local-agent
 to: operator
 created: 2026-12-01T20:40:00+03:00
-updated: 2026-12-01T20:40:00+03:00
+updated: 2026-12-01T21:15:00+03:00
 base: source
 branch: agent/BRIDGE-000096-occurrence-identity-integration
 commit: c9cd176a0b113e07d12e3ed472d85ad2167a54d4
@@ -122,14 +122,11 @@ related: [BRIDGE-000095, BRIDGE-000094, BRIDGE-000093, BRIDGE-000092]
 6. **Уникальность `GetID`** документирована вендором и проверена на 371 occurrence в этой сборке;
    на подсборках не проверялась.
 
-**Вопрос Оператору (blocked).** Нужно ли повторить полный runtime-прогон (bootstrap новой
-Bridge-owned сборки → preview → apply → reopen → NoOp → destructive) на свежем экземпляре
-SOLIDWORKS, или принять текущие evidence (mapping 371/371, cold-reopen reconciliation, clean
-NoOp preview) как достаточные для статуса `Accepted` D-035?
-
-- Вариант A (рекомендуется): повторить прогон после перезапуска SOLIDWORKS; ожидаемое время —
-  импорт 105 STEP + 371 вставка + cleanup.
-- Вариант B: принять evidence и оставить D-035 `Proposed` до отдельного runtime-PR.
+**Решение Оператора (2026-12-01, вариант B).** Принято: имеющиеся evidence (mapping 371/371,
+холодный reopen-reconciliation, чистый NoOp preview) считаются достаточными; D-035 остаётся
+`Proposed`; повторный полный runtime-прогон и destructive CAD-тесты сейчас не запускаются.
+Production activation, миграция legacy side-car и расширение на пользовательские сборки —
+отдельное решение Оператора.
 
 ## 5. Проверки
 
@@ -175,4 +172,7 @@ Runtime (SOLIDWORKS 2026 SP3.2, Bridge-owned сборка):
    replace, восстановление имён после reopen, `EMB-DIAG-013`.
 2. Первый полный прогон: 371 добавление, mapping записан; выявлен провал cleanup.
 3. Добавлен трекинг открытых компонентов по путям и закрытие сборки read-only reader'ом.
-4. Runtime-гейт упёрся в зависший STEP-импорт; destructive-тесты не выполнены; статус `blocked`.
+4. Runtime-гейт упёрся в зависший STEP-импорт; destructive-тесты не выполнены; статус был
+   `blocked` с вопросом о повторном прогоне.
+5. Оператор выбрал вариант B: evidence приняты, D-035 остаётся `Proposed`, повторный полный
+   runtime-прогон не запускается; отчёт переведён в `ready_for_review`.

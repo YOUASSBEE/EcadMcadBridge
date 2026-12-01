@@ -1617,6 +1617,9 @@ Part, имени occurrence, порядка вставки и filename.
   блокируется `SW-SYNC-149`: identity нельзя доказать без миграции.
 - Статус остаётся `Proposed`: production activation, миграция существующих side-car и включение
   для пользовательских сборок — решение Оператора.
+- Решение Оператора (2026-12-01): имеющиеся runtime-evidence (mapping 371/371, reconciliation
+  после reopen, чистый NoOp preview) приняты как достаточные; повторный полный runtime-прогон
+  сейчас не запускается, статус остаётся `Proposed`.
 
 **Последствия.** Это кандидат на новый identity contract; нужен отдельный production ADR,
 migration старых side-car и интеграция в planner/apply. D-024/D-026, `IsFullInventory`,
