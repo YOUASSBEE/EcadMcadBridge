@@ -8,8 +8,8 @@ created: 2026-12-01T17:20:00+03:00
 updated: 2026-12-01T17:20:00+03:00
 base: source
 branch: agent/BRIDGE-000095-persistent-occurrence-identity
-commit: pending
-pr: pending
+commit: 4c6d3fea73bc6cc8e28b0d042e09cb4c07975816
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/58
 related: [BRIDGE-000091, BRIDGE-000092, BRIDGE-000093, BRIDGE-000094]
 ---
 
@@ -176,5 +176,6 @@ Runtime PoC — реальный SOLIDWORKS 2026 SP3.2 (не mock), резуль
 
 ## 9. Commit SHA и PR
 
-- Implementation commit: будет указан после коммита.
-- PR: будет указан после создания PR в `source`; merge не выполняется.
+- Implementation commit: `4c6d3fe` (`BRIDGE-000095: prove persistent occurrence identity`).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/58 (base `source`, без merge).
+- Финальный commit отчёта — см. историю PR.
