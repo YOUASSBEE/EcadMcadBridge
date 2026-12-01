@@ -1086,6 +1086,11 @@ bridge-owned occurrence (`BRIDGE-<hash>`), имена native part, примен�
    меняет `Component2.Name2` только в памяти, а после Save/Reopen возвращается имя Part.
    Поэтому полный runtime с `BRIDGE-<hash>` не считается завершённым; нужен отдельный
    identity/naming contract.
+8. PoC BRIDGE-000095 предлагает durable identity по `IComponent2.GetID()` (D-035): ID компонента
+   уникален в Assembly, сохраняется между сессиями и переживает Rebuild; side-car хранит
+   отображение component ID → BridgeOccurrenceId/ComponentId/BodyOrdinal/SyncId/Part. Replace
+   сохраняет ID, delete/reinsert создаёт новый ID. Это только Proposed-контракт; production
+   side-car и migration не изменялись.
 
 Side-car эволюционирует до схемы `1.1.0` (D-027): вместе с inventory хранятся `history`,
 `activeSyncId`, `confirmedSyncId` и `confirmedPackageId`. Файлы `1.0.0` читаются и мигрируются

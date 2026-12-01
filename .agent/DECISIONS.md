@@ -40,6 +40,7 @@
 | D-032 | Native procedural STEP bodies нормализуются в Generic/Embedded до экспорта; D-024 не расширяется | Accepted | 2026-12-01 |
 | D-033 | Apply импортирует отсутствующие native SLDPRT из STEP до assembly sync; AP214 CC2 и raw-byte fingerprint | Accepted | 2026-12-01 |
 | D-034 | Bounded Part loading для Assembly Sync и блокер durable BRIDGE occurrence names в SOLIDWORKS 2026 | Proposed | 2026-12-01 |
+| D-035 | Persistent occurrence identity через SOLIDWORKS component ID; имя не является identity | Proposed | 2026-12-01 |
 
 ---
 
@@ -1561,6 +1562,51 @@ API, либо пересмотреть occurrence identity contract (напри�
 **Последствия.** Bounded loading устраняет RPC-предел, но `Passed` остаётся false до решения
 naming contract. Runtime-сборка после проверки восстановлена в подтверждённое пустое состояние;
 пользовательские документы и настройки не затрагивались.
+
+---
+
+## D-035 — Persistent occurrence identity через SOLIDWORKS component ID
+
+**Статус:** Proposed (`BRIDGE-000095`; PoC подтверждён, production integration не выполняется).
+
+**Контекст.** D-034/BRIDGE-000094 установил, что `Component2.Name2` и `Feature.Name` не
+переживают Save/Reopen. Нужен durable идентификатор конкретного occurrence, независимый от имени
+Part, имени occurrence, порядка вставки и filename.
+
+**Решение (PoC-контракт).**
+
+1. Durable ключ — `IComponent2.GetID()`: официальный ID компонента, уникальный в контексте
+   Assembly, сохраняемый между сессиями и не меняющийся при переименовании. Для top-level
+   component он восстанавливается через `IAssemblyDoc.GetComponentByID(int)`.
+2. Side-car хранит отображение:
+   `SolidWorksComponentId -> BridgeOccurrenceId, BridgeComponentId, BodyOrdinal, BridgeSyncId,
+   PartFileName`. `BridgeOccurrenceId` — стабильная Bridge-идентичность конкретного экземпляра;
+   `SolidWorksComponentId` — durable ключ для поиска в документе.
+3. Уникальность `SolidWorksComponentId` и `BridgeOccurrenceId` проверяется при загрузке;
+   дубликаты, неизвестные ID, отсутствующие ID и несовпадение версии схемы блокируются.
+4. Rebuild и Save/Close/Open не меняют component ID. Replace сохраняет ID и Bridge identity,
+   меняя только `PartFileName`. Delete/reinsert создаёт новый component ID: старый ID считается
+   missing, новый — unknown; ложное совпадение запрещено.
+5. `GetPersistReference3`/`GetObjectByPersistReference3` также прошли PoC, но component ID
+   выбран как минимальный и читаемый ключ. `IAttributeDef.CreateInstance5` на `ICOMPONENT2`
+   остаётся документированной альтернативой для хранения данных в самом документе.
+6. Имя occurrence остаётся диагностическим/читаемым, но **не является identity**. Production
+   side-car schema и существующие Assembly в рамках BRIDGE-000095 не мигрируются.
+
+**Runtime PoC (SOLIDWORKS 2026 SP3.2).**
+
+- Fixture: два occurrence Part A + один occurrence Part B; component IDs 27, 28, 29;
+  два occurrence одного Part различимы.
+- Save/Close/Open: IDs 27/28/29 сохранились; `GetComponentByID` вернул тот же component.
+- Rebuild: IDs не изменились.
+- Replace Part A → Part B: ID 27 сохранился, изменился только Part path.
+- Delete occurrence 28 + reinsert: новый ID 30; старый 28 отсутствует, новый 30 присутствует.
+- `GetPersistReference3` round-trip вернул те же component IDs.
+
+**Последствия.** Это кандидат на новый identity contract; нужен отдельный production ADR,
+migration старых side-car и интеграция в planner/apply. D-024/D-026, `IsFullInventory`,
+BodyOrdinal, geometry tolerance, Bottom policy и stale-preview не меняются; filename/checksum
+identity не используются.
 
 ---
 
