@@ -1077,6 +1077,15 @@ bridge-owned occurrence (`BRIDGE-<hash>`), имена native part, примен�
    протокола владения и решения.
 5. Изменение placement в пакете без изменения геометрии не применяется молча — операция
    блокируется до появления подтверждённой политики применения новой матрицы.
+6. Bounded Part loading (BRIDGE-000094): unique native Parts группируются по внутреннему
+   лимиту (default 8), occurrences одной группы вставляются за один проход, после чего
+   Assembly сохраняется, группа закрывается и Assembly повторно открывается. Планировщик
+   не разбивает один Part между группами; порядок детерминирован. При потере COM/RPC
+   дальнейшие вызовы и массовая очистка прекращаются; состояние фиксируется как uncertain.
+7. Durable occurrence naming остаётся неподтверждённым (V-27): в SOLIDWORKS 2026 `Feature.Name`
+   меняет `Component2.Name2` только в памяти, а после Save/Reopen возвращается имя Part.
+   Поэтому полный runtime с `BRIDGE-<hash>` не считается завершённым; нужен отдельный
+   identity/naming contract.
 
 Side-car эволюционирует до схемы `1.1.0` (D-027): вместе с inventory хранятся `history`,
 `activeSyncId`, `confirmedSyncId` и `confirmedPackageId`. Файлы `1.0.0` читаются и мигрируются

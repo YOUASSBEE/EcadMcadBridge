@@ -41,10 +41,14 @@ public sealed record SolidWorksSyncProgress(
 public sealed class SolidWorksAssemblySyncService
 {
     private readonly ISldWorks _solidWorks;
+    private readonly int _maxOpenParts;
 
-    public SolidWorksAssemblySyncService(ISldWorks solidWorks)
+    public SolidWorksAssemblySyncService(
+        ISldWorks solidWorks,
+        int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
+        _maxOpenParts = Math.Max(1, maxOpenParts);
     }
 
     public SolidWorksAssemblySyncResult Sync(
@@ -384,16 +388,21 @@ public sealed class SolidWorksAssemblySyncService
             var requests = occurrences.ToDictionary(
                 item => SolidWorksAssemblySyncPlanner.BuildKey(item.ComponentId, item.BodyOrdinal),
                 StringComparer.Ordinal);
-            var neededParts = plan.Decisions
-                .Where(item => item.Action is SolidWorksSyncAction.Add or SolidWorksSyncAction.ReplaceGeometry)
-                .Select(item => requests[item.Key].NativePartPath)
-                .Distinct(StringComparer.OrdinalIgnoreCase)
-                .ToArray();
-            if (!LoadUniqueParts(neededParts, tracker, diagnostics))
-            {
-                CloseAndReport(diagnostics, tracker, document);
-                return Failure(path, diagnostics, warnings, tracker);
-            }
+            var partGroups = SolidWorksPartGroupPlanner.Build(
+                plan.Decisions,
+                requests,
+                _maxOpenParts);
+            var observedMax = partGroups.Count == 0
+                ? 0
+                : partGroups.Max(group => group.PartPaths.Count);
+            var liveAdded = new Dictionary<string, Component2>(StringComparer.Ordinal);
+            diagnostics.Add(new SolidWorksDiagnostic(
+                "SW-SYNC-149",
+                SolidWorksDiagnosticSeverity.Info,
+                "parts",
+                "Bounded Part loading: limit=" + _maxOpenParts.ToString(CultureInfo.InvariantCulture) +
+                " groups=" + partGroups.Count.ToString(CultureInfo.InvariantCulture) +
+                " maxPartsInGroup=" + observedMax.ToString(CultureInfo.InvariantCulture) + "."));
 
             journalState = state;
             journalEntry = detectedEntry with
@@ -407,30 +416,153 @@ public sealed class SolidWorksAssemblySyncService
                 return Failure(path, diagnostics, warnings, tracker);
             }
 
-            foreach (var decision in plan.Decisions)
+            for (var groupIndex = 0; groupIndex < partGroups.Count; groupIndex++)
             {
-                var request = requests[decision.Key];
-                if (decision.Action is SolidWorksSyncAction.Add or SolidWorksSyncAction.ReplaceGeometry)
+                var group = partGroups[groupIndex];
+                progress?.Invoke(new SolidWorksSyncProgress(
+                    "part-group", null, null, groupIndex + 1, partGroups.Count,
+                    "Loading " + group.PartPaths.Count.ToString(CultureInfo.InvariantCulture) +
+                    " native part(s)"));
+                if (!LoadUniqueParts(group.PartPaths, tracker, diagnostics)
+                    || !ActivateAssembly(document!, diagnostics))
                 {
+                    if (!tracker.ComUnavailable)
+                        CloseAndReport(diagnostics, tracker, document);
+                    return Failure(
+                        path,
+                        diagnostics,
+                        warnings,
+                        tracker,
+                        appliedUpdated,
+                        appliedAdded,
+                        plan.MarkedStale,
+                        plan.Skipped,
+                        plan.Conflicts,
+                        SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                        journalState: journalState,
+                        journalEntry: journalEntry,
+                        journalStatePath: statePath);
+                }
+
+                var groupComponents = new Dictionary<string, Component2>(StringComparer.Ordinal);
+                foreach (var decision in group.Decisions)
+                {
+                    var request = requests[decision.Key];
                     completedMutations++;
                     progress?.Invoke(new SolidWorksSyncProgress(
                         "assembly-change", decision.ComponentId, decision.OccurrenceName,
                         completedMutations, totalMutations, decision.Action.ToString()));
+                    switch (decision.Action)
+                    {
+                        case SolidWorksSyncAction.Add:
+                            var addedComponent = AddComponent(
+                                assembly,
+                                request,
+                                decision.OccurrenceName,
+                                tracker,
+                                diagnostics);
+                            if (addedComponent is not null)
+                            {
+                                appliedAdded++;
+                                groupComponents[decision.OccurrenceName] = addedComponent;
+                            }
+                            break;
+                        case SolidWorksSyncAction.ReplaceGeometry:
+                            appliedUpdated += ReplaceGeometry(assembly, request, decision, state, diagnostics);
+                            break;
+                    }
                 }
 
-                switch (decision.Action)
+                if (groupComponents.Count != group.Decisions.Count(item =>
+                        item.Action == SolidWorksSyncAction.Add))
+                    break;
+
+                if (!RenameGroupComponents(assembly, groupComponents, diagnostics))
                 {
-                    case SolidWorksSyncAction.Add:
-                        appliedAdded += AddComponent(assembly, request, decision.OccurrenceName, tracker, diagnostics);
-                        break;
-                    case SolidWorksSyncAction.ReplaceGeometry:
-                        appliedUpdated += ReplaceGeometry(assembly, request, decision, state, diagnostics);
-                        break;
-                    case SolidWorksSyncAction.Preserve:
-                    case SolidWorksSyncAction.Reactivate:
-                    case SolidWorksSyncAction.MarkStale:
-                    case SolidWorksSyncAction.Conflict:
-                        break;
+                    if (!tracker.ComUnavailable)
+                        CloseAndReport(diagnostics, tracker, document);
+                    return Failure(
+                        path,
+                        diagnostics,
+                        warnings,
+                        tracker,
+                        appliedUpdated,
+                        appliedAdded,
+                        plan.MarkedStale,
+                        plan.Skipped,
+                        plan.Conflicts,
+                        SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                        journalState: journalState,
+                        journalEntry: journalEntry,
+                        journalStatePath: statePath);
+                }
+
+                foreach (var item in groupComponents)
+                    liveAdded[item.Key] = item.Value;
+
+                if (!VerifyAppliedGroup(
+                        assembly,
+                        group.Decisions,
+                        requests,
+                        state,
+                        liveAdded,
+                        diagnostics))
+                {
+                    if (!tracker.ComUnavailable)
+                        CloseAndReport(diagnostics, tracker, document);
+                    return Failure(
+                        path,
+                        diagnostics,
+                        warnings,
+                        tracker,
+                        appliedUpdated,
+                        appliedAdded,
+                        plan.MarkedStale,
+                        plan.Skipped,
+                        plan.Conflicts,
+                        SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                        journalState: journalState,
+                        journalEntry: journalEntry,
+                        journalStatePath: statePath);
+                }
+
+                if (partGroups.Count > 1)
+                {
+                    if (!SaveAndReopenGroup(
+                            path,
+                            document!,
+                            tracker,
+                            diagnostics,
+                            out var groupSaved,
+                            out var reopenedDocument,
+                            out var reopenedGroupAssembly))
+                    {
+                        assemblySaved |= groupSaved;
+                        if (!tracker.ComUnavailable)
+                            CloseAndReport(diagnostics, tracker, document);
+                        return Failure(
+                            path,
+                            diagnostics,
+                            warnings,
+                            tracker,
+                            appliedUpdated,
+                            appliedAdded,
+                            plan.MarkedStale,
+                            plan.Skipped,
+                            plan.Conflicts,
+                            SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                            journalState: journalState,
+                            journalEntry: journalEntry,
+                            journalStatePath: statePath);
+                    }
+
+                    assemblySaved = true;
+                    document = reopenedDocument;
+                    assembly = reopenedGroupAssembly!;
+                    liveAdded.Clear();
+                    progress?.Invoke(new SolidWorksSyncProgress(
+                        "part-group-completed", null, null, groupIndex + 1, partGroups.Count,
+                        "Native part group saved and reopened"));
                 }
             }
 
@@ -472,7 +604,7 @@ public sealed class SolidWorksAssemblySyncService
 
             var saveErrors = 0;
             var saveWarnings = 0;
-            var saved = document.Save3(
+            var saved = document!.Save3(
                 (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref saveErrors,
                 ref saveWarnings);
@@ -696,16 +828,26 @@ public sealed class SolidWorksAssemblySyncService
                 "SW-SYNC-136",
                 path,
                 "Repeat import failed unexpectedly: " + ex.GetType().Name + "."));
-            try
-            {
-                CloseAndReport(diagnostics, tracker, document);
-            }
-            catch (Exception cleanupEx)
+            if (SolidWorksComFailure.IsUnavailable(ex) || tracker.ComUnavailable)
             {
                 diagnostics.Add(Error(
-                    "SW-SYNC-CLEANUP-EXCEPTION",
+                    "SW-SYNC-146",
                     "documents",
-                    "Document cleanup failed during exception handling: " + cleanupEx.GetType().Name + "."));
+                    "SOLIDWORKS COM/RPC became unavailable; no further document cleanup was attempted."));
+            }
+            else
+            {
+                try
+                {
+                    CloseAndReport(diagnostics, tracker, document);
+                }
+                catch (Exception cleanupEx)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-CLEANUP-EXCEPTION",
+                        "documents",
+                        "Document cleanup failed during exception handling: " + cleanupEx.GetType().Name + "."));
+                }
             }
 
             return Failure(
@@ -1056,7 +1198,292 @@ public sealed class SolidWorksAssemblySyncService
         return !diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error);
     }
 
-    private int AddComponent(
+    private bool ActivateAssembly(ModelDoc2 document, List<SolidWorksDiagnostic> diagnostics)
+    {
+        try
+        {
+            var title = document.GetTitle();
+            var errors = 0;
+            var active = _solidWorks.ActivateDoc3(title, false, 0, ref errors) as ModelDoc2;
+            if (active is null || errors != 0)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-147",
+                    title,
+                    "The Bridge assembly could not be reactivated after loading a Part group (errors=" +
+                    errors.ToString(CultureInfo.InvariantCulture) + ")."));
+                return false;
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-147",
+                "assembly",
+                "The Bridge assembly could not be reactivated after loading a Part group: " +
+                ex.GetType().Name + "."));
+            return false;
+        }
+    }
+
+    private static bool RenameGroupComponents(
+        AssemblyDoc assembly,
+        IReadOnlyDictionary<string, Component2> components,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        foreach (var (occurrenceName, component) in components)
+        {
+            try
+            {
+                var defaultName = component.Name2;
+                var feature = string.IsNullOrWhiteSpace(defaultName)
+                    ? null
+                    : assembly.FeatureByName(defaultName) as Feature;
+                if (feature is null)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-141",
+                        occurrenceName,
+                        "The component feature for the new occurrence was not found."));
+                    return false;
+                }
+
+                // SOLIDWORKS 2026 ignores Component2.Name2 on insertion; renaming the component
+                // feature after all group insertions is the verified authoritative path.
+                feature.Name = occurrenceName;
+                if (!string.Equals(component.Name2, occurrenceName, StringComparison.Ordinal))
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-141",
+                        occurrenceName,
+                        "The new occurrence name was not retained by SOLIDWORKS (expected='" +
+                        occurrenceName + "', actual='" + (component.Name2 ?? string.Empty) + "')."));
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-126",
+                    occurrenceName,
+                    "The new occurrence could not be named: " + ex.GetType().Name + "."));
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool VerifyAppliedGroup(
+        AssemblyDoc assembly,
+        IReadOnlyList<SolidWorksSyncDecision> decisions,
+        IReadOnlyDictionary<string, SolidWorksPlacedOccurrence> requests,
+        BridgeAssemblyState state,
+        IReadOnlyDictionary<string, Component2> liveAdded,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var verified = true;
+        foreach (var decision in decisions)
+        {
+            if (!requests.TryGetValue(decision.Key, out var request))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    decision.Key,
+                    "A bounded Part group has no placement request."));
+                verified = false;
+                continue;
+            }
+
+            Matrix4x4D expectedTransform;
+            Component2? component;
+            if (decision.Action == SolidWorksSyncAction.Add)
+            {
+                expectedTransform = request.RequestedTransform;
+                if (!liveAdded.TryGetValue(decision.OccurrenceName, out component))
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-142",
+                        decision.OccurrenceName,
+                        "The added occurrence is missing after a bounded Part group."));
+                    verified = false;
+                    continue;
+                }
+            }
+            else
+            {
+                var previous = state.Entities.FirstOrDefault(item =>
+                    string.Equals(item.OccurrenceName, decision.OccurrenceName, StringComparison.Ordinal));
+                if (previous is null)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-142",
+                        decision.OccurrenceName,
+                        "The replaced occurrence has no previous Bridge transform."));
+                    verified = false;
+                    continue;
+                }
+
+                expectedTransform = previous.AppliedTransform;
+                component = assembly.GetComponentByName(decision.OccurrenceName);
+            }
+
+            if (component is null)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    decision.OccurrenceName,
+                    "The occurrence is missing after a bounded Part group."));
+                verified = false;
+                continue;
+            }
+
+            var expectedPart = SolidWorksAssemblySyncPlanner.PartFileName(request.NativePartPath);
+            var actualPart = SolidWorksAssemblySyncPlanner.PartFileName(component.GetPathName());
+            var nameMatches = string.Equals(component.Name2, decision.OccurrenceName, StringComparison.Ordinal);
+            var partMatches = string.Equals(actualPart, expectedPart, StringComparison.OrdinalIgnoreCase);
+            var transformMatches = TryReadTransform(component, out var actualTransform, out var transformError)
+                && SolidWorksAssemblySyncPlanner.TransformMatches(expectedTransform, actualTransform);
+            if (!nameMatches || !partMatches || !transformMatches)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    decision.OccurrenceName,
+                    "The occurrence does not match after a bounded Part group " +
+                    "(name='" + (component.Name2 ?? string.Empty) + "', expectedPart='" + expectedPart +
+                    "', actualPart='" + actualPart + "', transformMatch=" + transformMatches.ToString() +
+                    (transformMatches ? string.Empty : ", transformError='" + transformError + "'") + ")."));
+                verified = false;
+                continue;
+            }
+
+            if (component.GetModelDoc2() is not PartDoc part)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    decision.OccurrenceName,
+                    "The inserted occurrence has no open native Part for geometry verification."));
+                verified = false;
+                continue;
+            }
+
+            var bodyCount = (part.GetBodies2((int)swBodyType_e.swSolidBody, false) as object[])?.Length ?? 0;
+            if (bodyCount <= 0)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    decision.OccurrenceName,
+                    "The inserted native Part contains no solid bodies."));
+                verified = false;
+            }
+        }
+
+        return verified;
+    }
+
+    private bool SaveAndReopenGroup(
+        string path,
+        ModelDoc2 document,
+        SolidWorksDocumentTracker tracker,
+        List<SolidWorksDiagnostic> diagnostics,
+        out bool saved,
+        out ModelDoc2? reopenedDocument,
+        out AssemblyDoc? reopenedAssembly)
+    {
+        reopenedDocument = null;
+        reopenedAssembly = null;
+        saved = false;
+        if (!SaveAssemblyGroup(path, document, diagnostics))
+            return false;
+
+        saved = true;
+        CloseAndReport(diagnostics, tracker, document);
+
+        var openErrors = 0;
+        var openWarnings = 0;
+        var reopened = _solidWorks.OpenDoc6(
+            path,
+            (int)swDocumentTypes_e.swDocASSEMBLY,
+            (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+            string.Empty,
+            ref openErrors,
+            ref openWarnings) as ModelDoc2;
+        AddLoadWarnings(diagnostics, openWarnings);
+        if (HasAlreadyOpenWarning(openWarnings))
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-139",
+                path,
+                "The saved assembly was already open during bounded group reopen."));
+            return false;
+        }
+
+        if (reopened is null
+            || openErrors != 0
+            || reopened.GetType() != (int)swDocumentTypes_e.swDocASSEMBLY
+            || reopened is not AssemblyDoc reopenedAssemblyValue)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-144",
+                path,
+                "The saved assembly could not be reopened after a bounded Part group."));
+            return false;
+        }
+
+        tracker.Track(reopened, openWarnings);
+        TrackReopenedComponents(reopenedAssemblyValue, tracker);
+        reopenedDocument = reopened;
+        reopenedAssembly = reopenedAssemblyValue;
+        return true;
+    }
+
+    private static void TrackReopenedComponents(
+        AssemblyDoc assembly,
+        SolidWorksDocumentTracker tracker)
+    {
+        if (assembly.GetComponents(false) is not object[] items)
+            return;
+
+        foreach (var item in items.OfType<Component2>())
+        {
+            try
+            {
+                if (item.GetModelDoc2() is ModelDoc2 part)
+                    tracker.Track(part);
+            }
+            catch
+            {
+                // A lightweight component has no open document to track.
+            }
+        }
+    }
+
+    private static bool SaveAssemblyGroup(
+        string path,
+        ModelDoc2 document,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var saveErrors = 0;
+        var saveWarnings = 0;
+        var saveResult = document.Save3(
+            (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
+            ref saveErrors,
+            ref saveWarnings);
+        AddSaveWarnings(diagnostics, saveWarnings);
+        if (SolidWorksFileGuard.IsSaveSuccessful(saveResult, saveErrors, path))
+            return true;
+
+        diagnostics.Add(Error(
+            "SW-SYNC-113",
+            path,
+            "Saving the bounded Part group failed (errors=" +
+            saveErrors.ToString(CultureInfo.InvariantCulture) + ")."));
+        return false;
+    }
+
+    private Component2? AddComponent(
         AssemblyDoc assembly,
         SolidWorksPlacedOccurrence occurrence,
         string occurrenceName,
@@ -1078,34 +1505,15 @@ public sealed class SolidWorksAssemblySyncService
                 "SW-SYNC-125",
                 occurrence.Designator,
                 "AddComponent5 returned null; no duplicate component was created."));
-            return 0;
-        }
-
-        try
-        {
-            component.Name2 = occurrenceName;
-            if (!string.Equals(component.Name2, occurrenceName, StringComparison.Ordinal))
-            {
-                diagnostics.Add(Error(
-                    "SW-SYNC-141",
-                    occurrence.Designator,
-                    "The new occurrence name was not retained by SOLIDWORKS."));
-                return 0;
-            }
-        }
-        catch (Exception ex)
-        {
-            diagnostics.Add(Error(
-                "SW-SYNC-126",
-                occurrence.Designator,
-                "The new occurrence could not be named: " + ex.GetType().Name + "."));
-            return 0;
+            return null;
         }
 
         if (component.GetModelDoc2() is ModelDoc2 part)
             tracker.Track(part);
 
-        return ApplyTransform(component, occurrence.RequestedTransform, occurrence.Designator, diagnostics) ? 1 : 0;
+        return ApplyTransform(component, occurrence.RequestedTransform, occurrence.Designator, diagnostics)
+            ? component
+            : null;
     }
 
     private int ReplaceGeometry(

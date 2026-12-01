@@ -87,6 +87,14 @@ internal sealed class FakeComponent
 
     public string PathName { get; private set; }
 
+    public bool Rename(string name, bool ignore)
+    {
+        if (ignore)
+            return false;
+        Name = name;
+        return true;
+    }
+
     public Matrix4x4D Transform { get; private set; }
 
     public bool IsFixed { get; }
@@ -98,6 +106,8 @@ internal sealed class FakeComponent
     public int ReplaceCalls { get; private set; }
 
     public Component2 Proxy { get; }
+
+    private readonly IFakePartDocument _part = new FakePartDocument("part.SLDPRT").Proxy;
 
     private object? Handle(string method, object?[]? args)
     {
@@ -132,6 +142,35 @@ internal sealed class FakeComponent
                 PathName = args?[0] as string ?? PathName;
                 return 0;
             case "GetModelDoc2":
+                return _part;
+            default:
+                return null;
+        }
+    }
+}
+
+internal sealed class FakeFeature
+{
+    private readonly FakeComponent _component;
+
+    public FakeFeature(FakeComponent component)
+    {
+        _component = component;
+        Proxy = InteropFakes.Create<Feature>(Handle);
+    }
+
+    public Feature Proxy { get; }
+
+    private object? Handle(string method, object?[]? args)
+    {
+        switch (method)
+        {
+            case "get_Name":
+                return _component.Name;
+            case "set_Name":
+                _component.Rename(
+                    args?[0] as string ?? _component.Name,
+                    _component.IgnoreRename);
                 return null;
             default:
                 return null;
@@ -183,6 +222,15 @@ internal sealed class FakeAssemblyDocument
         {
             case "GetComponents":
                 return Components.Select(item => (object)item.Proxy).ToArray();
+            case "FeatureByName":
+                var featureName = args?[0] as string;
+                var featureComponent = Components.FirstOrDefault(item =>
+                    string.Equals(item.Name, featureName, StringComparison.Ordinal));
+                return featureComponent is null ? null : new FakeFeature(featureComponent).Proxy;
+            case "GetComponentByName":
+                var componentName = args?[0] as string;
+                return Components.FirstOrDefault(item =>
+                    string.Equals(item.Name, componentName, StringComparison.Ordinal))?.Proxy;
             case "AddComponent5":
                 AddCalls++;
                 if (AddCalls == AddFailureAtCall)
@@ -217,18 +265,19 @@ internal sealed class FakeAssemblyDocument
 
 internal sealed class FakePartDocument
 {
-    public FakePartDocument(string path)
+    public FakePartDocument(string path, int bodyCount = 1)
     {
-        Proxy = InteropFakes.Create<ModelDoc2>((method, _) => method switch
+        Proxy = InteropFakes.Create<IFakePartDocument>((method, _) => method switch
         {
             "GetType" => (int)swDocumentTypes_e.swDocPART,
             "GetPathName" => path,
             "GetTitle" => System.IO.Path.GetFileName(path),
+            "GetBodies2" => Enumerable.Range(0, bodyCount).Select(_ => new object()).ToArray(),
             _ => null,
         });
     }
 
-    public ModelDoc2 Proxy { get; }
+    public IFakePartDocument Proxy { get; }
 }
 
 internal sealed class FakeMathUtility

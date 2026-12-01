@@ -39,6 +39,7 @@
 | D-031 | Bootstrap Bridge-owned пустой сборки SOLIDWORKS без присвоения существующих документов | Accepted | 2026-12-01 |
 | D-032 | Native procedural STEP bodies нормализуются в Generic/Embedded до экспорта; D-024 не расширяется | Accepted | 2026-12-01 |
 | D-033 | Apply импортирует отсутствующие native SLDPRT из STEP до assembly sync; AP214 CC2 и raw-byte fingerprint | Accepted | 2026-12-01 |
+| D-034 | Bounded Part loading для Assembly Sync и блокер durable BRIDGE occurrence names в SOLIDWORKS 2026 | Proposed | 2026-12-01 |
 
 ---
 
@@ -1512,6 +1513,54 @@ fingerprint источника считался по декодированно�
   SOLIDWORKS завершается с `COMException 0x800706BA` после ~67 открытых документов. Для
   завершения нужна пакетная/lazy загрузка Part без удержания всех документов; это отдельное
   изменение sync.
+
+---
+
+## D-034 — Bounded Part loading для Assembly Sync и блокер durable occurrence names
+
+**Статус:** Proposed (`BRIDGE-000094`; реализация проверена частично, критерий Passed не выполнен).
+
+**Контекст.** BRIDGE-000093 подтвердил, что preload всех 105 native Parts приводит к
+`0x800706BA` после ~67 открытых документов. BRIDGE-000094 реализует bounded-план: уникальные
+Part группируются по `DefaultMaxOpenParts=8`, внутри группы открываются, добавляются все
+occurrences, затем Assembly сохраняется, документы закрываются и Assembly повторно открывается
+для следующей группы. Runtime подтвердил прохождение всех 371 occurrence и сохранение Assembly
+без RPC-падения, но финальная Save/Reopen verification выявила, что deterministic names
+`BRIDGE-<hash>` не сохраняются.
+
+**Решение (частично реализовано).**
+
+1. `SolidWorksPartGroupPlanner` группирует только `Add`/`ReplaceGeometry`; один Part не
+   повторяется в разных группах; порядок детерминирован по первому появлению и исходному
+   индексу decision.
+2. `SolidWorksAssemblySyncService` последовательно загружает одну группу, вставляет её
+   occurrences, проверяет имя/Part/transform/наличие solid body, сохраняет Assembly,
+   освобождает документы через `SolidWorksDocumentTracker` и повторно открывает Assembly.
+   После reopen он снова регистрирует открытые component-документы как Bridge-owned.
+3. При RPC/COM unavailable дальнейшие COM-вызовы останавливаются; cleanup через потерянное
+   соединение не выполняется. Ошибки закрытия/открытия/insertion диагностируются явно.
+4. `IsFullInventory`, D-024/D-026, identity, BodyOrdinal, stale-preview и Bottom-политика не
+   изменяются.
+
+**Блокер.** В SOLIDWORKS 2026 SP3.2 не подтверждено durable сохранение occurrence name:
+
+- `Component2.Name2` setter без `swExtRefUpdateCompNames=false` и selection игнорируется;
+- с этими условиями фактическое имя получает суффикс `-1`, что не совпадает с контрактным
+  `BRIDGE-<hash>`;
+- `Feature.Name` обновляет `Component2.Name2` в памяти, но после `Save3`/reopen имя
+  возвращается к имени native Part.
+
+Поэтому после реального импорта 371 occurrence Assembly сохраняется с именами native Part,
+а не с `BRIDGE-<hash>`; side-car contract не может быть подтверждён.
+
+**Нужно решение.** Отдельный ADR/API research: либо найти документированный durable rename
+API, либо пересмотреть occurrence identity contract (например, хранить identity в
+подтверждаемом attribute/configuration, не в имени) до production. Ослаблять проверку имён,
+использовать filename как identity или подменять side-car запрещено.
+
+**Последствия.** Bounded loading устраняет RPC-предел, но `Passed` остаётся false до решения
+naming contract. Runtime-сборка после проверки восстановлена в подтверждённое пустое состояние;
+пользовательские документы и настройки не затрагивались.
 
 ---
 

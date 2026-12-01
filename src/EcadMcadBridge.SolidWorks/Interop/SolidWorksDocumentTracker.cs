@@ -84,6 +84,8 @@ public sealed class SolidWorksDocumentTracker
 
     public SolidWorksCleanupStatus CleanupStatus => _cleanupStatus;
 
+    public bool ComUnavailable => _comUnavailable;
+
     public IReadOnlyList<string> Warnings => _warnings;
 
     public static SolidWorksDocumentTracker Capture(ISldWorks solidWorks)
@@ -360,7 +362,7 @@ public sealed class SolidWorksDocumentTracker
 
         var label = Path.GetFileName(current.Path ?? current.Title);
         var lastError = string.Empty;
-        for (var attempt = 0; attempt < 5; attempt++)
+        for (var attempt = 0; attempt < 10; attempt++)
         {
             var outcome = TryCloseDocument(current, out lastError, out verification);
             if (outcome == SolidWorksDocumentCheckResult.Closed)
@@ -373,8 +375,8 @@ public sealed class SolidWorksDocumentTracker
                 return outcome;
             }
 
-            if (attempt < 4)
-                Thread.Sleep(50);
+            if (attempt < 9)
+                Thread.Sleep(250);
         }
 
         warnings.Add("A Bridge document (" + label + ") could not be closed: " + lastError + ".");
