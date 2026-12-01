@@ -165,7 +165,9 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
     {
         var output = NewOutputDirectory("status");
         var arguments = new List<string> { "--ui-status", "--output", output };
-        if (!string.IsNullOrWhiteSpace(assemblyPath))
+        // The command surface rejects a missing --ui-assembly file, which would turn a healthy
+        // connection into a false "not connected". Only ask for a diagnosis when the file exists.
+        if (!string.IsNullOrWhiteSpace(assemblyPath) && File.Exists(assemblyPath))
         {
             arguments.Add("--ui-assembly");
             arguments.Add(assemblyPath);
@@ -187,9 +189,8 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
         var output = NewOutputDirectory("preview");
         var arguments = new List<string>
         {
-            "--sync-preview",
+            "--sync-preview", assemblyPath,
             "--package", packageDirectory,
-            "--assembly", assemblyPath,
             "--output", output,
         };
         if (excludedDesignators.Count > 0)
@@ -235,8 +236,7 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
         var output = NewOutputDirectory("apply");
         var arguments = new List<string>
         {
-            "--sync-apply",
-            "--assembly", assemblyPath,
+            "--sync-apply", assemblyPath,
             "--preview", previewJsonPath,
             "--output", output,
         };
@@ -286,8 +286,7 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
             "reconcile",
             new[]
             {
-                "--sync-reconcile",
-                "--assembly", assemblyPath,
+                "--sync-reconcile", assemblyPath,
                 "--preview", previewJsonPath,
                 "--output", output,
             },

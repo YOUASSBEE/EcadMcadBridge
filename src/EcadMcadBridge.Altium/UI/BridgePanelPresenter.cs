@@ -1,4 +1,8 @@
 using System.Globalization;
+using System.IO;
+using EcadMcadBridge.Altium.Application;
+using EcadMcadBridge.Core.Packaging;
+using EcadMcadBridge.Core.Snapshots;
 
 namespace EcadMcadBridge.Altium.UI;
 
@@ -12,6 +16,8 @@ public sealed class BridgePanelPresenter
     private readonly IBridgeBoardSource _board;
     private readonly IBridgeUiBackend _backend;
     private readonly IBridgeReportLauncher _reports;
+    private readonly IBridgeSnapshotHistory _history;
+    private readonly IBridgeSnapshotPackageSource _snapshotPackages;
     private readonly Action<BridgeUiSettings>? _persistSettings;
     private readonly Func<DateTimeOffset> _now;
     private readonly SynchronizationContext? _uiContext = SynchronizationContext.Current;
@@ -25,6 +31,7 @@ public sealed class BridgePanelPresenter
     private BridgePreviewData? _preview;
     private BridgeSolidWorksStatus? _solidWorksStatus;
     private string? _packageDirectory;
+    private string? _boardKey;
     private CancellationTokenSource? _cts;
     private IReadOnlyList<string> _selectedDesignators = Array.Empty<string>();
     private HashSet<string> _excludedDesignators = new(StringComparer.Ordinal);
@@ -38,7 +45,9 @@ public sealed class BridgePanelPresenter
         IBridgeReportLauncher reports,
         BridgeUiSettings settings,
         Action<BridgeUiSettings>? persistSettings = null,
-        Func<DateTimeOffset>? now = null)
+        Func<DateTimeOffset>? now = null,
+        IBridgeSnapshotHistory? history = null,
+        IBridgeSnapshotPackageSource? snapshotPackages = null)
     {
         _board = board ?? throw new ArgumentNullException(nameof(board));
         _backend = backend ?? throw new ArgumentNullException(nameof(backend));
@@ -46,6 +55,8 @@ public sealed class BridgePanelPresenter
         _settings = settings ?? new BridgeUiSettings();
         _persistSettings = persistSettings;
         _now = now ?? (() => DateTimeOffset.Now);
+        _history = history ?? BridgeSnapshotHistory.Default;
+        _snapshotPackages = snapshotPackages ?? BridgeSnapshotPackageSource.Default;
         _snapshot = BridgePanelSnapshot.Empty with
         {
             Settings = _settings,
@@ -97,6 +108,22 @@ public sealed class BridgePanelPresenter
     public Task SynchronizeAsync() => RunExclusiveAsync("Synchronize", SynchronizeCoreAsync);
 
     public Task ReconcileAsync() => RunExclusiveAsync("Reconcile", ReconcileCoreAsync);
+
+    /// <summary>
+    /// One-click Altium to SOLIDWORKS exchange: read the PCB, write a new snapshot revision (or reuse
+    /// the current one when the board is unchanged), build the existing preview, ask for confirmation
+    /// and apply it through the existing synchronization services.
+    /// </summary>
+    public Task ImportToSolidWorksAsync(string? comment, Func<BridgeImportConfirmation, bool>? confirm = null) =>
+        RunExclusiveAsync("Import Altium to SOLIDWORKS",
+            cancellationToken => ImportCoreAsync(comment, confirm, cancellationToken));
+
+    /// <summary>
+    /// Read-only SOLIDWORKS to Altium analysis: compares the live assembly with the last snapshot and
+    /// reports differences. It never writes to the PCB.
+    /// </summary>
+    public Task AnalyzeReverseImportAsync() =>
+        RunExclusiveAsync("Analyze SOLIDWORKS changes", AnalyzeReverseCoreAsync);
 
     public void Cancel()
     {
@@ -259,6 +286,15 @@ public sealed class BridgePanelPresenter
         Update(snapshot => snapshot with { Settings = _settings });
     }
 
+    /// <summary>Comment kept for the next snapshot; it is persisted with the UI settings.</summary>
+    public void UpdateSnapshotComment(string? comment)
+    {
+        var normalized = BoardSnapshotRevisionStore.NormalizeComment(comment);
+        _settings = _settings with { SnapshotComment = normalized };
+        _persistSettings?.Invoke(_settings);
+        Update(snapshot => snapshot with { Settings = _settings });
+    }
+
     private async Task RunExclusiveAsync(string operation, Func<CancellationToken, Task> work)
     {
         if (_snapshot.IsBusy)
@@ -310,6 +346,377 @@ public sealed class BridgePanelPresenter
         }
     }
 
+    private async Task ImportCoreAsync(
+        string? comment,
+        Func<BridgeImportConfirmation, bool>? confirm,
+        CancellationToken cancellationToken)
+    {
+        BridgeLogger.Write("INFO", "EXCHANGE_IMPORT_START", "direction=altium-to-solidworks");
+        if (_boardSnapshot is null)
+        {
+            Update(snapshot => snapshot with { ProgressText = "Reading the active PCB..." });
+            await Task.Yield();
+        }
+
+        BridgeBoardSnapshot board;
+        try
+        {
+            board = await _board.ReadAsync(cancellationToken).ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            throw new BridgeUiException("The active PCB could not be read: " + ex.Message);
+        }
+
+        _boardSnapshot = board;
+        RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
+        Update(snapshot => snapshot with
+        {
+            ProjectName = board.ProjectName,
+            BoardPath = board.BoardPath,
+            Components = BuildComponentRows(board, _preview, _geometryOverrides),
+        });
+
+        var assemblyPath = await EnsureAssemblyAsync(cancellationToken).ConfigureAwait(true);
+
+        Update(snapshot => snapshot with { ProgressText = "Writing the board snapshot..." });
+        await Task.Yield();
+        var export = await _board.ExportAsync(cancellationToken).ConfigureAwait(true);
+        AddLog("Import", board.ProjectName, export.Success ? "Snapshot written" : "Failed",
+            export.Message, null, "None");
+        if (!export.Success || string.IsNullOrWhiteSpace(export.PackageDirectory))
+            throw new BridgeUiException(export.Message);
+        _packageDirectory = export.PackageDirectory;
+
+        var read = _snapshotPackages.Read(
+            export.PackageDirectory,
+            board.ProjectName,
+            Path.GetFileName(board.BoardPath),
+            "Completed",
+            comment,
+            _now());
+        if (!read.IsSuccess || read.Draft is null)
+            throw new BridgeUiException(read.Message);
+        if (_boardKey is null)
+            RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
+
+        // The revision is written only after the operator confirms the transfer, so a cancelled
+        // import leaves no phantom snapshot behind. The number shown in the dialog is the revision
+        // the append will produce (the store re-checks the fingerprint itself).
+        var latest = _history.Read(_boardKey!).FirstOrDefault();
+        var boardUnchanged = latest is not null
+                              && latest.ComponentCount == read.Draft.ComponentCount
+                              && string.Equals(latest.ContentFingerprint, read.Draft.ContentFingerprint,
+                                  StringComparison.OrdinalIgnoreCase);
+        var revisionText = boardUnchanged
+            ? latest!.RevisionText
+            : "rev " + ((latest?.Revision ?? 0) + 1).ToString(CultureInfo.InvariantCulture);
+
+        Update(snapshot => snapshot with { ProgressText = "Building the synchronization preview..." });
+        var preview = await _backend.GetPreviewAsync(
+            export.PackageDirectory, assemblyPath, Array.Empty<string>(), cancellationToken)
+            .ConfigureAwait(true);
+        ApplyPreview(preview);
+        if (!preview.CanApply)
+            throw new BridgeUiException(DescribeImportBlock(preview));
+
+        var plan = BuildImportConfirmation(preview, revisionText, read.Draft, assemblyPath, boardUnchanged);
+        if (confirm is not null && !confirm(plan))
+        {
+            AddLog("Import", revisionText, "Cancelled",
+                "Cancelled before any SOLIDWORKS change.", preview.PreviewId, "None");
+            Update(snapshot => snapshot with
+            {
+                State = BridgePanelState.PreviewAvailable,
+                StatusMessage = "Import cancelled before any SOLIDWORKS change.",
+                LastExchangeStatus = "Altium → SOLIDWORKS: cancelled",
+                ProgressText = string.Empty,
+            });
+            return;
+        }
+
+        var append = _history.Append(_boardKey!, read.Draft);
+        if (!append.IsSuccess || append.Revision is null)
+            throw new BridgeUiException(append.Message);
+        RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
+        BridgeLogger.Write("INFO", append.Created ? "REVISION_CREATED" : "REVISION_REUSED",
+            "revision=" + append.Revision.Revision + " fingerprint=" + read.Draft.ContentFingerprint);
+        AddLog("Snapshot", append.Revision.RevisionText,
+            append.Created ? "Created" : "Unchanged", append.Message, null, "None");
+
+        await SynchronizeCoreAsync(cancellationToken).ConfigureAwait(true);
+        Update(snapshot => snapshot with
+        {
+            LastExchangeStatus = "Altium → SOLIDWORKS: " + snapshot.StatusMessage,
+        });
+        BridgeLogger.Write("INFO", "EXCHANGE_IMPORT_END", "revision=" + append.Revision.Revision +
+            " status=" + _snapshot.State);
+    }
+
+    private static string DescribeImportBlock(BridgePreviewData preview)
+    {
+        const string prefix = "The import is blocked before any SOLIDWORKS change: ";
+        var uninitialized = preview.BlockingReasons.Any(item =>
+            item.Code.StartsWith("EMB-PREVIEW-007", StringComparison.Ordinal)
+            || item.Message.Contains("state file is missing", StringComparison.OrdinalIgnoreCase));
+        if (uninitialized)
+        {
+            return prefix + "the assembly has no Bridge ownership state yet " +
+                   "(<assembly>.bridge-sync.json is missing). The direct import updates a " +
+                   "Bridge-owned assembly; creating the first assembly through the Bridge pipeline " +
+                   "remains a separate step (D-026).";
+        }
+
+        return prefix + preview.Reason;
+    }
+
+    private async Task<string> EnsureAssemblyAsync(CancellationToken cancellationToken)
+    {
+        var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
+            .ConfigureAwait(true);
+        _solidWorksStatus = status;
+        Update(snapshot => snapshot with { SolidWorks = status });
+        if (!status.Connected)
+            throw new BridgeUiException("SOLIDWORKS is not connected: " + status.Message);
+
+        var assemblyPath = ResolveAssemblyPath(status);
+        if (string.IsNullOrWhiteSpace(assemblyPath))
+            throw new BridgeUiException(
+                "Open the target SOLIDWORKS assembly or select the assembly path in the panel.");
+        if (!string.Equals(assemblyPath, _settings.AssemblyPath, StringComparison.OrdinalIgnoreCase))
+        {
+            _settings = _settings with { AssemblyPath = assemblyPath };
+            _persistSettings?.Invoke(_settings);
+            Update(snapshot => snapshot with { Settings = _settings });
+        }
+
+        return assemblyPath;
+    }
+
+    private async Task AnalyzeReverseCoreAsync(CancellationToken cancellationToken)
+    {
+        var assemblyPath = await EnsureAssemblyAsync(cancellationToken).ConfigureAwait(true);
+        var latest = _snapshot.CurrentRevision;
+        if (latest is null)
+            throw new BridgeUiException("No board snapshot exists yet. Run Altium → SOLIDWORKS first.");
+
+        var packageDirectory = _history.ResolvePackageDirectory(latest.PackageId);
+        if (packageDirectory is null)
+        {
+            Update(snapshot => snapshot with
+            {
+                ReversePreview = new BridgeReversePreview(false, assemblyPath,
+                    latest.RevisionText, "Snapshot package is missing.", 0, 0, 0, 0, 0,
+                    Array.Empty<BridgeReverseChange>(),
+                    new[] { "The Exchange Package of this revision is no longer in the package root." },
+                    "Run Altium → SOLIDWORKS to create a snapshot that can be analysed."),
+                LastExchangeStatus = "SOLIDWORKS → Altium: snapshot package missing",
+            });
+            return;
+        }
+
+        Update(snapshot => snapshot with { ProgressText = "Comparing the assembly with the snapshot..." });
+        var preview = await _backend.GetPreviewAsync(
+            packageDirectory, assemblyPath, Array.Empty<string>(), cancellationToken)
+            .ConfigureAwait(true);
+        ApplyPreview(preview);
+
+        var analysis = BuildReversePreview(preview, assemblyPath, latest, packageDirectory);
+        Update(snapshot => snapshot with { ReversePreview = analysis });
+        AddLog("Reverse analysis", latest.RevisionText, "Completed", analysis.Summary, preview.PreviewId, "None");
+        BridgeLogger.Write("INFO", "REVERSE_PREVIEW",
+            "revision=" + latest.Revision + " changed=" + analysis.ChangedInSolidWorks +
+            " missing=" + analysis.MissingFromAssembly + " extra=" + analysis.ExtraOccurrences +
+            " conflicts=" + analysis.IdentityConflicts);
+        Update(snapshot => snapshot with
+        {
+            LastExchangeStatus = "SOLIDWORKS → Altium: analysis only, nothing written",
+            StatusMessage = analysis.Summary,
+            ProgressText = string.Empty,
+        });
+    }
+
+    private BridgeImportConfirmation BuildImportConfirmation(
+        BridgePreviewData preview,
+        string revisionText,
+        BoardSnapshotRevisionDraft draft,
+        string assemblyPath,
+        bool boardUnchanged)
+    {
+        var summary = preview.Summary;
+        return new BridgeImportConfirmation(
+            revisionText,
+            BoardSnapshotRevisionStore.NormalizeComment(draft.Comment),
+            assemblyPath,
+            preview.PackagePath ?? _packageDirectory ?? string.Empty,
+            draft.ComponentCount,
+            draft.ComponentsWithGeometry,
+            summary.Added,
+            summary.GeometryChanged,
+            summary.Unchanged,
+            summary.PlacementChanged,
+            summary.Conflict + summary.IdentityUnresolved,
+            boardUnchanged);
+    }
+
+    private BridgeReversePreview BuildReversePreview(
+        BridgePreviewData preview,
+        string assemblyPath,
+        BridgeRevisionView revision,
+        string packageDirectory)
+    {
+        var inventory = preview.Inventory ?? Array.Empty<BridgeInventoryEntry>();
+        var ownership = preview.Ownership ?? Array.Empty<BridgeOwnershipEntry>();
+        var inventoryByName = inventory
+            .GroupBy(item => item.OccurrenceName, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+        var ownedNames = ownership
+            .Select(item => item.OccurrenceName)
+            .ToHashSet(StringComparer.Ordinal);
+
+        var changes = new List<BridgeReverseChange>();
+        var matched = 0;
+        var changed = 0;
+        var missing = 0;
+        foreach (var owned in ownership)
+        {
+            if (!inventoryByName.TryGetValue(owned.OccurrenceName, out var live))
+            {
+                missing++;
+                changes.Add(new BridgeReverseChange(
+                    owned.Designator, owned.ComponentId ?? "unproven", owned.OccurrenceName,
+                    "Removed in SOLIDWORKS", "missing", owned.NativePartFileName));
+                continue;
+            }
+
+            if (!string.Equals(live.NativePartFileName, owned.NativePartFileName, StringComparison.OrdinalIgnoreCase))
+            {
+                changed++;
+                changes.Add(new BridgeReverseChange(
+                    owned.Designator, owned.ComponentId ?? "unproven", owned.OccurrenceName,
+                    "Part replaced in SOLIDWORKS", live.NativePartFileName, owned.NativePartFileName));
+                continue;
+            }
+
+            if (!TransformsEqual(live.Transform, owned.Transform))
+            {
+                changed++;
+                changes.Add(new BridgeReverseChange(
+                    owned.Designator, owned.ComponentId ?? "unproven", owned.OccurrenceName,
+                    "Placement changed in SOLIDWORKS", live.Transform, owned.Transform));
+                continue;
+            }
+
+            matched++;
+        }
+
+        var extras = inventory.Where(item => !ownedNames.Contains(item.OccurrenceName)).ToArray();
+        foreach (var extra in extras)
+        {
+            changes.Add(new BridgeReverseChange(
+                string.Empty, "unproven", extra.OccurrenceName,
+                "Occurrence not created by Bridge", extra.NativePartFileName, string.Empty));
+        }
+
+        var conflicts = (preview.Components ?? Array.Empty<BridgePreviewComponent>())
+            .Count(item => item.Ownership.Contains("unproven", StringComparison.OrdinalIgnoreCase)
+                           || string.Equals(item.Classification, "IdentityUnresolved", StringComparison.Ordinal)
+                           || string.Equals(item.Classification, "Conflict", StringComparison.Ordinal));
+        var extraCount = extras.Length;
+        var limitations = new List<string>
+        {
+            "Applying SOLIDWORKS changes back to the PCB is not implemented: there is no proven " +
+            "SOLIDWORKS → Altium placement contract (D-024), so nothing is written to the PCB.",
+            "Only occurrences created by Bridge have a proven ECAD identity; other occurrences are " +
+            "listed as not created by Bridge.",
+        };
+        if (!preview.InventoryVerified)
+            limitations.Add("The live assembly inventory could not be fully verified: " + preview.InventoryStatus);
+
+        var summary = matched + " matched, " + changed + " changed in SOLIDWORKS, " +
+                      missing + " missing from the assembly, " + extraCount + " extra occurrence(s), " +
+                      conflicts + " identity conflict(s).";
+        return new BridgeReversePreview(
+            true,
+            assemblyPath,
+            revision.RevisionText + " · " + Path.GetFileName(packageDirectory),
+            summary,
+            matched,
+            changed,
+            missing,
+            extraCount,
+            conflicts,
+            changes,
+            limitations,
+            preview.InventoryVerified
+                ? "Read-only comparison completed."
+                : "Read-only comparison completed with an unverified inventory.");
+    }
+
+    private static bool TransformsEqual(string? left, string? right)
+    {
+        if (string.Equals(left, right, StringComparison.Ordinal))
+            return true;
+        var first = ParseTransform(left);
+        var second = ParseTransform(right);
+        if (first is null || second is null)
+            return false;
+        for (var index = 0; index < Math.Min(first.Length, second.Length); index++)
+        {
+            if (Math.Abs(first[index] - second[index]) > 1e-6)
+                return false;
+        }
+
+        return first.Length == second.Length;
+    }
+
+    private static double[]? ParseTransform(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return null;
+        var parts = value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var result = new double[parts.Length];
+        for (var index = 0; index < parts.Length; index++)
+        {
+            if (!double.TryParse(parts[index], NumberStyles.Float, CultureInfo.InvariantCulture, out result[index]))
+                return null;
+        }
+
+        return result.Length == 0 ? null : result;
+    }
+
+    private void RefreshRevisionHistory(string? projectName, string? boardName)
+    {
+        _boardKey = _history.BoardKey(projectName, boardName);
+        IReadOnlyList<BridgeRevisionView> views;
+        try
+        {
+            views = _history.Read(_boardKey)
+                .Select(ToView)
+                .ToArray();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            BridgeLogger.Write("WARN", "SNAPSHOT_HISTORY", ex.GetType().Name + ": " + ex.Message);
+            views = Array.Empty<BridgeRevisionView>();
+        }
+
+        var current = views.FirstOrDefault();
+        Update(snapshot => snapshot with { Revisions = views, CurrentRevision = current });
+    }
+
+    private static BridgeRevisionView ToView(BoardSnapshotRevision revision) =>
+        new(
+            revision.Revision,
+            revision.SnapshotId.ToString("D"),
+            revision.CreatedText,
+            revision.Comment,
+            revision.ComponentCount,
+            revision.ComponentsWithGeometry,
+            revision.GeometryStatus,
+            revision.ExportStatus,
+            revision.PackageId.ToString("D"));
+
     private async Task RefreshCoreAsync(bool exportPackage, CancellationToken cancellationToken)
     {
         Update(snapshot => snapshot with { ProgressText = "Reading the active PCB..." });
@@ -325,6 +732,7 @@ public sealed class BridgePanelPresenter
         }
 
         _boardSnapshot = board;
+        RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
         Update(snapshot => snapshot with
         {
             ProjectName = board.ProjectName,

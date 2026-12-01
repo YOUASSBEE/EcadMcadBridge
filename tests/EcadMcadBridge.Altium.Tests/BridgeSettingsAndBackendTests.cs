@@ -58,6 +58,26 @@ public sealed class BridgeSettingsAndBackendTests
     }
 
     [Fact]
+    public async Task Backend_PutsAssemblyImmediatelyAfterSyncVerb()
+    {
+        var runner = new RecordingRunner(PreviewJson());
+        var backend = new ProcessBridgeUiBackend(
+            "bridge.exe",
+            Path.Combine(Path.GetTempPath(), "bridge-ui-backend-" + Guid.NewGuid().ToString("N")),
+            runner);
+
+        await backend.GetPreviewAsync(@"C:\packages\p1", @"C:\work\Main.SLDASM",
+            Array.Empty<string>(), CancellationToken.None);
+
+        // The command surface reads the assembly path as the value of --sync-preview; a flag in
+        // between is consumed as the path and the call fails before any preview is built.
+        var arguments = runner.Arguments.ToList();
+        Assert.Equal("--sync-preview", arguments[0]);
+        Assert.Equal(@"C:\work\Main.SLDASM", arguments[1]);
+        Assert.DoesNotContain("--assembly", arguments);
+    }
+
+    [Fact]
     public async Task Backend_MissingResult_ReportsCommandError()
     {
         var backend = new ProcessBridgeUiBackend(

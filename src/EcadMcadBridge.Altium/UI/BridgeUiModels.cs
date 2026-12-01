@@ -284,6 +284,72 @@ public sealed record BridgeAssemblyOverview(
     string GeometryVerification,
     string SaveReopenVerification);
 
+/// <summary>One board snapshot revision shown in the history list.</summary>
+public sealed record BridgeRevisionView(
+    int Revision,
+    string SnapshotId,
+    string CreatedText,
+    string Comment,
+    int ComponentCount,
+    int ComponentsWithGeometry,
+    string GeometryStatus,
+    string ExportStatus,
+    string PackageId)
+{
+    public string RevisionText => "rev " + Revision.ToString(CultureInfo.InvariantCulture);
+
+    public string GeometryText => GeometryStatus switch
+    {
+        "prepared" => "geometry prepared",
+        "partial" => ComponentsWithGeometry.ToString(CultureInfo.InvariantCulture) + " of " +
+                     ComponentCount.ToString(CultureInfo.InvariantCulture) + " with geometry",
+        _ => "no geometry prepared",
+    };
+
+    public string ComponentsText => ComponentCount.ToString(CultureInfo.InvariantCulture) + " components";
+
+    public string CommentText => string.IsNullOrWhiteSpace(Comment) ? "(no comment)" : Comment;
+}
+
+/// <summary>Counts shown before an Altium to SOLIDWORKS import changes anything.</summary>
+public sealed record BridgeImportConfirmation(
+    string RevisionText,
+    string RevisionComment,
+    string AssemblyPath,
+    string PackagePath,
+    int ComponentCount,
+    int ComponentsWithGeometry,
+    int WillAdd,
+    int WillUpdate,
+    int Unchanged,
+    int PlacementOnly,
+    int Blocked,
+    bool BoardUnchanged);
+
+/// <summary>One difference detected between the SOLIDWORKS assembly and the last snapshot.</summary>
+public sealed record BridgeReverseChange(
+    string Designator,
+    string ComponentId,
+    string Occurrence,
+    string Change,
+    string Current,
+    string Baseline);
+
+/// <summary>Read-only SOLIDWORKS to Altium analysis of the live assembly against the last snapshot.</summary>
+public sealed record BridgeReversePreview(
+    bool Available,
+    string AssemblyPath,
+    string PackageLabel,
+    string Summary,
+    int Matched,
+    int ChangedInSolidWorks,
+    int MissingFromAssembly,
+    int ExtraOccurrences,
+    int IdentityConflicts,
+    IReadOnlyList<BridgeReverseChange> Changes,
+    IReadOnlyList<string> Limitations,
+    string Reason);
+
 /// <summary>One row of the Component Browser.</summary>
 public sealed record BridgeComponentRow(
     string Designator,
@@ -352,7 +418,8 @@ public sealed record BridgeUiSettings(
     string? ChangeSearch = null,
     int? SelectedTab = null,
     int? PanelWidth = null,
-    int? PanelHeight = null);
+    int? PanelHeight = null,
+    string? SnapshotComment = null);
 
 /// <summary>Immutable snapshot rendered by the WinForms view.</summary>
 public sealed record BridgePanelSnapshot(
@@ -378,7 +445,11 @@ public sealed record BridgePanelSnapshot(
     IReadOnlyList<string> BlockedReasons,
     bool CanSynchronize,
     BridgePanelFilter Filter,
-    BridgeUiSettings Settings)
+    BridgeUiSettings Settings,
+    BridgeRevisionView? CurrentRevision = null,
+    IReadOnlyList<BridgeRevisionView>? Revisions = null,
+    BridgeReversePreview? ReversePreview = null,
+    string LastExchangeStatus = "")
 {
     public static BridgePanelSnapshot Empty { get; } = new(
         BridgePanelState.NotConnected,

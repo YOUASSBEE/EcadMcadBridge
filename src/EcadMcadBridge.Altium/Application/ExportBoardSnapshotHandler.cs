@@ -70,7 +70,8 @@ internal static class ExportBoardSnapshotHandler
     internal static (string Message, bool Warning) Export(
         IServerDocumentView view,
         string? parameters,
-        Action<string>? onPackageWritten)
+        Action<string>? onPackageWritten,
+        bool includeAllComponentsWhenSelectionEmpty = false)
     {
         var document = view?.GetOwnerDocument();
         var requestId = ResolveWorkflowRequestId(parameters);
@@ -148,7 +149,8 @@ internal static class ExportBoardSnapshotHandler
             WritePackage,
             Capabilities,
             (level, code, message) => BridgeLogger.Write(level, code, message),
-            snapshot => TopOnlySelectionFilter.Apply(snapshot, AltiumTopOnlySelectionReader.Read(snapshot.Board)))
+            snapshot => TopOnlySelectionFilter.Apply(snapshot,
+                AltiumTopOnlySelectionReader.Read(snapshot.Board, includeAllComponentsWhenSelectionEmpty)))
             .Execute(requestId);
 
         if (result.Outcome.Status == ExportRequestStatus.DuplicateRejected)

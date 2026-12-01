@@ -51,7 +51,8 @@ public sealed class AltiumBridgeBoardSource : IBridgeBoardSource
             return Task.FromResult(new BridgePackageExport(false, null, "No active document."));
         string? packageDirectory = null;
         var (message, _) = ExportBoardSnapshotHandler.Export(
-            view, parameters: null, onPackageWritten: path => packageDirectory = path);
+            view, parameters: null, onPackageWritten: path => packageDirectory = path,
+            includeAllComponentsWhenSelectionEmpty: true);
         return Task.FromResult(new BridgePackageExport(
             packageDirectory is not null, packageDirectory, message));
     }
