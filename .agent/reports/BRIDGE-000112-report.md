@@ -208,7 +208,8 @@ The records are evidence for a future activation task, not authorization.
 `%TEMP%\bridge-112-fixtures-<guid>\` (не в Git, D-016):
 
 1. Board STEP из пакета импортирован как `board.SLDASM`; размещён так, чтобы
-   top surface была `+T/2`, bottom `-T/2`.
+   top surface была `+T/2`, bottom `-T/2`. Harness закрывал только временные
+   fixture-документы предыдущих прогонов; production assembly не открывался.
 2. Точный component STEP импортирован в отдельный `SLDPRT` с уникальным именем.
 3. В сборку добавлены Bottom occurrence (кандидатный transform) и, где есть,
    Top occurrence (Top transform).
@@ -236,7 +237,7 @@ Evidence (`evidence.json`) показывает для трёх validated footpr
   - Total **1010/1010**.
 - Runtime CAD: Altium Designer 26.12.2.9; SOLIDWORKS 2026 SP3.2 /
   interop 34.3.2.3; isolated assemblies under `%TEMP%`; no production assembly
-  used; no SOLIDWORKS user documents changed.
+  was used or modified.
 - Original PCB SHA-256 unchanged; working copy identical.
 
 ## 7. Неподтверждённые вопросы и риски
