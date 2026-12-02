@@ -562,6 +562,78 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Equal(10, identities!.Identities.Count);
     }
 
+    [Fact]
+    public void BatchedInsertion_InsertsEachUniquePartInOneCall()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Batched)
+            .Sync(
+                setup.AssemblyPath,
+                setup.Read,
+                setup.ImportPlan,
+                setup.Placement);
+
+        Assert.True(
+            result.Success,
+            result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
+        Assert.Equal(0, assembly.AddCalls);
+        Assert.Equal(2, assembly.BatchAddCalls);
+        Assert.Equal(10, assembly.Components.Count);
+        Assert.Equal(1, assembly.SaveCalls);
+        Assert.Equal(10, result.Added);
+        Assert.NotNull(result.Metrics?.Insertion);
+        var insertion = result.Metrics!.Insertion!;
+        Assert.Equal("Batched", insertion.Strategy);
+        Assert.Equal(0, insertion.AddComponentCalls);
+        Assert.Equal(2, insertion.BatchAddCalls);
+        Assert.Equal(0, insertion.TransformCalls);
+        Assert.Equal(10, insertion.IdentityReadCalls);
+        Assert.Equal(10, insertion.Samples.Count);
+        var identities = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(identities);
+        Assert.Equal(10, identities!.Identities.Count);
+        Assert.Equal(10, identities.Identities.Select(item => item.SolidWorksComponentId).Distinct().Count());
+    }
+
+    [Fact]
+    public void BatchedInsertion_ShortComponentArray_FailsClosedWithoutSave()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        assembly.BatchFailureAtCall = 1;
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Batched)
+            .Sync(
+                setup.AssemblyPath,
+                setup.Read,
+                setup.ImportPlan,
+                setup.Placement);
+
+        Assert.False(result.Success);
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-153");
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-112");
+        Assert.Equal(0, assembly.SaveCalls);
+        var state = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(state);
+        Assert.Empty(state!.Entities);
+    }
+
     private static BridgeAssemblyEntity RequestEntity(SolidWorksPlacementRequest request) =>
         new(
             request.ComponentId,

@@ -216,6 +216,10 @@ internal sealed class FakeAssemblyDocument
 
     public int AddCalls { get; private set; }
 
+    public int BatchAddCalls { get; private set; }
+
+    public int BatchFailureAtCall { get; set; } = -1;
+
     public int AddFailureAtCall { get; set; } = -1;
 
     public bool IgnoreRenameOnAdded { get; set; }
@@ -254,6 +258,28 @@ internal sealed class FakeAssemblyDocument
                     ignoreRename: IgnoreRenameOnAdded);
                 Components.Add(component);
                 return component.Proxy;
+            case "AddComponents3":
+                BatchAddCalls++;
+                if (BatchFailureAtCall == BatchAddCalls)
+                    return Array.Empty<object>();
+                if (args?[0] is not string[] names || args[1] is not double[] matrix)
+                    return null;
+                var batch = new object[names.Length];
+                for (var index = 0; index < names.Length; index++)
+                {
+                    var data = new double[16];
+                    Array.Copy(matrix, index * 16, data, 0, 16);
+                    SolidWorksTransformConverter.TryFromArrayData(data, out var transform, out _);
+                    var added = new FakeComponent(
+                        "BRIDGE-BATCH-" + BatchAddCalls.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+                        "-" + index.ToString(System.Globalization.CultureInfo.InvariantCulture),
+                        names[index],
+                        transform);
+                    Components.Add(added);
+                    batch[index] = added.Proxy;
+                }
+
+                return batch;
             case "Save3":
                 SaveCalls++;
                 if (args is not null && args.Length > 2)

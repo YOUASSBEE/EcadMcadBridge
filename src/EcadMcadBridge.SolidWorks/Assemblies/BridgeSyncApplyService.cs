@@ -209,7 +209,8 @@ public sealed class BridgeSyncApplyService
         string? journalDirectory = null,
         BridgeGeometryPreparationScheduler? preparationScheduler = null,
         IReadOnlyList<string>? excludedDesignators = null,
-        Action<BridgeSyncApplyProgress>? progress = null)
+        Action<BridgeSyncApplyProgress>? progress = null,
+        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Sequential)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -561,7 +562,10 @@ public sealed class BridgeSyncApplyService
                 progress?.Invoke(new BridgeSyncApplyProgress(
                     "assembly-changes", null, null, 0, preview.EstimatedMutationCount, "Applying"));
                 var syncWatch = System.Diagnostics.Stopwatch.StartNew();
-                var syncOutcome = new SolidWorksAssemblySyncService(solidWorks).Sync(
+                var syncOutcome = new SolidWorksAssemblySyncService(
+                        solidWorks,
+                        insertionStrategy: insertionStrategy)
+                    .Sync(
                     target,
                     read,
                     plan,

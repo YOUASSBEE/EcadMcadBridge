@@ -47,7 +47,45 @@ public sealed record SolidWorksSyncMetrics(
     long InsertionMs,
     long SaveMs,
     long VerifyMs,
-    long TotalMs);
+    long TotalMs,
+    SolidWorksInsertionMetrics? Insertion = null);
+
+/// <summary>Per-occurrence insertion work, so a benchmark can separate COM costs.</summary>
+public sealed record SolidWorksInsertionSample(
+    string OccurrenceName,
+    string Action,
+    long InsertMs,
+    long TransformMs,
+    long IdentityMs,
+    long RenameMs);
+
+/// <summary>
+/// Insertion work for one synchronization: documented insertion API, COM call counts and time
+/// spent in insertion, transform application, identity read and occurrence naming.
+/// </summary>
+public sealed record SolidWorksInsertionMetrics(
+    string Strategy,
+    int AddComponentCalls,
+    int BatchAddCalls,
+    int TransformCalls,
+    int IdentityReadCalls,
+    int RenameCalls,
+    long AddComponentMs,
+    long BatchAddMs,
+    long TransformMs,
+    long IdentityReadMs,
+    long RenameMs,
+    IReadOnlyList<SolidWorksInsertionSample> Samples);
+
+/// <summary>Documented SOLIDWORKS insertion path used for new occurrences.</summary>
+public enum SolidWorksInsertionStrategy
+{
+    /// <summary>One <c>IAssemblyDoc.AddComponent5</c> plus one solve per occurrence.</summary>
+    Sequential,
+
+    /// <summary>One <c>IAssemblyDoc.AddComponents3</c> call per unique native Part.</summary>
+    Batched,
+}
 
 /// <summary>Actual progress emitted by the assembly synchronization service.</summary>
 public sealed record SolidWorksSyncProgress(
@@ -67,13 +105,16 @@ public sealed class SolidWorksAssemblySyncService
 {
     private readonly ISldWorks _solidWorks;
     private readonly int _maxOpenParts;
+    private readonly SolidWorksInsertionStrategy _insertionStrategy;
 
     public SolidWorksAssemblySyncService(
         ISldWorks solidWorks,
-        int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts)
+        int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts,
+        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Sequential)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
         _maxOpenParts = Math.Max(1, maxOpenParts);
+        _insertionStrategy = insertionStrategy;
     }
 
     public SolidWorksAssemblySyncResult Sync(
@@ -115,6 +156,7 @@ public sealed class SolidWorksAssemblySyncService
         var assemblyReopens = 0;
         var partGroupsCount = 0;
         var uniqueParts = 0;
+        var insertion = new SolidWorksInsertionRecorder();
 
         SolidWorksDocumentTracker tracker;
         try
@@ -506,64 +548,47 @@ public sealed class SolidWorksAssemblySyncService
                 phaseWatch.Restart();
 
                 var groupComponents = new Dictionary<string, Component2>(StringComparer.Ordinal);
-                foreach (var decision in group.Decisions)
+                var addDecisions = group.Decisions
+                    .Where(item => item.Action == SolidWorksSyncAction.Add)
+                    .ToArray();
+                var inserted = InsertOccurrences(
+                    assembly,
+                    addDecisions,
+                    requests,
+                    groupComponents,
+                    appliedIds,
+                    tracker,
+                    insertion,
+                    diagnostics);
+                appliedAdded += groupComponents.Count;
+                if (!inserted)
+                    break;
+
+                foreach (var decision in addDecisions)
                 {
-                    var request = requests[decision.Key];
                     completedMutations++;
                     progress?.Invoke(new SolidWorksSyncProgress(
                         "assembly-change", decision.ComponentId, decision.OccurrenceName,
                         completedMutations, totalMutations, decision.Action.ToString()));
-                    switch (decision.Action)
-                    {
-                        case SolidWorksSyncAction.Add:
-                            var addedComponent = AddComponent(
-                                assembly,
-                                request,
-                                decision.OccurrenceName,
-                                tracker,
-                                diagnostics);
-                            if (addedComponent is not null)
-                            {
-                                var componentId = 0;
-                                try
-                                {
-                                    componentId = addedComponent.GetID();
-                                }
-                                catch (Exception ex)
-                                {
-                                    diagnostics.Add(Error(
-                                        "SW-SYNC-120",
-                                        decision.OccurrenceName,
-                                        "The inserted occurrence ID could not be read: " +
-                                        ex.GetType().Name + "."));
-                                }
-
-                                if (componentId <= 0)
-                                {
-                                    diagnostics.Add(Error(
-                                        "SW-SYNC-120",
-                                        decision.OccurrenceName,
-                                        "The inserted occurrence has no valid component ID."));
-                                }
-                                else
-                                {
-                                    appliedAdded++;
-                                    groupComponents[decision.OccurrenceName] = addedComponent;
-                                    appliedIds[decision.OccurrenceName] = componentId;
-                                }
-                            }
-                            break;
-                        case SolidWorksSyncAction.ReplaceGeometry:
-                            appliedUpdated += ReplaceGeometry(assembly, request, decision, state, diagnostics);
-                            break;
-                    }
                 }
 
-                if (groupComponents.Count != group.Decisions.Count(item =>
-                        item.Action == SolidWorksSyncAction.Add))
+                foreach (var decision in group.Decisions.Where(item =>
+                             item.Action == SolidWorksSyncAction.ReplaceGeometry))
+                {
+                    completedMutations++;
+                    progress?.Invoke(new SolidWorksSyncProgress(
+                        "assembly-change", decision.ComponentId, decision.OccurrenceName,
+                        completedMutations, totalMutations, decision.Action.ToString()));
+                    appliedUpdated += ReplaceGeometry(assembly, requests[decision.Key], decision, state, diagnostics);
+                }
+
+                if (groupComponents.Count != addDecisions.Length)
                     break;
 
-                if (!RenameGroupComponents(assembly, groupComponents, diagnostics))
+                var renameWatch = Stopwatch.StartNew();
+                var renamed = RenameGroupComponents(assembly, groupComponents, diagnostics);
+                insertion.Rename(renameWatch.ElapsedMilliseconds);
+                if (!renamed)
                 {
                     if (!tracker.ComUnavailable)
                         CloseAndReport(diagnostics, tracker, document);
@@ -924,7 +949,8 @@ public sealed class SolidWorksAssemblySyncService
                 insertionMs,
                 saveMs,
                 verifyMs,
-                totalWatch.ElapsedMilliseconds);
+                totalWatch.ElapsedMilliseconds,
+                insertion.Build(_insertionStrategy.ToString()));
             return new SolidWorksAssemblySyncResult(
                 path,
                 success ? plan.Status : "failed",
@@ -1697,9 +1723,217 @@ public sealed class SolidWorksAssemblySyncService
         if (component.GetModelDoc2() is ModelDoc2 part)
             tracker.Track(part);
 
-        return ApplyTransform(component, occurrence.RequestedTransform, occurrence.Designator, diagnostics)
-            ? component
-            : null;
+        return component;
+    }
+
+    /// <summary>
+    /// Inserts every new occurrence of one bounded Part group. The batched strategy uses one
+    /// documented <c>IAssemblyDoc.AddComponents3</c> call per unique native Part; the sequential
+    /// strategy keeps the verified AddComponent5 + solve path for comparison.
+    /// </summary>
+    private bool InsertOccurrences(
+        AssemblyDoc assembly,
+        IReadOnlyList<SolidWorksSyncDecision> decisions,
+        IReadOnlyDictionary<string, SolidWorksPlacedOccurrence> requests,
+        Dictionary<string, Component2> groupComponents,
+        Dictionary<string, int> appliedIds,
+        SolidWorksDocumentTracker tracker,
+        SolidWorksInsertionRecorder recorder,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        if (decisions.Count == 0)
+            return true;
+
+        return _insertionStrategy == SolidWorksInsertionStrategy.Batched
+            ? InsertOccurrencesBatched(
+                assembly, decisions, requests, groupComponents, appliedIds, recorder, diagnostics)
+            : InsertOccurrencesSequential(
+                assembly, decisions, requests, groupComponents, appliedIds, tracker, recorder, diagnostics);
+    }
+
+    private bool InsertOccurrencesSequential(
+        AssemblyDoc assembly,
+        IReadOnlyList<SolidWorksSyncDecision> decisions,
+        IReadOnlyDictionary<string, SolidWorksPlacedOccurrence> requests,
+        Dictionary<string, Component2> groupComponents,
+        Dictionary<string, int> appliedIds,
+        SolidWorksDocumentTracker tracker,
+        SolidWorksInsertionRecorder recorder,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var success = true;
+        foreach (var decision in decisions)
+        {
+            var request = requests[decision.Key];
+            var addWatch = Stopwatch.StartNew();
+            var component = AddComponent(assembly, request, decision.OccurrenceName, tracker, diagnostics);
+            var addMs = addWatch.ElapsedMilliseconds;
+            long transformMs = 0;
+            long identityMs = 0;
+            var componentId = 0;
+            if (component is not null)
+            {
+                var transformWatch = Stopwatch.StartNew();
+                var transformed = ApplyTransform(
+                    component, request.RequestedTransform, decision.Designator, diagnostics);
+                transformMs = transformWatch.ElapsedMilliseconds;
+                if (transformed)
+                {
+                    var identityWatch = Stopwatch.StartNew();
+                    componentId = TryReadComponentId(component, decision.OccurrenceName, diagnostics);
+                    identityMs = identityWatch.ElapsedMilliseconds;
+                }
+            }
+
+            recorder.AddSequential(decision.OccurrenceName, addMs, transformMs, identityMs);
+            if (componentId <= 0)
+            {
+                success = false;
+                continue;
+            }
+
+            groupComponents[decision.OccurrenceName] = component!;
+            appliedIds[decision.OccurrenceName] = componentId;
+        }
+
+        return success;
+    }
+
+    private bool InsertOccurrencesBatched(
+        AssemblyDoc assembly,
+        IReadOnlyList<SolidWorksSyncDecision> decisions,
+        IReadOnlyDictionary<string, SolidWorksPlacedOccurrence> requests,
+        Dictionary<string, Component2> groupComponents,
+        Dictionary<string, int> appliedIds,
+        SolidWorksInsertionRecorder recorder,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var success = true;
+        foreach (var byPart in decisions.GroupBy(
+                     item => requests[item.Key].NativePartPath,
+                     StringComparer.OrdinalIgnoreCase))
+        {
+            var partDecisions = byPart.ToArray();
+            var names = new string[partDecisions.Length];
+            var transforms = new double[partDecisions.Length * 16];
+            var prepared = true;
+            for (var index = 0; index < partDecisions.Length; index++)
+            {
+                names[index] = byPart.Key;
+                if (!SolidWorksTransformConverter.TryToArrayData(
+                        requests[partDecisions[index].Key].RequestedTransform,
+                        out var data,
+                        out var conversionError))
+                {
+                    diagnostics.Add(Error("SW-SYNC-132", partDecisions[index].Designator, conversionError));
+                    prepared = false;
+                    continue;
+                }
+
+                Array.Copy(data, 0, transforms, index * 16, 16);
+            }
+
+            if (!prepared)
+            {
+                success = false;
+                continue;
+            }
+
+            var batchWatch = Stopwatch.StartNew();
+            object? raw;
+            try
+            {
+                raw = assembly.AddComponents3(
+                    names,
+                    transforms,
+                    new string[names.Length]);
+            }
+            catch (Exception ex) when (!SolidWorksComFailure.IsUnavailable(ex))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-153",
+                    byPart.Key,
+                    "IAssemblyDoc.AddComponents3 failed: " + ex.GetType().Name + "."));
+                success = false;
+                continue;
+            }
+
+            var batchMs = batchWatch.ElapsedMilliseconds;
+            recorder.BatchCall(batchMs);
+            var items = raw switch
+            {
+                object[] array => array,
+                Component2 single when names.Length == 1 => new object[] { single },
+                _ => null,
+            };
+            if (items is null || items.Length != names.Length)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-153",
+                    byPart.Key,
+                    "IAssemblyDoc.AddComponents3 returned " +
+                    (items is null ? "no component array" : items.Length.ToString(CultureInfo.InvariantCulture) + " component(s)") +
+                    " for " + names.Length.ToString(CultureInfo.InvariantCulture) + " request(s)."));
+                success = false;
+                continue;
+            }
+
+            for (var index = 0; index < items.Length; index++)
+            {
+                var decision = partDecisions[index];
+                if (items[index] is not Component2 component)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-153",
+                        decision.OccurrenceName,
+                        "IAssemblyDoc.AddComponents3 returned a missing component for a requested occurrence."));
+                    success = false;
+                    continue;
+                }
+
+                var identityWatch = Stopwatch.StartNew();
+                var componentId = TryReadComponentId(component, decision.OccurrenceName, diagnostics);
+                var identityMs = identityWatch.ElapsedMilliseconds;
+                recorder.AddBatched(decision.OccurrenceName, batchMs / names.Length, identityMs);
+                if (componentId <= 0)
+                {
+                    success = false;
+                    continue;
+                }
+
+                groupComponents[decision.OccurrenceName] = component;
+                appliedIds[decision.OccurrenceName] = componentId;
+            }
+        }
+
+        return success;
+    }
+
+    private static int TryReadComponentId(
+        Component2 component,
+        string occurrenceName,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        try
+        {
+            var componentId = component.GetID();
+            if (componentId > 0)
+                return componentId;
+
+            diagnostics.Add(Error(
+                "SW-SYNC-120",
+                occurrenceName,
+                "The inserted occurrence has no valid component ID."));
+        }
+        catch (Exception ex)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-120",
+                occurrenceName,
+                "The inserted occurrence ID could not be read: " + ex.GetType().Name + "."));
+        }
+
+        return 0;
     }
 
     private int ReplaceGeometry(
@@ -2137,4 +2371,75 @@ public sealed class SolidWorksAssemblySyncService
 
     private static SolidWorksDiagnostic Warning(string code, string path, string message) =>
         new(code, SolidWorksDiagnosticSeverity.Warning, path, message);
+}
+
+/// <summary>
+/// Accumulates insertion COM calls and per-occurrence timing so a benchmark can separate
+/// insertion, transform application and identity registration instead of one aggregate number.
+/// </summary>
+internal sealed class SolidWorksInsertionRecorder
+{
+    private readonly List<SolidWorksInsertionSample> _samples = new();
+    private int _addComponentCalls;
+    private int _batchAddCalls;
+    private int _transformCalls;
+    private int _identityReadCalls;
+    private int _renameCalls;
+    private long _addComponentMs;
+    private long _batchAddMs;
+    private long _transformMs;
+    private long _identityReadMs;
+    private long _renameMs;
+
+    public void AddSequential(string occurrenceName, long insertMs, long transformMs, long identityMs)
+    {
+        _addComponentCalls++;
+        _addComponentMs += insertMs;
+        _transformCalls++;
+        _transformMs += transformMs;
+        AddSample(occurrenceName, insertMs, transformMs, identityMs);
+    }
+
+    public void BatchCall(long milliseconds)
+    {
+        _batchAddCalls++;
+        _batchAddMs += milliseconds;
+    }
+
+    public void AddBatched(string occurrenceName, long attributedInsertMs, long identityMs) =>
+        AddSample(occurrenceName, attributedInsertMs, 0, identityMs);
+
+    public void Rename(long milliseconds)
+    {
+        _renameCalls++;
+        _renameMs += milliseconds;
+    }
+
+    public SolidWorksInsertionMetrics Build(string strategy) =>
+        new(
+            strategy,
+            _addComponentCalls,
+            _batchAddCalls,
+            _transformCalls,
+            _identityReadCalls,
+            _renameCalls,
+            _addComponentMs,
+            _batchAddMs,
+            _transformMs,
+            _identityReadMs,
+            _renameMs,
+            _samples.ToArray());
+
+    private void AddSample(string occurrenceName, long insertMs, long transformMs, long identityMs)
+    {
+        _identityReadCalls++;
+        _identityReadMs += identityMs;
+        _samples.Add(new SolidWorksInsertionSample(
+            occurrenceName,
+            "Add",
+            insertMs,
+            transformMs,
+            identityMs,
+            0));
+    }
 }

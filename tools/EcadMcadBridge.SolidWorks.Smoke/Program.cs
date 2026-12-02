@@ -1361,6 +1361,7 @@ internal static class SmokeRunner
             warnings,
             solidWorks,
             excludedDesignators: options.ExcludeDesignators,
+            insertionStrategy: options.InsertionStrategy,
             progress: progressEvent => Console.WriteLine(
                 "progress|" + progressEvent.Stage +
                 "|" + (progressEvent.ComponentId ?? string.Empty) +
@@ -1387,6 +1388,7 @@ internal static class SmokeRunner
             rejectionCode = result.RejectionCode,
             reason = result.Reason,
             syncStatus = result.SyncResult?.Status,
+            insertionStrategy = options.InsertionStrategy.ToString(),
             applyElapsedMs = applyWatch.ElapsedMilliseconds,
             peakSolidWorksWorkingSetMb = memorySampler.PeakWorkingSetMb,
             metrics = result.Metrics,
@@ -1412,6 +1414,12 @@ internal static class SmokeRunner
                 "|saves=" + (metrics.Sync?.AssemblySaves ?? 0) +
                 "|reopens=" + (metrics.Sync?.AssemblyReopens ?? 0) +
                 "|rebuilds=" + (metrics.Sync?.Rebuilds ?? 0) +
+                "|strategy=" + (metrics.Sync?.Insertion?.Strategy ?? "none") +
+                "|addCalls=" + (metrics.Sync?.Insertion?.AddComponentCalls ?? 0) +
+                "|batchCalls=" + (metrics.Sync?.Insertion?.BatchAddCalls ?? 0) +
+                "|transformMs=" + (metrics.Sync?.Insertion?.TransformMs ?? 0) +
+                "|identityMs=" + (metrics.Sync?.Insertion?.IdentityReadMs ?? 0) +
+                "|renameMs=" + (metrics.Sync?.Insertion?.RenameMs ?? 0) +
                 "|syncMs=" + metrics.SyncMs +
                 "|totalMs=" + metrics.TotalMs +
                 "|applyElapsedMs=" + applyWatch.ElapsedMilliseconds +
@@ -2539,6 +2547,9 @@ internal static class SmokeRunner
 
         public IReadOnlyList<string>? ExcludeDesignators { get; init; }
 
+        public SolidWorksInsertionStrategy InsertionStrategy { get; init; } =
+            SolidWorksInsertionStrategy.Sequential;
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -2561,6 +2572,7 @@ internal static class SmokeRunner
             string? syncPreviewAssembly = null;
             string? syncApplyAssembly = null;
             string? syncApplyPreview = null;
+            string? insertionStrategyValue = null;
             string? syncReconcileAssembly = null;
             string? syncConfirmAppliedAssembly = null;
             string? syncConfirmNotAppliedAssembly = null;
@@ -2664,6 +2676,9 @@ internal static class SmokeRunner
                         break;
                     case "--preview":
                         syncApplyPreview = Next(args, ref i);
+                        break;
+                    case "--insertion-strategy":
+                        insertionStrategyValue = Next(args, ref i);
                         break;
                     case "--sync-reconcile":
                         syncReconcileAssembly = Next(args, ref i);
@@ -2896,6 +2911,24 @@ internal static class SmokeRunner
             {
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--exclude is supported only with --sync-preview or --sync-apply.");
+            }
+
+            var insertionStrategy = SolidWorksInsertionStrategy.Sequential;
+            if (insertionStrategyValue is not null)
+            {
+                if (!applyOnly)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--insertion-strategy is supported only with --sync-apply.");
+                }
+
+                if (string.Equals(insertionStrategyValue, "batched", StringComparison.OrdinalIgnoreCase))
+                    insertionStrategy = SolidWorksInsertionStrategy.Batched;
+                else if (!string.Equals(insertionStrategyValue, "sequential", StringComparison.OrdinalIgnoreCase))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--insertion-strategy must be 'sequential' or 'batched'.");
+                }
             }
             var resolutionRequested = syncReconcileAssembly is not null
                 || syncConfirmAppliedAssembly is not null
@@ -3227,6 +3260,7 @@ internal static class SmokeRunner
                     SyncApplyAssembly = syncApplyAssembly,
                     SyncApplyPreviewPath = syncApplyPreview,
                     ExcludeDesignators = ParseDesignators(excludeDesignatorsValue),
+                    InsertionStrategy = insertionStrategy,
                 };
             }
 
