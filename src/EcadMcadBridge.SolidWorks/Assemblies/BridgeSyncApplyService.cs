@@ -212,7 +212,8 @@ public sealed class BridgeSyncApplyService
         Action<BridgeSyncApplyProgress>? progress = null,
         SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched,
         SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.IdentityOnly,
-        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Implicit)
+        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Implicit,
+        SolidWorksAssemblyOpenMode assemblyOpenMode = SolidWorksAssemblyOpenMode.Default)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -570,7 +571,8 @@ public sealed class BridgeSyncApplyService
                         solidWorks,
                         insertionStrategy: insertionStrategy,
                         occurrenceNaming: occurrenceNaming,
-                        partLoadMode: partLoadMode)
+                        partLoadMode: partLoadMode,
+                        assemblyOpenMode: assemblyOpenMode)
                     .Sync(
                     target,
                     read,

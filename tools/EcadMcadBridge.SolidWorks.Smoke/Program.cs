@@ -1364,6 +1364,7 @@ internal static class SmokeRunner
             insertionStrategy: options.InsertionStrategy,
             occurrenceNaming: options.OccurrenceNaming,
             partLoadMode: options.PartLoadMode,
+            assemblyOpenMode: options.AssemblyOpenMode,
             progress: progressEvent => Console.WriteLine(
                 "progress|" + progressEvent.Stage +
                 "|" + (progressEvent.ComponentId ?? string.Empty) +
@@ -1393,6 +1394,7 @@ internal static class SmokeRunner
             insertionStrategy = options.InsertionStrategy.ToString(),
             occurrenceNaming = options.OccurrenceNaming.ToString(),
             partLoadMode = options.PartLoadMode.ToString(),
+            assemblyOpenMode = options.AssemblyOpenMode.ToString(),
             applyElapsedMs = applyWatch.ElapsedMilliseconds,
             peakSolidWorksWorkingSetMb = memorySampler.PeakWorkingSetMb,
             metrics = result.Metrics,
@@ -1421,6 +1423,7 @@ internal static class SmokeRunner
                 "|strategy=" + (metrics.Sync?.Insertion?.Strategy ?? "none") +
                 "|names=" + (metrics.Sync?.Insertion?.RenameCalls > 0 ? "Rename" : "IdentityOnly") +
                 "|partLoad=" + (metrics.Sync?.PartLoading?.Mode ?? "none") +
+                "|assemblyOpen=" + (options.AssemblyOpenMode.ToString()) +
                 "|opens=" + (metrics.Sync?.PartLoading?.OpenCalls ?? 0) +
                 "|activates=" + (metrics.Sync?.PartLoading?.ActivateCalls ?? 0) +
                 "|closes=" + (metrics.Sync?.PartLoading?.CloseCalls ?? 0) +
@@ -2568,6 +2571,9 @@ internal static class SmokeRunner
         public SolidWorksPartLoadMode PartLoadMode { get; init; } =
             SolidWorksPartLoadMode.Implicit;
 
+        public SolidWorksAssemblyOpenMode AssemblyOpenMode { get; init; } =
+            SolidWorksAssemblyOpenMode.Default;
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -2593,6 +2599,7 @@ internal static class SmokeRunner
             string? insertionStrategyValue = null;
             string? occurrenceNamingValue = null;
             string? partLoadModeValue = null;
+            string? assemblyOpenModeValue = null;
             string? syncReconcileAssembly = null;
             string? syncConfirmAppliedAssembly = null;
             string? syncConfirmNotAppliedAssembly = null;
@@ -2705,6 +2712,9 @@ internal static class SmokeRunner
                         break;
                     case "--part-load":
                         partLoadModeValue = Next(args, ref i);
+                        break;
+                    case "--assembly-open":
+                        assemblyOpenModeValue = Next(args, ref i);
                         break;
                     case "--sync-reconcile":
                         syncReconcileAssembly = Next(args, ref i);
@@ -2990,6 +3000,24 @@ internal static class SmokeRunner
                 {
                     return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                         "--part-load must be 'preload' or 'implicit'.");
+                }
+            }
+
+            var assemblyOpenMode = SolidWorksAssemblyOpenMode.Default;
+            if (assemblyOpenModeValue is not null)
+            {
+                if (!applyOnly)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--assembly-open is supported only with --sync-apply.");
+                }
+
+                if (string.Equals(assemblyOpenModeValue, "lightweight", StringComparison.OrdinalIgnoreCase))
+                    assemblyOpenMode = SolidWorksAssemblyOpenMode.Lightweight;
+                else if (!string.Equals(assemblyOpenModeValue, "default", StringComparison.OrdinalIgnoreCase))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--assembly-open must be 'default' or 'lightweight'.");
                 }
             }
             var resolutionRequested = syncReconcileAssembly is not null
@@ -3325,6 +3353,7 @@ internal static class SmokeRunner
                     InsertionStrategy = insertionStrategy,
                     OccurrenceNaming = occurrenceNaming,
                     PartLoadMode = partLoadMode,
+                    AssemblyOpenMode = assemblyOpenMode,
                 };
             }
 

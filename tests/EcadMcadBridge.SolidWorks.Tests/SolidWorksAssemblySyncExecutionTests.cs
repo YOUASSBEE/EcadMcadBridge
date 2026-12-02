@@ -623,6 +623,93 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         // Solid-body geometry belongs to the Part, so each unique Part is probed once even
         // though its occurrences are ten.
         Assert.Equal(2, assembly.Components.Sum(item => item.PartDocLookups));
+        Assert.NotNull(result.Metrics.Verification);
+        var verification = result.Metrics.Verification!;
+        Assert.Equal(10, verification.Occurrences);
+        Assert.Equal(10, verification.GetComponentByIdCalls);
+        Assert.Equal(10, verification.GetIdCalls);
+        Assert.Equal(10, verification.PathReads);
+        Assert.Equal(10, verification.TransformReads);
+        Assert.Equal(1, verification.GetComponentsCalls);
+    }
+
+    [Fact]
+    public void VerificationOnlyRead_SkipsOptionalComponentProperties()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var assemblyPath = Path.Combine(temp.Path, "bridge.SLDASM");
+        var first = new FakeComponent("part-a", Path.Combine(temp.Path, "a.SLDPRT"), StoredTransform, isFixed: true);
+        var second = new FakeComponent("part-b", Path.Combine(temp.Path, "b.SLDPRT"), StoredTransform, isFixed: true);
+        var assembly = new FakeAssemblyDocument(assemblyPath, new[] { first, second });
+        var identities = new[]
+        {
+            new BridgeOccurrenceIdentity(first.ComponentId, "BRIDGE-a", "component-a", 0, "sync", "a.SLDPRT"),
+            new BridgeOccurrenceIdentity(second.ComponentId, "BRIDGE-b", "component-b", 0, "sync", "b.SLDPRT"),
+        };
+        var diagnostics = new List<SolidWorksDiagnostic>();
+        var calls = new SolidWorksComCallCounter();
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var byId = new Dictionary<int, Component2>();
+
+        var components = SolidWorksAssemblySyncService.ReadComponents(
+            assembly.Proxy,
+            diagnostics,
+            identities: identities,
+            calls: calls,
+            verificationOnly: true,
+            componentPaths: paths,
+            componentsById: byId);
+
+        Assert.NotNull(components);
+        Assert.Empty(diagnostics);
+        Assert.Equal(2, components!.Count);
+        Assert.All(components, item =>
+        {
+            Assert.False(item.IsFixed);
+            Assert.False(item.Suppressed);
+        });
+        Assert.Equal(0, first.Name2Reads + second.Name2Reads);
+        Assert.Equal(0, first.SuppressedReads + second.SuppressedReads);
+        Assert.Equal(0, first.FixedReads + second.FixedReads);
+        Assert.Equal(2, calls.GetIdCalls);
+        Assert.Equal(2, calls.PathReads);
+        Assert.Equal(2, calls.TransformReads);
+        Assert.Equal(1, calls.GetComponentsCalls);
+        Assert.Equal(2, paths.Count);
+        Assert.Equal(2, byId.Count);
+    }
+
+    [Fact]
+    public void WrongComponentByIdResolution_FailsClosedWithoutSave()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath)
+        {
+            ReturnWrongComponentById = true,
+        };
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Batched)
+            .Sync(
+                setup.AssemblyPath,
+                setup.Read,
+                setup.ImportPlan,
+                setup.Placement);
+
+        Assert.False(result.Success);
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-154");
+        // The assembly is saved before reopen verification; a failed GetComponentByID proof
+        // must leave the side-car without new entities.
+        Assert.Equal(1, assembly.SaveCalls);
+        var state = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(state);
+        Assert.Empty(state!.Entities);
     }
 
     [Fact]

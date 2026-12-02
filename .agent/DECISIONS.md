@@ -45,6 +45,7 @@
 | D-037 | Один финальный Save/Reopen после всех bounded Part-групп, освобождение Part-документов по группам, phase metrics | Proposed | 2026-12-02 |
 | D-038 | Пакетная вставка occurrences через `AddComponents3` (один вызов на unique Part) вместо `AddComponent5` + solve на каждый occurrence | Proposed | 2026-12-02 |
 | D-039 | Identity-only naming (без Rename), implicit загрузка Parts через insertion, пакет на bounded-группу, body-check один раз на unique Part | Proposed | 2026-12-03 |
+| D-040 | Reopen verification: один проход инвентаризации, Component2 reuse для 371 `GetComponentByID`, без повторного `GetID`; lightweight open отклонён по измерениям | Proposed | 2026-12-03 |
 
 ---
 
@@ -1775,6 +1776,41 @@ O(groups) полных save/reopen. Identity, `IsFullInventory`, D-024/D-026/D-0
 узкие места: `AddComponents3` с implicit загрузкой (46.6 с), identity 14.8 с, финальный
 Reopen/verify 39.0 с, Save 14.1 с, preparation 8.3 с. Цель 120 с не достигнута; снижение
 требует изменения bounded-стратегии или отключения обязательного reopen verification.
+
+---
+
+## D-040 — Reopen verification: один проход и переиспользование Component2
+
+**Статус:** Proposed (`BRIDGE-000109`, 2026-12-03; runtime 10 и 371 occurrence `Verified`).
+
+**Контекст.** BRIDGE-000108 финальная проверка занимала 39 с в отчёте, но её состав не был
+измерен. В чистой сессии тот же workload дал 77.2 с: повторное перечисление components для
+tracking (20.9 с), повторное чтение `Name2`/`IsSuppressed`/`IsFixed` (16.3 с), повторный `GetID`
+после `GetComponentByID` (4.3 с), reopen 27.1 с.
+
+**Решение.**
+
+1. Один проход `ReadComponents` после reopen собирает snapshots, полные пути и карту
+   `componentId → Component2`. Tracking владения использует уже прочитанные пути
+   (`TrackOpenDocuments`), без второго `GetComponents` и повторных `GetPathName`.
+2. `GetComponentByID` вызывается для всех 371 identity (контракт D-035 сохранён). Доказательство
+   соответствия — совпадение COM-указателя resolved-компонента с enumerated-компонентом
+   (`Marshal.GetIUnknownForObject`), без дополнительного `GetID` round-trip.
+3. `verificationOnly`-чтение не запрашивает `Name2` при известной identity, не читает
+   `IsSuppressed`, а `IsFixed` читает только для board occurrence. Полный режим для planner/
+   preview/change-set не меняется.
+4. `swOpenDocOptions_LoadLightweight` для Assembly проверен на 371: `Verified`, но медленнее
+   (60.9 с против 46.6 с; ReadComponents 20.0 с против 6.3 с) — production остаётся `Default`;
+   режим доступен как `--assembly-open lightweight` для диагностики.
+5. Финальная верификация инструментирована отдельными таймерами и счётчиками COM:
+   close-before, open, track, read, id-lookup, state, close-after; `GetDocuments` считается
+   через `SolidWorksDocumentTracker.SnapshotReads`.
+
+**Последствия.** Verification 77.2 → 46.6 с (лучший прогон), 56.4 с в финальном warm-прогоне;
+COM: `GetID` 742 → 371, `GetComponents` 2 → 1, `PathReads` 742 → 371, `GetComponentByID` 371
+сохранены. Open 23.7–29.9 с и закрытие 102 документов (218 `GetDocuments`) — остаточные
+узкие места; цель 20 с недостижима без отказа от обязательного reopen или изменения cleanup.
+Fail-closed проверки не ослаблены.
 
 ---
 

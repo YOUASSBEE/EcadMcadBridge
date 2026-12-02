@@ -91,6 +91,16 @@ public enum SolidWorksPartLoadMode
     Implicit,
 }
 
+/// <summary>How the assembly document is opened for planning and verification.</summary>
+public enum SolidWorksAssemblyOpenMode
+{
+    /// <summary>Normal silent open; component documents load as SOLIDWORKS decides.</summary>
+    Default,
+
+    /// <summary>Silent open with <c>swOpenDocOptions_LoadLightweight</c>.</summary>
+    Lightweight,
+}
+
 /// <summary>Part-document lifecycle work for one synchronization.</summary>
 public sealed record SolidWorksPartLoadMetrics(
     string Mode,
@@ -161,20 +171,29 @@ public sealed class SolidWorksAssemblySyncService
     private readonly SolidWorksInsertionStrategy _insertionStrategy;
     private readonly SolidWorksOccurrenceNaming _occurrenceNaming;
     private readonly SolidWorksPartLoadMode _partLoadMode;
+    private readonly SolidWorksAssemblyOpenMode _assemblyOpenMode;
 
     public SolidWorksAssemblySyncService(
         ISldWorks solidWorks,
         int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts,
         SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched,
         SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.IdentityOnly,
-        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Implicit)
+        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Implicit,
+        SolidWorksAssemblyOpenMode assemblyOpenMode = SolidWorksAssemblyOpenMode.Default)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
         _maxOpenParts = Math.Max(1, maxOpenParts);
         _insertionStrategy = insertionStrategy;
         _occurrenceNaming = occurrenceNaming;
         _partLoadMode = partLoadMode;
+        _assemblyOpenMode = assemblyOpenMode;
     }
+
+    private int AssemblyOpenOptions =>
+        _assemblyOpenMode == SolidWorksAssemblyOpenMode.Lightweight
+            ? (int)swOpenDocOptions_e.swOpenDocOptions_Silent
+              | (int)swOpenDocOptions_e.swOpenDocOptions_LoadLightweight
+            : (int)swOpenDocOptions_e.swOpenDocOptions_Silent;
 
     public SolidWorksAssemblySyncResult Sync(
         string assemblyPath,
@@ -326,7 +345,7 @@ public sealed class SolidWorksAssemblySyncService
             document = _solidWorks.OpenDoc6(
                 path,
                 (int)swDocumentTypes_e.swDocASSEMBLY,
-                (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+                AssemblyOpenOptions,
                 string.Empty,
                 ref openErrors,
                 ref openWarnings) as ModelDoc2;
@@ -888,7 +907,7 @@ public sealed class SolidWorksAssemblySyncService
             document = _solidWorks.OpenDoc6(
                 path,
                 (int)swDocumentTypes_e.swDocASSEMBLY,
-                (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
+                AssemblyOpenOptions,
                 string.Empty,
                 ref reopenErrors,
                 ref reopenWarnings) as ModelDoc2;

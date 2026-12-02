@@ -1100,6 +1100,13 @@ bridge-owned occurrence (`BRIDGE-<hash>`), имена native part, примен�
    отображение component ID → BridgeOccurrenceId/ComponentId/BodyOrdinal/SyncId/Part. Replace
    сохраняет ID, delete/reinsert создаёт новый ID. Это только Proposed-контракт; production
    side-car и migration не изменялись.
+9. Reopen verification (D-040/BRIDGE-000109): один проход `GetComponents` собирает snapshots,
+   пути и карту `componentId → Component2`; tracking владения использует эти пути, а
+   `GetComponentByID` для каждой identity сравнивает resolved-компонент с enumerated по
+   COM-указателю (без повторного `GetID`). Verification-only чтение не запрашивает `Name2`,
+   `IsSuppressed`, а `IsFixed` — только для board. Фазы (close/open/track/read/lookup/state/
+   close) и счётчики COM входят в `SolidWorksVerificationMetrics`. Lightweight-open проверен
+   и отклонён: данные доступны, но медленнее.
 
 Side-car эволюционирует до схемы `1.1.0` (D-027): вместе с inventory хранятся `history`,
 `activeSyncId`, `confirmedSyncId` и `confirmedPackageId`. Файлы `1.0.0` читаются и мигрируются

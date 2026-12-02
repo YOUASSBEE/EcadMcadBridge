@@ -115,6 +115,12 @@ internal sealed class FakeComponent
 
     public int PartDocLookups { get; private set; }
 
+    public int Name2Reads { get; private set; }
+
+    public int SuppressedReads { get; private set; }
+
+    public int FixedReads { get; private set; }
+
     public Component2 Proxy { get; }
 
     private readonly IFakePartDocument _part = new FakePartDocument("part.SLDPRT").Proxy;
@@ -124,6 +130,8 @@ internal sealed class FakeComponent
         switch (method)
         {
             case "get_Name2":
+                Name2Reads++;
+                return Name;
             case "get_Name":
                 return Name;
             case "set_Name2":
@@ -146,6 +154,7 @@ internal sealed class FakeComponent
                 Transform = transform;
                 return true;
             case "IsFixed":
+                FixedReads++;
                 return IsFixed;
             case "ReplaceReference":
                 ReplaceCalls++;
@@ -153,6 +162,9 @@ internal sealed class FakeComponent
                     return 1;
                 PathName = args?[0] as string ?? PathName;
                 return 0;
+            case "IsSuppressed":
+                SuppressedReads++;
+                return false;
             case "GetModelDoc2":
                 PartDocLookups++;
                 return _part;
@@ -223,6 +235,8 @@ internal sealed class FakeAssemblyDocument
 
     public int BatchFailureAtCall { get; set; } = -1;
 
+    public bool ReturnWrongComponentById { get; set; }
+
     public int AddFailureAtCall { get; set; } = -1;
 
     public bool IgnoreRenameOnAdded { get; set; }
@@ -250,6 +264,8 @@ internal sealed class FakeAssemblyDocument
                     string.Equals(item.Name, componentName, StringComparison.Ordinal))?.Proxy;
             case "GetComponentByID":
                 var componentId = args?[0] is int id ? id : 0;
+                if (ReturnWrongComponentById)
+                    return Components.FirstOrDefault()?.Proxy;
                 return Components.FirstOrDefault(item => item.ComponentId == componentId)?.Proxy;
             case "AddComponent5":
                 AddCalls++;
