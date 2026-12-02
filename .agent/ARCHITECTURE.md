@@ -796,6 +796,11 @@ SOLIDWORKS readback — `≤ 0.001 mm` / `≤ 1e-8`. Любое расхожде
 Projection mismatch и compound Bottom остаются Unsupported. Полный контракт,
 fail-closed условия и критерии валидации — в D-024.
 
+D-041 (BRIDGE-000112) добавляет research-запись калибровки `1.1.0` с
+`footprintIdentityKind` / `bodyIdentityKind` и явным `modelState`; это
+исследовательское evidence, а не изменение production §6.6. Пакетный writer,
+catalog 1.2.0, `BuildBottom` и `SW-PLC-006`/`SW-PLC-007` остаются без изменений.
+
 ### 6.7 Board substrate export and assembly (BRIDGE-000019)
 
 Board substrate — отдельная сущность пакета, не фиктивный компонент:

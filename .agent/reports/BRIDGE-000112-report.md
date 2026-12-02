@@ -60,6 +60,8 @@ Offsets не выдумывались.
 - `.agent/calibrations/BRIDGE-000112/component-geometry.json` — exact Altium
   placement/model-state/origin values used to derive the records.
 - `.agent/DECISIONS.md` — proposed/accepted research decision D-041.
+- `.agent/ARCHITECTURE.md`, `.agent/DEVELOPMENT_RULES.md` — research-only note
+  for D-041; production contract unchanged.
 
 Никакие production-файлы placement, catalog 1.2.0, API ledger или package writer
 не менялись. Бинарные `.SLDASM`/`.SLDPRT`/STEP в Git не добавлялись (D-016).
