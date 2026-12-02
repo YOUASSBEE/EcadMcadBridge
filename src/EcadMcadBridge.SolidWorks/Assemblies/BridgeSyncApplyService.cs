@@ -210,7 +210,7 @@ public sealed class BridgeSyncApplyService
         BridgeGeometryPreparationScheduler? preparationScheduler = null,
         IReadOnlyList<string>? excludedDesignators = null,
         Action<BridgeSyncApplyProgress>? progress = null,
-        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Sequential)
+        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);

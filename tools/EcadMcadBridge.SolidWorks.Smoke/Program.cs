@@ -2548,7 +2548,7 @@ internal static class SmokeRunner
         public IReadOnlyList<string>? ExcludeDesignators { get; init; }
 
         public SolidWorksInsertionStrategy InsertionStrategy { get; init; } =
-            SolidWorksInsertionStrategy.Sequential;
+            SolidWorksInsertionStrategy.Batched;
 
         public static SmokeOptions Parse(string[] args)
         {
@@ -2913,7 +2913,7 @@ internal static class SmokeRunner
                     "--exclude is supported only with --sync-preview or --sync-apply.");
             }
 
-            var insertionStrategy = SolidWorksInsertionStrategy.Sequential;
+            var insertionStrategy = SolidWorksInsertionStrategy.Batched;
             if (insertionStrategyValue is not null)
             {
                 if (!applyOnly)

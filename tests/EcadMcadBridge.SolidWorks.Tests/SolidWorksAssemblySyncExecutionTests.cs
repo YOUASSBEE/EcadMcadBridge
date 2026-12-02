@@ -85,7 +85,10 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         var before = File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath));
         var (solidWorks, _) = SolidWorksFor(assembly);
 
-        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Sequential)
+            .Sync(
             setup.AssemblyPath,
             setup.Read,
             setup.ImportPlan,
@@ -500,7 +503,10 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
         var (solidWorks, _) = SolidWorksFor(assembly);
 
-        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Sequential)
+            .Sync(
             setup.AssemblyPath,
             setup.Read,
             setup.ImportPlan,
@@ -534,7 +540,10 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
         var (solidWorks, _) = SolidWorksFor(assembly);
 
-        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Sequential)
+            .Sync(
             setup.AssemblyPath,
             setup.Read,
             setup.ImportPlan,
@@ -602,6 +611,8 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.NotNull(identities);
         Assert.Equal(10, identities!.Identities.Count);
         Assert.Equal(10, identities.Identities.Select(item => item.SolidWorksComponentId).Distinct().Count());
+        Assert.All(identities.Identities, item =>
+            Assert.NotNull(assembly.Proxy.GetComponentByID(item.SolidWorksComponentId)));
     }
 
     [Fact]

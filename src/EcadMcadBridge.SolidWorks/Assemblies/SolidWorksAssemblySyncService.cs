@@ -110,7 +110,7 @@ public sealed class SolidWorksAssemblySyncService
     public SolidWorksAssemblySyncService(
         ISldWorks solidWorks,
         int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts,
-        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Sequential)
+        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
         _maxOpenParts = Math.Max(1, maxOpenParts);
@@ -827,7 +827,12 @@ public sealed class SolidWorksAssemblySyncService
                 reopenedAssembly,
                 diagnostics,
                 identities: nextState.Identities);
+            var identifiersResolved = VerifyComponentIdLookup(
+                reopenedAssembly,
+                nextState.Identities,
+                diagnostics);
             if (reopenedActual is null
+                || !identifiersResolved
                 || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
                 || !VerifyPersistedState(nextState, reopenedActual, board, diagnostics))
             {
@@ -1230,6 +1235,52 @@ public sealed class SolidWorksAssemblySyncService
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// A persisted identity must resolve through <c>IAssemblyDoc.GetComponentByID</c> after the
+    /// final save and reopen; otherwise the side-car points at a component that no longer exists.
+    /// </summary>
+    private static bool VerifyComponentIdLookup(
+        AssemblyDoc assembly,
+        IReadOnlyList<BridgeOccurrenceIdentity> identities,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var verified = true;
+        foreach (var identity in identities)
+        {
+            try
+            {
+                if (assembly.GetComponentByID(identity.SolidWorksComponentId) is not Component2 component)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-154",
+                        identity.BridgeOccurrenceId,
+                        "GetComponentByID did not resolve the persisted SOLIDWORKS component ID."));
+                    verified = false;
+                    continue;
+                }
+
+                if (component.GetID() != identity.SolidWorksComponentId)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-154",
+                        identity.BridgeOccurrenceId,
+                        "GetComponentByID resolved a component with a different component ID."));
+                    verified = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-154",
+                    identity.BridgeOccurrenceId,
+                    "GetComponentByID verification failed: " + ex.GetType().Name + "."));
+                verified = false;
+            }
+        }
+
+        return verified;
     }
 
     internal static List<SolidWorksAssemblyComponentSnapshot>? ReadComponents(

@@ -43,6 +43,7 @@
 | D-035 | Persistent occurrence identity через SOLIDWORKS component ID; имя не является identity | Proposed | 2026-12-01 |
 | D-036 | Installation contract и CLI discovery: единый Add-in+CLI artifact, versioned manifest, fail-closed overrides, без repository-relative путей | Accepted | 2026-12-02 |
 | D-037 | Один финальный Save/Reopen после всех bounded Part-групп, освобождение Part-документов по группам, phase metrics | Proposed | 2026-12-02 |
+| D-038 | Пакетная вставка occurrences через `AddComponents3` (один вызов на unique Part) вместо `AddComponent5` + solve на каждый occurrence | Proposed | 2026-12-02 |
 
 ---
 
@@ -1697,6 +1698,41 @@ fixture обязательно до Accepted).
 O(groups) полных save/reopen. Identity, `IsFullInventory`, D-024/D-026/D-035 и side-car схема
 не меняются. Остаётся риск: SOLIDWORKS должен сохранять и переоткрывать occurrences, чьи Part-
 документы закрыты (lightweight); это проверяется fail-closed verification и runtime-fixture.
+
+---
+
+## D-038 — Пакетная вставка occurrences через `AddComponents3`
+
+**Статус:** Proposed (`BRIDGE-000107`, 2026-12-02; runtime 10 и 371 occurrence выполнены,
+`Verified`; Accepted — за оператором).
+
+**Контекст.** BRIDGE-000106 измерила 634 с на insertion: 371 × `AddComponent5` плюс
+371 × `SetTransformAndSolve3`. Каждый occurrence давал два solve/rebuild сборки, поэтому
+стоимость росла с размером сборки. Документированный `IAssemblyDoc.AddComponents3` принимает
+массив имён, массив `count × 16` transforms и имена coordinate systems.
+
+**Решение.**
+
+1. Production-путь для `Add` использует `AddComponents3`: один вызов на unique native Part,
+   `Names` содержит путь Part столько раз, сколько occurrences этого Part в группе,
+   `Transforms` — 16 doubles на occurrence в порядке `MathTransform.ArrayData` (S-018),
+   `CoordinateSystemNames` — пустые строки.
+2. `GetID()` читается сразу после пакетной вставки; identity остаётся SOLIDWORKS component ID
+   (D-035), sidecar mapping не меняется.
+3. Результат вызова проверяется: массив той же длины, каждый элемент — `Component2`; иначе
+   fail-closed `SW-SYNC-153`, Assembly не сохраняется.
+4. Последовательный `AddComponent5` + `SetTransformAndSolve3` сохраняется как diagnostic-вариант
+   (`--insertion-strategy sequential`) и покрыт unit-тестами; default — batched.
+5. Rename occurrence остаётся (это не identity); на 371 он стоит ~97 с и является следующим
+   узким местом после пакетной вставки.
+6. Один финальный Save/Reopen, bounded Part groups и `SW-SYNC-142` (D-037) не меняются.
+
+**Последствия.** На 371 occurrence: 371 add + 371 transform заменены на 105 пакетных вызовов;
+чистая вставка с трансформациями 206 с → 38.4 с (5.4x), полный InsertionMs 299.7 с → 140.6 с
+в одной сессии (2.13x), против BRIDGE-000106 633.8 с → 140.6 с (4.5x). Identity 371/371,
+повторный Apply — NoOp без изменения SHA. Риск: пакетный вызов не делает per-occurrence solve;
+корректность подтверждается только финальным Save/Reopen verification, поэтому проверки не
+ослабляются.
 
 ---
 
