@@ -9,7 +9,7 @@ updated: 2026-12-02T14:20:00+03:00
 base: source
 branch: agent/BRIDGE-000101-engineer-workflow-acceptance
 commit: 76ba6778a3d885d6d632dd921d0cbc3f9f949302
-pr: PENDING
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/64
 related: [BRIDGE-000100, BRIDGE-000099, BRIDGE-000098, BRIDGE-000091, BRIDGE-000090]
 ---
 
@@ -242,4 +242,4 @@ Bridge (`The Bridge command executable was not found`), а в панели не�
 - Implementation SHA: не применимо (код не менялся).
 - Report SHA: `76ba6778a3d885d6d632dd921d0cbc3f9f949302`.
 - Link SHA: коммит, добавляющий PR-ссылку (HEAD ветки).
-- PR: PENDING → `source`. Не смержен, `source` не изменялся.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/64 → `source`. Не смержен, `source` не изменялся.
