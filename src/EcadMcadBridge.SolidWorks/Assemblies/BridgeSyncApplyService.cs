@@ -210,7 +210,9 @@ public sealed class BridgeSyncApplyService
         BridgeGeometryPreparationScheduler? preparationScheduler = null,
         IReadOnlyList<string>? excludedDesignators = null,
         Action<BridgeSyncApplyProgress>? progress = null,
-        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched)
+        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched,
+        SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.Rename,
+        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Preload)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -564,7 +566,9 @@ public sealed class BridgeSyncApplyService
                 var syncWatch = System.Diagnostics.Stopwatch.StartNew();
                 var syncOutcome = new SolidWorksAssemblySyncService(
                         solidWorks,
-                        insertionStrategy: insertionStrategy)
+                        insertionStrategy: insertionStrategy,
+                        occurrenceNaming: occurrenceNaming,
+                        partLoadMode: partLoadMode)
                     .Sync(
                     target,
                     read,

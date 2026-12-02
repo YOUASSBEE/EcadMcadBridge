@@ -48,7 +48,40 @@ public sealed record SolidWorksSyncMetrics(
     long SaveMs,
     long VerifyMs,
     long TotalMs,
-    SolidWorksInsertionMetrics? Insertion = null);
+    SolidWorksInsertionMetrics? Insertion = null,
+    SolidWorksPartLoadMetrics? PartLoading = null);
+
+/// <summary>How live occurrence names are handled after insertion.</summary>
+public enum SolidWorksOccurrenceNaming
+{
+    /// <summary>Copy the Bridge occurrence name into the SOLIDWORKS component feature.</summary>
+    Rename,
+
+    /// <summary>Keep the native Part name; identity remains the component ID.</summary>
+    IdentityOnly,
+}
+
+/// <summary>How unique native Parts are loaded before occurrences are inserted.</summary>
+public enum SolidWorksPartLoadMode
+{
+    /// <summary>Open every unique Part with <c>OpenDoc6</c> and activate the assembly per group.</summary>
+    Preload,
+
+    /// <summary>Let the documented insertion call load the Part, without an explicit open/activate.</summary>
+    Implicit,
+}
+
+/// <summary>Part-document lifecycle work for one synchronization.</summary>
+public sealed record SolidWorksPartLoadMetrics(
+    string Mode,
+    int OpenCalls,
+    int ActivateCalls,
+    int CloseCalls,
+    int TrackedDocuments,
+    long OpenMs,
+    long ActivateMs,
+    long CloseMs,
+    long TrackMs);
 
 /// <summary>Per-occurrence insertion work, so a benchmark can separate COM costs.</summary>
 public sealed record SolidWorksInsertionSample(
@@ -106,15 +139,21 @@ public sealed class SolidWorksAssemblySyncService
     private readonly ISldWorks _solidWorks;
     private readonly int _maxOpenParts;
     private readonly SolidWorksInsertionStrategy _insertionStrategy;
+    private readonly SolidWorksOccurrenceNaming _occurrenceNaming;
+    private readonly SolidWorksPartLoadMode _partLoadMode;
 
     public SolidWorksAssemblySyncService(
         ISldWorks solidWorks,
         int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts,
-        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched)
+        SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched,
+        SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.Rename,
+        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Preload)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
         _maxOpenParts = Math.Max(1, maxOpenParts);
         _insertionStrategy = insertionStrategy;
+        _occurrenceNaming = occurrenceNaming;
+        _partLoadMode = partLoadMode;
     }
 
     public SolidWorksAssemblySyncResult Sync(
@@ -157,6 +196,7 @@ public sealed class SolidWorksAssemblySyncService
         var partGroupsCount = 0;
         var uniqueParts = 0;
         var insertion = new SolidWorksInsertionRecorder();
+        var partLoad = new SolidWorksPartLoadRecorder();
 
         SolidWorksDocumentTracker tracker;
         try
@@ -518,33 +558,45 @@ public sealed class SolidWorksAssemblySyncService
                 var group = partGroups[groupIndex];
                 progress?.Invoke(new SolidWorksSyncProgress(
                     "part-group", null, null, groupIndex + 1, partGroups.Count,
-                    "Loading " + group.PartPaths.Count.ToString(CultureInfo.InvariantCulture) +
-                    " native part(s)"));
+                    _partLoadMode == SolidWorksPartLoadMode.Preload
+                        ? "Loading " + group.PartPaths.Count.ToString(CultureInfo.InvariantCulture) +
+                          " native part(s)"
+                        : "Inserting " + group.Decisions.Count.ToString(CultureInfo.InvariantCulture) +
+                          " occurrence(s)"));
                 phaseWatch.Restart();
-                if (!LoadUniqueParts(group.PartPaths, tracker, diagnostics)
-                    || !ActivateAssembly(document!, diagnostics))
+                if (_partLoadMode == SolidWorksPartLoadMode.Preload)
                 {
-                    partLoadMs += phaseWatch.ElapsedMilliseconds;
-                    if (!tracker.ComUnavailable)
-                        CloseAndReport(diagnostics, tracker, document);
-                    return Failure(
-                        path,
-                        diagnostics,
-                        warnings,
-                        tracker,
-                        appliedUpdated,
-                        appliedAdded,
-                        plan.MarkedStale,
-                        plan.Skipped,
-                        plan.Conflicts,
-                        SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
-                        journalState: journalState,
-                        journalEntry: journalEntry,
-                        journalStatePath: statePath);
+                    var loaded = LoadUniqueParts(group.PartPaths, tracker, diagnostics);
+                    var openMs = phaseWatch.ElapsedMilliseconds;
+                    phaseWatch.Restart();
+                    loaded = loaded && ActivateAssembly(document!, diagnostics);
+                    var activateMs = phaseWatch.ElapsedMilliseconds;
+                    partLoad.Open(group.PartPaths.Count, openMs);
+                    partLoad.Activate(activateMs);
+                    partLoadMs += openMs + activateMs;
+                    if (!loaded)
+                    {
+                        if (!tracker.ComUnavailable)
+                            CloseAndReport(diagnostics, tracker, document);
+                        return Failure(
+                            path,
+                            diagnostics,
+                            warnings,
+                            tracker,
+                            appliedUpdated,
+                            appliedAdded,
+                            plan.MarkedStale,
+                            plan.Skipped,
+                            plan.Conflicts,
+                            SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                            journalState: journalState,
+                            journalEntry: journalEntry,
+                            journalStatePath: statePath);
+                    }
+
+                    partOpens += group.PartPaths.Count;
                 }
 
-                partOpens += group.PartPaths.Count;
-                partLoadMs += phaseWatch.ElapsedMilliseconds;
                 phaseWatch.Restart();
 
                 var groupComponents = new Dictionary<string, Component2>(StringComparer.Ordinal);
@@ -560,6 +612,13 @@ public sealed class SolidWorksAssemblySyncService
                     tracker,
                     insertion,
                     diagnostics);
+                if (_partLoadMode == SolidWorksPartLoadMode.Implicit)
+                {
+                    var trackWatch = Stopwatch.StartNew();
+                    var tracked = tracker.TrackOpenDocuments(group.PartPaths);
+                    partLoad.Track(tracked, trackWatch.ElapsedMilliseconds);
+                }
+
                 appliedAdded += groupComponents.Count;
                 if (!inserted)
                     break;
@@ -585,27 +644,30 @@ public sealed class SolidWorksAssemblySyncService
                 if (groupComponents.Count != addDecisions.Length)
                     break;
 
-                var renameWatch = Stopwatch.StartNew();
-                var renamed = RenameGroupComponents(assembly, groupComponents, diagnostics);
-                insertion.Rename(renameWatch.ElapsedMilliseconds);
-                if (!renamed)
+                if (_occurrenceNaming == SolidWorksOccurrenceNaming.Rename)
                 {
-                    if (!tracker.ComUnavailable)
-                        CloseAndReport(diagnostics, tracker, document);
-                    return Failure(
-                        path,
-                        diagnostics,
-                        warnings,
-                        tracker,
-                        appliedUpdated,
-                        appliedAdded,
-                        plan.MarkedStale,
-                        plan.Skipped,
-                        plan.Conflicts,
-                        SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
-                        journalState: journalState,
-                        journalEntry: journalEntry,
-                        journalStatePath: statePath);
+                    var renameWatch = Stopwatch.StartNew();
+                    var renamed = RenameGroupComponents(assembly, groupComponents, diagnostics);
+                    insertion.Rename(renameWatch.ElapsedMilliseconds);
+                    if (!renamed)
+                    {
+                        if (!tracker.ComUnavailable)
+                            CloseAndReport(diagnostics, tracker, document);
+                        return Failure(
+                            path,
+                            diagnostics,
+                            warnings,
+                            tracker,
+                            appliedUpdated,
+                            appliedAdded,
+                            plan.MarkedStale,
+                            plan.Skipped,
+                            plan.Conflicts,
+                            SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                            journalState: journalState,
+                            journalEntry: journalEntry,
+                            journalStatePath: statePath);
+                    }
                 }
 
                 foreach (var item in groupComponents)
@@ -621,6 +683,7 @@ public sealed class SolidWorksAssemblySyncService
                         state,
                         liveAdded,
                         appliedIds,
+                        _occurrenceNaming == SolidWorksOccurrenceNaming.Rename,
                         diagnostics))
                 {
                     if (!tracker.ComUnavailable)
@@ -645,7 +708,10 @@ public sealed class SolidWorksAssemblySyncService
                 // group's Part documents keeps the open-document count bounded without the old
                 // Save/Reopen per group, which multiplied rebuild and disk I/O by the group count.
                 verifyMs += phaseWatch.ElapsedMilliseconds;
-                partCloses += ReleasePartDocuments(group.PartPaths, diagnostics);
+                var closeWatch = Stopwatch.StartNew();
+                var closed = ReleasePartDocuments(group.PartPaths, diagnostics);
+                partLoad.Close(closed, closeWatch.ElapsedMilliseconds);
+                partCloses += closed;
                 progress?.Invoke(new SolidWorksSyncProgress(
                     "part-group-completed", null, null, groupIndex + 1, partGroups.Count,
                     "Native part group released"));
@@ -955,7 +1021,8 @@ public sealed class SolidWorksAssemblySyncService
                 saveMs,
                 verifyMs,
                 totalWatch.ElapsedMilliseconds,
-                insertion.Build(_insertionStrategy.ToString()));
+                insertion.Build(_insertionStrategy.ToString()),
+                partLoad.Build(_partLoadMode.ToString()));
             return new SolidWorksAssemblySyncResult(
                 path,
                 success ? plan.Status : "failed",
@@ -1547,6 +1614,7 @@ public sealed class SolidWorksAssemblySyncService
         BridgeAssemblyState state,
         IReadOnlyDictionary<string, Component2> liveAdded,
         IReadOnlyDictionary<string, int> appliedIds,
+        bool requireOccurrenceNames,
         List<SolidWorksDiagnostic> diagnostics)
     {
         var verified = true;
@@ -1637,7 +1705,8 @@ public sealed class SolidWorksAssemblySyncService
 
             var expectedPart = SolidWorksAssemblySyncPlanner.PartFileName(request.NativePartPath);
             var actualPart = SolidWorksAssemblySyncPlanner.PartFileName(component.GetPathName());
-            var nameMatches = string.Equals(component.Name2, decision.OccurrenceName, StringComparison.Ordinal);
+            var nameMatches = !requireOccurrenceNames
+                || string.Equals(component.Name2, decision.OccurrenceName, StringComparison.Ordinal);
             var partMatches = string.Equals(actualPart, expectedPart, StringComparison.OrdinalIgnoreCase);
             var transformMatches = TryReadTransform(component, out var actualTransform, out var transformError)
                 && SolidWorksAssemblySyncPlanner.TransformMatches(expectedTransform, actualTransform);
@@ -2493,4 +2562,56 @@ internal sealed class SolidWorksInsertionRecorder
             identityMs,
             0));
     }
+}
+
+/// <summary>
+/// Accumulates the native Part document lifecycle so an apply can separate explicit opening,
+/// assembly activation, ownership tracking and closing from the insertion work itself.
+/// </summary>
+internal sealed class SolidWorksPartLoadRecorder
+{
+    private int _openCalls;
+    private int _activateCalls;
+    private int _closeCalls;
+    private int _trackedDocuments;
+    private long _openMs;
+    private long _activateMs;
+    private long _closeMs;
+    private long _trackMs;
+
+    public void Open(int calls, long milliseconds)
+    {
+        _openCalls += calls;
+        _openMs += milliseconds;
+    }
+
+    public void Activate(long milliseconds)
+    {
+        _activateCalls++;
+        _activateMs += milliseconds;
+    }
+
+    public void Track(int documents, long milliseconds)
+    {
+        _trackedDocuments += documents;
+        _trackMs += milliseconds;
+    }
+
+    public void Close(int calls, long milliseconds)
+    {
+        _closeCalls += calls;
+        _closeMs += milliseconds;
+    }
+
+    public SolidWorksPartLoadMetrics Build(string mode) =>
+        new(
+            mode,
+            _openCalls,
+            _activateCalls,
+            _closeCalls,
+            _trackedDocuments,
+            _openMs,
+            _activateMs,
+            _closeMs,
+            _trackMs);
 }

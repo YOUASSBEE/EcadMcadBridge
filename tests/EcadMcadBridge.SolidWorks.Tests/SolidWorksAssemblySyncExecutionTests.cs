@@ -645,6 +645,78 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Empty(state!.Entities);
     }
 
+    [Fact]
+    public void IdentityOnlyNaming_SkipsRenameAndKeepsComponentIdentity()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Batched,
+                occurrenceNaming: SolidWorksOccurrenceNaming.IdentityOnly,
+                partLoadMode: SolidWorksPartLoadMode.Preload)
+            .Sync(
+                setup.AssemblyPath,
+                setup.Read,
+                setup.ImportPlan,
+                setup.Placement);
+
+        Assert.True(
+            result.Success,
+            result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
+        Assert.NotNull(result.Metrics?.Insertion);
+        Assert.Equal(0, result.Metrics!.Insertion!.RenameCalls);
+        Assert.Equal(0, result.Metrics.Insertion.RenameMs);
+        var state = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(state);
+        Assert.Equal(10, state!.Identities.Count);
+        Assert.All(state.Identities, identity =>
+        {
+            var component = assembly.Proxy.GetComponentByID(identity.SolidWorksComponentId) as Component2;
+            Assert.NotNull(component);
+            Assert.NotEqual(identity.BridgeOccurrenceId, component!.Name2);
+        });
+    }
+
+    [Fact]
+    public void ImplicitPartLoading_SkipsExplicitPartOpenAndAssemblyActivation()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                insertionStrategy: SolidWorksInsertionStrategy.Batched,
+                occurrenceNaming: SolidWorksOccurrenceNaming.Rename,
+                partLoadMode: SolidWorksPartLoadMode.Implicit)
+            .Sync(
+                setup.AssemblyPath,
+                setup.Read,
+                setup.ImportPlan,
+                setup.Placement);
+
+        Assert.True(
+            result.Success,
+            result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
+        Assert.NotNull(result.Metrics?.PartLoading);
+        var partLoading = result.Metrics!.PartLoading!;
+        Assert.Equal("Implicit", partLoading.Mode);
+        Assert.Equal(0, partLoading.OpenCalls);
+        Assert.Equal(0, partLoading.ActivateCalls);
+        Assert.Equal(0, result.Metrics.PartOpens);
+        Assert.Equal(10, result.Metrics.Occurrences);
+        Assert.Equal(1, assembly.SaveCalls);
+    }
+
     private static BridgeAssemblyEntity RequestEntity(SolidWorksPlacementRequest request) =>
         new(
             request.ComponentId,

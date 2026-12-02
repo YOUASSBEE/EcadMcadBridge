@@ -1362,6 +1362,8 @@ internal static class SmokeRunner
             solidWorks,
             excludedDesignators: options.ExcludeDesignators,
             insertionStrategy: options.InsertionStrategy,
+            occurrenceNaming: options.OccurrenceNaming,
+            partLoadMode: options.PartLoadMode,
             progress: progressEvent => Console.WriteLine(
                 "progress|" + progressEvent.Stage +
                 "|" + (progressEvent.ComponentId ?? string.Empty) +
@@ -1389,6 +1391,8 @@ internal static class SmokeRunner
             reason = result.Reason,
             syncStatus = result.SyncResult?.Status,
             insertionStrategy = options.InsertionStrategy.ToString(),
+            occurrenceNaming = options.OccurrenceNaming.ToString(),
+            partLoadMode = options.PartLoadMode.ToString(),
             applyElapsedMs = applyWatch.ElapsedMilliseconds,
             peakSolidWorksWorkingSetMb = memorySampler.PeakWorkingSetMb,
             metrics = result.Metrics,
@@ -1415,6 +1419,14 @@ internal static class SmokeRunner
                 "|reopens=" + (metrics.Sync?.AssemblyReopens ?? 0) +
                 "|rebuilds=" + (metrics.Sync?.Rebuilds ?? 0) +
                 "|strategy=" + (metrics.Sync?.Insertion?.Strategy ?? "none") +
+                "|names=" + (metrics.Sync?.Insertion?.RenameCalls > 0 ? "Rename" : "IdentityOnly") +
+                "|partLoad=" + (metrics.Sync?.PartLoading?.Mode ?? "none") +
+                "|opens=" + (metrics.Sync?.PartLoading?.OpenCalls ?? 0) +
+                "|activates=" + (metrics.Sync?.PartLoading?.ActivateCalls ?? 0) +
+                "|closes=" + (metrics.Sync?.PartLoading?.CloseCalls ?? 0) +
+                "|partOpenMs=" + (metrics.Sync?.PartLoading?.OpenMs ?? 0) +
+                "|partActivateMs=" + (metrics.Sync?.PartLoading?.ActivateMs ?? 0) +
+                "|partCloseMs=" + (metrics.Sync?.PartLoading?.CloseMs ?? 0) +
                 "|addCalls=" + (metrics.Sync?.Insertion?.AddComponentCalls ?? 0) +
                 "|batchCalls=" + (metrics.Sync?.Insertion?.BatchAddCalls ?? 0) +
                 "|transformMs=" + (metrics.Sync?.Insertion?.TransformMs ?? 0) +
@@ -2550,6 +2562,12 @@ internal static class SmokeRunner
         public SolidWorksInsertionStrategy InsertionStrategy { get; init; } =
             SolidWorksInsertionStrategy.Batched;
 
+        public SolidWorksOccurrenceNaming OccurrenceNaming { get; init; } =
+            SolidWorksOccurrenceNaming.Rename;
+
+        public SolidWorksPartLoadMode PartLoadMode { get; init; } =
+            SolidWorksPartLoadMode.Preload;
+
         public static SmokeOptions Parse(string[] args)
         {
             string? package = null;
@@ -2573,6 +2591,8 @@ internal static class SmokeRunner
             string? syncApplyAssembly = null;
             string? syncApplyPreview = null;
             string? insertionStrategyValue = null;
+            string? occurrenceNamingValue = null;
+            string? partLoadModeValue = null;
             string? syncReconcileAssembly = null;
             string? syncConfirmAppliedAssembly = null;
             string? syncConfirmNotAppliedAssembly = null;
@@ -2679,6 +2699,12 @@ internal static class SmokeRunner
                         break;
                     case "--insertion-strategy":
                         insertionStrategyValue = Next(args, ref i);
+                        break;
+                    case "--occurrence-names":
+                        occurrenceNamingValue = Next(args, ref i);
+                        break;
+                    case "--part-load":
+                        partLoadModeValue = Next(args, ref i);
                         break;
                     case "--sync-reconcile":
                         syncReconcileAssembly = Next(args, ref i);
@@ -2928,6 +2954,42 @@ internal static class SmokeRunner
                 {
                     return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                         "--insertion-strategy must be 'sequential' or 'batched'.");
+                }
+            }
+
+            var occurrenceNaming = SolidWorksOccurrenceNaming.Rename;
+            if (occurrenceNamingValue is not null)
+            {
+                if (!applyOnly)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--occurrence-names is supported only with --sync-apply.");
+                }
+
+                if (string.Equals(occurrenceNamingValue, "none", StringComparison.OrdinalIgnoreCase))
+                    occurrenceNaming = SolidWorksOccurrenceNaming.IdentityOnly;
+                else if (!string.Equals(occurrenceNamingValue, "rename", StringComparison.OrdinalIgnoreCase))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--occurrence-names must be 'rename' or 'none'.");
+                }
+            }
+
+            var partLoadMode = SolidWorksPartLoadMode.Preload;
+            if (partLoadModeValue is not null)
+            {
+                if (!applyOnly)
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--part-load is supported only with --sync-apply.");
+                }
+
+                if (string.Equals(partLoadModeValue, "implicit", StringComparison.OrdinalIgnoreCase))
+                    partLoadMode = SolidWorksPartLoadMode.Implicit;
+                else if (!string.Equals(partLoadModeValue, "preload", StringComparison.OrdinalIgnoreCase))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "--part-load must be 'preload' or 'implicit'.");
                 }
             }
             var resolutionRequested = syncReconcileAssembly is not null
@@ -3261,6 +3323,8 @@ internal static class SmokeRunner
                     SyncApplyPreviewPath = syncApplyPreview,
                     ExcludeDesignators = ParseDesignators(excludeDesignatorsValue),
                     InsertionStrategy = insertionStrategy,
+                    OccurrenceNaming = occurrenceNaming,
+                    PartLoadMode = partLoadMode,
                 };
             }
 
