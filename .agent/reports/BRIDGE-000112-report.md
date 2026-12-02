@@ -76,6 +76,20 @@ Offsets не выдумывались.
 - `d_top` и `d_bottom_local` вычислены по D-024:
   `Rz(-θ) · (ModelOrigin.XY − Component.XY)`;
   `d_bottom_board=(d_bottom_local.X, −d_bottom_local.Y)`; `e=d_bottom_board−d_top`.
+- Воспроизводимая Bottom-трансформация для validated records (board-local,
+  mm, `AssetOriginLocal=0`, `Standoff=0`, `dz=0`):
+
+```text
+M_base = T(P_board + d_bottom_board, BottomSurfaceZ)
+         · Rx(180) · Rz(rz_norm) · Ry(ry) · Rx(rx)
+M      = T(P_board + e) · Rz(theta) · T(-P_board - e) · M_base
+```
+
+  где `theta` — ComponentRotationDeg, `rx=90°`, `ry=0`, `rz_norm=0` для
+  CAP/RES/SOD; `e≈0`. То есть фактическая ориентация — `Rx(270°)` относительно
+  модели; это и есть проверенная side-dependent часть, а не простой mirror.
+  Для WDFN `rz_norm=90°`, поэтому формула даёт compound state и запись не
+  принимается.
 
 ### 3.1. `CAP 0402_1005` — validated
 
