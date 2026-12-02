@@ -6,20 +6,21 @@ using PCB;
 namespace EcadMcadBridge.Altium.Adapter;
 
 /// <summary>
-/// Reads the operator's PCB selection into CAD-independent Top-only candidates.
+/// Reads the operator's PCB selection into CAD-independent two-sided candidates.
 /// Every SDK call here is read-only; the original selection is never changed.
 /// </summary>
-internal static class AltiumTopOnlySelectionReader
+internal static class AltiumTwoSidedSelectionReader
 {
-    public static IReadOnlyList<TopOnlySelectionCandidate> Read(IPCB_Board board) =>
+    public static IReadOnlyList<TwoSidedSelectionCandidate> Read(IPCB_Board board) =>
         Read(board, allWhenEmpty: false);
 
     /// <summary>
     /// <paramref name="allWhenEmpty"/> implements the one-click import: when the operator has not
-    /// selected anything, every board component becomes a candidate. The Top-only policy still
-    /// rejects Bottom components, bodies and placements afterwards, so this never widens the gate.
+    /// selected anything, every board component becomes a candidate. The two-sided policy accepts
+    /// both Top and Bottom components and bodies, and only rejects components whose ownership or
+    /// body projection cannot be proven.
     /// </summary>
-    public static IReadOnlyList<TopOnlySelectionCandidate> Read(IPCB_Board board, bool allWhenEmpty)
+    public static IReadOnlyList<TwoSidedSelectionCandidate> Read(IPCB_Board board, bool allWhenEmpty)
     {
         ArgumentNullException.ThrowIfNull(board);
 
@@ -27,18 +28,18 @@ internal static class AltiumTopOnlySelectionReader
         var selected = store.Capture();
         if (selected.Count == 0 && allWhenEmpty)
         {
-            BridgeLogger.Write("INFO", "TOP_ONLY_SELECTION", "source=all-components; selection was empty");
+            BridgeLogger.Write("INFO", "TWO_SIDED_SELECTION", "source=all-components; selection was empty");
             return ReadAll(board);
         }
 
-        var candidates = new List<TopOnlySelectionCandidate>(selected.Count);
+        var candidates = new List<TwoSidedSelectionCandidate>(selected.Count);
         foreach (var item in selected)
         {
             var reference = store.Describe(item);
             var component = ResolveComponent(item);
             if (component is null)
             {
-                candidates.Add(new TopOnlySelectionCandidate(
+                candidates.Add(new TwoSidedSelectionCandidate(
                     string.IsNullOrWhiteSpace(reference) ? "unknown" : reference,
                     new AltiumComponentKey(null, null, string.Empty, 0, 0, 0, BoardSide.Top),
                     false,
@@ -54,9 +55,9 @@ internal static class AltiumTopOnlySelectionReader
         return candidates;
     }
 
-    private static IReadOnlyList<TopOnlySelectionCandidate> ReadAll(IPCB_Board board)
+    private static IReadOnlyList<TwoSidedSelectionCandidate> ReadAll(IPCB_Board board)
     {
-        var candidates = new List<TopOnlySelectionCandidate>();
+        var candidates = new List<TwoSidedSelectionCandidate>();
         var iterator = board.BoardIterator_Create();
         try
         {
@@ -80,7 +81,7 @@ internal static class AltiumTopOnlySelectionReader
         return candidates;
     }
 
-    private static TopOnlySelectionCandidate Describe(IPCB_Component component, string? fallbackReference)
+    private static TwoSidedSelectionCandidate Describe(IPCB_Component component, string? fallbackReference)
     {
         var designator = component.GetState_Name()?.GetState_Text() ?? string.Empty;
         var key = new AltiumComponentKey(
@@ -91,11 +92,11 @@ internal static class AltiumTopOnlySelectionReader
             component.GetState_YLocation(),
             AngleNormalizer.NormalizeDegrees(component.GetState_Rotation()),
             AltiumBoardSnapshotAdapter.ResolveComponentSide(component));
-        var (readable, topOnly, modelAvailable) = InspectBodies(component);
+        var (readable, projectionsValid, modelAvailable) = InspectBodies(component);
         var reference = string.IsNullOrWhiteSpace(designator)
             ? fallbackReference ?? "unknown"
             : designator;
-        return new TopOnlySelectionCandidate(reference, key, true, readable, topOnly, modelAvailable);
+        return new TwoSidedSelectionCandidate(reference, key, true, readable, projectionsValid, modelAvailable);
     }
 
     private static IPCB_Component? ResolveComponent(object item)
@@ -106,14 +107,14 @@ internal static class AltiumTopOnlySelectionReader
         return item is IPCB_Primitive primitive ? primitive.GetState_Component() : null;
     }
 
-    private static (bool Readable, bool TopOnly, bool ModelAvailable) InspectBodies(IPCB_Component component)
+    private static (bool Readable, bool ProjectionsValid, bool ModelAvailable) InspectBodies(IPCB_Component component)
     {
         var iterator = component.GroupIterator_Create();
         if (iterator is null)
             return (false, false, false);
 
         var readable = true;
-        var topOnly = true;
+        var projectionsValid = true;
         var modelAvailable = false;
         try
         {
@@ -123,7 +124,8 @@ internal static class AltiumTopOnlySelectionReader
                 if (primitive is not IPCB_ComponentBody body)
                     continue;
 
-                topOnly &= body.GetBodyProjection() == TBoardSide.eBoardSide_Top;
+                var projection = body.GetBodyProjection();
+                projectionsValid &= projection is TBoardSide.eBoardSide_Top or TBoardSide.eBoardSide_Bottom;
                 IPCB_Model? model = null;
                 try
                 {
@@ -146,6 +148,6 @@ internal static class AltiumTopOnlySelectionReader
             component.GroupIterator_Destroy(ref iterator);
         }
 
-        return (readable && topOnly, topOnly, modelAvailable);
+        return (readable, projectionsValid, modelAvailable);
     }
 }

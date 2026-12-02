@@ -149,8 +149,8 @@ internal static class ExportBoardSnapshotHandler
             WritePackage,
             Capabilities,
             (level, code, message) => BridgeLogger.Write(level, code, message),
-            snapshot => TopOnlySelectionFilter.Apply(snapshot,
-                AltiumTopOnlySelectionReader.Read(snapshot.Board, includeAllComponentsWhenSelectionEmpty)))
+            snapshot => TwoSidedSelectionFilter.Apply(snapshot,
+                AltiumTwoSidedSelectionReader.Read(snapshot.Board, includeAllComponentsWhenSelectionEmpty)))
             .Execute(requestId);
 
         if (result.Outcome.Status == ExportRequestStatus.DuplicateRejected)
@@ -249,7 +249,7 @@ internal static class ExportBoardSnapshotHandler
                 Path.Combine(request.PackageRoot, packageId.ToString("D"));
             var read = ExchangePackageReader.Read(packageDirectory);
             var selectionError = read.IsSuccess
-                ? TopOnlyPackageVerifier.Verify(read, request.Snapshot.Snapshot)
+                ? TwoSidedPackageVerifier.Verify(read, request.Snapshot.Snapshot)
                 : null;
             if (!read.IsSuccess
                 || selectionError is not null
@@ -268,7 +268,7 @@ internal static class ExportBoardSnapshotHandler
                     ?? (read.Errors.Count > 0
                         ? read.Errors[0].Code + " at " + read.Errors[0].Path +
                           ": " + read.Errors[0].Message
-                        : "Core Reader did not return the expected Top-only package.");
+                        : "Core Reader did not return the expected two-sided package.");
                 return new ExportInvocationResult(
                     ExportRequestStatus.Uncertain,
                     "Exchange Package verification failed; cleanup was requested.\n" + first);
@@ -347,7 +347,7 @@ internal static class ExportBoardSnapshotHandler
             ? explicitId.ToString("D")
             : Guid.NewGuid().ToString("D");
 
-    private static string DescribeSelection(TopOnlyFilterResult? selection)
+    private static string DescribeSelection(TwoSidedFilterResult? selection)
     {
         if (selection is null)
             return string.Empty;

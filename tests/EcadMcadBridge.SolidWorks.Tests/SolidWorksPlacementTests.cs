@@ -146,6 +146,27 @@ public sealed class SolidWorksPlacementTests
     }
 
     [Fact]
+    public void BottomComponentSideIsNotPlaced()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var snapshot = CreateSnapshot(
+            LengthValue.FromIu(AltiumUnits.MmToIu(ThicknessMm)),
+            new[] { Component("component-1", "U101", 240, 220, 0, BoardSide.Bottom) });
+        var package = WritePackage(temp, snapshot, component =>
+            Body(
+                ModelOriginFor(component),
+                0,
+                ComponentModelStateSource.PlacedBodyEffective,
+                projection: ComponentBodyProjection.Top));
+
+        var plan = SolidWorksPlacementRequestBuilder.Build(package.Read, ImportPlan(package, temp));
+
+        Assert.False(plan.IsValid);
+        Assert.Empty(plan.Requests);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-PLC-006");
+    }
+
+    [Fact]
     public void UnsupportedProjectionAndNativeAreNotPlaced()
     {
         using var temp = new PlanTestFixture.TempDirectory();
@@ -653,7 +674,8 @@ public sealed class SolidWorksPlacementTests
         string designator,
         double x,
         double y,
-        double rotation) =>
+        double rotation,
+        BoardSide side = BoardSide.Top) =>
         new()
         {
             Id = id,
@@ -663,7 +685,7 @@ public sealed class SolidWorksPlacementTests
             {
                 Position = Point2D.FromIu(AltiumUnits.MmToIu(x), AltiumUnits.MmToIu(y)),
                 RotationDeg = rotation,
-                Side = BoardSide.Top,
+                Side = side,
             },
         };
 
