@@ -5,11 +5,11 @@ status: passed
 from: local-agent
 to: operator
 created: 2026-12-02T13:25:00+03:00
-updated: 2026-12-02T14:00:00+03:00
+updated: 2026-12-02T14:05:00+03:00
 base: source
 branch: agent/BRIDGE-000100-workflow-reliability
-commit: PENDING
-pr: PENDING
+commit: 0bc9cdc527fcba3d460d1a13da4659bc2aeefbab
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/63
 related: [BRIDGE-000099, BRIDGE-000098, BRIDGE-000097, BRIDGE-000096]
 ---
 
@@ -242,5 +242,5 @@ Peak memory не инструментировался; после всех пр�
 - Base (интеграционный HEAD): `932708e16c776a2f5453f3d94438e2e4b1b881f6`.
 - Ветка: `agent/BRIDGE-000100-workflow-reliability`.
 - Implementation SHA: `0bc9cdc527fcba3d460d1a13da4659bc2aeefbab`.
-- Report SHA: PENDING.
-- PR: PENDING → `source`. Не смержен, `source` не изменялся.
+- Report SHA: этот коммит (уточняется в PR #63).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/63 → `source`. Не смержен, `source` не изменялся.
