@@ -8,8 +8,8 @@ created: 2026-12-03T01:50:00+03:00
 updated: 2026-12-03T01:50:00+03:00
 base: source
 branch: agent/BRIDGE-000111-two-sided-export
-commit: 016095d
-pr:
+commit: 8ce3a5a
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/74
 related: [BRIDGE-000110, BRIDGE-000105]
 ---
 
@@ -203,8 +203,11 @@ SOLIDWORKS gate:
 
 ## 6. Commit SHA и ссылка на PR
 
-- Implementation/report commit: `016095d`.
-- PR: будет добавлен отдельным коммитом после создания.
+- Implementation commit: `016095d`.
+- Report commit: `8ce3a5a`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/74 (base `source`).
+- Стек: PR #74 стоит поверх BRIDGE-000110 (#73) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 7. История изменений
 
