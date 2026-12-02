@@ -9,7 +9,7 @@ updated: 2026-12-02T20:45:00+03:00
 base: source
 branch: agent/BRIDGE-000104-geometry-cache
 commit: 1aa21f3526d93ed2a8dd7e860c8df96fc142853c
-pr: PENDING
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/67
 related: [BRIDGE-000103, BRIDGE-000102, BRIDGE-000099]
 ---
 
@@ -179,5 +179,6 @@ STEP metadata. Для изменённой/новой платы выполня�
 - Base: `f9ab1bb43d361b7c21b2ca17dee4e908bbc3b544`.
 - Branch: `agent/BRIDGE-000104-geometry-cache`.
 - Implementation SHA: `1aa21f3526d93ed2a8dd7e860c8df96fc142853c`.
-- Report SHA: PENDING.
-- PR: PENDING → `source`. Не смержен, `source` не изменялся.
+- Report SHA: `e7c7996d6d9df3e2876a9bc3389d2cef07f1845b`.
+- Link SHA: коммит, добавляющий PR-ссылку (HEAD ветки).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/67 → `source`. Не смержен, `source` не изменялся.
