@@ -8,7 +8,7 @@ created: 2026-12-03T03:10:00+03:00
 updated: 2026-12-03T03:10:00+03:00
 base: source
 branch: agent/BRIDGE-000109-reopen-verification-optimization
-commit: a8e2d3c8a1f27443add2d9d873aa3b343c2597c2
+commit: 144f6242720a0dfb6431c9305408035e5f9644a4
 pr: pending
 related: [BRIDGE-000108]
 ---
@@ -195,7 +195,9 @@ side-car SHA = 2A3F55B5E73BC377A20562DC9F92542C55340D28A6C4CB496A175B0DB9B252F7
 
 ## 10. Commit и PR
 
-- Implementation commit: `a8e2d3c8a1f27443add2d9d873aa3b343c2597c2`
-  (инструментация + one-pass verification; открытие режима — в следующем коммите).
+- Implementation commits:
+  - `a8e2d3c8a1f27443add2d9d873aa3b343c2597c2` — инструментация и one-pass verification;
+  - `144f6242720a0dfb6431c9305408035e5f9644a4` — режим открытия (`--assembly-open`), тесты,
+    документация и отчёт.
 - Ветка: `agent/BRIDGE-000109-reopen-verification-optimization` (от `9d9886f`, BRIDGE-000108).
 - PR: будет добавлен отдельным коммитом (stack поверх #71/#70/#69/#67, база `source`).
