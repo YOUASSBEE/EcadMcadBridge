@@ -82,6 +82,8 @@ public sealed class SolidWorksDocumentTracker
 
     public int RemainingCreatedCount => _owned.Count;
 
+    public int SnapshotReads { get; private set; }
+
     public SolidWorksCleanupStatus CleanupStatus => _cleanupStatus;
 
     public bool ComUnavailable => _comUnavailable;
@@ -511,6 +513,7 @@ public sealed class SolidWorksDocumentTracker
 
     private CapturedDocumentSet ReadCurrentDocuments()
     {
+        SnapshotReads++;
         if (_comUnavailable)
         {
             return new CapturedDocumentSet(

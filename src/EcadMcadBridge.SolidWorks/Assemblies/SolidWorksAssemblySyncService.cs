@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Runtime.InteropServices;
 using EcadMcadBridge.Core.Packaging;
 using EcadMcadBridge.Core.Placement;
 using EcadMcadBridge.SolidWorks.Importing;
@@ -49,7 +50,26 @@ public sealed record SolidWorksSyncMetrics(
     long VerifyMs,
     long TotalMs,
     SolidWorksInsertionMetrics? Insertion = null,
-    SolidWorksPartLoadMetrics? PartLoading = null);
+    SolidWorksPartLoadMetrics? PartLoading = null,
+    SolidWorksVerificationMetrics? Verification = null);
+
+/// <summary>Final Save/reopen verification decomposition for one synchronization.</summary>
+public sealed record SolidWorksVerificationMetrics(
+    long CloseBeforeReopenMs,
+    long OpenMs,
+    long TrackMs,
+    long ReadComponentsMs,
+    long IdLookupMs,
+    long StateVerifyMs,
+    long CloseAfterMs,
+    long TotalMs,
+    int Occurrences,
+    int GetComponentByIdCalls,
+    int GetIdCalls,
+    int GetComponentsCalls,
+    int GetDocumentsCalls,
+    int PathReads,
+    int TransformReads);
 
 /// <summary>How live occurrence names are handled after insertion.</summary>
 public enum SolidWorksOccurrenceNaming
@@ -197,6 +217,7 @@ public sealed class SolidWorksAssemblySyncService
         var uniqueParts = 0;
         var insertion = new SolidWorksInsertionRecorder();
         var partLoad = new SolidWorksPartLoadRecorder();
+        SolidWorksVerificationMetrics? verification = null;
 
         SolidWorksDocumentTracker tracker;
         try
@@ -335,11 +356,13 @@ public sealed class SolidWorksAssemblySyncService
                 return Failure(path, diagnostics, warnings, tracker);
             }
 
+            var openComponentPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var actual = ReadComponents(
                 assembly,
                 diagnostics,
                 StateConfirmsEmptyInventory(state),
-                state.Identities);
+                state.Identities,
+                componentPaths: openComponentPaths);
             if (actual is null || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
             {
                 CloseAndReport(diagnostics, tracker, document);
@@ -347,8 +370,9 @@ public sealed class SolidWorksAssemblySyncService
             }
 
             // Opening the assembly loaded its component documents; they are Bridge-owned for this
-            // operation and must be closed again by the bounded cleanup.
-            TrackReopenedComponents(assembly, tracker);
+            // operation and must be closed again by the bounded cleanup. The paths were already
+            // read from the occurrence inventory, so no second component enumeration is needed.
+            tracker.TrackOpenDocuments(openComponentPaths);
 
             var incomplete = BridgeSyncHistory.FindIncomplete(state);
             if (incomplete is not null)
@@ -496,7 +520,6 @@ public sealed class SolidWorksAssemblySyncService
                 && state.ConfirmedPackageId == packageId
                 && detected.All(item => item.Category == BridgeSyncChangeCategory.Preserved))
             {
-                TrackReopenedComponents(assembly, tracker);
                 CloseAndReport(diagnostics, tracker, document);
                 return new SolidWorksAssemblySyncResult(
                     path,
@@ -851,10 +874,14 @@ public sealed class SolidWorksAssemblySyncService
                 Identities = identities,
             };
 
+            var verifyWatch = new Stopwatch();
+            var verifyCalls = new SolidWorksComCallCounter();
+            verifyWatch.Start();
             CloseAndReport(diagnostics, tracker, document);
             document = null;
+            var closeBeforeReopenMs = verifyWatch.ElapsedMilliseconds;
 
-            phaseWatch.Restart();
+            verifyWatch.Restart();
             var reopenErrors = 0;
             var reopenWarnings = 0;
             assemblyReopens++;
@@ -866,6 +893,7 @@ public sealed class SolidWorksAssemblySyncService
                 ref reopenErrors,
                 ref reopenWarnings) as ModelDoc2;
             AddLoadWarnings(diagnostics, reopenWarnings);
+            var reopenOpenMs = verifyWatch.ElapsedMilliseconds;
             if (HasAlreadyOpenWarning(reopenWarnings))
             {
                 diagnostics.Add(Error(
@@ -917,20 +945,43 @@ public sealed class SolidWorksAssemblySyncService
                     journalStatePath: statePath);
             }
 
+            verifyWatch.Restart();
             tracker.Track(document, reopenWarnings);
-            TrackReopenedComponents(reopenedAssembly, tracker);
+            var trackReopenedMs = verifyWatch.ElapsedMilliseconds;
+
+            var reopenedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var enumeratedById = new Dictionary<int, Component2>();
+            verifyWatch.Restart();
             var reopenedActual = ReadComponents(
                 reopenedAssembly,
                 diagnostics,
-                identities: nextState.Identities);
+                identities: nextState.Identities,
+                calls: verifyCalls,
+                verificationOnly: true,
+                componentPaths: reopenedPaths,
+                componentsById: enumeratedById);
+            var readComponentsMs = verifyWatch.ElapsedMilliseconds;
+
+            verifyWatch.Restart();
+            tracker.TrackOpenDocuments(reopenedPaths);
+            trackReopenedMs += verifyWatch.ElapsedMilliseconds;
+
+            verifyWatch.Restart();
             var identifiersResolved = VerifyComponentIdLookup(
                 reopenedAssembly,
                 nextState.Identities,
-                diagnostics);
-            if (reopenedActual is null
-                || !identifiersResolved
-                || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
-                || !VerifyPersistedState(nextState, reopenedActual, board, diagnostics))
+                enumeratedById,
+                diagnostics,
+                verifyCalls);
+            var idLookupMs = verifyWatch.ElapsedMilliseconds;
+
+            verifyWatch.Restart();
+            var persistedStateVerified = reopenedActual is not null
+                && identifiersResolved
+                && !diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
+                && VerifyPersistedState(nextState, reopenedActual, board, diagnostics);
+            var stateVerifyMs = verifyWatch.ElapsedMilliseconds;
+            if (!persistedStateVerified)
             {
                 if (!diagnostics.Any(item => item.Code == "SW-SYNC-142"))
                 {
@@ -958,9 +1009,30 @@ public sealed class SolidWorksAssemblySyncService
                     journalStatePath: statePath);
             }
 
+            verifyWatch.Restart();
             CloseAndReport(diagnostics, tracker, document);
             document = null;
-            verifyMs += phaseWatch.ElapsedMilliseconds;
+            var closeAfterMs = verifyWatch.ElapsedMilliseconds;
+            var verificationTotalMs = closeBeforeReopenMs
+                + reopenOpenMs + trackReopenedMs + readComponentsMs + idLookupMs
+                + stateVerifyMs + closeAfterMs;
+            verifyMs += verificationTotalMs;
+            verification = new SolidWorksVerificationMetrics(
+                closeBeforeReopenMs,
+                reopenOpenMs,
+                trackReopenedMs,
+                readComponentsMs,
+                idLookupMs,
+                stateVerifyMs,
+                closeAfterMs,
+                verificationTotalMs,
+                nextState.Identities.Count,
+                verifyCalls.GetComponentByIdCalls,
+                verifyCalls.GetIdCalls,
+                verifyCalls.GetComponentsCalls,
+                tracker.SnapshotReads,
+                verifyCalls.PathReads,
+                verifyCalls.TransformReads);
 
             warnings.AddRange(plan.Diagnostics
                 .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Warning)
@@ -1052,7 +1124,8 @@ public sealed class SolidWorksAssemblySyncService
                 verifyMs,
                 totalWatch.ElapsedMilliseconds,
                 insertion.Build(_insertionStrategy.ToString()),
-                partLoad.Build(_partLoadMode.ToString()));
+                partLoad.Build(_partLoadMode.ToString()),
+                verification);
             return new SolidWorksAssemblySyncResult(
                 path,
                 success ? plan.Status : "failed",
@@ -1341,14 +1414,19 @@ public sealed class SolidWorksAssemblySyncService
     private static bool VerifyComponentIdLookup(
         AssemblyDoc assembly,
         IReadOnlyList<BridgeOccurrenceIdentity> identities,
-        List<SolidWorksDiagnostic> diagnostics)
+        IReadOnlyDictionary<int, Component2> enumeratedComponents,
+        List<SolidWorksDiagnostic> diagnostics,
+        SolidWorksComCallCounter? calls = null)
     {
         var verified = true;
         foreach (var identity in identities)
         {
             try
             {
-                if (assembly.GetComponentByID(identity.SolidWorksComponentId) is not Component2 component)
+                var resolved = assembly.GetComponentByID(identity.SolidWorksComponentId) as Component2;
+                if (calls is not null)
+                    calls.GetComponentByIdCalls++;
+                if (resolved is null)
                 {
                     diagnostics.Add(Error(
                         "SW-SYNC-154",
@@ -1358,12 +1436,15 @@ public sealed class SolidWorksAssemblySyncService
                     continue;
                 }
 
-                if (component.GetID() != identity.SolidWorksComponentId)
+                // The resolved COM object must be the same component instance that the reopened
+                // inventory enumerated; no extra identity round-trip is needed for that proof.
+                if (!enumeratedComponents.TryGetValue(identity.SolidWorksComponentId, out var enumerated)
+                    || !SameComObject(resolved, enumerated))
                 {
                     diagnostics.Add(Error(
                         "SW-SYNC-154",
                         identity.BridgeOccurrenceId,
-                        "GetComponentByID resolved a component with a different component ID."));
+                        "GetComponentByID resolved a component that is not in the reopened inventory."));
                     verified = false;
                 }
             }
@@ -1380,11 +1461,32 @@ public sealed class SolidWorksAssemblySyncService
         return verified;
     }
 
+    private static bool SameComObject(object left, object right)
+    {
+        var leftPointer = Marshal.GetIUnknownForObject(left);
+        var rightPointer = Marshal.GetIUnknownForObject(right);
+        try
+        {
+            return leftPointer == rightPointer;
+        }
+        finally
+        {
+            if (leftPointer != IntPtr.Zero)
+                Marshal.Release(leftPointer);
+            if (rightPointer != IntPtr.Zero)
+                Marshal.Release(rightPointer);
+        }
+    }
+
     internal static List<SolidWorksAssemblyComponentSnapshot>? ReadComponents(
         AssemblyDoc assembly,
         List<SolidWorksDiagnostic> diagnostics,
         bool allowEmptyAssembly = false,
-        IReadOnlyList<BridgeOccurrenceIdentity>? identities = null)
+        IReadOnlyList<BridgeOccurrenceIdentity>? identities = null,
+        SolidWorksComCallCounter? calls = null,
+        bool verificationOnly = false,
+        HashSet<string>? componentPaths = null,
+        Dictionary<int, Component2>? componentsById = null)
     {
         var components = new List<SolidWorksAssemblyComponentSnapshot>();
         var identitiesByComponent = identities?
@@ -1392,6 +1494,8 @@ public sealed class SolidWorksAssemblySyncService
             .ToDictionary(group => group.Key, group => group.First());
         var seenComponentIds = new HashSet<int>();
         var rawComponents = assembly.GetComponents(false);
+        if (calls is not null)
+            calls.GetComponentsCalls++;
         if (rawComponents is not object[] items)
         {
             // SOLIDWORKS returns null (not an empty array) for a genuinely empty assembly.
@@ -1416,6 +1520,8 @@ public sealed class SolidWorksAssemblySyncService
             try
             {
                 componentId = component.GetID();
+                if (calls is not null)
+                    calls.GetIdCalls++;
             }
             catch (Exception ex)
             {
@@ -1441,11 +1547,13 @@ public sealed class SolidWorksAssemblySyncService
                 return null;
             }
 
-            var actualName = component.Name2 ?? component.Name ?? string.Empty;
-            var name = identitiesByComponent is not null
-                       && identitiesByComponent.TryGetValue(componentId, out var identity)
-                ? identity.BridgeOccurrenceId
-                : actualName;
+            BridgeOccurrenceIdentity? identity = null;
+            var identityKnown = identitiesByComponent is not null
+                && identitiesByComponent.TryGetValue(componentId, out identity)
+                && identity is not null;
+            var name = identityKnown
+                ? identity!.BridgeOccurrenceId
+                : component.Name2 ?? component.Name ?? string.Empty;
             if (string.IsNullOrWhiteSpace(name))
             {
                 diagnostics.Add(Error("SW-SYNC-120", "assembly", "An assembly component has no occurrence name."));
@@ -1458,30 +1566,60 @@ public sealed class SolidWorksAssemblySyncService
                 return null;
             }
 
+            if (calls is not null)
+                calls.TransformReads++;
+
             bool fixedState;
-            try
+            if (verificationOnly
+                && !string.Equals(name, SolidWorksPlacedAssemblyService.BoardOccurrenceName, StringComparison.Ordinal))
             {
-                fixedState = component.IsFixed();
+                // Fixed state is only part of the verification contract for the board occurrence.
+                fixedState = false;
             }
-            catch (Exception ex)
+            else
             {
-                diagnostics.Add(Error("SW-SYNC-122", name, "Occurrence fixed state could not be read: " + ex.GetType().Name + "."));
-                return null;
+                try
+                {
+                    fixedState = component.IsFixed();
+                }
+                catch (Exception ex)
+                {
+                    diagnostics.Add(Error("SW-SYNC-122", name, "Occurrence fixed state could not be read: " + ex.GetType().Name + "."));
+                    return null;
+                }
             }
 
             var suppressed = false;
-            try
+            if (!verificationOnly)
             {
-                suppressed = component.IsSuppressed();
-            }
-            catch
-            {
-                // Suppression is diagnostic only; the sync decision never changes it.
+                try
+                {
+                    suppressed = component.IsSuppressed();
+                }
+                catch
+                {
+                    // Suppression is diagnostic only; the sync decision never changes it.
+                }
             }
 
+            string fullPath;
+            try
+            {
+                fullPath = component.GetPathName();
+            }
+            catch (Exception ex)
+            {
+                diagnostics.Add(Error("SW-SYNC-121", name, "Occurrence path could not be read: " + ex.GetType().Name + "."));
+                return null;
+            }
+
+            if (calls is not null)
+                calls.PathReads++;
+            componentPaths?.Add(fullPath);
+            componentsById?[componentId] = component;
             components.Add(new SolidWorksAssemblyComponentSnapshot(
                 name,
-                SolidWorksAssemblySyncPlanner.PartFileName(component.GetPathName()),
+                SolidWorksAssemblySyncPlanner.PartFileName(fullPath),
                 matrix,
                 fixedState,
                 suppressed,
@@ -1809,9 +1947,13 @@ public sealed class SolidWorksAssemblySyncService
     /// </summary>
     internal static (int Components, int DistinctPaths, int UnresolvedPaths, int TrackedDocuments) TrackOpenAssemblyComponents(
         AssemblyDoc assembly,
-        SolidWorksDocumentTracker tracker)
+        SolidWorksDocumentTracker tracker,
+        SolidWorksComCallCounter? calls = null)
     {
-        if (assembly.GetComponents(false) is not object[] items)
+        var rawComponents = assembly.GetComponents(false);
+        if (calls is not null)
+            calls.GetComponentsCalls++;
+        if (rawComponents is not object[] items)
             return (0, 0, 0, 0);
 
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -1839,6 +1981,8 @@ public sealed class SolidWorksAssemblySyncService
             try
             {
                 var path = SolidWorksPath.Normalize(component.GetPathName());
+                if (calls is not null)
+                    calls.PathReads++;
                 if (path is null)
                     unresolved++;
                 else
@@ -1864,42 +2008,6 @@ public sealed class SolidWorksAssemblySyncService
         BridgeAssemblyState? state,
         SolidWorksPlacedBoardOccurrence? packageBoard) =>
         state?.Board is null ? null : packageBoard;
-
-    private static void TrackReopenedComponents(
-        AssemblyDoc assembly,
-        SolidWorksDocumentTracker tracker) =>
-        TrackOpenAssemblyComponents(assembly, tracker);
-
-    private Component2? AddComponent(
-        AssemblyDoc assembly,
-        SolidWorksPlacedOccurrence occurrence,
-        string occurrenceName,
-        SolidWorksDocumentTracker tracker,
-        List<SolidWorksDiagnostic> diagnostics)
-    {
-        var component = assembly.AddComponent5(
-            occurrence.NativePartPath,
-            (int)swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
-            string.Empty,
-            false,
-            string.Empty,
-            0,
-            0,
-            0);
-        if (component is null)
-        {
-            diagnostics.Add(Error(
-                "SW-SYNC-125",
-                occurrence.Designator,
-                "AddComponent5 returned null; no duplicate component was created."));
-            return null;
-        }
-
-        if (component.GetModelDoc2() is ModelDoc2 part)
-            tracker.Track(part);
-
-        return component;
-    }
 
     /// <summary>
     /// Inserts every new occurrence of one bounded Part group. The batched strategy uses one
@@ -2094,6 +2202,43 @@ public sealed class SolidWorksAssemblySyncService
 
         return 0;
     }
+
+    private Component2? AddComponent(
+        AssemblyDoc assembly,
+        SolidWorksPlacedOccurrence occurrence,
+        string occurrenceName,
+        SolidWorksDocumentTracker tracker,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var component = assembly.AddComponent5(
+            occurrence.NativePartPath,
+            (int)swAddComponentConfigOptions_e.swAddComponentConfigOptions_CurrentSelectedConfig,
+            string.Empty,
+            false,
+            string.Empty,
+            0,
+            0,
+            0);
+        if (component is null)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-125",
+                occurrence.Designator,
+                "AddComponent5 returned null; no duplicate component was created."));
+            return null;
+        }
+
+        if (component.GetModelDoc2() is ModelDoc2 part)
+            tracker.Track(part);
+
+        return component;
+    }
+
+    /// <summary>
+    /// Inserts every new occurrence of one bounded Part group. The batched strategy uses one
+    /// documented <c>IAssemblyDoc.AddComponents3</c> call per unique native Part; the sequential
+    /// strategy keeps the verified AddComponent5 + solve path for comparison.
+    /// </summary>
 
     private int ReplaceGeometry(
         AssemblyDoc assembly,
@@ -2653,4 +2798,14 @@ internal sealed class SolidWorksPartLoadRecorder
             _activateMs,
             _closeMs,
             _trackMs);
+}
+
+/// <summary>Counts the COM round-trips performed by one verification pass.</summary>
+internal sealed class SolidWorksComCallCounter
+{
+    public int GetComponentsCalls;
+    public int GetIdCalls;
+    public int GetComponentByIdCalls;
+    public int PathReads;
+    public int TransformReads;
 }
