@@ -4,6 +4,27 @@ using Xunit;
 
 namespace EcadMcadBridge.Altium.Tests;
 
+[CollectionDefinition("BridgeCliEnvironment", DisableParallelization = true)]
+public sealed class BridgeCliEnvironmentCollection : ICollectionFixture<BridgeCliEnvironmentFixture>
+{
+}
+
+/// <summary>Keeps the machine's real CLI override out of discovery tests.</summary>
+public sealed class BridgeCliEnvironmentFixture : IDisposable
+{
+    private readonly string? _previous;
+
+    public BridgeCliEnvironmentFixture()
+    {
+        _previous = Environment.GetEnvironmentVariable(BridgeCliResolver.EnvironmentVariable);
+        Environment.SetEnvironmentVariable(BridgeCliResolver.EnvironmentVariable, null);
+    }
+
+    public void Dispose() =>
+        Environment.SetEnvironmentVariable(BridgeCliResolver.EnvironmentVariable, _previous);
+}
+
+[Collection("BridgeCliEnvironment")]
 public sealed class BridgeCliDiscoveryTests
 {
     private static readonly object EnvironmentGate = new();
