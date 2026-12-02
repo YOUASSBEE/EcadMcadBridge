@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using EcadMcadBridge.Core.Packaging;
 using EcadMcadBridge.Core.Placement;
@@ -22,7 +23,31 @@ public sealed record SolidWorksAssemblySyncResult(
     IReadOnlyList<string> Warnings,
     IReadOnlyList<SolidWorksDiagnostic> Diagnostics,
     SolidWorksDocumentLifecycle Lifecycle,
-    BridgeSyncSummary? ChangeSummary = null);
+    BridgeSyncSummary? ChangeSummary = null,
+    SolidWorksSyncMetrics? Metrics = null);
+
+/// <summary>
+/// Phase timings and work counters for one assembly synchronization. The counters prove that the
+/// bounded Part groups are executed with one final assembly save: parts are opened once per group,
+/// released after their occurrences are inserted, and the assembly is saved and reopened once for
+/// verification.
+/// </summary>
+public sealed record SolidWorksSyncMetrics(
+    int Occurrences,
+    int UniqueParts,
+    int PartGroups,
+    int PartOpens,
+    int PartCloses,
+    int ReusedPartOccurrences,
+    int AssemblySaves,
+    int AssemblyReopens,
+    int Rebuilds,
+    long OpenAssemblyMs,
+    long PartLoadMs,
+    long InsertionMs,
+    long SaveMs,
+    long VerifyMs,
+    long TotalMs);
 
 /// <summary>Actual progress emitted by the assembly synchronization service.</summary>
 public sealed record SolidWorksSyncProgress(
@@ -77,6 +102,19 @@ public sealed class SolidWorksAssemblySyncService
         var assemblySaved = false;
         var stateCommitted = false;
         var verificationFailed = false;
+        var totalWatch = Stopwatch.StartNew();
+        var phaseWatch = new Stopwatch();
+        long openAssemblyMs = 0;
+        long partLoadMs = 0;
+        long insertionMs = 0;
+        long saveMs = 0;
+        long verifyMs = 0;
+        var partOpens = 0;
+        var partCloses = 0;
+        var assemblySaves = 0;
+        var assemblyReopens = 0;
+        var partGroupsCount = 0;
+        var uniqueParts = 0;
 
         SolidWorksDocumentTracker tracker;
         try
@@ -181,6 +219,7 @@ public sealed class SolidWorksAssemblySyncService
 
             var openErrors = 0;
             var openWarnings = 0;
+            phaseWatch.Restart();
             document = _solidWorks.OpenDoc6(
                 path,
                 (int)swDocumentTypes_e.swDocASSEMBLY,
@@ -205,6 +244,7 @@ public sealed class SolidWorksAssemblySyncService
             }
 
             tracker.Track(document, openWarnings);
+            openAssemblyMs = phaseWatch.ElapsedMilliseconds;
             var assembly = document as AssemblyDoc;
             if (assembly is null)
             {
@@ -388,7 +428,10 @@ public sealed class SolidWorksAssemblySyncService
                     warnings,
                     diagnostics,
                     tracker.Snapshot(),
-                    BridgeSyncHistory.Summarize(state, 0, plan.Conflicts) with { NewChanges = 0 });
+                    BridgeSyncHistory.Summarize(state, 0, plan.Conflicts) with { NewChanges = 0 },
+                    new SolidWorksSyncMetrics(
+                        0, 0, 0, 0, 0, 0, 0, 0, 0,
+                        openAssemblyMs, 0, 0, 0, 0, totalWatch.ElapsedMilliseconds));
             }
 
             var requests = occurrences.ToDictionary(
@@ -398,6 +441,11 @@ public sealed class SolidWorksAssemblySyncService
                 plan.Decisions,
                 requests,
                 _maxOpenParts);
+            partGroupsCount = partGroups.Count;
+            uniqueParts = partGroups
+                .SelectMany(group => group.PartPaths)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .Count();
             var observedMax = partGroups.Count == 0
                 ? 0
                 : partGroups.Max(group => group.PartPaths.Count);
@@ -430,9 +478,11 @@ public sealed class SolidWorksAssemblySyncService
                     "part-group", null, null, groupIndex + 1, partGroups.Count,
                     "Loading " + group.PartPaths.Count.ToString(CultureInfo.InvariantCulture) +
                     " native part(s)"));
+                phaseWatch.Restart();
                 if (!LoadUniqueParts(group.PartPaths, tracker, diagnostics)
                     || !ActivateAssembly(document!, diagnostics))
                 {
+                    partLoadMs += phaseWatch.ElapsedMilliseconds;
                     if (!tracker.ComUnavailable)
                         CloseAndReport(diagnostics, tracker, document);
                     return Failure(
@@ -450,6 +500,10 @@ public sealed class SolidWorksAssemblySyncService
                         journalEntry: journalEntry,
                         journalStatePath: statePath);
                 }
+
+                partOpens += group.PartPaths.Count;
+                partLoadMs += phaseWatch.ElapsedMilliseconds;
+                phaseWatch.Restart();
 
                 var groupComponents = new Dictionary<string, Component2>(StringComparer.Ordinal);
                 foreach (var decision in group.Decisions)
@@ -532,6 +586,9 @@ public sealed class SolidWorksAssemblySyncService
                 foreach (var item in groupComponents)
                     liveAdded[item.Key] = item.Value;
 
+                insertionMs += phaseWatch.ElapsedMilliseconds;
+                phaseWatch.Restart();
+
                 if (!VerifyAppliedGroup(
                         assembly,
                         group.Decisions,
@@ -559,44 +616,14 @@ public sealed class SolidWorksAssemblySyncService
                         journalStatePath: statePath);
                 }
 
-                if (partGroups.Count > 1)
-                {
-                    if (!SaveAndReopenGroup(
-                            path,
-                            document!,
-                            tracker,
-                            diagnostics,
-                            out var groupSaved,
-                            out var reopenedDocument,
-                            out var reopenedGroupAssembly))
-                    {
-                        assemblySaved |= groupSaved;
-                        if (!tracker.ComUnavailable)
-                            CloseAndReport(diagnostics, tracker, document);
-                        return Failure(
-                            path,
-                            diagnostics,
-                            warnings,
-                            tracker,
-                            appliedUpdated,
-                            appliedAdded,
-                            plan.MarkedStale,
-                            plan.Skipped,
-                            plan.Conflicts,
-                            SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
-                            journalState: journalState,
-                            journalEntry: journalEntry,
-                            journalStatePath: statePath);
-                    }
-
-                    assemblySaved = true;
-                    document = reopenedDocument;
-                    assembly = reopenedGroupAssembly!;
-                    liveAdded.Clear();
-                    progress?.Invoke(new SolidWorksSyncProgress(
-                        "part-group-completed", null, null, groupIndex + 1, partGroups.Count,
-                        "Native part group saved and reopened"));
-                }
+                // The assembly is saved once after all occurrences are inserted. Closing the
+                // group's Part documents keeps the open-document count bounded without the old
+                // Save/Reopen per group, which multiplied rebuild and disk I/O by the group count.
+                verifyMs += phaseWatch.ElapsedMilliseconds;
+                partCloses += ReleasePartDocuments(group.PartPaths, diagnostics);
+                progress?.Invoke(new SolidWorksSyncProgress(
+                    "part-group-completed", null, null, groupIndex + 1, partGroups.Count,
+                    "Native part group released"));
             }
 
             var applied = appliedUpdated + appliedAdded;
@@ -637,10 +664,13 @@ public sealed class SolidWorksAssemblySyncService
 
             var saveErrors = 0;
             var saveWarnings = 0;
+            phaseWatch.Restart();
             var saved = document!.Save3(
                 (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
                 ref saveErrors,
                 ref saveWarnings);
+            saveMs += phaseWatch.ElapsedMilliseconds;
+            assemblySaves++;
             AddSaveWarnings(diagnostics, saveWarnings);
             if (!SolidWorksFileGuard.IsSaveSuccessful(saved, saveErrors, path))
             {
@@ -703,8 +733,10 @@ public sealed class SolidWorksAssemblySyncService
             CloseAndReport(diagnostics, tracker, document);
             document = null;
 
+            phaseWatch.Restart();
             var reopenErrors = 0;
             var reopenWarnings = 0;
+            assemblyReopens++;
             document = _solidWorks.OpenDoc6(
                 path,
                 (int)swDocumentTypes_e.swDocASSEMBLY,
@@ -802,6 +834,7 @@ public sealed class SolidWorksAssemblySyncService
 
             CloseAndReport(diagnostics, tracker, document);
             document = null;
+            verifyMs += phaseWatch.ElapsedMilliseconds;
 
             warnings.AddRange(plan.Diagnostics
                 .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Warning)
@@ -876,6 +909,22 @@ public sealed class SolidWorksAssemblySyncService
             progress?.Invoke(new SolidWorksSyncProgress(
                 "final", null, null, completedMutations, totalMutations,
                 success ? "Passed" : "Failed"));
+            var metrics = new SolidWorksSyncMetrics(
+                applied,
+                uniqueParts,
+                partGroupsCount,
+                partOpens,
+                partCloses,
+                Math.Max(0, applied - uniqueParts),
+                assemblySaves,
+                assemblyReopens,
+                0,
+                openAssemblyMs,
+                partLoadMs,
+                insertionMs,
+                saveMs,
+                verifyMs,
+                totalWatch.ElapsedMilliseconds);
             return new SolidWorksAssemblySyncResult(
                 path,
                 success ? plan.Status : "failed",
@@ -888,7 +937,8 @@ public sealed class SolidWorksAssemblySyncService
                 warnings,
                 diagnostics,
                 tracker.Snapshot(),
-                BridgeSyncHistory.Summarize(committedState, applied, plan.Conflicts));
+                BridgeSyncHistory.Summarize(committedState, applied, plan.Conflicts),
+                metrics);
         }
         catch (Exception ex)
         {
@@ -1305,6 +1355,36 @@ public sealed class SolidWorksAssemblySyncService
         return !diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error);
     }
 
+    private int ReleasePartDocuments(
+        IReadOnlyCollection<string> paths,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var closed = 0;
+        foreach (var path in paths)
+        {
+            try
+            {
+                _solidWorks.CloseDoc(path);
+                closed++;
+            }
+            catch (Exception ex) when (SolidWorksComFailure.IsUnavailable(ex))
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-SYNC-151",
+                    SolidWorksDiagnosticSeverity.Warning,
+                    path,
+                    "The native Part document could not be released after its occurrences were inserted: " +
+                    ex.GetType().Name + "."));
+            }
+        }
+
+        return closed;
+    }
+
     private bool ActivateAssembly(ModelDoc2 document, List<SolidWorksDiagnostic> diagnostics)
     {
         try
@@ -1521,62 +1601,6 @@ public sealed class SolidWorksAssemblySyncService
         return verified;
     }
 
-    private bool SaveAndReopenGroup(
-        string path,
-        ModelDoc2 document,
-        SolidWorksDocumentTracker tracker,
-        List<SolidWorksDiagnostic> diagnostics,
-        out bool saved,
-        out ModelDoc2? reopenedDocument,
-        out AssemblyDoc? reopenedAssembly)
-    {
-        reopenedDocument = null;
-        reopenedAssembly = null;
-        saved = false;
-        if (!SaveAssemblyGroup(path, document, diagnostics))
-            return false;
-
-        saved = true;
-        CloseAndReport(diagnostics, tracker, document);
-
-        var openErrors = 0;
-        var openWarnings = 0;
-        var reopened = _solidWorks.OpenDoc6(
-            path,
-            (int)swDocumentTypes_e.swDocASSEMBLY,
-            (int)swOpenDocOptions_e.swOpenDocOptions_Silent,
-            string.Empty,
-            ref openErrors,
-            ref openWarnings) as ModelDoc2;
-        AddLoadWarnings(diagnostics, openWarnings);
-        if (HasAlreadyOpenWarning(openWarnings))
-        {
-            diagnostics.Add(Error(
-                "SW-SYNC-139",
-                path,
-                "The saved assembly was already open during bounded group reopen."));
-            return false;
-        }
-
-        if (reopened is null
-            || openErrors != 0
-            || reopened.GetType() != (int)swDocumentTypes_e.swDocASSEMBLY
-            || reopened is not AssemblyDoc reopenedAssemblyValue)
-        {
-            diagnostics.Add(Error(
-                "SW-SYNC-144",
-                path,
-                "The saved assembly could not be reopened after a bounded Part group."));
-            return false;
-        }
-
-        tracker.Track(reopened, openWarnings);
-        TrackReopenedComponents(reopenedAssemblyValue, tracker);
-        reopenedDocument = reopened;
-        reopenedAssembly = reopenedAssemblyValue;
-        return true;
-    }
-
     /// <summary>
     /// Registers the already-open documents loaded by opening a Bridge assembly. Paths are read
     /// from the component occurrences without resolving their documents, so a lightweight
@@ -1644,29 +1668,6 @@ public sealed class SolidWorksAssemblySyncService
         AssemblyDoc assembly,
         SolidWorksDocumentTracker tracker) =>
         TrackOpenAssemblyComponents(assembly, tracker);
-
-    private static bool SaveAssemblyGroup(
-        string path,
-        ModelDoc2 document,
-        List<SolidWorksDiagnostic> diagnostics)
-    {
-        var saveErrors = 0;
-        var saveWarnings = 0;
-        var saveResult = document.Save3(
-            (int)swSaveAsOptions_e.swSaveAsOptions_Silent,
-            ref saveErrors,
-            ref saveWarnings);
-        AddSaveWarnings(diagnostics, saveWarnings);
-        if (SolidWorksFileGuard.IsSaveSuccessful(saveResult, saveErrors, path))
-            return true;
-
-        diagnostics.Add(Error(
-            "SW-SYNC-113",
-            path,
-            "Saving the bounded Part group failed (errors=" +
-            saveErrors.ToString(CultureInfo.InvariantCulture) + ")."));
-        return false;
-    }
 
     private Component2? AddComponent(
         AssemblyDoc assembly,

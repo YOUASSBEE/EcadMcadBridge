@@ -1348,6 +1348,8 @@ internal static class SmokeRunner
             baselineError = "SOLIDWORKS is unavailable: " + connectionMessage;
         }
 
+        var applyWatch = Stopwatch.StartNew();
+        using var memorySampler = new SolidWorksMemorySampler();
         var result = service.Apply(
             preview,
             options.SyncApplyAssembly!,
@@ -1366,6 +1368,7 @@ internal static class SmokeRunner
                 "|" + progressEvent.Completed.ToString(System.Globalization.CultureInfo.InvariantCulture) +
                 "|" + progressEvent.Total.ToString(System.Globalization.CultureInfo.InvariantCulture) +
                 "|" + (progressEvent.Message ?? string.Empty).Replace('|', '/').Replace('\r', ' ').Replace('\n', ' ')));
+        applyWatch.Stop();
 
         var report = new
         {
@@ -1384,6 +1387,9 @@ internal static class SmokeRunner
             rejectionCode = result.RejectionCode,
             reason = result.Reason,
             syncStatus = result.SyncResult?.Status,
+            applyElapsedMs = applyWatch.ElapsedMilliseconds,
+            peakSolidWorksWorkingSetMb = memorySampler.PeakWorkingSetMb,
+            metrics = result.Metrics,
         };
         File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
 
@@ -1391,6 +1397,26 @@ internal static class SmokeRunner
         Console.WriteLine("previewId=" + result.PreviewId);
         Console.WriteLine("packageId=" + (result.PackageId ?? "none"));
         Console.WriteLine("status=" + result.Status);
+        if (result.Metrics is { } metrics)
+        {
+            Console.WriteLine(
+                "metrics|occurrences=" + metrics.Occurrences +
+                "|uniqueAssets=" + metrics.UniqueAssets +
+                "|uniqueParts=" + metrics.UniqueNativeParts +
+                "|stepImports=" + metrics.StepImports +
+                "|cacheRestores=" + metrics.CacheRestores +
+                "|cacheMisses=" + metrics.CacheMisses +
+                "|partOpens=" + (metrics.Sync?.PartOpens ?? 0) +
+                "|partCloses=" + (metrics.Sync?.PartCloses ?? 0) +
+                "|partGroups=" + (metrics.Sync?.PartGroups ?? 0) +
+                "|saves=" + (metrics.Sync?.AssemblySaves ?? 0) +
+                "|reopens=" + (metrics.Sync?.AssemblyReopens ?? 0) +
+                "|rebuilds=" + (metrics.Sync?.Rebuilds ?? 0) +
+                "|syncMs=" + metrics.SyncMs +
+                "|totalMs=" + metrics.TotalMs +
+                "|applyElapsedMs=" + applyWatch.ElapsedMilliseconds +
+                "|peakSolidWorksWorkingSetMb=" + memorySampler.PeakWorkingSetMb);
+        }
         foreach (var action in result.AppliedActions)
             Console.WriteLine("appliedAction=" + action);
         Console.WriteLine("verified=" + result.Verified);
@@ -3307,6 +3333,72 @@ internal static class SmokeRunner
                 return null;
             index++;
             return args[index];
+        }
+    }
+
+    /// <summary>
+    /// Samples the SOLIDWORKS process working set while an apply runs. The CLI is a separate
+    /// process, so only the CAD process memory reflects the import/insertion cost.
+    /// </summary>
+    internal sealed class SolidWorksMemorySampler : IDisposable
+    {
+        private readonly CancellationTokenSource _cancellation = new();
+        private readonly Task _loop;
+        private long _peakBytes;
+
+        public SolidWorksMemorySampler()
+        {
+            _loop = Task.Run(SampleAsync);
+        }
+
+        public long PeakWorkingSetMb => Interlocked.Read(ref _peakBytes) / (1024 * 1024);
+
+        public void Dispose()
+        {
+            _cancellation.Cancel();
+            try
+            {
+                _loop.Wait(TimeSpan.FromSeconds(2));
+            }
+            catch
+            {
+                // Sampling is diagnostic only.
+            }
+
+            _cancellation.Dispose();
+        }
+
+        private async Task SampleAsync()
+        {
+            while (!_cancellation.IsCancellationRequested)
+            {
+                try
+                {
+                    foreach (var process in Process.GetProcessesByName("SLDWORKS"))
+                    {
+                        using (process)
+                        {
+                            var workingSet = process.WorkingSet64;
+                            var peak = Interlocked.Read(ref _peakBytes);
+                            if (workingSet > peak)
+                                Interlocked.Exchange(ref _peakBytes, workingSet);
+                        }
+                    }
+                }
+                catch
+                {
+                    // The sampler never affects the CAD operation.
+                }
+
+                try
+                {
+                    await Task.Delay(250, _cancellation.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+            }
         }
     }
 }

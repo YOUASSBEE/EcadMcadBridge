@@ -42,6 +42,7 @@
 | D-034 | Bounded Part loading для Assembly Sync и блокер durable BRIDGE occurrence names в SOLIDWORKS 2026 | Proposed | 2026-12-01 |
 | D-035 | Persistent occurrence identity через SOLIDWORKS component ID; имя не является identity | Proposed | 2026-12-01 |
 | D-036 | Installation contract и CLI discovery: единый Add-in+CLI artifact, versioned manifest, fail-closed overrides, без repository-relative путей | Accepted | 2026-12-02 |
+| D-037 | Один финальный Save/Reopen после всех bounded Part-групп, освобождение Part-документов по группам, phase metrics | Proposed | 2026-12-02 |
 
 ---
 
@@ -1660,6 +1661,42 @@ BRIDGE-000101 зафиксировал `blocked` на UI-сценарии.
 копировать `Extensions`, `Tools` и `manifests` согласованно; замена DLL в работающем Altium
 по-прежнему требует перезапуска. D-024/D-026/D-035, `IsFullInventory` и identity contract
 не меняются.
+
+---
+
+## D-037 — Один финальный Save/Reopen и освобождение Part-документов по группам
+
+**Статус:** Proposed (`BRIDGE-000106`, 2026-12-02; runtime-подтверждение на контролируемых
+fixture обязательно до Accepted).
+
+**Контекст.** BRIDGE-000094/000096 выполняли `Save3` + закрытие всех документов + `OpenDoc6`
+после каждой группы из 8 unique Parts. На реальной плате это 105 Parts / 14 групп: 14 полных
+сохранений и 14 повторных открытий сборки с перечитыванием всех ранее вставленных occurrences.
+Стоимость росла квадратично по числу groups, а каждая промежуточная запись увеличивала риск
+повреждения assembly и не добавляла доказательств identity: component ID читаются до save и
+после финального reopen проверяются теми же значениями (D-035/C-124).
+
+**Решение.**
+
+1. `SolidWorksAssemblySyncService` вставляет occurrences группами по `DefaultMaxOpenParts` (8),
+   но не сохраняет Assembly между группами. После вставки и проверки группы закрываются только
+   её native Part-документы (`ISldWorks.CloseDoc`); Assembly остаётся открытой.
+2. После всех групп выполняется ровно один `Save3`, затем один `CloseDoc` + `OpenDoc6` и
+   существующая строгая проверка `SW-SYNC-142` по component ID, part filename, transform, board
+   и fixed flag. Любое расхождение — fail-closed `verification_failed`; side-car не коммитится.
+3. `Rebuild` явно не вызывается: единственный `Save3` фиксирует вставленное состояние.
+   Если поведение SOLIDWORKS потребует rebuild, он добавляется отдельным решением, а не молча.
+4. Результат sync/apply содержит `SolidWorksSyncMetrics`/`BridgeSyncApplyMetrics`: phase timings
+   (open, part load, insertion, save, verify, preparation, import, sync, total) и счётчики
+   (unique STEP/Part, occurrences, part reuse, STEP imports, cache restores, Part open/close,
+   saves, reopens, rebuilds); CLI дополнительно снимает peak working set процесса SOLIDWORKS.
+5. Bounded loading и освобождение Parts сохраняются как защита от RPC/памяти; повторное открытие
+   Part выполняется только при вставке occurrences этого Part.
+
+**Последствия.** Apply делает O(groups) открытий Parts и O(1) сохранений Assembly вместо
+O(groups) полных save/reopen. Identity, `IsFullInventory`, D-024/D-026/D-035 и side-car схема
+не меняются. Остаётся риск: SOLIDWORKS должен сохранять и переоткрывать occurrences, чьи Part-
+документы закрыты (lightweight); это проверяется fail-closed verification и runtime-fixture.
 
 ---
 

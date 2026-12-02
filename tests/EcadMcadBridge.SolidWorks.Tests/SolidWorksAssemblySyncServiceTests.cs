@@ -316,18 +316,26 @@ public sealed class SolidWorksAssemblySyncServiceTests
             SolidWorksAssemblySyncService.SyncFailureStatus(true, false, 1, verificationFailed: true));
     }
 
-    internal static (PackageReadResult Read, string Directory) WritePackage(string directory, int componentCount)
+    internal static (PackageReadResult Read, string Directory) WritePackage(
+        string directory,
+        int componentCount,
+        int uniqueAssetCount = 0)
     {
         var ids = Enumerable.Range(1, componentCount)
             .Select(index => "component-" + index.ToString(System.Globalization.CultureInfo.InvariantCulture))
             .ToArray();
         var snapshot = PlanTestFixture.Snapshot(ids);
-        var assets = ids
-            .Select((id, index) =>
+        var assetCount = uniqueAssetCount <= 0
+            ? componentCount
+            : Math.Min(uniqueAssetCount, componentCount);
+        var assets = Enumerable.Range(0, assetCount)
+            .Select(index =>
             {
                 var assetKey = "a" + index.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 var step = Path.Combine(directory, assetKey + ".step");
-                File.WriteAllText(step, StepTestFixtures.OneBody);
+                File.WriteAllText(
+                    step,
+                    StepTestFixtures.OneBody + "\n// asset " + assetKey);
                 return (assetKey, step);
             })
             .ToArray();
@@ -369,7 +377,7 @@ public sealed class SolidWorksAssemblySyncServiceTests
                                 Representation = ComponentModelRepresentation.Generic,
                                 SourceOrigin = ComponentModelSourceOrigin.Embedded,
                                 AssetAcquisition = ComponentModelAssetAcquisition.SdkExport,
-                                AssetKey = assets[index].assetKey,
+                                AssetKey = assets[index % assetCount].assetKey,
                                 Origin = new ModelOrigin { XIu = 0, XMm = 0, YIu = 0, YMm = 0 },
                                 State = new ModelState
                                 {

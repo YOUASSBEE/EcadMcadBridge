@@ -34,7 +34,23 @@ public sealed record BridgeSyncApplyResult(
     string Reason,
     string? RejectionCode = null,
     SolidWorksAssemblySyncResult? SyncResult = null,
-    string? ExecutionId = null);
+    string? ExecutionId = null,
+    BridgeSyncApplyMetrics? Metrics = null);
+
+/// <summary>Phase timings and cache/import counters for one applied preview.</summary>
+public sealed record BridgeSyncApplyMetrics(
+    int Occurrences,
+    int UniqueAssets,
+    int UniqueNativeParts,
+    int StepImports,
+    int CacheRestores,
+    int CacheMisses,
+    int MissingNativeParts,
+    long PreparationMs,
+    long ImportMs,
+    long SyncMs,
+    long TotalMs,
+    SolidWorksSyncMetrics? Sync = null);
 
 /// <summary>Actual progress emitted by the existing apply pipeline.</summary>
 public sealed record BridgeSyncApplyProgress(
@@ -44,6 +60,14 @@ public sealed record BridgeSyncApplyProgress(
     int Completed,
     int Total,
     string? Message);
+
+/// <summary>Native Part import work performed for one apply (cache restores do not import STEP).</summary>
+internal sealed record BridgeNativePartImportMetrics(
+    int Assets,
+    int MissingNativeParts,
+    int Imported,
+    int CacheRestored,
+    int CacheMisses);
 
 /// <summary>
 /// Applies only a saved, still-valid preview through the existing synchronization service.
@@ -194,6 +218,11 @@ public sealed class BridgeSyncApplyService
 
         var blockers = new List<string>();
         var rejectionCode = "InvalidPreview";
+        var totalWatch = System.Diagnostics.Stopwatch.StartNew();
+        long preparationMs = 0;
+        long importMs = 0;
+        long syncMs = 0;
+        BridgeNativePartImportMetrics? importMetrics = null;
         progress?.Invoke(new BridgeSyncApplyProgress("preflight", null, null, 0, 0, "Preflight"));
         var path = ResolvePath(assemblyPath, out var pathError);
         if (path is null)
@@ -333,7 +362,9 @@ public sealed class BridgeSyncApplyService
             }
 
             var scheduler = preparationScheduler ?? CreatePipelineScheduler(preview.PackagePath, journalDirectory);
+            var preparationWatch = System.Diagnostics.Stopwatch.StartNew();
             var preparation = scheduler.Run(graph.PreparationTasks);
+            preparationMs = preparationWatch.ElapsedMilliseconds;
             if (!preparation.AllPrepared)
             {
                 return Reject(
@@ -520,14 +551,17 @@ public sealed class BridgeSyncApplyService
             {
                 if (solidWorks is null)
                     throw new InvalidOperationException("SOLIDWORKS is unavailable.");
-                ImportMissingNativeParts(
+                var importWatch = System.Diagnostics.Stopwatch.StartNew();
+                importMetrics = ImportMissingNativeParts(
                     solidWorks,
                     plan,
                     placement,
                     progress);
+                importMs = importWatch.ElapsedMilliseconds;
                 progress?.Invoke(new BridgeSyncApplyProgress(
                     "assembly-changes", null, null, 0, preview.EstimatedMutationCount, "Applying"));
-                return new SolidWorksAssemblySyncService(solidWorks).Sync(
+                var syncWatch = System.Diagnostics.Stopwatch.StartNew();
+                var syncOutcome = new SolidWorksAssemblySyncService(solidWorks).Sync(
                     target,
                     read,
                     plan,
@@ -538,6 +572,8 @@ public sealed class BridgeSyncApplyService
                     value => progress?.Invoke(new BridgeSyncApplyProgress(
                         value.Stage, value.ComponentId, value.OccurrenceName,
                         value.Completed, value.Total, value.Message)));
+                syncMs = syncWatch.ElapsedMilliseconds;
+                return syncOutcome;
             };
         var apply = executor ?? defaultApply;
 
@@ -674,6 +710,29 @@ public sealed class BridgeSyncApplyService
                 ExecutionId: executionId);
         }
 
+        var effectiveOccurrences = BridgeSyncExclusionPlan.EffectiveOccurrences(
+            placementPlan.Requests, state, excluded);
+        var effectiveNativeParts = effectiveOccurrences
+            .Select(item => item.NativePartPath)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var metrics = new BridgeSyncApplyMetrics(
+            effectiveOccurrences.Count,
+            importPlan.Assets
+                .Where(item => effectiveNativeParts.Contains(item.NativePartPath))
+                .Select(item => item.AssetPath)
+                .Distinct(StringComparer.Ordinal)
+                .Count(),
+            effectiveNativeParts.Count,
+            importMetrics?.Imported ?? 0,
+            importMetrics?.CacheRestored ?? 0,
+            importMetrics?.CacheMisses ?? 0,
+            importMetrics?.MissingNativeParts ?? 0,
+            preparationMs,
+            importMs,
+            syncMs,
+            totalWatch.ElapsedMilliseconds,
+            syncResult.Metrics);
+
         return new BridgeSyncApplyResult(
             status,
             preview.PreviewId,
@@ -687,14 +746,15 @@ public sealed class BridgeSyncApplyService
                 .Select(item => item.Message)
                 .ToArray(),
             reason,
-            ExecutionId: executionId);
+            ExecutionId: executionId,
+            Metrics: metrics);
     }
 
     /// <summary>
     /// Imports each STEP asset that has no native SLDPRT yet, using the existing verified import
     /// pipeline. Existing parts are left untouched for the sync/repeat path.
     /// </summary>
-    private void ImportMissingNativeParts(
+    private BridgeNativePartImportMetrics ImportMissingNativeParts(
         ISldWorks solidWorks,
         SolidWorksImportPlan importPlan,
         SolidWorksPlacementPlan placementPlan,
@@ -703,15 +763,17 @@ public sealed class BridgeSyncApplyService
         var neededAssets = placementPlan.Requests
             .Select(item => item.AssetPath)
             .ToHashSet(StringComparer.Ordinal);
-        var missingAssets = importPlan.Assets
+        var neededAssetPaths = importPlan.Assets
             .Where(item => neededAssets.Contains(item.AssetPath))
             .GroupBy(item => item.NativePartPath, StringComparer.OrdinalIgnoreCase)
             .Select(group => group.First())
+            .ToArray();
+        var missingAssets = neededAssetPaths
             .Where(item => !File.Exists(item.NativePartPath))
             .Select(item => item.AssetPath)
             .ToHashSet(StringComparer.Ordinal);
         if (missingAssets.Count == 0)
-            return;
+            return new BridgeNativePartImportMetrics(neededAssetPaths.Length, 0, 0, 0, 0);
 
         // Import one asset per call. A single large Import call accumulates SOLIDWORKS session
         // state across all 100+ STEP files; on AD26/SW2026 the 105th asset then fails SaveAs3
@@ -723,6 +785,9 @@ public sealed class BridgeSyncApplyService
         var bodyParts = new List<ImportedBodyPart>();
         var diagnostics = new List<SolidWorksDiagnostic>();
         var expectedBodies = 0;
+        var imported = 0;
+        var cacheRestored = 0;
+        var cacheMisses = 0;
         for (var index = 0; index < assetPaths.Length; index++)
         {
             var assetPath = assetPaths[index];
@@ -752,11 +817,13 @@ public sealed class BridgeSyncApplyService
                     cacheDiagnostic));
                 importedAssets.Add(cached.Asset);
                 bodyParts.AddRange(cached.BodyParts);
+                cacheRestored++;
                 continue;
             }
 
             if (!string.IsNullOrWhiteSpace(cacheDiagnostic))
             {
+                cacheMisses++;
                 diagnostics.Add(new SolidWorksDiagnostic(
                     "SW-CACHE-MISS",
                     SolidWorksDiagnosticSeverity.Info,
@@ -765,6 +832,7 @@ public sealed class BridgeSyncApplyService
             }
 
             var result = new SolidWorksImportService(solidWorks).Import(selected);
+            imported++;
             diagnostics.AddRange(result.Diagnostics);
             importedAssets.AddRange(result.Assets);
             bodyParts.AddRange(result.BodyParts);
@@ -815,6 +883,12 @@ public sealed class BridgeSyncApplyService
         progress?.Invoke(new BridgeSyncApplyProgress(
             "part-import-completed", null, null, assetPaths.Length, assetPaths.Length,
             "Native parts imported"));
+        return new BridgeNativePartImportMetrics(
+            neededAssetPaths.Length,
+            missingAssets.Count,
+            imported,
+            cacheRestored,
+            cacheMisses);
     }
 
     /// <summary>

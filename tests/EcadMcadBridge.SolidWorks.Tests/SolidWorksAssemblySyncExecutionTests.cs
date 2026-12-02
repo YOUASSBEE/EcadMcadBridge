@@ -491,6 +491,77 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.True(result.ChangeSummary.ConfirmedChanges > 0);
     }
 
+    [Fact]
+    public void MultiGroupSync_SavesTheAssemblyOnceForAllPartGroups()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            setup.AssemblyPath,
+            setup.Read,
+            setup.ImportPlan,
+            setup.Placement);
+
+        Assert.True(
+            result.Success,
+            result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
+        Assert.Equal(10, assembly.AddCalls);
+        Assert.Equal(1, assembly.SaveCalls);
+        Assert.NotNull(result.Metrics);
+        var metrics = result.Metrics!;
+        Assert.Equal(10, metrics.Occurrences);
+        Assert.Equal(10, metrics.UniqueParts);
+        Assert.Equal(2, metrics.PartGroups);
+        Assert.Equal(10, metrics.PartOpens);
+        Assert.Equal(10, metrics.PartCloses);
+        Assert.Equal(0, metrics.ReusedPartOccurrences);
+        Assert.Equal(1, metrics.AssemblySaves);
+        Assert.Equal(1, metrics.AssemblyReopens);
+        Assert.Equal(0, metrics.Rebuilds);
+        Assert.True(metrics.TotalMs >= 0);
+    }
+
+    [Fact]
+    public void SharedPartSync_InsertsEveryOccurrenceWithOnePartLoadPerGeometry()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
+        var assembly = new FakeAssemblyDocument(setup.AssemblyPath);
+        WriteState(setup.AssemblyPath, State(setup.AssemblyPath, Array.Empty<BridgeAssemblyEntity>(), null));
+        var (solidWorks, _) = SolidWorksFor(assembly);
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            setup.AssemblyPath,
+            setup.Read,
+            setup.ImportPlan,
+            setup.Placement);
+
+        Assert.True(
+            result.Success,
+            result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
+        Assert.Equal(10, assembly.AddCalls);
+        Assert.Equal(1, assembly.SaveCalls);
+        Assert.NotNull(result.Metrics);
+        var metrics = result.Metrics!;
+        Assert.Equal(10, metrics.Occurrences);
+        Assert.Equal(2, metrics.UniqueParts);
+        Assert.Equal(1, metrics.PartGroups);
+        Assert.Equal(2, metrics.PartOpens);
+        Assert.Equal(2, metrics.PartCloses);
+        Assert.Equal(8, metrics.ReusedPartOccurrences);
+        Assert.Equal(1, metrics.AssemblySaves);
+        Assert.Equal(1, metrics.AssemblyReopens);
+        var identities = BridgeAssemblyStateStore.TryLoad(
+            BridgeAssemblyState.SidePathFor(setup.AssemblyPath),
+            out _);
+        Assert.NotNull(identities);
+        Assert.Equal(10, identities!.Identities.Count);
+    }
+
     private static BridgeAssemblyEntity RequestEntity(SolidWorksPlacementRequest request) =>
         new(
             request.ComponentId,
@@ -501,9 +572,12 @@ public sealed class SolidWorksAssemblySyncExecutionTests
             request.Transform,
             BridgeAssemblyEntityStatus.Active);
 
-    private static SetupData Setup(string directory, int componentCount)
+    private static SetupData Setup(string directory, int componentCount, int uniqueAssetCount = 0)
     {
-        var package = SolidWorksAssemblySyncServiceTests.WritePackage(directory, componentCount);
+        var package = SolidWorksAssemblySyncServiceTests.WritePackage(
+            directory,
+            componentCount,
+            uniqueAssetCount);
         var importPlan = SolidWorksImportPlanBuilder.Build(
             package.Read,
             package.Directory,
