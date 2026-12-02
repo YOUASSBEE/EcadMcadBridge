@@ -8,8 +8,8 @@ created: 2026-12-03T04:30:00+03:00
 updated: 2026-12-03T04:30:00+03:00
 base: source
 branch: agent/BRIDGE-000110-two-sided-assembly
-commit: pending
-pr: pending
+commit: 1e4d736296b478f0d02e9cdf49e3f271ff4960ec
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/73
 related: [BRIDGE-000108, BRIDGE-000109]
 ---
 
@@ -228,8 +228,8 @@ side/Z/пересечений и bbox/landmark, (d) save/reopen, NoOp и пол�
 ## 11. Commit и PR
 
 - Ветка: `agent/BRIDGE-000110-two-sided-assembly` (от `576465d`).
-- Commit: добавляется этим отчётом (кода нет).
-- PR: будет добавлен отдельным коммитом (база `source`, stack поверх #72).
+- Commit: `1e4d736296b478f0d02e9cdf49e3f271ff4960ec` (только отчёт; кода нет).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/73 (база `source`, stack поверх #72).
 
 ## 12. История
 
