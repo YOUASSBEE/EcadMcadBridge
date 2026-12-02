@@ -9,7 +9,7 @@ updated: 2026-12-02T21:20:00+03:00
 base: source
 branch: agent/BRIDGE-000105-cache-runtime-acceptance
 commit: ce91f1197a84440d3f1cbdedfa29e6b022ea8a75
-pr: PENDING
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/68
 related: [BRIDGE-000104, BRIDGE-000103, BRIDGE-000102]
 ---
 
@@ -121,5 +121,6 @@ components=0
 - Branch: `agent/BRIDGE-000105-cache-runtime-acceptance`.
 - Кодовых изменений нет; это report-only runtime acceptance.
 - Implementation SHA: не применимо.
-- Report SHA: PENDING.
-- PR: PENDING → `source`. Не смержен, `source` не изменялся.
+- Report SHA: `3230a2558fa89cd665ae8872037f7dbe5ee8aa7f`.
+- Link SHA: коммит, добавляющий PR-ссылку (HEAD ветки).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/68 → `source`. Не смержен, `source` не изменялся.
