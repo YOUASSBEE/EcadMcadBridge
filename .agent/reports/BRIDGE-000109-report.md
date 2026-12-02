@@ -9,7 +9,7 @@ updated: 2026-12-03T03:10:00+03:00
 base: source
 branch: agent/BRIDGE-000109-reopen-verification-optimization
 commit: 144f6242720a0dfb6431c9305408035e5f9644a4
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/72
 related: [BRIDGE-000108]
 ---
 
@@ -200,4 +200,5 @@ side-car SHA = 2A3F55B5E73BC377A20562DC9F92542C55340D28A6C4CB496A175B0DB9B252F7
   - `144f6242720a0dfb6431c9305408035e5f9644a4` — режим открытия (`--assembly-open`), тесты,
     документация и отчёт.
 - Ветка: `agent/BRIDGE-000109-reopen-verification-optimization` (от `9d9886f`, BRIDGE-000108).
-- PR: будет добавлен отдельным коммитом (stack поверх #71/#70/#69/#67, база `source`).
+- Report commit: `6e431bf94186aea3d711891a732977353628adf3`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/72 (stack поверх #71/#70/#69/#67, база `source`).
