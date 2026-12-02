@@ -73,6 +73,9 @@ public sealed class SolidWorksDocumentTracker
 
     public int BaselineCount => _baseline.Count;
 
+    public bool IsBaselinePath(string path) =>
+        !string.IsNullOrWhiteSpace(path) && _baselinePaths.Contains(path);
+
     public int CreatedCount => _createdCount;
 
     public int ClosedCount => _closedCount;
@@ -80,6 +83,8 @@ public sealed class SolidWorksDocumentTracker
     public int RemainingCreatedCount => _owned.Count;
 
     public SolidWorksCleanupStatus CleanupStatus => _cleanupStatus;
+
+    public bool ComUnavailable => _comUnavailable;
 
     public IReadOnlyList<string> Warnings => _warnings;
 
@@ -133,6 +138,46 @@ public sealed class SolidWorksDocumentTracker
             _createdCount++;
         _owned[identity.Identity] = identity;
         return true;
+    }
+
+    /// <summary>
+    /// Registers already-open documents whose path is in <paramref name="paths"/> without loading
+    /// anything. This is used after an assembly is opened: its references are open documents that
+    /// Bridge caused to load and must close again.
+    /// </summary>
+    public int TrackOpenDocuments(IReadOnlyCollection<string> paths)
+    {
+        if (!BaselineAvailable || paths.Count == 0)
+            return 0;
+
+        var wanted = new HashSet<string>(
+            paths.Where(item => !string.IsNullOrWhiteSpace(item)),
+            StringComparer.OrdinalIgnoreCase);
+        if (wanted.Count == 0)
+            return 0;
+
+        var current = ReadCurrentDocuments();
+        if (current.Status != SolidWorksDocumentSnapshotStatus.Available)
+            return 0;
+
+        var tracked = 0;
+        foreach (var document in current.Documents)
+        {
+            if (document.Path is null
+                || !wanted.Contains(document.Path)
+                || IsBaseline(document)
+                || FindOwned(document) is not null)
+            {
+                continue;
+            }
+
+            if (!_owned.ContainsKey(document.Identity))
+                _createdCount++;
+            _owned[document.Identity] = document;
+            tracked++;
+        }
+
+        return tracked;
     }
 
     /// <summary>
@@ -290,6 +335,74 @@ public sealed class SolidWorksDocumentTracker
         return warnings;
     }
 
+    /// <summary>
+    /// Closes exactly one positively tracked document when fail-closed cleanup refused to touch any
+    /// document. This is used by the read-only preview to release the assembly it opened without
+    /// guessing ownership of the remaining documents.
+    /// </summary>
+    public bool CloseOwned(ModelDoc2? document, out string warning)
+    {
+        warning = string.Empty;
+        if (document is null)
+        {
+            warning = "no document was supplied";
+            return false;
+        }
+
+        if (!BaselineAvailable)
+        {
+            warning = "the open-document baseline is " + BaselineStatus;
+            return false;
+        }
+
+        if (_comUnavailable)
+        {
+            warning = "SOLIDWORKS COM/RPC is unavailable";
+            return false;
+        }
+
+        DocumentIdentity identity;
+        try
+        {
+            identity = Capture(document);
+        }
+        catch (Exception ex)
+        {
+            warning = "the document identity could not be read: " + DescribeFailure("Capture", ex);
+            if (SolidWorksComFailure.IsUnavailable(ex))
+                _comUnavailable = true;
+            return false;
+        }
+
+        var owned = FindOwned(identity);
+        if (owned is null)
+        {
+            warning = "the document is not tracked as Bridge-owned";
+            return false;
+        }
+
+        if (IsBaseline(identity) || IsProtected(identity))
+        {
+            warning = "the document is baseline or protected";
+            return false;
+        }
+
+        var closeWarnings = new List<string>();
+        var outcome = TryCloseIdentity(owned, closeWarnings, out _);
+        _warnings.AddRange(closeWarnings);
+        if (outcome == SolidWorksDocumentCheckResult.Closed)
+        {
+            _closedCount++;
+            _owned.Remove(owned.Identity);
+            return true;
+        }
+
+        if (outcome == SolidWorksDocumentCheckResult.Unavailable)
+            _comUnavailable = true;
+        warning = "the close result is " + outcome;
+        return false;
+    }
+
     private IReadOnlyList<string> StopCleanup(
         CapturedDocumentSet snapshot,
         List<string> warnings)
@@ -357,7 +470,7 @@ public sealed class SolidWorksDocumentTracker
 
         var label = Path.GetFileName(current.Path ?? current.Title);
         var lastError = string.Empty;
-        for (var attempt = 0; attempt < 5; attempt++)
+        for (var attempt = 0; attempt < 10; attempt++)
         {
             var outcome = TryCloseDocument(current, out lastError, out verification);
             if (outcome == SolidWorksDocumentCheckResult.Closed)
@@ -370,8 +483,8 @@ public sealed class SolidWorksDocumentTracker
                 return outcome;
             }
 
-            if (attempt < 4)
-                Thread.Sleep(50);
+            if (attempt < 9)
+                Thread.Sleep(250);
         }
 
         warnings.Add("A Bridge document (" + label + ") could not be closed: " + lastError + ".");
