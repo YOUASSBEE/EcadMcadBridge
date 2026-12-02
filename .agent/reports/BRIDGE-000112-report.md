@@ -8,8 +8,8 @@ created: 2026-12-03T02:25:00+03:00
 updated: 2026-12-03T02:25:00+03:00
 base: source
 branch: agent/BRIDGE-000112-bottom-calibration
-commit: PENDING
-pr:
+commit: ea10a82
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/75
 related: [BRIDGE-000111, BRIDGE-000110, BRIDGE-000023, BRIDGE-000024]
 ---
 
@@ -245,8 +245,10 @@ Evidence (`evidence.json`) показывает для трёх validated footpr
 
 ## 8. Commit SHA и PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом после создания.
+- Implementation/report commit: `ea10a82`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/75 (base `source`).
+- Стек: PR #75 стоит поверх BRIDGE-000111 (#74) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 9. История изменений
 
