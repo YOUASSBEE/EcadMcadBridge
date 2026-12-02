@@ -128,37 +128,6 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
         _runner = runner ?? new ProcessBridgeCliRunner();
     }
 
-    public static string? ResolveExecutable(string? configured = null)
-    {
-        if (!string.IsNullOrWhiteSpace(configured) && File.Exists(configured))
-            return Path.GetFullPath(configured);
-        var environment = Environment.GetEnvironmentVariable("ECAD_MCAD_BRIDGE_CLI");
-        if (!string.IsNullOrWhiteSpace(environment) && File.Exists(environment))
-            return Path.GetFullPath(environment);
-
-        var directory = AppContext.BaseDirectory;
-        for (var depth = 0; depth < 8 && !string.IsNullOrWhiteSpace(directory); depth++)
-        {
-            foreach (var configuration in new[] { "Release", "Debug" })
-            {
-                var candidate = Path.Combine(
-                    directory,
-                    "tools",
-                    "EcadMcadBridge.SolidWorks.Smoke",
-                    "bin",
-                    configuration,
-                    "net10.0-windows",
-                    "EcadMcadBridge.SolidWorks.Smoke.exe");
-                if (File.Exists(candidate))
-                    return candidate;
-            }
-
-            directory = Directory.GetParent(directory)?.FullName;
-        }
-
-        return null;
-    }
-
     public Task<BridgeSolidWorksStatus> GetStatusAsync(
         string? assemblyPath,
         CancellationToken cancellationToken)
@@ -373,6 +342,12 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
         return arguments;
     }
 }
+/// <summary>Creates the process backend used by the production panel.</summary>
+public sealed class ProcessBridgeUiBackendFactory : IBridgeUiBackendFactory
+{
+    public IBridgeUiBackend Create(string executable) => new ProcessBridgeUiBackend(executable);
+}
+
 /// <summary>Shell-opens the report file; no CAD API is involved.</summary>
 public sealed class ShellBridgeReportLauncher : IBridgeReportLauncher
 {

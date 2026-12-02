@@ -14,11 +14,15 @@ namespace EcadMcadBridge.Altium.UI;
 public sealed class BridgePanelPresenter
 {
     private readonly IBridgeBoardSource _board;
-    private readonly IBridgeUiBackend _backend;
+    private readonly IBridgeUiBackendFactory? _backendFactory;
+    private readonly IBridgeCliResolver? _cliResolver;
     private readonly IBridgeReportLauncher _reports;
     private readonly IBridgeSnapshotHistory _history;
     private readonly IBridgeSnapshotPackageSource _snapshotPackages;
     private readonly Action<BridgeUiSettings>? _persistSettings;
+    private IBridgeUiBackend _backend;
+    private string? _backendExecutable;
+    private BridgeCliStatus _cli = BridgeCliStatus.Unknown;
     private readonly Func<DateTimeOffset> _now;
     private readonly SynchronizationContext? _uiContext = SynchronizationContext.Current;
     private readonly List<BridgeOperationLogEntry> _log = new();
@@ -47,20 +51,37 @@ public sealed class BridgePanelPresenter
         Action<BridgeUiSettings>? persistSettings = null,
         Func<DateTimeOffset>? now = null,
         IBridgeSnapshotHistory? history = null,
-        IBridgeSnapshotPackageSource? snapshotPackages = null)
+        IBridgeSnapshotPackageSource? snapshotPackages = null,
+        IBridgeUiBackendFactory? backendFactory = null,
+        IBridgeCliResolver? cliResolver = null)
     {
         _board = board ?? throw new ArgumentNullException(nameof(board));
         _backend = backend ?? throw new ArgumentNullException(nameof(backend));
+        _backendFactory = backendFactory;
+        _cliResolver = cliResolver;
         _reports = reports ?? throw new ArgumentNullException(nameof(reports));
         _settings = settings ?? new BridgeUiSettings();
         _persistSettings = persistSettings;
         _now = now ?? (() => DateTimeOffset.Now);
         _history = history ?? BridgeSnapshotHistory.Default;
         _snapshotPackages = snapshotPackages ?? BridgeSnapshotPackageSource.Default;
+        if (_cliResolver is not null)
+        {
+            _cli = _cliResolver.Resolve(_settings);
+            if (_cli.Available)
+            {
+                if (_backendFactory is not null && !string.IsNullOrWhiteSpace(_cli.ExecutablePath))
+                    _backend = _backendFactory.Create(_cli.ExecutablePath);
+                _backendExecutable = _cli.ExecutablePath;
+            }
+        }
+
         _snapshot = BridgePanelSnapshot.Empty with
         {
             Settings = _settings,
             SolidWorks = _snapshot.SolidWorks,
+            Cli = _cli,
+            Readiness = ComputeReadiness(_snapshot with { Cli = _cli }),
         };
     }
 
@@ -286,6 +307,84 @@ public sealed class BridgePanelPresenter
         Update(snapshot => snapshot with { Settings = _settings });
     }
 
+    /// <summary>
+    /// Stores a CLI override and re-resolves it immediately. An empty value clears the override and
+    /// allows the environment/manifest/installation-root sources to be used again.
+    /// </summary>
+    public BridgeCliStatus UpdateCliPath(string? cliPath)
+    {
+        var normalized = string.IsNullOrWhiteSpace(cliPath) ? null : cliPath.Trim();
+        _settings = _settings with { CliPath = normalized };
+        _persistSettings?.Invoke(_settings);
+        var cli = _cliResolver?.Resolve(_settings) ?? _cli;
+        _cli = cli;
+        if (cli.Available)
+            ApplyBackend(cli);
+
+        Update(snapshot => snapshot with
+        {
+            Settings = _settings,
+            Cli = cli,
+            SolidWorks = cli.Available ? snapshot.SolidWorks : UnknownSolidWorks(cli.Message),
+            State = cli.Available ? snapshot.State : BridgePanelState.Error,
+            StatusMessage = cli.Message,
+            CanSynchronize = cli.Available && snapshot.CanSynchronize,
+        });
+        AddLog("CLI settings", cli.SourceText, cli.Available ? "Available" : cli.State.ToString(),
+            cli.Message, null, "None");
+        return cli;
+    }
+
+    /// <summary>Resolves the CLI and reads SOLIDWORKS status without touching the PCB or a package.</summary>
+    public Task ValidateCliAsync() => RunExclusiveAsync("Validate CLI", async cancellationToken =>
+    {
+        var cli = _cliResolver?.Resolve(_settings) ?? _cli;
+        _cli = cli;
+        if (!cli.Available)
+        {
+            Update(snapshot => snapshot with
+            {
+                Cli = cli,
+                SolidWorks = UnknownSolidWorks(cli.Message),
+                State = BridgePanelState.Error,
+                StatusMessage = cli.Message,
+                CanSynchronize = false,
+            });
+            AddLog("Validate CLI", cli.SourceText, cli.State.ToString(), cli.Message, null, "None");
+            return;
+        }
+
+        ApplyBackend(cli);
+        var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
+            .ConfigureAwait(true);
+        _solidWorksStatus = status;
+        var resolvedAssembly = ResolveAssemblyPath(status);
+        if (!string.IsNullOrWhiteSpace(resolvedAssembly)
+            && !string.Equals(resolvedAssembly, _settings.AssemblyPath, StringComparison.OrdinalIgnoreCase))
+        {
+            _settings = _settings with { AssemblyPath = resolvedAssembly };
+            _persistSettings?.Invoke(_settings);
+        }
+
+        var connected = status.Connected;
+        var hasAssembly = !string.IsNullOrWhiteSpace(resolvedAssembly);
+        Update(snapshot => snapshot with
+        {
+            Cli = cli,
+            SolidWorks = status,
+            Settings = _settings,
+            State = connected && hasAssembly ? BridgePanelState.Ready : BridgePanelState.NotConnected,
+            StatusMessage = !connected
+                ? "SOLIDWORKS is not connected: " + status.Message
+                : hasAssembly
+                    ? "Bridge CLI " + cli.Version + " and SOLIDWORKS are available."
+                    : "SOLIDWORKS is connected, but no assembly is selected.",
+            CanSynchronize = false,
+        });
+        AddLog("Validate CLI", cli.Version ?? string.Empty, "Succeeded",
+            "CLI " + cli.Version + " from " + cli.SourceText + "; " + status.Message, null, "None");
+    });
+
     /// <summary>Comment kept for the next snapshot; it is persisted with the UI settings.</summary>
     public void UpdateSnapshotComment(string? comment)
     {
@@ -472,10 +571,11 @@ public sealed class BridgePanelPresenter
 
     private async Task<string> EnsureAssemblyAsync(CancellationToken cancellationToken)
     {
+        EnsureBackendAvailable();
         var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
             .ConfigureAwait(true);
         _solidWorksStatus = status;
-        Update(snapshot => snapshot with { SolidWorks = status });
+        Update(snapshot => snapshot with { SolidWorks = status, Cli = _cli });
         if (!status.Connected)
             throw new BridgeUiException("SOLIDWORKS is not connected: " + status.Message);
 
@@ -741,6 +841,7 @@ public sealed class BridgePanelPresenter
             StatusMessage = "Reading SOLIDWORKS status...",
         });
 
+        EnsureBackendAvailable();
         var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
             .ConfigureAwait(true);
         _solidWorksStatus = status;
@@ -755,6 +856,7 @@ public sealed class BridgePanelPresenter
         Update(snapshot => snapshot with
         {
             SolidWorks = status,
+            Cli = _cli,
             Settings = _settings,
         });
 
@@ -830,6 +932,7 @@ public sealed class BridgePanelPresenter
 
     private async Task LoadPreviewCoreAsync(CancellationToken cancellationToken, bool resetExecution = true)
     {
+        EnsureBackendAvailable();
         Update(snapshot => snapshot with { ProgressText = "Building the synchronization preview..." });
         var preview = await _backend.GetPreviewAsync(_packageDirectory!, _settings.AssemblyPath!,
             _excludedDesignators.OrderBy(item => item, StringComparer.Ordinal).ToArray(), cancellationToken)
@@ -895,6 +998,7 @@ public sealed class BridgePanelPresenter
         IReadOnlyList<string> designators,
         CancellationToken cancellationToken)
     {
+        EnsureBackendAvailable();
         if (_preview is null || string.IsNullOrWhiteSpace(_preview.RawJsonPath))
             throw new BridgeUiException("Refresh the preview before preparing geometry.");
         var selected = designators
@@ -944,6 +1048,7 @@ public sealed class BridgePanelPresenter
 
     private async Task SynchronizeCoreAsync(CancellationToken cancellationToken)
     {
+        EnsureBackendAvailable();
         if (_preview is null || string.IsNullOrWhiteSpace(_preview.RawJsonPath))
             throw new BridgeUiException("Refresh the preview before synchronizing.");
         if (!_preview.CanApply)
@@ -1052,6 +1157,7 @@ public sealed class BridgePanelPresenter
 
     private async Task ReconcileCoreAsync(CancellationToken cancellationToken)
     {
+        EnsureBackendAvailable();
         if (_preview is null || string.IsNullOrWhiteSpace(_preview.RawJsonPath))
             throw new BridgeUiException("A preview is required for reconciliation.");
         if (string.IsNullOrWhiteSpace(_settings.AssemblyPath))
@@ -1133,9 +1239,62 @@ public sealed class BridgePanelPresenter
                     or BridgeGeometryStatus.Failed)
                 .ToArray(),
             Assembly = BuildAssemblyOverview(_preview, _solidWorksStatus, _settings.AssemblyPath),
+            Readiness = ComputeReadiness(next),
         };
         _snapshot = next;
         Changed?.Invoke(this, next);
+    }
+
+    private void EnsureBackendAvailable()
+    {
+        if (_cliResolver is null)
+            return;
+
+        _cli = _cliResolver.Resolve(_settings);
+        if (!_cli.Available)
+        {
+            Update(snapshot => snapshot with
+            {
+                Cli = _cli,
+                SolidWorks = UnknownSolidWorks(_cli.Message),
+                State = BridgePanelState.Error,
+                StatusMessage = _cli.Message,
+                CanSynchronize = false,
+            });
+            throw new BridgeUiException(_cli.Message);
+        }
+
+        ApplyBackend(_cli);
+    }
+
+    private void ApplyBackend(BridgeCliStatus cli)
+    {
+        if (_backendFactory is null || string.IsNullOrWhiteSpace(cli.ExecutablePath))
+            return;
+        if (string.Equals(_backendExecutable, cli.ExecutablePath, StringComparison.OrdinalIgnoreCase))
+            return;
+        _backend = _backendFactory.Create(cli.ExecutablePath);
+        _backendExecutable = cli.ExecutablePath;
+    }
+
+    private static BridgeSolidWorksStatus UnknownSolidWorks(string reason) =>
+        new(false, reason, null, null, null, null, null, null, null, null, Checked: false);
+
+    private static BridgeReadiness ComputeReadiness(BridgePanelSnapshot snapshot)
+    {
+        if (snapshot.IsBusy)
+            return BridgeReadiness.Busy;
+        var cli = snapshot.Cli ?? BridgeCliStatus.Unknown;
+        if (!cli.Available)
+            return BridgeReadiness.Blocked;
+        if (!snapshot.SolidWorks.Checked || !snapshot.SolidWorks.Connected)
+            return BridgeReadiness.Blocked;
+        return snapshot.State is BridgePanelState.Error
+            or BridgePanelState.RecoveryRequired
+            or BridgePanelState.NotConnected
+            or BridgePanelState.ChangesDetected
+            ? BridgeReadiness.Blocked
+            : BridgeReadiness.Ready;
     }
 
     private void Notify(string message) => Message?.Invoke(this, message);

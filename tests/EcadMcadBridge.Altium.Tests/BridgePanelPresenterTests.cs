@@ -122,6 +122,107 @@ public sealed class BridgePanelPresenterTests
     }
 
     [Fact]
+    public async Task MissingCli_ShowsIndependentStatusesAndSkipsBackend()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend();
+        var resolver = new FakeCliResolver
+        {
+            Status = new BridgeCliStatus(BridgeCliState.Missing, "Bridge CLI is missing."),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(), new BridgeUiSettings(),
+            backendFactory: new FakeBackendFactory(backend), cliResolver: resolver);
+
+        await presenter.RefreshAsync();
+
+        Assert.Equal(BridgeCliState.Missing, presenter.Snapshot.Cli!.State);
+        Assert.False(presenter.Snapshot.SolidWorks.Checked);
+        Assert.False(presenter.Snapshot.SolidWorks.Connected);
+        Assert.Equal(BridgePanelState.Error, presenter.Snapshot.State);
+        Assert.Equal(BridgeReadiness.Blocked, presenter.Snapshot.Readiness);
+        Assert.Contains("Bridge CLI is missing", presenter.Snapshot.StatusMessage);
+        Assert.Equal(0, backend.StatusCalls);
+        Assert.Equal(1, board.ReadCalls);
+        Assert.Equal(0, board.ExportCalls);
+    }
+
+    [Fact]
+    public async Task AvailableCliAndSolidWorks_MakesBridgeReady()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend();
+        var resolver = new FakeCliResolver
+        {
+            Status = new BridgeCliStatus(
+                BridgeCliState.Available, "Available.", @"C:\tools\bridge.exe", "0.4.1",
+                BridgeCliSource.InstallationManifest),
+        };
+        var factory = new FakeBackendFactory(backend);
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(), new BridgeUiSettings(),
+            backendFactory: factory, cliResolver: resolver);
+
+        await presenter.RefreshAsync();
+
+        Assert.Contains(@"C:\tools\bridge.exe", factory.Created);
+        Assert.True(presenter.Snapshot.Cli!.Available);
+        Assert.True(presenter.Snapshot.SolidWorks.Checked);
+        Assert.True(presenter.Snapshot.SolidWorks.Connected);
+        Assert.Equal(BridgeReadiness.Ready, presenter.Snapshot.Readiness);
+        Assert.True(backend.StatusCalls > 0);
+    }
+
+    [Fact]
+    public void InvalidCliOverride_IsNotMaskedAndBlocksThePanel()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend();
+        var resolver = new FakeCliResolver
+        {
+            Handler = settings => string.IsNullOrWhiteSpace(settings.CliPath)
+                ? new BridgeCliStatus(BridgeCliState.Available, "Available.", @"C:\tools\bridge.exe", "0.4.1")
+                : new BridgeCliStatus(BridgeCliState.InvalidConfiguration,
+                    "The configured CLI executable does not exist: " + settings.CliPath),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(), new BridgeUiSettings(),
+            backendFactory: new FakeBackendFactory(backend), cliResolver: resolver);
+
+        var status = presenter.UpdateCliPath(@"C:\missing\bridge.exe");
+
+        Assert.Equal(BridgeCliState.InvalidConfiguration, status.State);
+        Assert.Equal(BridgeCliState.InvalidConfiguration, presenter.Snapshot.Cli!.State);
+        Assert.False(presenter.Snapshot.SolidWorks.Checked);
+        Assert.Equal(BridgeReadiness.Blocked, presenter.Snapshot.Readiness);
+        Assert.Contains(@"C:\missing\bridge.exe", presenter.Snapshot.StatusMessage);
+    }
+
+    [Fact]
+    public async Task ChangingCliPath_RecreatesBackendWithoutAltiumRestart()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend();
+        var factory = new FakeBackendFactory(backend);
+        var resolver = new FakeCliResolver
+        {
+            Handler = settings => new BridgeCliStatus(
+                BridgeCliState.Available, "Available.",
+                settings.CliPath ?? @"C:\tools\a.exe", "0.4.1"),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(), new BridgeUiSettings(),
+            backendFactory: factory, cliResolver: resolver);
+
+        presenter.UpdateCliPath(@"C:\tools\b.exe");
+        await presenter.ValidateCliAsync();
+
+        Assert.Contains(@"C:\tools\b.exe", factory.Created);
+        Assert.Equal(@"C:\tools\b.exe", presenter.Snapshot.Settings.CliPath);
+        Assert.True(presenter.Snapshot.Cli!.Available);
+    }
+
+    [Fact]
     public async Task MissingGeometry_IsVisibleAndBlocksSynchronization()
     {
         var (presenter, backend, _) = CreatePresenter();
@@ -788,6 +889,35 @@ public sealed class BridgePanelPresenterTests
     private static BridgePreviewDiagnostic Blocking(string code, string message) =>
         new(code, "Error", message, null);
 
+    private sealed class FakeCliResolver : IBridgeCliResolver
+    {
+        public BridgeCliStatus Status { get; set; } =
+            new(BridgeCliState.Unknown, "not resolved");
+
+        public Func<BridgeUiSettings, BridgeCliStatus>? Handler { get; set; }
+
+        public BridgeCliStatus Resolve(BridgeUiSettings settings) =>
+            Handler is null ? Status : Handler(settings);
+    }
+
+    private sealed class FakeBackendFactory : IBridgeUiBackendFactory
+    {
+        private readonly IBridgeUiBackend _backend;
+
+        public FakeBackendFactory(IBridgeUiBackend backend)
+        {
+            _backend = backend;
+        }
+
+        public List<string> Created { get; } = new();
+
+        public IBridgeUiBackend Create(string executable)
+        {
+            Created.Add(executable);
+            return _backend;
+        }
+    }
+
     private sealed class FakeBoardSource : IBridgeBoardSource
     {
         public BridgeBoardSnapshot Board { get; set; } = new(
@@ -856,6 +986,8 @@ public sealed class BridgePanelPresenterTests
 
         public int PreviewCalls { get; private set; }
 
+        public int StatusCalls { get; private set; }
+
         public int ApplyCalls { get; private set; }
 
         public int PrepareCalls { get; private set; }
@@ -866,8 +998,11 @@ public sealed class BridgePanelPresenterTests
 
         public Task<BridgeSolidWorksStatus> GetStatusAsync(
             string? assemblyPath,
-            CancellationToken cancellationToken) =>
-            Task.FromResult(Status);
+            CancellationToken cancellationToken)
+        {
+            StatusCalls++;
+            return Task.FromResult(Status);
+        }
 
         public Task<BridgePreviewData> GetPreviewAsync(
             string packageDirectory,

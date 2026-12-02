@@ -41,6 +41,7 @@
 | D-033 | Apply импортирует отсутствующие native SLDPRT из STEP до assembly sync; AP214 CC2 и raw-byte fingerprint | Accepted | 2026-12-01 |
 | D-034 | Bounded Part loading для Assembly Sync и блокер durable BRIDGE occurrence names в SOLIDWORKS 2026 | Proposed | 2026-12-01 |
 | D-035 | Persistent occurrence identity через SOLIDWORKS component ID; имя не является identity | Proposed | 2026-12-01 |
+| D-036 | Installation contract и CLI discovery: единый Add-in+CLI artifact, versioned manifest, fail-closed overrides, без repository-relative путей | Accepted | 2026-12-02 |
 
 ---
 
@@ -1625,6 +1626,40 @@ Part, имени occurrence, порядка вставки и filename.
 migration старых side-car и интеграция в planner/apply. D-024/D-026, `IsFullInventory`,
 BodyOrdinal, geometry tolerance, Bottom policy и stale-preview не меняются; filename/checksum
 identity не используются.
+
+---
+
+## D-036 — Installation contract и CLI discovery
+
+**Статус:** Accepted (`BRIDGE-000102`, 2026-12-02).
+
+**Контекст.** Установленный Add-in BRIDGE-000091 не находил CLI: `ResolveExecutable`
+искал `tools/...` относительно каталога Add-in, то есть зависел от структуры Git-репозитория.
+BRIDGE-000101 зафиксировал `blocked` на UI-сценарии.
+
+**Решение.**
+
+1. Add-in и CLI поставляются одним deployment artifact с versioned manifest
+   `manifests/bridge-installation.json`; manifest содержит `schemaVersion`, версии Add-in/CLI,
+   минимальную совместимую версию CLI, относительный путь CLI, диапазон Altium, installationId
+   и fingerprint.
+2. Discovery идёт строго по precedence: явный `CliPath` в настройках → `ECAD_MCAD_BRIDGE_CLI`
+   → manifest → `<installation root>/Tools/...`. Явный, но неверный источник не заменяется
+   fallback молча.
+3. Installation root ищется только по предкам каталога загруженного Add-in (фиксированный
+   manifest path); current working directory и случайный поиск по диску запрещены.
+4. CLI проверяется на абсолютный путь, ожидаемое имя, запуск `--version` и совместимость
+   версии. Ошибки классифицируются: missing, invalid configuration, incompatible,
+   invalid manifest.
+5. Панель показывает Add-in, CLI, SOLIDWORKS и Bridge readiness независимо; отсутствие CLI
+   не выдаётся за отсутствие SOLIDWORKS.
+6. Пользовательский `ui-settings.json` сохраняется атомарно и не перезаписывается обновлением
+   Add-in; явный CLI path можно задать в панели без перезапуска Altium.
+
+**Последствия.** Production discovery не зависит от Git layout. Установка/обновление требует
+копировать `Extensions`, `Tools` и `manifests` согласованно; замена DLL в работающем Altium
+по-прежнему требует перезапуска. D-024/D-026/D-035, `IsFullInventory` и identity contract
+не меняются.
 
 ---
 

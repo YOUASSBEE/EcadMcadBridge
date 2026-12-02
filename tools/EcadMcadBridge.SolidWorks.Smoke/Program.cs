@@ -39,9 +39,24 @@ internal static class SolidWorksInteropResolver
 
 internal static class SmokeRunner
 {
+    /// <summary>
+    /// Discovery probe used by the Altium add-in. It touches no CAD API so it also proves that the
+    /// deployed executable and its managed dependencies can start.
+    /// </summary>
+    private static int RunVersion()
+    {
+        var version = typeof(SmokeRunner).Assembly.GetName().Version ?? new Version(0, 0, 0, 0);
+        Console.WriteLine("schemaVersion=1");
+        Console.WriteLine("productVersion=" + version.Major + "." + version.Minor + "." + Math.Max(0, version.Build));
+        return 0;
+    }
+
     [STAThread]
     public static int Run(string[] args)
     {
+        if (args.Length == 1 && string.Equals(args[0], "--version", StringComparison.Ordinal))
+            return RunVersion();
+
         var options = SmokeOptions.Parse(args);
         if (options.Error is not null)
         {

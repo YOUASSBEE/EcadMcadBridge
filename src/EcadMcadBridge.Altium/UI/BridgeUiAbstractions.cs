@@ -43,6 +43,12 @@ public interface IBridgeUiBackend
         CancellationToken cancellationToken);
 }
 
+/// <summary>Creates the process backend for a resolved CLI executable without restarting Altium.</summary>
+public interface IBridgeUiBackendFactory
+{
+    IBridgeUiBackend Create(string executable);
+}
+
 /// <summary>Result of one external Bridge command invocation.</summary>
 public sealed record BridgeCliResult(int ExitCode, string StandardOutput, string StandardError);
 

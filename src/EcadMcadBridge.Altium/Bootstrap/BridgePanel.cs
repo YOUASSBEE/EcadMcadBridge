@@ -23,6 +23,11 @@ namespace CSharpPlugin
         private readonly Label _solidWorks = CreateHeaderLabel();
         private readonly Label _connection = CreateHeaderLabel();
         private readonly Label _lastExchange = CreateHeaderLabel();
+        private readonly Label _runtime = new() { AutoSize = true };
+        private readonly TextBox _cliPath = new() { Dock = DockStyle.Fill };
+        private readonly Button _cliBrowse = new() { Text = "Browse...", AutoSize = true };
+        private readonly Button _cliValidate = new() { Text = "Validate", AutoSize = true };
+        private readonly Button _cliClear = new() { Text = "Clear", AutoSize = true };
 
         private readonly Button _importToSolidWorks = CreatePrimaryButton("Import  Altium \u2192 SOLIDWORKS");
         private readonly Button _importToAltium = CreatePrimaryButton("Import  SOLIDWORKS \u2192 Altium");
@@ -92,7 +97,7 @@ namespace CSharpPlugin
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
-                RowCount = 8,
+                RowCount = 10,
                 Padding = new Padding(10),
             };
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
@@ -100,9 +105,11 @@ namespace CSharpPlugin
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 45f));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 25f));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 40f));
+            root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 22f));
             root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
             var header = new TableLayoutPanel
@@ -139,6 +146,51 @@ namespace CSharpPlugin
             actions.Controls.Add(_importToAltium, 1, 0);
             root.Controls.Add(actions, 0, 1);
 
+            var runtimeGroup = new GroupBox
+            {
+                Text = "Runtime dependencies",
+                Dock = DockStyle.Fill,
+                AutoSize = true,
+                Padding = new Padding(10, 6, 10, 8),
+                Margin = new Padding(0, 0, 0, 6),
+            };
+            _runtime.Margin = new Padding(0, 4, 0, 0);
+            runtimeGroup.Controls.Add(_runtime);
+            root.Controls.Add(runtimeGroup, 0, 2);
+
+            var cliRow = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 5,
+                RowCount = 1,
+                AutoSize = true,
+                Margin = new Padding(0, 0, 0, 6),
+            };
+            cliRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            cliRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
+            cliRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            cliRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            cliRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            cliRow.Controls.Add(new Label
+            {
+                Text = "Bridge CLI executable:",
+                AutoSize = true,
+                Anchor = AnchorStyles.Left,
+                Margin = new Padding(0, 6, 8, 0),
+            }, 0, 0);
+            _cliPath.Margin = new Padding(0, 3, 4, 0);
+            cliRow.Controls.Add(_cliPath, 1, 0);
+            _cliBrowse.Margin = new Padding(2, 2, 0, 0);
+            _cliValidate.Margin = new Padding(2, 2, 0, 0);
+            _cliClear.Margin = new Padding(2, 2, 0, 0);
+            _cliBrowse.Click += OnBrowseCli;
+            _cliValidate.Click += OnValidateCli;
+            _cliClear.Click += OnClearCli;
+            cliRow.Controls.Add(_cliBrowse, 2, 0);
+            cliRow.Controls.Add(_cliValidate, 3, 0);
+            cliRow.Controls.Add(_cliClear, 4, 0);
+            root.Controls.Add(cliRow, 0, 3);
+
             var commentRow = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -158,7 +210,7 @@ namespace CSharpPlugin
             }, 0, 0);
             _comment.Leave += (_, _) => _presenter.UpdateSnapshotComment(_comment.Text);
             commentRow.Controls.Add(_comment, 1, 0);
-            root.Controls.Add(commentRow, 0, 2);
+            root.Controls.Add(commentRow, 0, 4);
 
             var revision = new GroupBox
             {
@@ -182,7 +234,7 @@ namespace CSharpPlugin
             revisionLayout.Controls.Add(_revisionComment, 0, 1);
             revisionLayout.Controls.Add(_revisionDetails, 0, 2);
             revision.Controls.Add(revisionLayout);
-            root.Controls.Add(revision, 0, 3);
+            root.Controls.Add(revision, 0, 5);
 
             var historyGroup = new GroupBox
             {
@@ -206,7 +258,7 @@ namespace CSharpPlugin
             historyLayout.Controls.Add(_history, 0, 0);
             historyLayout.Controls.Add(_historyDetails, 0, 1);
             historyGroup.Controls.Add(historyLayout);
-            root.Controls.Add(historyGroup, 0, 4);
+            root.Controls.Add(historyGroup, 0, 6);
 
             var progressRow = new TableLayoutPanel
             {
@@ -228,7 +280,7 @@ namespace CSharpPlugin
             _report.Click += (_, _) => _presenter.OpenReport();
             progressRow.Controls.Add(_cancel, 2, 0);
             progressRow.Controls.Add(_report, 3, 0);
-            root.Controls.Add(progressRow, 0, 5);
+            root.Controls.Add(progressRow, 0, 7);
 
             var logGroup = new GroupBox
             {
@@ -237,7 +289,7 @@ namespace CSharpPlugin
                 Padding = new Padding(8, 6, 8, 6),
             };
             logGroup.Controls.Add(_log);
-            root.Controls.Add(logGroup, 0, 6);
+            root.Controls.Add(logGroup, 0, 8);
 
             root.Controls.Add(new Label
             {
@@ -245,7 +297,7 @@ namespace CSharpPlugin
                 ForeColor = SystemColors.GrayText,
                 Text = "Altium \u2192 SOLIDWORKS transfers verified geometry. SOLIDWORKS \u2192 Altium " +
                        "is a read-only analysis; the PCB is never modified.",
-            }, 0, 7);
+            }, 0, 9);
 
             Controls.Add(root);
         }
@@ -310,6 +362,36 @@ namespace CSharpPlugin
                 BridgeReverseAnalysisForm.ShowAnalysis(this, analysis);
         }
 
+        private async void OnBrowseCli(object? sender, EventArgs e)
+        {
+            using var dialog = new OpenFileDialog
+            {
+                Title = "Select the Bridge CLI executable",
+                Filter = "Bridge CLI (*.exe)|*.exe",
+                CheckFileExists = true,
+                Multiselect = false,
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            _cliPath.Text = dialog.FileName;
+            _presenter.UpdateCliPath(dialog.FileName);
+            await RunAsync(_presenter.ValidateCliAsync);
+        }
+
+        private async void OnValidateCli(object? sender, EventArgs e)
+        {
+            _presenter.UpdateCliPath(_cliPath.Text);
+            await RunAsync(_presenter.ValidateCliAsync);
+        }
+
+        private async void OnClearCli(object? sender, EventArgs e)
+        {
+            _cliPath.Text = string.Empty;
+            _presenter.UpdateCliPath(null);
+            await RunAsync(_presenter.ValidateCliAsync);
+        }
+
         private async Task RunAsync(Func<Task> action)
         {
             try
@@ -352,13 +434,12 @@ namespace CSharpPlugin
 
             _projectBoard.Text = "Project: " + OrDash(snapshot.ProjectName) +
                                  "   |   Board: " + OrDash(Path.GetFileName(snapshot.BoardPath));
-            _solidWorks.Text = snapshot.SolidWorks.Connected
-                ? "SOLIDWORKS: " + OrDash(snapshot.SolidWorks.Version) + "  ·  " +
-                  OrDash(snapshot.SolidWorks.ActiveTitle) +
-                  (string.Equals(snapshot.SolidWorks.ActiveType, "assembly", StringComparison.OrdinalIgnoreCase)
-                      ? " (assembly)"
-                      : string.Empty)
-                : "SOLIDWORKS: not connected";
+            var cli = snapshot.Cli ?? BridgeCliStatus.Unknown;
+            _solidWorks.Text = SolidWorksHeader(snapshot.SolidWorks);
+            _runtime.Text = "Add-in: loaded   |   CLI: " + CliText(cli) +
+                            "   |   SOLIDWORKS: " + SolidWorksStateText(snapshot.SolidWorks) +
+                            "   |   Bridge: " + ReadinessText(snapshot.Readiness);
+            _runtime.MaximumSize = new Size(available, 0);
             _connection.Text = "   |   Status: " + StateText(snapshot.State);
             _lastExchange.Text = string.IsNullOrWhiteSpace(snapshot.LastExchangeStatus)
                 ? "   |   Last exchange: none"
@@ -367,6 +448,13 @@ namespace CSharpPlugin
             _importToSolidWorks.Enabled = !snapshot.IsBusy;
             _importToAltium.Enabled = !snapshot.IsBusy;
             _cancel.Enabled = snapshot.IsBusy;
+            _cliPath.Enabled = !snapshot.IsBusy;
+            _cliBrowse.Enabled = !snapshot.IsBusy;
+            _cliValidate.Enabled = !snapshot.IsBusy;
+            _cliClear.Enabled = !snapshot.IsBusy;
+            var configuredCli = snapshot.Settings.CliPath ?? string.Empty;
+            if (!_cliPath.Focused && !string.Equals(_cliPath.Text, configuredCli, StringComparison.Ordinal))
+                _cliPath.Text = configuredCli;
             _progress.Style = snapshot.IsBusy ? ProgressBarStyle.Marquee : ProgressBarStyle.Blocks;
             _progress.MarqueeAnimationSpeed = snapshot.IsBusy ? 30 : 0;
             _status.Text = snapshot.IsBusy && !string.IsNullOrWhiteSpace(snapshot.ProgressText)
@@ -532,6 +620,40 @@ namespace CSharpPlugin
 
         private static string ShortId(string? value) =>
             string.IsNullOrWhiteSpace(value) ? "—" : value[..Math.Min(8, value.Length)];
+
+        private static string SolidWorksHeader(BridgeSolidWorksStatus status) =>
+            status.Checked
+                ? status.Connected
+                    ? "SOLIDWORKS: " + OrDash(status.Version) + "  ·  " + OrDash(status.ActiveTitle) +
+                      (string.Equals(status.ActiveType, "assembly", StringComparison.OrdinalIgnoreCase)
+                          ? " (assembly)"
+                          : string.Empty)
+                    : "SOLIDWORKS: not connected"
+                : "SOLIDWORKS: unknown (not checked)";
+
+        private static string SolidWorksStateText(BridgeSolidWorksStatus status) =>
+            !status.Checked
+                ? "unknown (not checked)"
+                : status.Connected
+                    ? "connected " + OrDash(status.Version)
+                    : "not connected";
+
+        private static string CliText(BridgeCliStatus status) => status.State switch
+        {
+            BridgeCliState.Available => "available " + OrDash(status.Version) + " (" + status.SourceText + ")",
+            BridgeCliState.Missing => "missing",
+            BridgeCliState.InvalidConfiguration => "invalid configured path",
+            BridgeCliState.Incompatible => "incompatible",
+            BridgeCliState.InvalidManifest => "invalid installation manifest",
+            _ => "unknown",
+        };
+
+        private static string ReadinessText(BridgeReadiness readiness) => readiness switch
+        {
+            BridgeReadiness.Ready => "ready",
+            BridgeReadiness.Busy => "busy",
+            _ => "blocked",
+        };
 
         private static string StateText(BridgePanelState state) => state switch
         {
@@ -728,13 +850,23 @@ namespace CSharpPlugin
             try
             {
                 var settings = BridgeUiSettingsStore.Load();
-                var executable = ProcessBridgeUiBackend.ResolveExecutable(settings.CliPath);
+                var cliResolver = new BridgeCliResolver();
+                var cli = cliResolver.Resolve(settings);
+                BridgeLogger.Write(
+                    cli.Available ? "INFO" : "WARN",
+                    "CLI_DISCOVERY",
+                    "state=" + cli.State + " source=" + cli.SourceText +
+                    " version=" + (cli.Version ?? "unknown") +
+                    " path=" + (cli.ExecutablePath ?? "none") +
+                    " message=" + cli.Message);
                 var presenter = new BridgePanelPresenter(
                     new AltiumBridgeBoardSource(() => client.GetCurrentView()),
-                    new ProcessBridgeUiBackend(executable ?? string.Empty),
+                    new ProcessBridgeUiBackend(string.Empty),
                     new ShellBridgeReportLauncher(),
                     settings,
-                    value => BridgeUiSettingsStore.Save(value));
+                    value => BridgeUiSettingsStore.Save(value),
+                    backendFactory: new ProcessBridgeUiBackendFactory(),
+                    cliResolver: cliResolver);
                 BridgePanelHost.Attach(presenter);
 
                 ServerPanelForm form;

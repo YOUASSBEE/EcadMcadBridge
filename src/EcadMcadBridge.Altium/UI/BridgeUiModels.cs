@@ -2,6 +2,14 @@ using System.Globalization;
 
 namespace EcadMcadBridge.Altium.UI;
 
+/// <summary>Overall runtime readiness of the Bridge panel.</summary>
+public enum BridgeReadiness
+{
+    Blocked,
+    Ready,
+    Busy,
+}
+
 /// <summary>Operator-visible state of the Bridge panel.</summary>
 public enum BridgePanelState
 {
@@ -190,7 +198,8 @@ public sealed record BridgeSolidWorksStatus(
     string? ActivePath,
     int? ComponentCount,
     string? AssemblyPath,
-    string? Verification);
+    string? Verification,
+    bool Checked = true);
 
 /// <summary>One preparation task result.</summary>
 public sealed record BridgePreparationTaskStatus(
@@ -449,15 +458,17 @@ public sealed record BridgePanelSnapshot(
     BridgeRevisionView? CurrentRevision = null,
     IReadOnlyList<BridgeRevisionView>? Revisions = null,
     BridgeReversePreview? ReversePreview = null,
-    string LastExchangeStatus = "")
+    string LastExchangeStatus = "",
+    BridgeCliStatus? Cli = null,
+    BridgeReadiness Readiness = BridgeReadiness.Blocked)
 {
     public static BridgePanelSnapshot Empty { get; } = new(
         BridgePanelState.NotConnected,
         "Not connected",
         string.Empty,
         string.Empty,
-        new BridgeSolidWorksStatus(false, "SOLIDWORKS is not connected.", null, null, null, null, null, null,
-            null, null),
+        new BridgeSolidWorksStatus(false, "SOLIDWORKS status has not been checked.", null, null, null, null,
+            null, null, null, null, Checked: false),
         "No synchronization preview.",
         Array.Empty<BridgeComponentRow>(),
         Array.Empty<BridgeComponentRow>(),
@@ -476,7 +487,9 @@ public sealed record BridgePanelSnapshot(
         Array.Empty<string>(),
         false,
         BridgePanelFilter.Empty,
-        new BridgeUiSettings());
+        new BridgeUiSettings(),
+        Cli: BridgeCliStatus.Unknown,
+        Readiness: BridgeReadiness.Blocked);
 }
 
 /// <summary>Result of exporting the active PCB through the existing export pipeline.</summary>

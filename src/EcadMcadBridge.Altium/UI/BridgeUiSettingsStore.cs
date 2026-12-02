@@ -42,17 +42,37 @@ public static class BridgeUiSettingsStore
     public static void Save(BridgeUiSettings settings, string? path = null)
     {
         var resolved = string.IsNullOrWhiteSpace(path) ? DefaultPath : path;
+        string? temporary = null;
         try
         {
             var directory = Path.GetDirectoryName(resolved);
             if (!string.IsNullOrWhiteSpace(directory))
                 Directory.CreateDirectory(directory);
-            File.WriteAllText(resolved, JsonSerializer.Serialize(settings, Options));
+            temporary = resolved + ".tmp-" + Guid.NewGuid().ToString("N");
+            File.WriteAllText(temporary, JsonSerializer.Serialize(settings, Options));
+            // Replace atomically so an interrupted save never leaves a half-written settings file.
+            File.Move(temporary, resolved, overwrite: true);
+            temporary = null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
                                        or NotSupportedException)
         {
             // UI settings are best effort; a read-only profile must not block the panel.
+        }
+        finally
+        {
+            if (temporary is not null)
+            {
+                try
+                {
+                    if (File.Exists(temporary))
+                        File.Delete(temporary);
+                }
+                catch
+                {
+                    // Best effort cleanup; the original settings file is untouched.
+                }
+            }
         }
     }
 }
