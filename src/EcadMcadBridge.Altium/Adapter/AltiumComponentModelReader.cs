@@ -34,6 +34,10 @@ internal sealed class AltiumComponentModelDiagnostics
 
     public int StepFallbacks { get; set; }
 
+    public int NativeModelsConverted { get; set; }
+
+    public int NativeModelConversionFailures { get; set; }
+
     public int MetadataWarnings { get; set; }
 
     public int MultiBodyComponents { get; set; }
@@ -45,7 +49,9 @@ internal sealed class AltiumComponentModelDiagnostics
         $"missingModel={ModelsMissing} emptyModel={ModelsEmpty} staleModel={ModelsStale} " +
         $"unknownModelState={ModelStateUnknown} " +
         $"stepAssets={StepExportsSucceeded} exportFailures={StepExportsFailed} " +
-        $"fallbacks={StepFallbacks} metadataWarnings={MetadataWarnings} " +
+        $"fallbacks={StepFallbacks} genericConversions={NativeModelsConverted} " +
+        $"genericConversionFailures={NativeModelConversionFailures} " +
+        $"metadataWarnings={MetadataWarnings} " +
         $"multiBodyComponents={MultiBodyComponents} bodiesWithoutAsset={BodiesWithoutAsset}";
 }
 
@@ -223,7 +229,6 @@ internal static class AltiumComponentModelReader
         var origin = ReadOrigin(model, label, warnings, diagnostics);
         var state = ReadState(model, label, warnings, diagnostics);
         var rotation = ReadRotation(model, label, warnings, diagnostics);
-        var stateSource = AltiumModelMetadataMapper.MapStateSource(representation, sourceOrigin);
         var empty = ReadIsEmpty(model, label, warnings, diagnostics);
         var stale = ReadIsStale(model, label, warnings, diagnostics);
         var modelState = AltiumModelStateClassifier.Classify(empty, stale);
@@ -263,12 +268,51 @@ internal static class AltiumComponentModelReader
                 bodyProjection,
                 standoffHeight,
                 overallHeight,
-                stateSource);
+                ComponentModelStateSource.Unknown);
         }
 
+        var exportModel = model;
+        var exportRepresentation = representation;
+        var exportSourceOrigin = sourceOrigin;
+        var exportWithBody = true;
+        if (representation == ComponentModelRepresentation.Native)
+        {
+            exportModel = TryReplicateToGeneric(model, label, warnings);
+            if (exportModel is null)
+            {
+                diagnostics.NativeModelConversionFailures++;
+                warnings.Add(
+                    label + " could not be converted to Generic/Embedded; no STEP asset was created.");
+                return new AltiumBodyInventoryEntry(
+                    componentId,
+                    bodyOrdinal,
+                    representation,
+                    sourceOrigin,
+                    origin,
+                    state,
+                    rotation,
+                    ComponentModelAssetAcquisition.NotAcquired,
+                    null,
+                    bodyProjection,
+                    standoffHeight,
+                    overallHeight,
+                    ComponentModelStateSource.Unknown);
+            }
+
+            exportRepresentation = ComponentModelRepresentation.Generic;
+            exportSourceOrigin = ComponentModelSourceOrigin.Embedded;
+            exportWithBody = false;
+            diagnostics.NativeModelsConverted++;
+        }
+
+        var stateSource = AltiumModelMetadataMapper.MapStateSource(
+            exportRepresentation,
+            exportSourceOrigin);
         var assetKey = "body-" + globalIndex.ToString("D6", CultureInfo.InvariantCulture);
         var path = Path.Combine(exportDirectory, assetKey + StepExtension);
-        if (!TryExport(body, model, path, label, warnings, diagnostics))
+        if (exportWithBody
+                ? !TryExport(body, exportModel, path, label, warnings, diagnostics)
+                : !TryExportConverted(exportModel, path, label, warnings))
         {
             diagnostics.StepExportsFailed++;
             return new AltiumBodyInventoryEntry(
@@ -284,7 +328,7 @@ internal static class AltiumComponentModelReader
                 bodyProjection,
                 standoffHeight,
                 overallHeight,
-                stateSource);
+                ComponentModelStateSource.Unknown);
         }
 
         diagnostics.StepExportsSucceeded++;
@@ -297,8 +341,8 @@ internal static class AltiumComponentModelReader
         return new AltiumBodyInventoryEntry(
             componentId,
             bodyOrdinal,
-            representation,
-            sourceOrigin,
+            exportRepresentation,
+            exportSourceOrigin,
             origin,
             state,
             rotation,
@@ -308,6 +352,68 @@ internal static class AltiumComponentModelReader
             standoffHeight,
             overallHeight,
             stateSource);
+    }
+
+    private static IPCB_Model? TryReplicateToGeneric(
+        IPCB_Model model,
+        string label,
+        List<string> warnings)
+    {
+        try
+        {
+            var generic = model.I_ReplicateToGeneric();
+            if (generic is null)
+            {
+                warnings.Add(label + " I_ReplicateToGeneric returned null.");
+                return null;
+            }
+
+            if (generic.GetState_ModelType() != T3DModelType.e3DModelType_Generic)
+            {
+                warnings.Add(label + " I_ReplicateToGeneric did not produce a Generic model.");
+                return null;
+            }
+
+            if (!generic.GetEmbed())
+                generic.SetEmbed(true);
+
+            if (!generic.GetEmbed() || generic.GetDataSize() <= 0)
+            {
+                warnings.Add(label + " converted model is not embedded or has no data.");
+                return null;
+            }
+
+            return generic;
+        }
+        catch (Exception ex)
+        {
+            warnings.Add(label + " I_ReplicateToGeneric failed: " + ex.GetType().Name + ".");
+            return null;
+        }
+    }
+
+    private static bool TryExportConverted(
+        IPCB_Model model,
+        string path,
+        string label,
+        List<string> warnings)
+    {
+        AltiumStepExportFile.TryDelete(path);
+        try
+        {
+            model.ExportToStep(path);
+            if (AltiumStepExportFile.IsValid(path))
+                return true;
+
+            warnings.Add(label + " converted Generic model produced an invalid STEP file.");
+        }
+        catch (Exception ex)
+        {
+            warnings.Add(label + " converted Generic model ExportToStep failed: " + ex.GetType().Name + ".");
+        }
+
+        AltiumStepExportFile.TryDelete(path);
+        return false;
     }
 
     private static bool TryExport(
