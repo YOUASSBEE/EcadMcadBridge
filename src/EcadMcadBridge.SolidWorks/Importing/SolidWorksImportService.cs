@@ -54,10 +54,12 @@ public sealed record SolidWorksImportResult(
 public sealed class SolidWorksImportService
 {
     private readonly ISldWorks _solidWorks;
+    private readonly BridgeComCallGuard _comGuard;
 
-    public SolidWorksImportService(ISldWorks solidWorks)
+    public SolidWorksImportService(ISldWorks solidWorks, BridgeComCallGuard? comGuard = null)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
+        _comGuard = comGuard ?? new BridgeComCallGuard();
     }
 
     public SolidWorksImportResult Import(SolidWorksImportPlan plan)
@@ -87,24 +89,44 @@ public sealed class SolidWorksImportService
         {
             foreach (var asset in plan.Assets)
             {
-                var imported = ImportAsset(asset, diagnostics, tracker);
+                if (!_comGuard.CanCall)
+                {
+                    diagnostics.Add(new SolidWorksDiagnostic(
+                        "SW-IMP-RPC-LOST",
+                        SolidWorksDiagnosticSeverity.Error,
+                        asset.AssetPath,
+                        "Native part import stopped: the SOLIDWORKS COM session was abandoned after an RPC failure."));
+                    break;
+                }
+
+                var imported = _comGuard.Execute(
+                    "ImportAsset",
+                    () => ImportAsset(asset, diagnostics, tracker));
                 if (imported is null)
+                {
+                    ReleaseAssetDocuments(diagnostics, tracker);
                     continue;
+                }
 
                 assets.Add(imported.Asset);
-                if (!imported.Asset.SaveSucceeded || !imported.Asset.ReopenSucceeded)
-                    continue;
-
-                foreach (var body in asset.BodyReferences)
+                if (imported.Asset.SaveSucceeded && imported.Asset.ReopenSucceeded)
                 {
-                    parts.Add(new ImportedBodyPart(
-                        body.ComponentId,
-                        body.Designator,
-                        body.BodyOrdinal,
-                        asset.AssetPath,
-                        imported.Asset.NativePartPath,
-                        imported.Asset.ReopenedBodyCount));
+                    foreach (var body in asset.BodyReferences)
+                    {
+                        parts.Add(new ImportedBodyPart(
+                            body.ComponentId,
+                            body.Designator,
+                            body.BodyOrdinal,
+                            asset.AssetPath,
+                            imported.Asset.NativePartPath,
+                            imported.Asset.ReopenedBodyCount));
+                    }
                 }
+
+                // Release the documents of this asset before the next one starts. Keeping every
+                // imported part open for the whole batch degrades the session (memory and per-call
+                // time grow with the number of open documents) and BRIDGE-000097 stalled that way.
+                ReleaseAssetDocuments(diagnostics, tracker);
             }
 
             if (plan.BoardAsset is not null)
@@ -143,7 +165,19 @@ public sealed class SolidWorksImportService
         }
         finally
         {
-            CloseAndReport(diagnostics, tracker);
+            if (_comGuard.CanCall)
+            {
+                CloseAndReport(diagnostics, tracker);
+            }
+            else
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-IMP-RPC-LOST",
+                    SolidWorksDiagnosticSeverity.Warning,
+                    "documents",
+                    "Document cleanup was skipped because the SOLIDWORKS COM session was abandoned; " +
+                    "the open documents are reported as unconfirmed."));
+            }
         }
 
         return new SolidWorksImportResult(parts, assets, diagnostics, tracker.Snapshot())
@@ -821,6 +855,13 @@ public sealed class SolidWorksImportService
                 "Open warning " + flag.Name + " (" +
                 flag.Value.ToString(CultureInfo.InvariantCulture) + ")."));
         }
+    }
+
+    private static void ReleaseAssetDocuments(
+        List<SolidWorksDiagnostic> diagnostics,
+        SolidWorksDocumentTracker tracker)
+    {
+        AddCleanupWarnings(diagnostics, tracker.CloseCreated());
     }
 
     private static void CloseAndReport(
