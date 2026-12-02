@@ -174,15 +174,19 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         WriteState(setup.AssemblyPath, state);
         var before = File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath));
         var (solidWorks, _) = SolidWorksFor(assembly);
+        var changedBoard = new SolidWorksPlacedBoardOccurrence(
+            Path.Combine(temp.Path, "board.SLDPRT"),
+            ChangedTransform);
+        Assert.Same(
+            changedBoard,
+            SolidWorksAssemblySyncService.RequestedBoardForRepeatSync(state, changedBoard));
 
         var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
             setup.AssemblyPath,
             setup.Read,
             setup.ImportPlan,
             setup.Placement,
-            new SolidWorksPlacedBoardOccurrence(
-                Path.Combine(temp.Path, "board.SLDPRT"),
-                ChangedTransform));
+            SolidWorksAssemblySyncService.RequestedBoardForRepeatSync(state, changedBoard));
 
         Assert.False(result.Success);
         Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-148");
@@ -464,12 +468,17 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         WriteState(setup.AssemblyPath, state);
         var before = File.ReadAllText(BridgeAssemblyState.SidePathFor(setup.AssemblyPath));
         var (solidWorks, _) = SolidWorksFor(assembly);
+        var packageBoard = new SolidWorksPlacedBoardOccurrence(
+            Path.Combine(temp.Path, "board.SLDPRT"),
+            StoredTransform);
+        Assert.Null(SolidWorksAssemblySyncService.RequestedBoardForRepeatSync(state, packageBoard));
 
         var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
             setup.AssemblyPath,
             setup.Read,
             setup.ImportPlan,
-            setup.Placement);
+            setup.Placement,
+            SolidWorksAssemblySyncService.RequestedBoardForRepeatSync(state, packageBoard));
 
         Assert.True(result.Success);
         Assert.True(

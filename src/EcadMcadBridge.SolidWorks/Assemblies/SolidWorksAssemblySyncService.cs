@@ -1577,32 +1577,73 @@ public sealed class SolidWorksAssemblySyncService
         return true;
     }
 
-    private static void TrackReopenedComponents(
+    /// <summary>
+    /// Registers the already-open documents loaded by opening a Bridge assembly. Paths are read
+    /// from the component occurrences without resolving their documents, so a lightweight
+    /// component never forces a Part load. Only documents that are actually open are tracked.
+    /// </summary>
+    internal static (int Components, int DistinctPaths, int UnresolvedPaths, int TrackedDocuments) TrackOpenAssemblyComponents(
         AssemblyDoc assembly,
         SolidWorksDocumentTracker tracker)
     {
         if (assembly.GetComponents(false) is not object[] items)
-            return;
+            return (0, 0, 0, 0);
 
-        var paths = new List<string>();
-        foreach (var item in items.OfType<Component2>())
+        var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var components = 0;
+        var unresolved = 0;
+        foreach (var item in items)
         {
+            if (item is not Component2 component)
+            {
+                unresolved++;
+                continue;
+            }
+
+            components++;
             try
             {
-                // Track by path only: the component's own document may still be lightweight and
-                // loading it here would make inspection and cleanup needlessly slow.
-                var path = item.GetPathName();
-                if (!string.IsNullOrWhiteSpace(path))
+                if (component.IsSuppressed())
+                    continue;
+            }
+            catch
+            {
+                // Suppression is diagnostic only; continue and try to read the path.
+            }
+
+            try
+            {
+                var path = SolidWorksPath.Normalize(component.GetPathName());
+                if (path is null)
+                    unresolved++;
+                else
                     paths.Add(path);
             }
             catch
             {
-                // A lightweight component has no open document to track.
+                unresolved++;
             }
         }
 
-        tracker.TrackOpenDocuments(paths);
+        var tracked = tracker.TrackOpenDocuments(paths);
+        return (components, paths.Count, unresolved, tracked);
     }
+
+    /// <summary>
+    /// A repeat import never claims a board occurrence that the confirmed side-car does not own.
+    /// A board-bearing package for a Bridge assembly without a board is not a board-add request.
+    /// When the side-car owns a board, the package occurrence is still passed so a changed board
+    /// package remains a fail-closed <c>SW-SYNC-148</c> conflict.
+    /// </summary>
+    public static SolidWorksPlacedBoardOccurrence? RequestedBoardForRepeatSync(
+        BridgeAssemblyState? state,
+        SolidWorksPlacedBoardOccurrence? packageBoard) =>
+        state?.Board is null ? null : packageBoard;
+
+    private static void TrackReopenedComponents(
+        AssemblyDoc assembly,
+        SolidWorksDocumentTracker tracker) =>
+        TrackOpenAssemblyComponents(assembly, tracker);
 
     private static bool SaveAssemblyGroup(
         string path,

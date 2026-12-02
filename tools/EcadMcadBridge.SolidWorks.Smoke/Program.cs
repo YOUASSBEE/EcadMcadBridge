@@ -222,6 +222,7 @@ internal static class SmokeRunner
         BridgeSyncOperationResult? recovery = null;
         BoardPlacementTransformResult? boardTransform = null;
         SolidWorksPlacedBoardOccurrence? boardOccurrence = null;
+        SolidWorksPlacedBoardOccurrence? syncBoardOccurrence = null;
         SolidWorksPlacedOccurrence[] occurrences = Array.Empty<SolidWorksPlacedOccurrence>();
         if (options.PlacedAssembly || repeatSyncRequested)
         {
@@ -247,6 +248,16 @@ internal static class SmokeRunner
                         boardTransform.Transform!.Value);
                 }
             }
+
+            if (repeatSyncRequested)
+            {
+                // A repeat import validates the board already owned by the side-car. A board-bearing
+                // package is not a request to add a board to an assembly that never had one.
+                var targetAssembly = options.RepeatSyncAssembly
+                    ?? options.RetryUnfinished
+                    ?? options.RollbackAssembly!;
+                syncBoardOccurrence = ResolveRepeatSyncBoard(targetAssembly, boardOccurrence);
+            }
         }
 
         if (options.PlacedAssembly)
@@ -268,7 +279,7 @@ internal static class SmokeRunner
                     read,
                     selectedPlan,
                     placementPlan!,
-                    boardOccurrence);
+                    syncBoardOccurrence);
             }
             else if (options.RollbackAssembly is not null)
             {
@@ -288,7 +299,7 @@ internal static class SmokeRunner
                     read,
                     selectedPlan,
                     placementPlan!,
-                    boardOccurrence);
+                    syncBoardOccurrence);
             }
             else
             {
@@ -297,7 +308,7 @@ internal static class SmokeRunner
                     read,
                     selectedPlan,
                     placementPlan!,
-                    boardOccurrence);
+                    syncBoardOccurrence);
             }
         }
 
@@ -683,6 +694,25 @@ internal static class SmokeRunner
                 && item.After is { Entities.Count: 0, Board: null });
     }
 
+    private static SolidWorksPlacedBoardOccurrence? ResolveRepeatSyncBoard(
+        string assemblyPath,
+        SolidWorksPlacedBoardOccurrence? packageBoard)
+    {
+        BridgeAssemblyState? state = null;
+        try
+        {
+            state = BridgeAssemblyStateStore.TryLoad(
+                BridgeAssemblyState.SidePathFor(Path.GetFullPath(assemblyPath)),
+                out _);
+        }
+        catch
+        {
+            // The sync service reports an unusable path or side-car with its own diagnostic code.
+        }
+
+        return SolidWorksAssemblySyncService.RequestedBoardForRepeatSync(state, packageBoard);
+    }
+
     /// <summary>Read-only health report: no imports, state writes, recovery or CAD mutations.</summary>
     private static int RunDiagnoseOperation(SmokeOptions options, string resultPath)
     {
@@ -999,14 +1029,16 @@ internal static class SmokeRunner
             maxComponents: int.MaxValue);
 
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null;
+        SolidWorksAssemblyReadResult? inspection = null;
         var warnings = new List<string>();
         string? baselineError;
         if (SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage)
             && solidWorks is not null)
         {
-            var inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
+            inspection = new SolidWorksAssemblyDiagnosticsReader(solidWorks).Read(
                 options.SyncPreviewAssembly!,
-                StateConfirmsEmptyInventory(options.SyncPreviewAssembly!));
+                StateConfirmsEmptyInventory(options.SyncPreviewAssembly!),
+                stage => Console.WriteLine("preview-progress|" + stage));
             actual = inspection.Success ? inspection.Components : null;
             baselineError = inspection.Error;
             warnings.AddRange(inspection.Warnings);
@@ -1074,6 +1106,9 @@ internal static class SmokeRunner
             inventoryFingerprint = result.InventoryFingerprint,
             ownershipFingerprint = result.OwnershipFingerprint,
             planFingerprint = result.PlanFingerprint,
+            baselineError,
+            documentScope = inspection?.DocumentScope,
+            documentLifecycle = inspection?.Lifecycle,
             inventory = result.Inventory.Select(item => new
             {
                 occurrenceName = item.OccurrenceName,

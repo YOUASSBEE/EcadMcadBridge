@@ -335,6 +335,74 @@ public sealed class SolidWorksDocumentTracker
         return warnings;
     }
 
+    /// <summary>
+    /// Closes exactly one positively tracked document when fail-closed cleanup refused to touch any
+    /// document. This is used by the read-only preview to release the assembly it opened without
+    /// guessing ownership of the remaining documents.
+    /// </summary>
+    public bool CloseOwned(ModelDoc2? document, out string warning)
+    {
+        warning = string.Empty;
+        if (document is null)
+        {
+            warning = "no document was supplied";
+            return false;
+        }
+
+        if (!BaselineAvailable)
+        {
+            warning = "the open-document baseline is " + BaselineStatus;
+            return false;
+        }
+
+        if (_comUnavailable)
+        {
+            warning = "SOLIDWORKS COM/RPC is unavailable";
+            return false;
+        }
+
+        DocumentIdentity identity;
+        try
+        {
+            identity = Capture(document);
+        }
+        catch (Exception ex)
+        {
+            warning = "the document identity could not be read: " + DescribeFailure("Capture", ex);
+            if (SolidWorksComFailure.IsUnavailable(ex))
+                _comUnavailable = true;
+            return false;
+        }
+
+        var owned = FindOwned(identity);
+        if (owned is null)
+        {
+            warning = "the document is not tracked as Bridge-owned";
+            return false;
+        }
+
+        if (IsBaseline(identity) || IsProtected(identity))
+        {
+            warning = "the document is baseline or protected";
+            return false;
+        }
+
+        var closeWarnings = new List<string>();
+        var outcome = TryCloseIdentity(owned, closeWarnings, out _);
+        _warnings.AddRange(closeWarnings);
+        if (outcome == SolidWorksDocumentCheckResult.Closed)
+        {
+            _closedCount++;
+            _owned.Remove(owned.Identity);
+            return true;
+        }
+
+        if (outcome == SolidWorksDocumentCheckResult.Unavailable)
+            _comUnavailable = true;
+        warning = "the close result is " + outcome;
+        return false;
+    }
+
     private IReadOnlyList<string> StopCleanup(
         CapturedDocumentSet snapshot,
         List<string> warnings)

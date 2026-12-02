@@ -78,6 +78,108 @@ public sealed class SolidWorksAssemblySyncServiceTests
     }
 
     [Fact]
+    public void MissingState_FailsBeforeAnyCadCall()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var package = WritePackage(temp.Path, componentCount: 1);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            package.Read,
+            package.Directory,
+            Path.Combine(temp.Path, "native"));
+        var placement = SolidWorksPlacementRequestBuilder.Build(package.Read, importPlan, maxComponents: int.MaxValue);
+        var assemblyPath = Path.Combine(temp.Path, "bridge.SLDASM");
+        File.WriteAllText(assemblyPath, string.Empty);
+        var (solidWorks, recorder) = RecordingSldWorksProxy.Create();
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            assemblyPath,
+            package.Read,
+            importPlan,
+            placement);
+
+        Assert.False(result.Success);
+        Assert.Equal("failed", result.Status);
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-106");
+        Assert.DoesNotContain("OpenDoc6", recorder.Calls);
+    }
+
+    [Fact]
+    public void ForeignState_FailsBeforeAnyCadCall()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var package = WritePackage(temp.Path, componentCount: 1);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            package.Read,
+            package.Directory,
+            Path.Combine(temp.Path, "native"));
+        var placement = SolidWorksPlacementRequestBuilder.Build(package.Read, importPlan, maxComponents: int.MaxValue);
+        var assemblyPath = Path.Combine(temp.Path, "bridge.SLDASM");
+        File.WriteAllText(assemblyPath, string.Empty);
+        BridgeAssemblyStateStore.Write(
+            BridgeAssemblyState.SidePathFor(assemblyPath),
+            new BridgeAssemblyState(
+                BridgeAssemblyState.SchemaName,
+                BridgeAssemblyState.SchemaVersionValue,
+                "other.SLDASM",
+                Array.Empty<BridgeAssemblyEntity>(),
+                null));
+        var (solidWorks, recorder) = RecordingSldWorksProxy.Create();
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            assemblyPath,
+            package.Read,
+            importPlan,
+            placement);
+
+        Assert.False(result.Success);
+        Assert.Equal("failed", result.Status);
+        Assert.Contains(result.Diagnostics, item => item.Code == "SW-SYNC-107");
+        Assert.DoesNotContain("OpenDoc6", recorder.Calls);
+    }
+
+    [Fact]
+    public void DuplicateIdentityMap_FailsBeforeAnyCadCall()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var package = WritePackage(temp.Path, componentCount: 1);
+        var importPlan = SolidWorksImportPlanBuilder.Build(
+            package.Read,
+            package.Directory,
+            Path.Combine(temp.Path, "native"));
+        var placement = SolidWorksPlacementRequestBuilder.Build(package.Read, importPlan, maxComponents: int.MaxValue);
+        var assemblyPath = Path.Combine(temp.Path, "bridge.SLDASM");
+        File.WriteAllText(assemblyPath, string.Empty);
+        BridgeAssemblyStateStore.Write(
+            BridgeAssemblyState.SidePathFor(assemblyPath),
+            new BridgeAssemblyState(
+                BridgeAssemblyState.SchemaName,
+                BridgeAssemblyState.SchemaVersionValue,
+                Path.GetFileName(assemblyPath),
+                Array.Empty<BridgeAssemblyEntity>(),
+                null)
+            {
+                Identities = new[]
+                {
+                    new BridgeOccurrenceIdentity(7, "BRIDGE-first", "component-1", 0, "sync-1", "a.SLDPRT"),
+                    new BridgeOccurrenceIdentity(7, "BRIDGE-second", "component-1", 0, "sync-1", "a.SLDPRT"),
+                },
+            });
+        var (solidWorks, recorder) = RecordingSldWorksProxy.Create();
+
+        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+            assemblyPath,
+            package.Read,
+            importPlan,
+            placement);
+
+        Assert.False(result.Success);
+        Assert.Equal("failed", result.Status);
+        var diagnostic = Assert.Single(result.Diagnostics, item => item.Code == "SW-SYNC-106");
+        Assert.Contains("duplicated", diagnostic.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("OpenDoc6", recorder.Calls);
+    }
+
+    [Fact]
     public void ComException_ReturnsFailureInsteadOfEscaping()
     {
         using var temp = new PlanTestFixture.TempDirectory();
