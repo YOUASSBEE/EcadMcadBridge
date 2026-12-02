@@ -90,6 +90,25 @@ public sealed class BridgeExchangeTests : IDisposable
     }
 
     [Fact]
+    public async Task Import_UnchangedBoard_ReusesTheRevisionPackage()
+    {
+        var packageDirectory = Path.Combine(Path.GetTempPath(), "bridge-pkg-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(packageDirectory);
+        try
+        {
+            var (presenter, backend, _) = Create(packageDirectory);
+            await presenter.ImportToSolidWorksAsync("First hand-off.", _ => true);
+            await presenter.ImportToSolidWorksAsync("Second hand-off.", _ => true);
+
+            Assert.Equal(packageDirectory, backend.LastPackageDirectory);
+        }
+        finally
+        {
+            Directory.Delete(packageDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task Import_AfterBoardChange_CreatesSecondRevision()
     {
         var (presenter, backend, history) = Create();
@@ -442,6 +461,8 @@ public sealed class BridgeExchangeTests : IDisposable
     {
         public int ApplyCalls { get; private set; }
 
+        public string? LastPackageDirectory { get; private set; }
+
         public FakePackageSource PreviewSource { get; } = new();
 
         public BridgeSolidWorksStatus Status { get; set; } = new(
@@ -458,8 +479,11 @@ public sealed class BridgeExchangeTests : IDisposable
             CancellationToken cancellationToken) => Task.FromResult(Status);
 
         public Task<BridgePreviewData> GetPreviewAsync(string packageDirectory, string assemblyPath,
-            IReadOnlyList<string> excludedDesignators, CancellationToken cancellationToken) =>
-            Task.FromResult(ApplyCalls > 0 && PreviewAfterApply is not null ? PreviewAfterApply : Preview);
+            IReadOnlyList<string> excludedDesignators, CancellationToken cancellationToken)
+        {
+            LastPackageDirectory = packageDirectory;
+            return Task.FromResult(ApplyCalls > 0 && PreviewAfterApply is not null ? PreviewAfterApply : Preview);
+        }
 
         public Task<BridgePreparationData> PrepareAsync(string previewJsonPath,
             IReadOnlyList<string> designators, CancellationToken cancellationToken) =>

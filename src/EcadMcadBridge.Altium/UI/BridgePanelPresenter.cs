@@ -511,9 +511,20 @@ public sealed class BridgePanelPresenter
             ? latest!.RevisionText
             : "rev " + ((latest?.Revision ?? 0) + 1).ToString(CultureInfo.InvariantCulture);
 
+        // SOLIDWORKS exports a new STEP asset set each time, so an unchanged board would still
+        // produce different asset hashes and force geometry replacement on every UI repeat.
+        // Reuse the revision's package when the board content is unchanged; the export is only
+        // used to establish the deterministic board fingerprint.
+        var reusablePackage = boardUnchanged
+            ? _history.ResolvePackageDirectory(latest!.PackageId.ToString("D"))
+            : null;
+        _packageDirectory = string.IsNullOrWhiteSpace(reusablePackage)
+            ? export.PackageDirectory
+            : reusablePackage;
+
         Update(snapshot => snapshot with { ProgressText = "Building the synchronization preview..." });
         var preview = await _backend.GetPreviewAsync(
-            export.PackageDirectory, assemblyPath, Array.Empty<string>(), cancellationToken)
+            _packageDirectory, assemblyPath, Array.Empty<string>(), cancellationToken)
             .ConfigureAwait(true);
         ApplyPreview(preview);
         if (!preview.CanApply)
@@ -1301,11 +1312,14 @@ public sealed class BridgePanelPresenter
 
     private static string? ResolveAssemblyPath(BridgeSolidWorksStatus status)
     {
-        if (!string.IsNullOrWhiteSpace(status.AssemblyPath))
-            return status.AssemblyPath;
+        // The active SOLIDWORKS assembly is the operator's actual selection and must win over a
+        // stale path persisted from an earlier session. A settings path is only a fallback when
+        // no assembly is active (for example while diagnosing a closed assembly).
         if (string.Equals(status.ActiveType, "assembly", StringComparison.OrdinalIgnoreCase)
             && !string.IsNullOrWhiteSpace(status.ActivePath))
             return status.ActivePath;
+        if (!string.IsNullOrWhiteSpace(status.AssemblyPath))
+            return status.AssemblyPath;
         return null;
     }
 

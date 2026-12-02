@@ -268,13 +268,38 @@ public static class BridgeInstallationLayout
     public const int MaxManifestSearchDepth = 4;
 
     /// <summary>
+    /// The directory of the loaded Add-in assembly. Altium sets AppContext.BaseDirectory to the
+    /// host executable directory (for example ...\Altium\AD26), not to the extension directory,
+    /// so the assembly location is the only reliable installation anchor.
+    /// </summary>
+    public static string AssemblyBaseDirectory()
+    {
+        try
+        {
+            var location = typeof(BridgeInstallationLayout).Assembly.Location;
+            if (!string.IsNullOrWhiteSpace(location))
+            {
+                var directory = Path.GetDirectoryName(location);
+                if (!string.IsNullOrWhiteSpace(directory))
+                    return directory!;
+            }
+        }
+        catch (Exception ex) when (ex is NotSupportedException or ArgumentException)
+        {
+            // Fall through to the host base directory.
+        }
+
+        return AppContext.BaseDirectory;
+    }
+
+    /// <summary>
     /// Finds the installation root by walking only the ancestors of the loaded Add-in and looking
     /// for the fixed manifest path. The current working directory is never used.
     /// </summary>
     public static string ResolveRoot(string? baseDirectory = null)
     {
         var start = Path.GetFullPath(string.IsNullOrWhiteSpace(baseDirectory)
-            ? AppContext.BaseDirectory
+            ? AssemblyBaseDirectory()
             : baseDirectory);
         var current = start;
         for (var depth = 0; depth < MaxManifestSearchDepth && !string.IsNullOrWhiteSpace(current); depth++)
@@ -390,7 +415,7 @@ public sealed class BridgeCliResolver : IBridgeCliResolver
     public BridgeCliResolver(string? baseDirectory = null, IBridgeCliProbe? probe = null)
     {
         _baseDirectory = string.IsNullOrWhiteSpace(baseDirectory)
-            ? AppContext.BaseDirectory
+            ? BridgeInstallationLayout.AssemblyBaseDirectory()
             : baseDirectory!;
         _probe = probe ?? new ProcessBridgeCliProbe();
     }

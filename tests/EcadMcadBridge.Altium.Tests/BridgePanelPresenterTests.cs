@@ -122,6 +122,25 @@ public sealed class BridgePanelPresenterTests
     }
 
     [Fact]
+    public async Task Refresh_PrefersActiveAssemblyOverAStaleConfiguredPath()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend
+        {
+            Status = new BridgeSolidWorksStatus(
+                true, "Connected.", "34.3.2", "34/34/0", "Active.SLDASM", "assembly",
+                @"C:\work\Active.SLDASM", 1, @"C:\work\Active.SLDASM", "Healthy:verified"),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(),
+            new BridgeUiSettings(AssemblyPath: @"C:\work\Stale.SLDASM"));
+
+        await presenter.RefreshAsync();
+
+        Assert.Equal(@"C:\work\Active.SLDASM", presenter.Snapshot.Settings.AssemblyPath);
+    }
+
+    [Fact]
     public async Task MissingCli_ShowsIndependentStatusesAndSkipsBackend()
     {
         var board = new FakeBoardSource();

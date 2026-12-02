@@ -706,18 +706,43 @@ public sealed class BridgeSyncApplyService
         if (missingAssets.Count == 0)
             return;
 
-        var selected = importPlan.SelectAssets(missingAssets);
-        selected = selected with { BoardAsset = null, Snapshot = null };
-        progress?.Invoke(new BridgeSyncApplyProgress(
-            "part-import", null, null, 0, selected.Assets.Count, "Importing native parts"));
-        var result = new SolidWorksImportService(solidWorks).Import(selected);
-        var errors = result.Diagnostics
+        // Import one asset per call. A single large Import call accumulates SOLIDWORKS session
+        // state across all 100+ STEP files; on AD26/SW2026 the 105th asset then fails SaveAs3
+        // even though the same asset imports cleanly on its own. Per-asset calls keep the
+        // verified Save/Reopen/cleanup boundary of SolidWorksImportService and avoid carrying
+        // that state into the next file.
+        var assetPaths = missingAssets.OrderBy(item => item, StringComparer.Ordinal).ToArray();
+        var importedAssets = new List<SolidWorksImportedAsset>();
+        var bodyParts = new List<ImportedBodyPart>();
+        var diagnostics = new List<SolidWorksDiagnostic>();
+        var expectedBodies = 0;
+        for (var index = 0; index < assetPaths.Length; index++)
+        {
+            var selected = importPlan.SelectAssets(new[] { assetPaths[index] });
+            selected = selected with { BoardAsset = null, Snapshot = null };
+            expectedBodies += selected.BodyReferences.Count;
+            progress?.Invoke(new BridgeSyncApplyProgress(
+                "part-import", null, null, index, assetPaths.Length,
+                "Importing native parts (" + (index + 1).ToString(CultureInfo.InvariantCulture) + "/" +
+                assetPaths.Length.ToString(CultureInfo.InvariantCulture) + ")"));
+            var result = new SolidWorksImportService(solidWorks).Import(selected);
+            diagnostics.AddRange(result.Diagnostics);
+            importedAssets.AddRange(result.Assets);
+            bodyParts.AddRange(result.BodyParts);
+        }
+
+        var errors = diagnostics
             .Where(item => item.Severity == SolidWorksDiagnosticSeverity.Error)
             .ToArray();
-        var failedAssets = result.Assets
+        var failedAssets = importedAssets
             .Where(item => !item.SaveSucceeded || !item.ReopenSucceeded)
             .ToArray();
-        var missingBodies = selected.BodyReferences.Count - result.BodyParts.Count;
+        var mappedBodies = bodyParts
+            .GroupBy(item => item.AssetPath + "\u001f" + item.ComponentId + "\u001f" +
+                             item.BodyOrdinal.ToString(CultureInfo.InvariantCulture),
+                StringComparer.Ordinal)
+            .Count();
+        var missingBodies = expectedBodies - mappedBodies;
         if (errors.Length > 0 || failedAssets.Length > 0 || missingBodies > 0)
         {
             var details = errors
@@ -732,7 +757,7 @@ public sealed class BridgeSyncApplyService
         }
 
         progress?.Invoke(new BridgeSyncApplyProgress(
-            "part-import-completed", null, null, selected.Assets.Count, selected.Assets.Count,
+            "part-import-completed", null, null, assetPaths.Length, assetPaths.Length,
             "Native parts imported"));
     }
 
