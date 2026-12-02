@@ -9,7 +9,7 @@ updated: 2026-12-02T15:10:00+03:00
 base: source
 branch: agent/BRIDGE-000102-cli-deployment
 commit: c8d6e0b5bde662537e25b3fbe9331ee370489bcc
-pr: PENDING
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/65
 related: [BRIDGE-000101, BRIDGE-000100, BRIDGE-000091, BRIDGE-000090]
 ---
 
@@ -284,5 +284,6 @@ mode=ui-status connected=True version=34.3.2 build=sw2026_SP03/d260702.008/ type
 - Ветка: `agent/BRIDGE-000102-cli-deployment`.
 - Implementation: код discovery/manifest/status/settings + tests + deployment script.
 - Implementation SHA: `c8d6e0b5bde662537e25b3fbe9331ee370489bcc`.
-- Report SHA: PENDING.
-- PR: PENDING → `source`. Не смержен, `source` не изменялся.
+- Report SHA: `be975ae8cfdef0c49230ee5dde7bca63d819b62b`.
+- Link SHA: коммит, добавляющий PR-ссылку (HEAD ветки).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/65 → `source`. Не смержен, `source` не изменялся.
