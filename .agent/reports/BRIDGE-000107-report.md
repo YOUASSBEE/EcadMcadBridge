@@ -9,7 +9,7 @@ updated: 2026-12-02T23:40:00+03:00
 base: source
 branch: agent/BRIDGE-000107-batched-insertion
 commit: e9d8d168b427edfe63e3317cb76ee53436dd5f71
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/70
 related: [BRIDGE-000106]
 ---
 
@@ -225,8 +225,9 @@ Fail-closed сохранён: неполный/нулевой массив `AddC
 - Implementation commit: `5787b76` (`BRIDGE-000107: batched AddComponents3 insertion and
   per-operation metrics`).
 - Default + `GetComponentByID` commit: `e9d8d168b427edfe63e3317cb76ee53436dd5f71`.
+- Report commit: `1f6f67b755b0b9b6d812c4d0879528adcc250ac0`.
 - Ветка: `agent/BRIDGE-000107-batched-insertion` (от `0f63db6`, BRIDGE-000106).
-- PR: будет добавлен отдельным коммитом (stack поверх PR #69/#67, база `source`).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/70 (stack поверх PR #69/#67, база `source`).
 
 ## 11. История изменений
 
