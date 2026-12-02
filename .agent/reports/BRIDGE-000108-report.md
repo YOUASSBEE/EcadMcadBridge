@@ -9,7 +9,7 @@ updated: 2026-12-03T01:20:00+03:00
 base: source
 branch: agent/BRIDGE-000108-part-loading-optimization
 commit: c31f2c7c0ed4cf23f8d66b850dfb1bf2e5da547d
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/71
 related: [BRIDGE-000107]
 ---
 
@@ -222,5 +222,6 @@ bounded-групп при доказанной RPC-устойчивости, л�
 ## 13. Commit и PR
 
 - Implementation commit: `c31f2c7c0ed4cf23f8d66b850dfb1bf2e5da547d`.
+- Report commit: `d8d4ee2929fa14d09df07048d56831d94aafc636`.
 - Ветка: `agent/BRIDGE-000108-part-loading-optimization` (от `930f78e`, BRIDGE-000107).
-- PR: будет добавлен отдельным коммитом (stack поверх #70/#69/#67, база `source`).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/71 (stack поверх #70/#69/#67, база `source`).
