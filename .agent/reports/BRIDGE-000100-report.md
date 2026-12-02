@@ -242,5 +242,6 @@ Peak memory не инструментировался; после всех пр�
 - Base (интеграционный HEAD): `932708e16c776a2f5453f3d94438e2e4b1b881f6`.
 - Ветка: `agent/BRIDGE-000100-workflow-reliability`.
 - Implementation SHA: `0bc9cdc527fcba3d460d1a13da4659bc2aeefbab`.
-- Report SHA: этот коммит (уточняется в PR #63).
+- Report SHA: `51a9011ab016bf5e0f105510891444eeb6cc41f5`.
+- Link SHA: коммит, добавляющий PR-ссылку и этот SHA (HEAD ветки, PR #63).
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/63 → `source`. Не смержен, `source` не изменялся.
