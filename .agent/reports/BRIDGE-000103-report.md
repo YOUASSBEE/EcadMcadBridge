@@ -9,7 +9,7 @@ updated: 2026-12-02T20:10:00+03:00
 base: source
 branch: agent/BRIDGE-000103-runtime-acceptance
 commit: e8a05a29ce6260aeae771e5eed44b9082ac35865
-pr: PENDING
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/66
 related: [BRIDGE-000102, BRIDGE-000101, BRIDGE-000100, BRIDGE-000099]
 ---
 
@@ -221,5 +221,6 @@ analysis-only; write-back не реализован и не активирова
 - Base: `126cb4971ac6e97f5e74b01e5a55f9c19f5e85de`.
 - Branch: `agent/BRIDGE-000103-runtime-acceptance`.
 - Implementation SHA: `e8a05a29ce6260aeae771e5eed44b9082ac35865`.
-- Report SHA: PENDING.
-- PR: PENDING → `source`. Не смержен, `source` не изменялся.
+- Report SHA: `412ac3c8b8b63f651f52e34eb9655759ea98e8d2`.
+- Link SHA: коммит, добавляющий PR-ссылку (HEAD ветки).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/66 → `source`. Не смержен, `source` не изменялся.
