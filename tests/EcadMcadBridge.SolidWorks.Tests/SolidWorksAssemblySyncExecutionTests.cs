@@ -87,7 +87,8 @@ public sealed class SolidWorksAssemblySyncExecutionTests
 
         var result = new SolidWorksAssemblySyncService(
                 solidWorks,
-                insertionStrategy: SolidWorksInsertionStrategy.Sequential)
+                insertionStrategy: SolidWorksInsertionStrategy.Sequential,
+                partLoadMode: SolidWorksPartLoadMode.Preload)
             .Sync(
             setup.AssemblyPath,
             setup.Read,
@@ -286,7 +287,11 @@ public sealed class SolidWorksAssemblySyncExecutionTests
             postBaselineDocuments: new object[] { unknown.Proxy },
             postBaselineFromCall: 4);
 
-        var result = new SolidWorksAssemblySyncService(solidWorks).Sync(
+        var result = new SolidWorksAssemblySyncService(
+                solidWorks,
+                occurrenceNaming: SolidWorksOccurrenceNaming.Rename,
+                partLoadMode: SolidWorksPartLoadMode.Preload)
+            .Sync(
             setup.AssemblyPath,
             setup.Read,
             setup.ImportPlan,
@@ -505,7 +510,8 @@ public sealed class SolidWorksAssemblySyncExecutionTests
 
         var result = new SolidWorksAssemblySyncService(
                 solidWorks,
-                insertionStrategy: SolidWorksInsertionStrategy.Sequential)
+                insertionStrategy: SolidWorksInsertionStrategy.Sequential,
+                partLoadMode: SolidWorksPartLoadMode.Preload)
             .Sync(
             setup.AssemblyPath,
             setup.Read,
@@ -542,7 +548,8 @@ public sealed class SolidWorksAssemblySyncExecutionTests
 
         var result = new SolidWorksAssemblySyncService(
                 solidWorks,
-                insertionStrategy: SolidWorksInsertionStrategy.Sequential)
+                insertionStrategy: SolidWorksInsertionStrategy.Sequential,
+                partLoadMode: SolidWorksPartLoadMode.Preload)
             .Sync(
             setup.AssemblyPath,
             setup.Read,
@@ -572,7 +579,7 @@ public sealed class SolidWorksAssemblySyncExecutionTests
     }
 
     [Fact]
-    public void BatchedInsertion_InsertsEachUniquePartInOneCall()
+    public void BatchedInsertion_InsertsTheWholeGroupInOneCall()
     {
         using var temp = new PlanTestFixture.TempDirectory();
         var setup = Setup(temp.Path, componentCount: 10, uniqueAssetCount: 2);
@@ -593,7 +600,7 @@ public sealed class SolidWorksAssemblySyncExecutionTests
             result.Success,
             result.Status + ": " + string.Join("; ", result.Diagnostics.Select(item => item.Code)));
         Assert.Equal(0, assembly.AddCalls);
-        Assert.Equal(2, assembly.BatchAddCalls);
+        Assert.Equal(1, assembly.BatchAddCalls);
         Assert.Equal(10, assembly.Components.Count);
         Assert.Equal(1, assembly.SaveCalls);
         Assert.Equal(10, result.Added);
@@ -601,7 +608,7 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         var insertion = result.Metrics!.Insertion!;
         Assert.Equal("Batched", insertion.Strategy);
         Assert.Equal(0, insertion.AddComponentCalls);
-        Assert.Equal(2, insertion.BatchAddCalls);
+        Assert.Equal(1, insertion.BatchAddCalls);
         Assert.Equal(0, insertion.TransformCalls);
         Assert.Equal(10, insertion.IdentityReadCalls);
         Assert.Equal(10, insertion.Samples.Count);
@@ -613,6 +620,9 @@ public sealed class SolidWorksAssemblySyncExecutionTests
         Assert.Equal(10, identities.Identities.Select(item => item.SolidWorksComponentId).Distinct().Count());
         Assert.All(identities.Identities, item =>
             Assert.NotNull(assembly.Proxy.GetComponentByID(item.SolidWorksComponentId)));
+        // Solid-body geometry belongs to the Part, so each unique Part is probed once even
+        // though its occurrences are ten.
+        Assert.Equal(2, assembly.Components.Sum(item => item.PartDocLookups));
     }
 
     [Fact]

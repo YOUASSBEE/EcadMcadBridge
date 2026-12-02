@@ -2563,10 +2563,10 @@ internal static class SmokeRunner
             SolidWorksInsertionStrategy.Batched;
 
         public SolidWorksOccurrenceNaming OccurrenceNaming { get; init; } =
-            SolidWorksOccurrenceNaming.Rename;
+            SolidWorksOccurrenceNaming.IdentityOnly;
 
         public SolidWorksPartLoadMode PartLoadMode { get; init; } =
-            SolidWorksPartLoadMode.Preload;
+            SolidWorksPartLoadMode.Implicit;
 
         public static SmokeOptions Parse(string[] args)
         {
@@ -2957,7 +2957,7 @@ internal static class SmokeRunner
                 }
             }
 
-            var occurrenceNaming = SolidWorksOccurrenceNaming.Rename;
+            var occurrenceNaming = SolidWorksOccurrenceNaming.IdentityOnly;
             if (occurrenceNamingValue is not null)
             {
                 if (!applyOnly)
@@ -2975,7 +2975,7 @@ internal static class SmokeRunner
                 }
             }
 
-            var partLoadMode = SolidWorksPartLoadMode.Preload;
+            var partLoadMode = SolidWorksPartLoadMode.Implicit;
             if (partLoadModeValue is not null)
             {
                 if (!applyOnly)

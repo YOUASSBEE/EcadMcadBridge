@@ -211,8 +211,8 @@ public sealed class BridgeSyncApplyService
         IReadOnlyList<string>? excludedDesignators = null,
         Action<BridgeSyncApplyProgress>? progress = null,
         SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched,
-        SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.Rename,
-        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Preload)
+        SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.IdentityOnly,
+        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Implicit)
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(package);
@@ -226,6 +226,7 @@ public sealed class BridgeSyncApplyService
         long importMs = 0;
         long syncMs = 0;
         BridgeNativePartImportMetrics? importMetrics = null;
+        var cacheNotes = new List<string>();
         progress?.Invoke(new BridgeSyncApplyProgress("preflight", null, null, 0, 0, "Preflight"));
         var path = ResolvePath(assemblyPath, out var pathError);
         if (path is null)
@@ -559,7 +560,8 @@ public sealed class BridgeSyncApplyService
                     solidWorks,
                     plan,
                     placement,
-                    progress);
+                    progress,
+                    cacheNotes);
                 importMs = importWatch.ElapsedMilliseconds;
                 progress?.Invoke(new BridgeSyncApplyProgress(
                     "assembly-changes", null, null, 0, preview.EstimatedMutationCount, "Applying"));
@@ -633,6 +635,7 @@ public sealed class BridgeSyncApplyService
         var warnings = preview.Warnings
             .Select(item => item.Message)
             .Concat(syncResult.Warnings)
+            .Concat(cacheNotes)
             .Distinct(StringComparer.Ordinal)
             .ToArray();
         var reason = status switch
@@ -766,7 +769,8 @@ public sealed class BridgeSyncApplyService
         ISldWorks solidWorks,
         SolidWorksImportPlan importPlan,
         SolidWorksPlacementPlan placementPlan,
-        Action<BridgeSyncApplyProgress>? progress)
+        Action<BridgeSyncApplyProgress>? progress,
+        List<string> cacheNotes)
     {
         var neededAssets = placementPlan.Requests
             .Select(item => item.AssetPath)
@@ -832,6 +836,7 @@ public sealed class BridgeSyncApplyService
             if (!string.IsNullOrWhiteSpace(cacheDiagnostic))
             {
                 cacheMisses++;
+                cacheNotes.Add("Geometry cache miss for " + assetPath + ": " + cacheDiagnostic);
                 diagnostics.Add(new SolidWorksDiagnostic(
                     "SW-CACHE-MISS",
                     SolidWorksDiagnosticSeverity.Info,

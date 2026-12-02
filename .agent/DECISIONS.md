@@ -44,6 +44,7 @@
 | D-036 | Installation contract и CLI discovery: единый Add-in+CLI artifact, versioned manifest, fail-closed overrides, без repository-relative путей | Accepted | 2026-12-02 |
 | D-037 | Один финальный Save/Reopen после всех bounded Part-групп, освобождение Part-документов по группам, phase metrics | Proposed | 2026-12-02 |
 | D-038 | Пакетная вставка occurrences через `AddComponents3` (один вызов на unique Part) вместо `AddComponent5` + solve на каждый occurrence | Proposed | 2026-12-02 |
+| D-039 | Identity-only naming (без Rename), implicit загрузка Parts через insertion, пакет на bounded-группу, body-check один раз на unique Part | Proposed | 2026-12-03 |
 
 ---
 
@@ -1733,6 +1734,47 @@ O(groups) полных save/reopen. Identity, `IsFullInventory`, D-024/D-026/D-0
 повторный Apply — NoOp без изменения SHA. Риск: пакетный вызов не делает per-occurrence solve;
 корректность подтверждается только финальным Save/Reopen verification, поэтому проверки не
 ослабляются.
+
+---
+
+## D-039 — Identity-only naming и implicit загрузка Parts при пакетной вставке
+
+**Статус:** Proposed (`BRIDGE-000108`, 2026-12-03; runtime 10 и 371 occurrence `Verified`).
+
+**Контекст.** BRIDGE-000107 измерила на 371 occurrence: Rename occurrences 97–135 с,
+загрузка 105 unique Parts 186–209 с, COM-вставка 38–45 с, полный Apply 441 с. Переименование
+не переживает Save/Reopen (V-27) и не является identity; явное `OpenDoc6` + `ActivateDoc3`
+на каждую группу дублирует загрузку, которую всё равно выполняет `AddComponents3`.
+
+**Решение.**
+
+1. Production Apply не переименовывает occurrences (`IdentityOnly`): `Feature.Name`/`Name2`
+   не записываются, live-имя остаётся именем native Part. Identity — только `GetID()`/side-car
+   (D-035); проверка `Name2` в `VerifyAppliedGroup` не выполняется. Diagnostic-вариант
+   `--occurrence-names rename` сохранён для сравнения.
+2. Parts не открываются заранее (`Implicit`): `AddComponents3` загружает их сам. Проверка
+   существования native-файла остаётся (filesystem, без COM). Bounded-группы и `CloseDoc`
+   после группы сохранены; один ownership-snapshot (`GetDocuments`) берётся после всех групп,
+   чтобы cleanup закрыл именно Bridge-owned Parts. `--part-load preload` сохранён как baseline.
+3. `AddComponents3` вызывается один раз на bounded-группу (до 8 unique Parts), а не на каждый
+   Part: 14 вызовов на 371 occurrence вместо 105 (уточнение D-038).
+4. Solid-body проверка выполняется один раз на unique Part за Apply (геометрия принадлежит
+   Part, не occurrence): 105 проверок вместо 371. Для новых/изменённых артефактов импорт
+   по-прежнему валидирует геометрию; cache hit опирается на integrity/provenance (SHA шагов и
+   native Part, bodyCount).
+5. Geometry cache может хранить несколько entries для одного artifact+fingerprint с разными
+   `bodyCount` (разные пакеты используют один Part с разным числом body references). Store
+   заменяет только entry с тем же `bodyCount`; lookup по-прежнему требует точного совпадения.
+   Схема manifest не менялась.
+6. Один финальный Save/Reopen, fail-closed `SW-SYNC-142/153/154` и проверки identity не
+   ослаблены.
+
+**Последствия.** На 371 occurrence: Rename 0 (было 97–135 с), Part loading 0 explicit
+(было 186–209 с; загрузка вошла в batch: 46.6 с), пакетных вызовов 14, body checks 105,
+полный Apply 441 → **148.7 с** (лучший прогон), NoOp 50.2 с без изменения SHA. Остаточные
+узкие места: `AddComponents3` с implicit загрузкой (46.6 с), identity 14.8 с, финальный
+Reopen/verify 39.0 с, Save 14.1 с, preparation 8.3 с. Цель 120 с не достигнута; снижение
+требует изменения bounded-стратегии или отключения обязательного reopen verification.
 
 ---
 

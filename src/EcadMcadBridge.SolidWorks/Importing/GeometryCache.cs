@@ -234,7 +234,8 @@ public sealed class GeometryCache
                     .Where(item => !(string.Equals(item.SourceArtifactId, sourceArtifactId,
                                         StringComparison.Ordinal)
                                     && string.Equals(item.SourceGeometryFingerprint, sourceFingerprint,
-                                        StringComparison.OrdinalIgnoreCase)))
+                                        StringComparison.OrdinalIgnoreCase)
+                                    && item.BodyCount == bodyCount))
                     .Append(new GeometryCacheEntry(
                         GeometryCacheManifest.CurrentSchemaVersion,
                         bridgeComponentId,

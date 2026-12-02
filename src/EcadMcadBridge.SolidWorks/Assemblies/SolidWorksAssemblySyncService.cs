@@ -146,8 +146,8 @@ public sealed class SolidWorksAssemblySyncService
         ISldWorks solidWorks,
         int maxOpenParts = SolidWorksPartGroupPlanner.DefaultMaxOpenParts,
         SolidWorksInsertionStrategy insertionStrategy = SolidWorksInsertionStrategy.Batched,
-        SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.Rename,
-        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Preload)
+        SolidWorksOccurrenceNaming occurrenceNaming = SolidWorksOccurrenceNaming.IdentityOnly,
+        SolidWorksPartLoadMode partLoadMode = SolidWorksPartLoadMode.Implicit)
     {
         _solidWorks = solidWorks ?? throw new ArgumentNullException(nameof(solidWorks));
         _maxOpenParts = Math.Max(1, maxOpenParts);
@@ -533,6 +533,7 @@ public sealed class SolidWorksAssemblySyncService
                 : partGroups.Max(group => group.PartPaths.Count);
             var liveAdded = new Dictionary<string, Component2>(StringComparer.Ordinal);
             var appliedIds = new Dictionary<string, int>(StringComparer.Ordinal);
+            var verifiedBodyParts = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             diagnostics.Add(new SolidWorksDiagnostic(
                 "SW-SYNC-149",
                 SolidWorksDiagnosticSeverity.Info,
@@ -596,6 +597,25 @@ public sealed class SolidWorksAssemblySyncService
 
                     partOpens += group.PartPaths.Count;
                 }
+                else if (!VerifyPartFiles(group.PartPaths, diagnostics))
+                {
+                    if (!tracker.ComUnavailable)
+                        CloseAndReport(diagnostics, tracker, document);
+                    return Failure(
+                        path,
+                        diagnostics,
+                        warnings,
+                        tracker,
+                        appliedUpdated,
+                        appliedAdded,
+                        plan.MarkedStale,
+                        plan.Skipped,
+                        plan.Conflicts,
+                        SyncFailureStatus(assemblySaved, stateCommitted, appliedUpdated + appliedAdded),
+                        journalState: journalState,
+                        journalEntry: journalEntry,
+                        journalStatePath: statePath);
+                }
 
                 phaseWatch.Restart();
 
@@ -612,12 +632,6 @@ public sealed class SolidWorksAssemblySyncService
                     tracker,
                     insertion,
                     diagnostics);
-                if (_partLoadMode == SolidWorksPartLoadMode.Implicit)
-                {
-                    var trackWatch = Stopwatch.StartNew();
-                    var tracked = tracker.TrackOpenDocuments(group.PartPaths);
-                    partLoad.Track(tracked, trackWatch.ElapsedMilliseconds);
-                }
 
                 appliedAdded += groupComponents.Count;
                 if (!inserted)
@@ -684,6 +698,7 @@ public sealed class SolidWorksAssemblySyncService
                         liveAdded,
                         appliedIds,
                         _occurrenceNaming == SolidWorksOccurrenceNaming.Rename,
+                        verifiedBodyParts,
                         diagnostics))
                 {
                     if (!tracker.ComUnavailable)
@@ -718,6 +733,21 @@ public sealed class SolidWorksAssemblySyncService
             }
 
             var applied = appliedUpdated + appliedAdded;
+            if (_partLoadMode == SolidWorksPartLoadMode.Implicit
+                && partGroups.Count > 0)
+            {
+                // Parts loaded by the insertion call stay referenced by the assembly even after
+                // CloseDoc. One ownership snapshot after all groups lets cleanup close exactly
+                // those documents; taking it per group scales with the growing document list.
+                var trackWatch = Stopwatch.StartNew();
+                var tracked = tracker.TrackOpenDocuments(
+                    partGroups
+                        .SelectMany(group => group.PartPaths)
+                        .Distinct(StringComparer.OrdinalIgnoreCase)
+                        .ToArray());
+                partLoad.Track(tracked, trackWatch.ElapsedMilliseconds);
+            }
+
             if (applied > 0 && journalEntry is not null && journalState is not null)
             {
                 journalEntry = journalEntry with
@@ -1461,11 +1491,27 @@ public sealed class SolidWorksAssemblySyncService
         return components;
     }
 
+    private static bool VerifyPartFiles(
+        IReadOnlyCollection<string> paths,
+        List<SolidWorksDiagnostic> diagnostics)
+    {
+        var verified = true;
+        foreach (var path in paths)
+        {
+            if (File.Exists(path))
+                continue;
+
+            diagnostics.Add(Error("SW-SYNC-123", path, "Native SLDPRT is missing."));
+            verified = false;
+        }
+
+        return verified;
+    }
+
     private bool LoadUniqueParts(
         IReadOnlyCollection<string> paths,
         SolidWorksDocumentTracker tracker,
-        List<SolidWorksDiagnostic> diagnostics)
-    {
+        List<SolidWorksDiagnostic> diagnostics)    {
         foreach (var path in paths)
         {
             if (!File.Exists(path))
@@ -1615,6 +1661,7 @@ public sealed class SolidWorksAssemblySyncService
         IReadOnlyDictionary<string, Component2> liveAdded,
         IReadOnlyDictionary<string, int> appliedIds,
         bool requireOccurrenceNames,
+        HashSet<string> verifiedBodyParts,
         List<SolidWorksDiagnostic> diagnostics)
     {
         var verified = true;
@@ -1723,24 +1770,32 @@ public sealed class SolidWorksAssemblySyncService
                 continue;
             }
 
-            if (component.GetModelDoc2() is not PartDoc part)
+            // Geometry is a property of the native Part, not of the occurrence: verify each unique
+            // Part once per apply instead of re-reading solid bodies for every reused occurrence.
+            var partKey = request.NativePartPath ?? string.Empty;
+            if (verifiedBodyParts.Add(partKey))
             {
-                diagnostics.Add(Error(
-                    "SW-SYNC-142",
-                    decision.OccurrenceName,
-                    "The inserted occurrence has no open native Part for geometry verification."));
-                verified = false;
-                continue;
-            }
+                if (component.GetModelDoc2() is not PartDoc part)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-142",
+                        decision.OccurrenceName,
+                        "The inserted occurrence has no open native Part for geometry verification."));
+                    verifiedBodyParts.Remove(partKey);
+                    verified = false;
+                    continue;
+                }
 
-            var bodyCount = (part.GetBodies2((int)swBodyType_e.swSolidBody, false) as object[])?.Length ?? 0;
-            if (bodyCount <= 0)
-            {
-                diagnostics.Add(Error(
-                    "SW-SYNC-142",
-                    decision.OccurrenceName,
-                    "The inserted native Part contains no solid bodies."));
-                verified = false;
+                var bodyCount = (part.GetBodies2((int)swBodyType_e.swSolidBody, false) as object[])?.Length ?? 0;
+                if (bodyCount <= 0)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-142",
+                        decision.OccurrenceName,
+                        "The inserted native Part contains no solid bodies."));
+                    verifiedBodyParts.Remove(partKey);
+                    verified = false;
+                }
             }
         }
 
@@ -1928,107 +1983,91 @@ public sealed class SolidWorksAssemblySyncService
         SolidWorksInsertionRecorder recorder,
         List<SolidWorksDiagnostic> diagnostics)
     {
-        var success = true;
-        foreach (var byPart in decisions.GroupBy(
-                     item => requests[item.Key].NativePartPath,
-                     StringComparer.OrdinalIgnoreCase))
+        var names = new string[decisions.Count];
+        var transforms = new double[decisions.Count * 16];
+        for (var index = 0; index < decisions.Count; index++)
         {
-            var partDecisions = byPart.ToArray();
-            var names = new string[partDecisions.Length];
-            var transforms = new double[partDecisions.Length * 16];
-            var prepared = true;
-            for (var index = 0; index < partDecisions.Length; index++)
+            var request = requests[decisions[index].Key];
+            names[index] = request.NativePartPath;
+            if (!SolidWorksTransformConverter.TryToArrayData(
+                    request.RequestedTransform,
+                    out var data,
+                    out var conversionError))
             {
-                names[index] = byPart.Key;
-                if (!SolidWorksTransformConverter.TryToArrayData(
-                        requests[partDecisions[index].Key].RequestedTransform,
-                        out var data,
-                        out var conversionError))
-                {
-                    diagnostics.Add(Error("SW-SYNC-132", partDecisions[index].Designator, conversionError));
-                    prepared = false;
-                    continue;
-                }
-
-                Array.Copy(data, 0, transforms, index * 16, 16);
+                diagnostics.Add(Error("SW-SYNC-132", decisions[index].Designator, conversionError));
+                return false;
             }
 
-            if (!prepared)
-            {
-                success = false;
-                continue;
-            }
+            Array.Copy(data, 0, transforms, index * 16, 16);
+        }
 
-            var batchWatch = Stopwatch.StartNew();
-            object? raw;
-            try
-            {
-                raw = assembly.AddComponents3(
-                    names,
-                    transforms,
-                    new string[names.Length]);
-            }
-            catch (Exception ex) when (!SolidWorksComFailure.IsUnavailable(ex))
+        var batchWatch = Stopwatch.StartNew();
+        object? raw;
+        try
+        {
+            raw = assembly.AddComponents3(
+                names,
+                transforms,
+                new string[names.Length]);
+        }
+        catch (Exception ex) when (!SolidWorksComFailure.IsUnavailable(ex))
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-153",
+                "part-group",
+                "IAssemblyDoc.AddComponents3 failed: " + ex.GetType().Name + "."));
+            return false;
+        }
+
+        var batchMs = batchWatch.ElapsedMilliseconds;
+        recorder.BatchCall(batchMs);
+        var items = raw switch
+        {
+            object[] array => array,
+            Component2 single when names.Length == 1 => new object[] { single },
+            _ => null,
+        };
+        if (items is null || items.Length != names.Length)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-153",
+                "part-group",
+                "IAssemblyDoc.AddComponents3 returned " +
+                (items is null ? "no component array" : items.Length.ToString(CultureInfo.InvariantCulture) + " component(s)") +
+                " for " + names.Length.ToString(CultureInfo.InvariantCulture) + " request(s)."));
+            return false;
+        }
+
+        var success = true;
+        for (var index = 0; index < items.Length; index++)
+        {
+            var decision = decisions[index];
+            if (items[index] is not Component2 component)
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-153",
-                    byPart.Key,
-                    "IAssemblyDoc.AddComponents3 failed: " + ex.GetType().Name + "."));
+                    decision.OccurrenceName,
+                    "IAssemblyDoc.AddComponents3 returned a missing component for a requested occurrence."));
                 success = false;
                 continue;
             }
 
-            var batchMs = batchWatch.ElapsedMilliseconds;
-            recorder.BatchCall(batchMs);
-            var items = raw switch
+            var identityWatch = Stopwatch.StartNew();
+            var componentId = TryReadComponentId(component, decision.OccurrenceName, diagnostics);
+            var identityMs = identityWatch.ElapsedMilliseconds;
+            recorder.AddBatched(decision.OccurrenceName, batchMs / names.Length, identityMs);
+            if (componentId <= 0)
             {
-                object[] array => array,
-                Component2 single when names.Length == 1 => new object[] { single },
-                _ => null,
-            };
-            if (items is null || items.Length != names.Length)
-            {
-                diagnostics.Add(Error(
-                    "SW-SYNC-153",
-                    byPart.Key,
-                    "IAssemblyDoc.AddComponents3 returned " +
-                    (items is null ? "no component array" : items.Length.ToString(CultureInfo.InvariantCulture) + " component(s)") +
-                    " for " + names.Length.ToString(CultureInfo.InvariantCulture) + " request(s)."));
                 success = false;
                 continue;
             }
 
-            for (var index = 0; index < items.Length; index++)
-            {
-                var decision = partDecisions[index];
-                if (items[index] is not Component2 component)
-                {
-                    diagnostics.Add(Error(
-                        "SW-SYNC-153",
-                        decision.OccurrenceName,
-                        "IAssemblyDoc.AddComponents3 returned a missing component for a requested occurrence."));
-                    success = false;
-                    continue;
-                }
-
-                var identityWatch = Stopwatch.StartNew();
-                var componentId = TryReadComponentId(component, decision.OccurrenceName, diagnostics);
-                var identityMs = identityWatch.ElapsedMilliseconds;
-                recorder.AddBatched(decision.OccurrenceName, batchMs / names.Length, identityMs);
-                if (componentId <= 0)
-                {
-                    success = false;
-                    continue;
-                }
-
-                groupComponents[decision.OccurrenceName] = component;
-                appliedIds[decision.OccurrenceName] = componentId;
-            }
+            groupComponents[decision.OccurrenceName] = component;
+            appliedIds[decision.OccurrenceName] = componentId;
         }
 
         return success;
     }
-
     private static int TryReadComponentId(
         Component2 component,
         string occurrenceName,

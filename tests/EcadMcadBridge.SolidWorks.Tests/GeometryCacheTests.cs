@@ -44,6 +44,28 @@ public sealed class GeometryCacheTests
     }
 
     [Fact]
+    public void SameAsset_WithDifferentBodyCounts_KeepsBothCacheEntries()
+    {
+        using var temp = new TempDirectory();
+        var (step, native) = WriteArtifacts(temp.Path, "shared.step", "shared.sldprt");
+        var cache = new GeometryCache(temp.Path + "-cache");
+        Assert.True(cache.Store("component-1", "assets/3d/shared.step", step, native, 1, out _));
+        Assert.True(cache.Store("component-1", "assets/3d/shared.step", step, native, 3, out _));
+        Assert.Equal(2, cache.ReadManifest()!.Entries.Count);
+
+        Assert.True(cache.TryRestore(
+            "component-1", "assets/3d/shared.step", step, 1,
+            System.IO.Path.Combine(temp.Path, "one.sldprt"),
+            out var one, out _));
+        Assert.True(cache.TryRestore(
+            "component-1", "assets/3d/shared.step", step, 3,
+            System.IO.Path.Combine(temp.Path, "three.sldprt"),
+            out var three, out _));
+        Assert.Equal(1, one!.Asset.ImportedBodyCount);
+        Assert.Equal(3, three!.Asset.ImportedBodyCount);
+    }
+
+    [Fact]
     public void CorruptStep_IsCacheMissAndIsNotDeleted()
     {
         using var temp = new TempDirectory();

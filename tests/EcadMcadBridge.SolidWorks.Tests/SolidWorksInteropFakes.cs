@@ -113,6 +113,8 @@ internal sealed class FakeComponent
 
     public int ReplaceCalls { get; private set; }
 
+    public int PartDocLookups { get; private set; }
+
     public Component2 Proxy { get; }
 
     private readonly IFakePartDocument _part = new FakePartDocument("part.SLDPRT").Proxy;
@@ -152,6 +154,7 @@ internal sealed class FakeComponent
                 PathName = args?[0] as string ?? PathName;
                 return 0;
             case "GetModelDoc2":
+                PartDocLookups++;
                 return _part;
             default:
                 return null;

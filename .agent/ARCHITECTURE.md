@@ -1077,17 +1077,20 @@ bridge-owned occurrence (`BRIDGE-<hash>`), имена native part, примен�
    протокола владения и решения.
 5. Изменение placement в пакете без изменения геометрии не применяется молча — операция
    блокируется до появления подтверждённой политики применения новой матрицы.
-6. Bounded Part loading (BRIDGE-000094, уточнено D-037/BRIDGE-000106, D-038/BRIDGE-000107):
-   unique native Parts группируются по внутреннему лимиту (default 8), occurrences одной группы
-   вставляются пакетно — один `IAssemblyDoc.AddComponents3` на unique Part с transforms
-   (production default), либо последовательным `AddComponent5` + `SetTransformAndSolve3`
-   в diagnostic-режиме. После группы Part-документы освобождаются. Assembly сохраняется и
+6. Bounded Part loading (BRIDGE-000094, уточнено D-037/BRIDGE-000106, D-038/BRIDGE-000107,
+   D-039/BRIDGE-000108): unique native Parts группируются по внутреннему лимиту (default 8),
+   occurrences группы вставляются одним документированным `IAssemblyDoc.AddComponents3`
+   с transforms; Parts не открываются заранее (`Implicit`), загрузку выполняет вставка.
+   Production не переименовывает occurrences (`IdentityOnly`), identity — component ID.
+   Solid-body проверка — один раз на unique Part; новые/изменённые артефакты валидируются при
+   импорте, cache hit опирается на SHA/bodyCount provenance. После группы Part-документы
+   освобождаются; один ownership-snapshot берётся после всех групп. Assembly сохраняется и
    повторно открывается один раз после всех групп; промежуточные Save/Reopen не выполняются.
    Планировщик не разбивает один Part между группами; порядок детерминирован. При потере
    COM/RPC дальнейшие вызовы и массовая очистка прекращаются; состояние фиксируется как uncertain.
    Прогресс и результат содержат phase timings и счётчики (STEP imports, cache restores,
-   Part opens/closes, assembly saves/reopens, rebuilds, insertion/add/transform/identity/rename,
-   peak memory).
+   Part opens/closes, assembly saves/reopens, rebuilds, insertion/add/batch/identity/rename,
+   part-load open/activate/track/close, peak memory).
 7. Durable occurrence naming остаётся неподтверждённым (V-27): в SOLIDWORKS 2026 `Feature.Name`
    меняет `Component2.Name2` только в памяти, а после Save/Reopen возвращается имя Part.
    Поэтому полный runtime с `BRIDGE-<hash>` не считается завершённым; нужен отдельный
