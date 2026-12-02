@@ -9,7 +9,7 @@ updated: 2026-12-02T22:40:00+03:00
 base: source
 branch: agent/BRIDGE-000106-high-performance-assembly
 commit: ff6a2154a7614b46c2cf85c52c1cd26f7eebefa0
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/69
 related: [BRIDGE-000104, BRIDGE-000105]
 ---
 
@@ -180,8 +180,9 @@ Fixture A строится локальным скриптом из fixture-па
 
 - Implementation commit: `ff6a2154a7614b46c2cf85c52c1cd26f7eebefa0`
   (`BRIDGE-000106: batch occurrence insertion and save the assembly once`).
+- Report commit: `a635c9ee218b6807d33dc5784af013f537da020a`.
 - Ветка: `agent/BRIDGE-000106-high-performance-assembly` от `ce91f11` (BRIDGE-000104, PR #67).
-- PR: будет добавлен отдельным коммитом (база `source`, stack поверх PR #67).
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/69 (база `source`, stack поверх PR #67).
 
 ## 7. История изменений
 
