@@ -46,6 +46,7 @@
 | D-038 | Пакетная вставка occurrences через `AddComponents3` (один вызов на unique Part) вместо `AddComponent5` + solve на каждый occurrence | Proposed | 2026-12-02 |
 | D-039 | Identity-only naming (без Rename), implicit загрузка Parts через insertion, пакет на bounded-группу, body-check один раз на unique Part | Proposed | 2026-12-03 |
 | D-040 | Reopen verification: один проход инвентаризации, Component2 reuse для 371 `GetComponentByID`, без повторного `GetID`; lightweight open отклонён по измерениям | Proposed | 2026-12-03 |
+| D-041 | Calibration record 1.1.0: identity kinds для PcbLib package hash / STEP SHA и явный model state; research-only, production Bottom остаётся Unsupported | Accepted (research only) | 2026-12-03 |
 
 ---
 
@@ -1852,3 +1853,57 @@ Fail-closed проверки не ослаблены.
 5. Затронутые документы (`ARCHITECTURE.md`, `DEVELOPMENT_RULES.md`, `SDK_API_LEDGER.md`) обновляются
    в том же PR.
 6. Исполнитель не может самостоятельно принять архитектурное решение, только предложить.
+
+---
+
+## D-041 — Calibration record 1.1.0 for runtime-derived Bottom evidence
+
+**Статус:** Accepted (research only; production activation deferred).
+
+**Контекст.** BRIDGE-000112 подтвердил на `Dev_board.PcbDoc` (AD 26.12.2.9), что
+подтверждённый SDK не отдаёт стабильный library-level `footprintSourceUniqueId`
+или `bodyUniqueId` для исследованных PcbLib/3D body. При этом доступны
+`SourceFootprintLibrary`, `PackageSpecificHash` и точный SHA-256 STEP asset.
+`IPCB_Model.GetOrigin()` для представителей CAP/RES/SOD даёт локальный offset,
+который после нормализации даёт `e≈0`; `GetState()` содержит фиксированный
+`Rx=90°`, а нормализованный `Rz` равен 0. D-024 §1/§3 требует `bodyUniqueId` и
+нулевой model state, поэтому записи 1.0.0 не могут честно описать эти данные.
+
+**Решение.**
+
+1. Вводится версия записи `schemaVersion = "1.1.0"`. Она сохраняет все поля и
+   математический контракт D-024 1.0.0 и добавляет только:
+   - `footprintIdentityKind` (`sdk-footprint-unique-id` |
+     `pcblib-package-specific-hash`);
+   - `bodyIdentityKind` (`sdk-body-unique-id` | `step-asset-sha256`);
+   - `modelStateRxDeg`, `modelStateRyDeg`, `modelStateRzDeg`, `modelStateDzMm`;
+   - `normalizedModelStateRzDeg`.
+2. Для PcbLib-backed footprint `footprintSourceUniqueId` — это
+   `PackageSpecificHash` из размещённого компонента, а `libraryDocumentSha256` —
+   SHA-256 точного `.PcbLib`. Для body без SDK ID `bodyUniqueId` равен
+   `stepAssetSha256`; это точная геометрия, а не designator/имя/ordinal/path.
+3. `calibrationId` считается по каноническому JSON всех полей 1.1.0 в
+   фиксированном порядке; 1.0.0-записи остаются отдельной legacy-схемой, текущий
+   research-валидатор принимает только 1.1.0 и не делает downgrade. Writer
+   каталога остаётся 1.1.0; catalog 1.2.0 по-прежнему не реализуется.
+4. Валидатор 1.1.0 требует: точный ключ, SHA библиотеки и STEP, согласованные
+   IU/mm, `bottomBoard=(bottomLocal.X, -bottomLocal.Y)`, `Generic`, `Embedded`,
+   `SdkExport`, `step-ap214`, `PlacedBodyEffective`, `normalizedRz=0`,
+   provenance и `residualMm ≤ 0.001`. Любое нарушение — fail-closed.
+5. Production placement не активируется: `SW-PLC-006`/`SW-PLC-007`,
+   `SolidWorksPlacementRequestBuilder`, D-024 acceptance state и
+   `BuildBottom` не меняются. Записи 1.1.0 — evidence, не разрешение.
+
+**Следствия.**
+
+- CAP 0402_1005, RES 0402_1005 и SOD323 имеют runtime-валидированные записи
+  (`e≈0`, `Rx=90°`, `Rz=0` после нормализации, residual 0).
+- WDFN-8(2x2) остаётся `blocked`: на плате нет Top-представителя того же
+  footprint/asset, поэтому `d_top`/`e` не измерены; кроме того, нормализованный
+  `Rz=90°` — compound state, запрещённый D-024.
+- D-024 §5 (production activation) не выполнена: нет 3+ записей для 2+
+  footprint/body с независимой landmark-проверкой на полном STEP, нет
+  production acceptance. Catalog 1.2.0 и API ledger не меняются.
+- Будущая production-задача должна решить, как обрабатывать фиксированный
+  `Rx=90°` и отсутствие SDK body ID; текущий builder обязан и далее отклонять
+  Bottom.
