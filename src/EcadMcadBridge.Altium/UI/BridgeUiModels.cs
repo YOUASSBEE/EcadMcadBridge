@@ -80,7 +80,8 @@ public sealed record BridgeBoardSnapshot(
     string ProjectName,
     string BoardPath,
     IReadOnlyList<BridgeBoardComponent> Components,
-    IReadOnlyList<string> Warnings);
+    IReadOnlyList<string> Warnings,
+    string? ContentFingerprint = null);
 
 /// <summary>One component of the existing SOLIDWORKS preview service.</summary>
 public sealed record BridgePreviewComponent(

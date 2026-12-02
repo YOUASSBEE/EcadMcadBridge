@@ -2,6 +2,7 @@ using System.IO;
 using DXP;
 using EcadMcadBridge.Altium.Adapter;
 using EcadMcadBridge.Altium.Application;
+using EcadMcadBridge.Core.Snapshots;
 
 namespace EcadMcadBridge.Altium.UI;
 
@@ -40,7 +41,7 @@ public sealed class AltiumBridgeBoardSource : IBridgeBoardSource
                 component.Comment ?? string.Empty))
             .ToArray();
         return Task.FromResult(new BridgeBoardSnapshot(projectName, boardPath, components,
-            result.Warnings.ToArray()));
+            result.Warnings.ToArray(), BoardSnapshotFingerprint.Compute(result.Snapshot)));
     }
 
     public Task<BridgePackageExport> ExportAsync(CancellationToken cancellationToken)

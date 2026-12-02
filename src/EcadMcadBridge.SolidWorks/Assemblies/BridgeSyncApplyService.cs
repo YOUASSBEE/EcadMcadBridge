@@ -51,6 +51,13 @@ public sealed record BridgeSyncApplyProgress(
 /// </summary>
 public sealed class BridgeSyncApplyService
 {
+    private readonly GeometryCache _geometryCache;
+
+    public BridgeSyncApplyService(GeometryCache? geometryCache = null)
+    {
+        _geometryCache = geometryCache ?? new GeometryCache();
+    }
+
     private static readonly JsonSerializerOptions ReadOptions = new()
     {
         PropertyNameCaseInsensitive = true,
@@ -687,7 +694,7 @@ public sealed class BridgeSyncApplyService
     /// Imports each STEP asset that has no native SLDPRT yet, using the existing verified import
     /// pipeline. Existing parts are left untouched for the sync/repeat path.
     /// </summary>
-    private static void ImportMissingNativeParts(
+    private void ImportMissingNativeParts(
         ISldWorks solidWorks,
         SolidWorksImportPlan importPlan,
         SolidWorksPlacementPlan placementPlan,
@@ -718,17 +725,66 @@ public sealed class BridgeSyncApplyService
         var expectedBodies = 0;
         for (var index = 0; index < assetPaths.Length; index++)
         {
-            var selected = importPlan.SelectAssets(new[] { assetPaths[index] });
+            var assetPath = assetPaths[index];
+            var selected = importPlan.SelectAssets(new[] { assetPath });
             selected = selected with { BoardAsset = null, Snapshot = null };
             expectedBodies += selected.BodyReferences.Count;
             progress?.Invoke(new BridgeSyncApplyProgress(
                 "part-import", null, null, index, assetPaths.Length,
                 "Importing native parts (" + (index + 1).ToString(CultureInfo.InvariantCulture) + "/" +
                 assetPaths.Length.ToString(CultureInfo.InvariantCulture) + ")"));
+            var asset = selected.Assets.Single();
+            var componentId = selected.BodyReferences.FirstOrDefault()?.ComponentId ?? assetPath;
+            if (_geometryCache.TryRestore(
+                    componentId,
+                    assetPath,
+                    asset.FullPath,
+                    selected.BodyReferences.Count,
+                    asset.NativePartPath,
+                    out var cached,
+                    out var cacheDiagnostic)
+                && cached is not null)
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-CACHE-HIT",
+                    SolidWorksDiagnosticSeverity.Info,
+                    assetPath,
+                    cacheDiagnostic));
+                importedAssets.Add(cached.Asset);
+                bodyParts.AddRange(cached.BodyParts);
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(cacheDiagnostic))
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-CACHE-MISS",
+                    SolidWorksDiagnosticSeverity.Info,
+                    assetPath,
+                    cacheDiagnostic));
+            }
+
             var result = new SolidWorksImportService(solidWorks).Import(selected);
             diagnostics.AddRange(result.Diagnostics);
             importedAssets.AddRange(result.Assets);
             bodyParts.AddRange(result.BodyParts);
+            if (result.Assets.Count == 1
+                && result.Assets[0].SaveSucceeded
+                && result.Assets[0].ReopenSucceeded
+                && _geometryCache.Store(
+                    componentId,
+                    assetPath,
+                    asset.FullPath,
+                    asset.NativePartPath,
+                    selected.BodyReferences.Count,
+                    out var cacheStoreDiagnostic) == false)
+            {
+                diagnostics.Add(new SolidWorksDiagnostic(
+                    "SW-CACHE-WRITE",
+                    SolidWorksDiagnosticSeverity.Warning,
+                    assetPath,
+                    cacheStoreDiagnostic));
+            }
         }
 
         var errors = diagnostics

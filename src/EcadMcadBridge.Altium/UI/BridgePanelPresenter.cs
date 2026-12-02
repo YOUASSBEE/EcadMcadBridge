@@ -478,31 +478,64 @@ public sealed class BridgePanelPresenter
 
         var assemblyPath = await EnsureAssemblyAsync(cancellationToken).ConfigureAwait(true);
 
-        Update(snapshot => snapshot with { ProgressText = "Writing the board snapshot..." });
-        await Task.Yield();
-        var export = await _board.ExportAsync(cancellationToken).ConfigureAwait(true);
-        AddLog("Import", board.ProjectName, export.Success ? "Snapshot written" : "Failed",
-            export.Message, null, "None");
-        if (!export.Success || string.IsNullOrWhiteSpace(export.PackageDirectory))
-            throw new BridgeUiException(export.Message);
-        _packageDirectory = export.PackageDirectory;
-
-        var read = _snapshotPackages.Read(
-            export.PackageDirectory,
-            board.ProjectName,
-            Path.GetFileName(board.BoardPath),
-            "Completed",
-            comment,
-            _now());
-        if (!read.IsSuccess || read.Draft is null)
-            throw new BridgeUiException(read.Message);
         if (_boardKey is null)
             RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
+        var latest = _history.Read(_boardKey!).FirstOrDefault();
+
+        // An unchanged board reuses the revision's Exchange Package before any STEP export.
+        // The board fingerprint is computed from the live Altium snapshot, so no export is
+        // required to decide whether the package is still current.
+        var existingPackage = latest is not null
+                              && !string.IsNullOrWhiteSpace(board.ContentFingerprint)
+                              && string.Equals(latest.ContentFingerprint, board.ContentFingerprint,
+                                  StringComparison.OrdinalIgnoreCase)
+            ? _history.ResolvePackageDirectory(latest.PackageId.ToString("D"))
+            : null;
+        if (!string.IsNullOrWhiteSpace(existingPackage)
+            && !File.Exists(Path.Combine(existingPackage, "manifest.json")))
+            existingPackage = null;
+
+        BridgeSnapshotPackageReadResult read;
+        if (!string.IsNullOrWhiteSpace(existingPackage))
+        {
+            _packageDirectory = existingPackage;
+            AddLog("Import", board.ProjectName, "Package reused",
+                "The board content is unchanged; the revision package is reused without export.",
+                null, "None");
+            Update(snapshot => snapshot with { ProgressText = "Reading the existing board snapshot..." });
+            read = _snapshotPackages.Read(
+                _packageDirectory,
+                board.ProjectName,
+                Path.GetFileName(board.BoardPath),
+                "Completed",
+                comment,
+                _now());
+        }
+        else
+        {
+            Update(snapshot => snapshot with { ProgressText = "Writing the board snapshot..." });
+            await Task.Yield();
+            var export = await _board.ExportAsync(cancellationToken).ConfigureAwait(true);
+            AddLog("Import", board.ProjectName, export.Success ? "Snapshot written" : "Failed",
+                export.Message, null, "None");
+            if (!export.Success || string.IsNullOrWhiteSpace(export.PackageDirectory))
+                throw new BridgeUiException(export.Message);
+            _packageDirectory = export.PackageDirectory;
+            read = _snapshotPackages.Read(
+                _packageDirectory,
+                board.ProjectName,
+                Path.GetFileName(board.BoardPath),
+                "Completed",
+                comment,
+                _now());
+        }
+
+        if (!read.IsSuccess || read.Draft is null)
+            throw new BridgeUiException(read.Message);
 
         // The revision is written only after the operator confirms the transfer, so a cancelled
         // import leaves no phantom snapshot behind. The number shown in the dialog is the revision
         // the append will produce (the store re-checks the fingerprint itself).
-        var latest = _history.Read(_boardKey!).FirstOrDefault();
         var boardUnchanged = latest is not null
                               && latest.ComponentCount == read.Draft.ComponentCount
                               && string.Equals(latest.ContentFingerprint, read.Draft.ContentFingerprint,
@@ -511,16 +544,13 @@ public sealed class BridgePanelPresenter
             ? latest!.RevisionText
             : "rev " + ((latest?.Revision ?? 0) + 1).ToString(CultureInfo.InvariantCulture);
 
-        // SOLIDWORKS exports a new STEP asset set each time, so an unchanged board would still
-        // produce different asset hashes and force geometry replacement on every UI repeat.
-        // Reuse the revision's package when the board content is unchanged; the export is only
-        // used to establish the deterministic board fingerprint.
-        var reusablePackage = boardUnchanged
+        // Fallback for callers that do not provide a live board fingerprint: reuse the revision
+        // package after the export when the content is still unchanged.
+        var reusablePackage = boardUnchanged && string.IsNullOrWhiteSpace(existingPackage)
             ? _history.ResolvePackageDirectory(latest!.PackageId.ToString("D"))
             : null;
-        _packageDirectory = string.IsNullOrWhiteSpace(reusablePackage)
-            ? export.PackageDirectory
-            : reusablePackage;
+        if (!string.IsNullOrWhiteSpace(reusablePackage))
+            _packageDirectory = reusablePackage;
 
         Update(snapshot => snapshot with { ProgressText = "Building the synchronization preview..." });
         var preview = await _backend.GetPreviewAsync(

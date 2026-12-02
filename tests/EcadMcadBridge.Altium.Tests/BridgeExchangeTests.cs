@@ -90,6 +90,39 @@ public sealed class BridgeExchangeTests : IDisposable
     }
 
     [Fact]
+    public async Task Import_UnchangedBoard_SkipsTheNextExport()
+    {
+        var packageDirectory = Path.Combine(Path.GetTempPath(), "bridge-pkg-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(packageDirectory);
+        File.WriteAllText(Path.Combine(packageDirectory, "manifest.json"), "{}");
+        try
+        {
+            var board = new FakeBoardSource();
+            var backend = new FakeBackend();
+            var presenter = new BridgePanelPresenter(
+                board,
+                backend,
+                new FakeReportLauncher(),
+                new BridgeUiSettings(AssemblyPath: @"C:\work\Main.SLDASM"),
+                now: () => FixedTime,
+                history: History(packageDirectory),
+                snapshotPackages: backend.PreviewSource);
+
+            await presenter.ImportToSolidWorksAsync("First hand-off.", _ => true);
+            board.Board = board.Board with { ContentFingerprint = "fingerprint-a" };
+            var exports = board.ExportCalls;
+
+            await presenter.ImportToSolidWorksAsync("Second hand-off.", _ => true);
+
+            Assert.Equal(exports, board.ExportCalls);
+        }
+        finally
+        {
+            Directory.Delete(packageDirectory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task Import_UnchangedBoard_ReusesTheRevisionPackage()
     {
         var packageDirectory = Path.Combine(Path.GetTempPath(), "bridge-pkg-" + Guid.NewGuid().ToString("N"));
@@ -443,18 +476,28 @@ public sealed class BridgeExchangeTests : IDisposable
 
     private sealed class FakeBoardSource : IBridgeBoardSource
     {
-        public Task<BridgeBoardSnapshot> ReadAsync(CancellationToken cancellationToken) =>
-            Task.FromResult(new BridgeBoardSnapshot(
-                "TestProject",
-                @"C:\work\Main.PcbDoc",
-                new[]
-                {
-                    new BridgeBoardComponent("R1", "c1", "0402", "Top", 1.0, 2.0, 0.0, "u1", "R"),
-                },
-                Array.Empty<string>()));
+        public BridgeBoardSnapshot Board { get; set; } = new(
+            "TestProject",
+            @"C:\work\Main.PcbDoc",
+            new[]
+            {
+                new BridgeBoardComponent("R1", "c1", "0402", "Top", 1.0, 2.0, 0.0, "u1", "R"),
+            },
+            Array.Empty<string>());
 
-        public Task<BridgePackageExport> ExportAsync(CancellationToken cancellationToken) =>
-            Task.FromResult(new BridgePackageExport(true, @"C:\packages\p1", "Exchange Package written."));
+        public BridgePackageExport Export { get; set; } =
+            new(true, @"C:\packages\p1", "Exchange Package written.");
+
+        public int ExportCalls { get; private set; }
+
+        public Task<BridgeBoardSnapshot> ReadAsync(CancellationToken cancellationToken) =>
+            Task.FromResult(Board);
+
+        public Task<BridgePackageExport> ExportAsync(CancellationToken cancellationToken)
+        {
+            ExportCalls++;
+            return Task.FromResult(Export);
+        }
     }
 
     private sealed class FakeBackend : IBridgeUiBackend
