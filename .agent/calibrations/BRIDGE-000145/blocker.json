@@ -1,0 +1,56 @@
+{
+  "schema": "ecad-mcad-bridge/br145-blocker",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "blocker": "The exact nested SLDASM documents for J1, J2, L2 and T2 are missing.",
+  "missing": [
+    {
+      "designator": "J1",
+      "recordedPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step.SLDASM"
+    },
+    {
+      "designator": "J2",
+      "recordedPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step.SLDASM"
+    },
+    {
+      "designator": "L2",
+      "recordedPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step.SLDASM"
+    },
+    {
+      "designator": "T2",
+      "recordedPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step.SLDASM"
+    }
+  ],
+  "t1Note": "T1 has the same missing nested family path, but it is a target and is already re-created/verified in BridgeCache as sub-T1-38e3d25f57bd.SLDASM (BRIDGE-000136/000144).",
+  "evidenceOfEquivalence": "swx27204 holds an earlier generation of the same STEP imports; flat-J1/J2/L2/T2 and the 116 native flat parts match each other and the 119 placed bounding-box dimensions exactly. That is geometry evidence only; the exact 119 nested documents were not substituted.",
+  "options": [
+    {
+      "id": "A",
+      "title": "Restore/provide the exact missing nested SLDASM documents",
+      "detail": "If a machine backup or a retained Temp copy exists, place the four <sha>.step.SLDASM files and complete the migration byte-for-byte. Most faithful; requires no architecture change.",
+      "recommended": true
+    },
+    {
+      "id": "B",
+      "title": "Authorise substitution with the swx27204 generation",
+      "detail": "Copy the earlier-generation nested assemblies and their child parts, Pack-and-Go into BridgeCache, prove body count and bbox equivalence. Changes nested provenance; needs an explicit operator decision and a note in DECISIONS.",
+      "recommended": false
+    },
+    {
+      "id": "C",
+      "title": "Authorise re-import of the four STEP assets",
+      "detail": "Rebuild the nested assemblies from the package STEP files. Violates the current no-reconstruction rule; would need a new ADR and a fresh acceptance cycle.",
+      "recommended": false
+    },
+    {
+      "id": "D",
+      "title": "Replace the four subassemblies with flattened parts",
+      "detail": "Changes representationKind and the identity contract; not acceptable without a new ADR.",
+      "recommended": false
+    }
+  ],
+  "recommendation": "Option A if any backup exists; otherwise Option B with explicit approval. Do not proceed with C or D silently.",
+  "restoreUpdate": "Operator restored the canonical BRIDGE-000119 folder (assembly + sidecar + board). That folder does not contain the nested .SLDASM from Temp\\swx13464; the four non-target nested documents remain missing.",
+  "resolved": true,
+  "resolution": "Operator approved a new import. The four nested containers were rebuilt from the fresh import flat geometry; geometry verified against 119."
+}

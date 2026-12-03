@@ -1,0 +1,20 @@
+{
+  "schema": "ecad-mcad-bridge/br140-transform-contract",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000140",
+  "sequence": [
+    "Altium board coordinate: component position (x,y) from pcb_get_components; rotation; TopLayer.",
+    "ComponentBody: StandoffHeight signed, OverallHeight; body model position from Descriptor/sdkOrigin; BodyProjection from package.",
+    "pcb_export_component_model writes the placed part bodies in the component frame (the component rotation is already baked in).",
+    "Board-local X/Y = exported placed STEP local X/Y + component position - board origin (25.4,25.4).",
+    "Board Z = |StandoffHeight| + exported placed STEP local Z + board top (0.80700118) for Top parts.",
+    "For the SOLIDWORKS part frame, the body model origin (sdkOrigin) plus ModelState (RotX/RotY/RotZ/Dz) plus StandoffHeight is the equivalent representation; the 136 transform translation = sdkOrigin - board origin and Z = boardTop + |StandoffHeight| + Dz.",
+    "P1-P5: Dz=0; T1: Dz=-1.38729974 equals StandoffHeight numerically but both are independent and both are required; T1 RotX=90/RotZ=-90 maps the model frame."
+  ],
+  "proof": {
+    "P1-P5": "8 bbox corners; max residual 8e-06 mm on X, 0 on Y/Z; within 0.001 mm.",
+    "T1": "X/Y corners max residual 8e-06 mm; Z-max exact; Z-min differs by -16.3487 mm because the exported STEP includes the lead/frame body while the SOLIDWORKS sub-T1 union is the assembled core/lead set. The housing/core Z range is 0.807..3.757 in both.",
+    "C32": "Altium-only SMD control; exported placed STEP bbox 0.524 mm high, standoff 0; no SOLIDWORKS occurrence in the 7-part test assembly."
+  },
+  "builderDecision": "No general PlacementTransformBuilder change: the P1-P5 and T1 housing/XY/Z-max placement already matches Altium. No arbitrary offset added. T1 full lead-frame and SnapPoints/ModelState remain a documented limitation."
+}

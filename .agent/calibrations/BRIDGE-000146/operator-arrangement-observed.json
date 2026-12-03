@@ -1,0 +1,194 @@
+{
+  "schema": "ecad-mcad-bridge/br146-operator-arrangement-observed",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "note": "First read of the operator-arranged assembly. The open document later reported saveFlag=True and these six transforms reverted to the previous build; this file preserves the observed intended arrangement.",
+  "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+  "assemblyFileSha256AtObservation": null,
+  "boardTopMm": 0.80700118,
+  "components": [
+    {
+      "designator": "T1",
+      "getID": 143,
+      "kind": "Subassembly",
+      "previousTranslationMm": [
+        33.5854802,
+        42.5442634,
+        0.80700118
+      ],
+      "observedTranslationMm": [
+        33.5854802,
+        42.5442634,
+        -0.59299882
+      ],
+      "deltaMm": {
+        "x": 0,
+        "y": 0,
+        "z": -1.4
+      },
+      "localSeatingOffsetMm": 1.4,
+      "observedBboxMm": {
+        "minX": 22.54148,
+        "minY": 35.294263,
+        "minZ": -0.592999,
+        "maxX": 43.17548,
+        "maxY": 49.794263,
+        "maxZ": 5.307001
+      }
+    },
+    {
+      "designator": "P1",
+      "getID": 79,
+      "kind": "Part",
+      "previousTranslationMm": [
+        3.90000744,
+        29.59999922,
+        4.7570009
+      ],
+      "observedTranslationMm": [
+        3.985334559022057,
+        29.675090146274833,
+        0.75700118
+      ],
+      "deltaMm": {
+        "x": 0.085327119,
+        "y": 0.075090926,
+        "z": -3.99999972
+      },
+      "localSeatingOffsetMm": 0.05,
+      "observedBboxMm": {
+        "minX": 0.085335,
+        "minY": 27.76909,
+        "minZ": -3.192999,
+        "maxX": 7.485335,
+        "maxY": 35.889831,
+        "maxZ": 9.307001
+      }
+    },
+    {
+      "designator": "P2",
+      "getID": 80,
+      "kind": "Part",
+      "previousTranslationMm": [
+        66.1000075,
+        33.71000116,
+        4.7570009
+      ],
+      "observedTranslationMm": [
+        66.1000075,
+        33.71000116,
+        0.75700118
+      ],
+      "deltaMm": {
+        "x": 0,
+        "y": 0,
+        "z": -3.99999972
+      },
+      "localSeatingOffsetMm": 0.05,
+      "observedBboxMm": {
+        "minX": 62.600008,
+        "minY": 27.49526,
+        "minZ": -3.192999,
+        "maxX": 70.000008,
+        "maxY": 35.616001,
+        "maxZ": 9.307001
+      }
+    },
+    {
+      "designator": "P3",
+      "getID": 81,
+      "kind": "Part",
+      "previousTranslationMm": [
+        3.90000744,
+        21.9899992,
+        4.7570009
+      ],
+      "observedTranslationMm": [
+        3.90000744,
+        21.9899992,
+        0.75700118
+      ],
+      "deltaMm": {
+        "x": 0,
+        "y": 0,
+        "z": -3.99999972
+      },
+      "localSeatingOffsetMm": 0.05,
+      "observedBboxMm": {
+        "minX": 7e-06,
+        "minY": 20.083999,
+        "minZ": -3.192999,
+        "maxX": 7.400007,
+        "maxY": 28.20474,
+        "maxZ": 9.307001
+      }
+    },
+    {
+      "designator": "P4",
+      "getID": 82,
+      "kind": "Part",
+      "previousTranslationMm": [
+        66.1000075,
+        26.10000114,
+        4.7570009
+      ],
+      "observedTranslationMm": [
+        66.1000075,
+        26.10000114,
+        0.75700118
+      ],
+      "deltaMm": {
+        "x": 0,
+        "y": 0,
+        "z": -3.99999972
+      },
+      "localSeatingOffsetMm": 0.05,
+      "observedBboxMm": {
+        "minX": 62.600008,
+        "minY": 19.88526,
+        "minZ": -3.192999,
+        "maxX": 70.000008,
+        "maxY": 28.006001,
+        "maxZ": 9.307001
+      }
+    },
+    {
+      "designator": "P5",
+      "getID": 83,
+      "kind": "Part",
+      "previousTranslationMm": [
+        3.90000744,
+        14.38999916,
+        4.7570009
+      ],
+      "observedTranslationMm": [
+        3.90000744,
+        14.38999916,
+        0.75700118
+      ],
+      "deltaMm": {
+        "x": 0,
+        "y": 0,
+        "z": -3.99999972
+      },
+      "localSeatingOffsetMm": 0.05,
+      "observedBboxMm": {
+        "minX": 7e-06,
+        "minY": 12.483999,
+        "minZ": -3.192999,
+        "maxX": 7.400007,
+        "maxY": 20.60474,
+        "maxZ": 9.307001
+      }
+    }
+  ],
+  "analysis": {
+    "board": {
+      "topMm": 0.80700118,
+      "bottomMm": -0.80700118
+    },
+    "rule": "The operator moved the target components so their seating/contact plane lies on the board top 0.80700118. P1-P5 local seating offset is +0.05 mm (0.75700118 + 0.05 = 0.80700118); T1 local seating offset is +1.4 mm (-0.59299882 + 1.4 = 0.80700118). P1 also received a small X/Y correction to align its pins to the THT holes.",
+    "differenceFromPrevious": "The previous build used P1-P5 Z=4.7570009 (body/bbox bottom on board top per BRIDGE-000140 |standoff|) and T1 Z=0.80700118; those put the target bodies above the board instead of the seating plane.",
+    "nonTarget": "The other 124 occurrences were not moved."
+  }
+}

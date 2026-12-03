@@ -29,10 +29,56 @@ namespace CSharpPlugin
                 ExportBoardSnapshotHandler.CommandName,
                 ExportBoardSnapshotHandler.Execute,
                 ExportBoardSnapshotHandler.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.OpenPanelCommand,
+                BridgePanelCommands.ExecuteOpenPanel,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.RefreshCommand,
+                BridgePanelCommands.ExecuteRefresh,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.PrepareGeometryCommand,
+                BridgePanelCommands.ExecutePrepareGeometry,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.RefreshPreviewCommand,
+                BridgePanelCommands.ExecuteRefreshPreview,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.PreviewSelectedCommand,
+                BridgePanelCommands.ExecutePreviewSelected,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.SynchronizeCommand,
+                BridgePanelCommands.ExecuteSynchronize,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.CancelCommand,
+                BridgePanelCommands.ExecuteCancel,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.ReconcileCommand,
+                BridgePanelCommands.ExecuteReconcile,
+                BridgePanelCommands.GetState);
+            launcher.RegisterCommand(
+                BridgePanelCommands.OpenReportCommand,
+                BridgePanelCommands.ExecuteOpenReport,
+                BridgePanelCommands.GetState);
             BridgeLogger.Write(
                 "INFO",
                 "BOOTSTRAP_COMMANDS",
-                "commands=" + ExportSmokeSnapshotHandler.CommandName + "," + ExportBoardSnapshotHandler.CommandName);
+                "commands=" + ExportSmokeSnapshotHandler.CommandName + "," +
+                ExportBoardSnapshotHandler.CommandName + "," +
+                BridgePanelCommands.OpenPanelCommand + "," +
+                BridgePanelCommands.RefreshCommand + "," +
+                BridgePanelCommands.PrepareGeometryCommand + "," +
+                BridgePanelCommands.RefreshPreviewCommand + "," +
+                BridgePanelCommands.PreviewSelectedCommand + "," +
+                BridgePanelCommands.SynchronizeCommand + "," +
+                BridgePanelCommands.CancelCommand + "," +
+                BridgePanelCommands.ReconcileCommand + "," +
+                BridgePanelCommands.OpenReportCommand);
         }
 
         protected override IServerDocument NewDocumentInstance(string kind, string fileName) => null!;

@@ -1,0 +1,41 @@
+{
+  "schema": "ecad-mcad-bridge/body-persistence-api",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000133",
+  "methods": [
+    {
+      "signature": "IPartDoc.CreateFeatureFromBody4(IBody2 body, bool makeSolid, int options)",
+      "availability": "present in SolidWorks.Interop.sldworks 2026",
+      "candidate": true,
+      "notes": "Primary candidate; accepts Body2 API body and creates a Part feature."
+    },
+    {
+      "signature": "IPartDoc.CreateFeatureFromBody3(object body, bool makeSolid, int options)",
+      "availability": "present",
+      "candidate": true
+    },
+    {
+      "signature": "IPartDoc.CreateFeatureFromBody2(object body, bool makeSolid)",
+      "availability": "present",
+      "candidate": true
+    },
+    {
+      "signature": "IPartDoc.CreateFeatureFromBody(object body)",
+      "availability": "present",
+      "candidate": true
+    },
+    {
+      "signature": "IBody2.CreateBaseFeature(object bodyIn)",
+      "availability": "present",
+      "candidate": false,
+      "notes": "Raised RPC_E_SERVERFAULT in BRIDGE-000132."
+    },
+    {
+      "signature": "IFeatureManager.InsertImportedFeature(string path, out int error)",
+      "availability": "present",
+      "candidate": false,
+      "notes": "Takes a file path, not an API body."
+    }
+  ],
+  "documentedContract": "API body must be a valid Body2 owned by the current API session; target document must be a Part; makeSolid=true creates a solid feature."
+}

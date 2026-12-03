@@ -1,0 +1,31 @@
+{
+  "schema": "ecad-mcad-bridge/br139-repeat-sync",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "pid": 31372,
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\tht-pcb-assembly-test.SLDASM",
+  "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\tht-pcb-assembly-test.bridge-sync.json",
+  "diagnosticsStatus": 1,
+  "repeatSyncAllowed": true,
+  "actualAssemblyVerified": true,
+  "blockerCount": 0,
+  "sync": {
+    "Status": "ok",
+    "Success": true,
+    "Added": 0,
+    "Updated": 0,
+    "MarkedStale": 0,
+    "Skipped": 6,
+    "Conflicts": 0
+  },
+  "assemblySha256Before": "8bd56401c9f8942a5e454467e1d46f81583e4304178d1f34c56edfb9c1845485",
+  "assemblySha256After": "8bd56401c9f8942a5e454467e1d46f81583e4304178d1f34c56edfb9c1845485",
+  "sidecarSha256Before": "9995be90fde4aa0b4c7831cbde6c4d623b9b7cd49b04ef4cdaba8d8de4082e7a",
+  "sidecarSha256After": "9995be90fde4aa0b4c7831cbde6c4d623b9b7cd49b04ef4cdaba8d8de4082e7a",
+  "shaStable": true,
+  "noOp": true,
+  "add": 0,
+  "preserve": 6,
+  "replace": 0,
+  "conflict": 0
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "ecad-mcad-bridge/drill-center-inventory",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000129",
+  "source": "Altium live pcb_get_pad_properties + IPCB_Pad documented members",
+  "separateDrillCenterGetter": false,
+  "documentedMembers": [
+    "GetState_XLocation",
+    "GetState_YLocation",
+    "GetState_HoleSize",
+    "GetState_HoleWidth",
+    "GetState_HoleRotation",
+    "GetState_Plated"
+  ],
+  "assumption": "The drill axis is the pad origin; the documented API exposes no independent hole X/Y.",
+  "pads": [
+    {
+      "designator": "T1",
+      "pad": "5",
+      "padXmm": 67.175471,
+      "padYmm": 63.504265,
+      "holeDiameterMm": 1.5
+    },
+    {
+      "designator": "T1",
+      "pad": "4",
+      "padXmm": 67.175471,
+      "padYmm": 72.394265,
+      "holeDiameterMm": 1.5
+    },
+    {
+      "designator": "T1",
+      "pad": "1",
+      "padXmm": 49.254473,
+      "padYmm": 72.409263,
+      "holeDiameterMm": 1.2
+    },
+    {
+      "designator": "T1",
+      "pad": "3",
+      "padXmm": 49.254473,
+      "padYmm": 63.514265,
+      "holeDiameterMm": 1.2
+    },
+    {
+      "designator": "T1",
+      "pad": "2",
+      "padXmm": 49.254473,
+      "padYmm": 67.961764,
+      "holeDiameterMm": 1.2
+    },
+    {
+      "designator": "P1",
+      "pad": "1",
+      "padXmm": 29.3,
+      "padYmm": 58.809999,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P1",
+      "pad": "2",
+      "padXmm": 29.3,
+      "padYmm": 54.999999,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P2",
+      "pad": "1",
+      "padXmm": 91.5,
+      "padYmm": 55.300001,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P2",
+      "pad": "2",
+      "padXmm": 91.5,
+      "padYmm": 59.110001,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P3",
+      "pad": "1",
+      "padXmm": 29.3,
+      "padYmm": 51.199999,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P3",
+      "pad": "2",
+      "padXmm": 29.3,
+      "padYmm": 47.389999,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P4",
+      "pad": "1",
+      "padXmm": 91.5,
+      "padYmm": 47.690001,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P4",
+      "pad": "2",
+      "padXmm": 91.5,
+      "padYmm": 51.500001,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P5",
+      "pad": "1",
+      "padXmm": 29.3,
+      "padYmm": 43.599999,
+      "holeDiameterMm": 1.399997
+    },
+    {
+      "designator": "P5",
+      "pad": "2",
+      "padXmm": 29.3,
+      "padYmm": 39.789999,
+      "holeDiameterMm": 1.399997
+    }
+  ]
+}

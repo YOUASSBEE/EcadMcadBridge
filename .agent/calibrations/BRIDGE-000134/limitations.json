@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br134-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000134",
+  "limitations": [
+    {
+      "id": "L1",
+      "area": "drill center",
+      "detail": "Altium SDK exposes Pad origin only; there is no independent drill-center getter. Hole centers are the Pad origins, not independently confirmed drill centers."
+    },
+    {
+      "id": "L2",
+      "area": "P2/P4",
+      "detail": "P2/P4 match their Pad-origin coordinates exactly (residual 0). Independent drill-center confirmation is still unavailable, so P2/P4 drill positions remain caveated. No empirical correction was applied."
+    },
+    {
+      "id": "L3",
+      "area": "outer contour",
+      "detail": "The original STEP outer contour includes a rectangular edge notch, not a plain 70x50 rectangle. It is preserved because the original imported body is copied, not rebuilt."
+    },
+    {
+      "id": "L4",
+      "area": "scope",
+      "detail": "No Assembly, no Bottom placement, no production activation; PCB only."
+    }
+  ]
+}

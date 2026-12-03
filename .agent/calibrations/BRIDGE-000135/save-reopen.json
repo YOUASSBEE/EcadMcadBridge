@@ -1,0 +1,25 @@
+{
+  "schema": "ecad-mcad-bridge/tht-pcb-assembly-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000135",
+  "firstReopen": {
+    "components": 7,
+    "allTransformsMatched": true
+  },
+  "secondReopen": {
+    "components": 7,
+    "ids": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "transformStable": 7,
+    "transformTotal": 7,
+    "suppressed": []
+  },
+  "result": "PASSED: 7/7 top-level components, IDs 27-33 stable across two reopens, 7/7 transforms stable, none suppressed."
+}

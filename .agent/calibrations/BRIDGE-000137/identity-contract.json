@@ -1,0 +1,26 @@
+{
+  "schema": "ecad-mcad-bridge/br137-identity-contract",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000137",
+  "primaryKey": "solidWorksComponentId -> BridgeOccurrenceId -> BridgeComponentId",
+  "rules": [
+    "GetID (IComponent2.GetID) is the durable key; occurrence display names are never identity.",
+    "BridgeOccurrenceId must be present and unique.",
+    "BridgeComponentId + BodyOrdinal identifies one Bridge occurrence.",
+    "GetID must be unique and present for every top-level occurrence when an identity map exists.",
+    "The identity part file name must match the recorded occurrence part.",
+    "The board must have a board identity (BridgeComponentId = \"board\").",
+    "Suppressed bridge-owned occurrences are a composition blocker.",
+    "Name2 is read for UI/diagnostics only and may produce a warning, never a blocker."
+  ],
+  "failClosedPreserved": [
+    "missing identity",
+    "duplicate GetID",
+    "duplicate BridgeOccurrenceId",
+    "unknown occurrence",
+    "missing Part/Subassembly",
+    "stale sidecar",
+    "composition mismatch",
+    "geometry mismatch"
+  ]
+}

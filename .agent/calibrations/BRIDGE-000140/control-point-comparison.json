@@ -1,0 +1,290 @@
+{
+  "schema": "ecad-mcad-bridge/br140-control-point-comparison",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000140",
+  "boardOriginMm": 25.4,
+  "boardTopMm": 0.80700118,
+  "method": "The documented pcb_export_component_model writes the placed part bodies in the component frame. Board-local = exported local + component position - board origin; Z = |signed StandoffHeight| + exported local Z + board top. The SOLIDWORKS union box is measured from all solid bodies of the component.",
+  "components": [
+    {
+      "designator": "P1",
+      "componentPositionMm": {
+        "x": 29.314999,
+        "y": 56.919998
+      },
+      "standoffHeightMm": -3.94999972,
+      "exportedPlacedStep": {
+        "minX": -3.9149987,
+        "maxX": 3.4850013,
+        "minY": -3.8259987,
+        "maxY": 4.294742376841,
+        "minZ": -3.95,
+        "maxZ": 8.55,
+        "points": 5621
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 0.0,
+        "maxX": 7.4,
+        "minY": 27.693999,
+        "maxY": 35.81474,
+        "minZ": 0.807001,
+        "maxZ": 13.307001
+      },
+      "solidworksBoxMm": {
+        "MinX": 7.439999999192537e-06,
+        "MinY": 27.693999220000002,
+        "MinZ": 0.8070008999999994,
+        "MaxX": 7.4000074399999995,
+        "MaxY": 35.81474029684134,
+        "MaxZ": 13.3070009
+      },
+      "residualMm": {
+        "minX": -7e-06,
+        "maxX": -7e-06,
+        "minY": 0.0,
+        "maxY": 0.0,
+        "minZ": 0.0,
+        "maxZ": 0.0
+      },
+      "note": null
+    },
+    {
+      "designator": "P2",
+      "componentPositionMm": {
+        "x": 91.485001,
+        "y": 57.190002
+      },
+      "standoffHeightMm": -3.94999972,
+      "exportedPlacedStep": {
+        "minX": -3.4850013,
+        "maxX": 3.9149987,
+        "minY": -4.294742376841,
+        "maxY": 3.8259987,
+        "minZ": -3.95,
+        "maxZ": 8.55,
+        "points": 5621
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 62.6,
+        "maxX": 70.0,
+        "minY": 27.49526,
+        "maxY": 35.616001,
+        "minZ": 0.807001,
+        "maxZ": 13.307001
+      },
+      "solidworksBoxMm": {
+        "MinX": 62.60000749999999,
+        "MinY": 27.495260083158666,
+        "MinZ": 0.8070008999999994,
+        "MaxX": 70.0000075,
+        "MaxY": 35.61600116,
+        "MaxZ": 13.3070009
+      },
+      "residualMm": {
+        "minX": -8e-06,
+        "maxX": -8e-06,
+        "minY": -0.0,
+        "maxY": -0.0,
+        "minZ": 0.0,
+        "maxZ": 0.0
+      },
+      "note": null
+    },
+    {
+      "designator": "P3",
+      "componentPositionMm": {
+        "x": 29.314999,
+        "y": 49.309998
+      },
+      "standoffHeightMm": -3.94999972,
+      "exportedPlacedStep": {
+        "minX": -3.9149987,
+        "maxX": 3.4850013,
+        "minY": -3.8259987,
+        "maxY": 4.294742376841,
+        "minZ": -3.95,
+        "maxZ": 8.55,
+        "points": 5621
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 0.0,
+        "maxX": 7.4,
+        "minY": 20.083999,
+        "maxY": 28.20474,
+        "minZ": 0.807001,
+        "maxZ": 13.307001
+      },
+      "solidworksBoxMm": {
+        "MinX": 7.439999999192537e-06,
+        "MinY": 20.0839992,
+        "MinZ": 0.8070008999999994,
+        "MaxX": 7.4000074399999995,
+        "MaxY": 28.20474027684134,
+        "MaxZ": 13.3070009
+      },
+      "residualMm": {
+        "minX": -7e-06,
+        "maxX": -7e-06,
+        "minY": 0.0,
+        "maxY": 0.0,
+        "minZ": 0.0,
+        "maxZ": 0.0
+      },
+      "note": null
+    },
+    {
+      "designator": "P4",
+      "componentPositionMm": {
+        "x": 91.485001,
+        "y": 49.580002
+      },
+      "standoffHeightMm": -3.94999972,
+      "exportedPlacedStep": {
+        "minX": -3.4850013,
+        "maxX": 3.9149987,
+        "minY": -4.294742376841,
+        "maxY": 3.8259987,
+        "minZ": -3.95,
+        "maxZ": 8.55,
+        "points": 5621
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 62.6,
+        "maxX": 70.0,
+        "minY": 19.88526,
+        "maxY": 28.006001,
+        "minZ": 0.807001,
+        "maxZ": 13.307001
+      },
+      "solidworksBoxMm": {
+        "MinX": 62.60000749999999,
+        "MinY": 19.885260063158665,
+        "MinZ": 0.8070008999999994,
+        "MaxX": 70.0000075,
+        "MaxY": 28.006001140000002,
+        "MaxZ": 13.3070009
+      },
+      "residualMm": {
+        "minX": -8e-06,
+        "maxX": -8e-06,
+        "minY": -0.0,
+        "maxY": -0.0,
+        "minZ": 0.0,
+        "maxZ": 0.0
+      },
+      "note": null
+    },
+    {
+      "designator": "P5",
+      "componentPositionMm": {
+        "x": 29.314999,
+        "y": 41.709998
+      },
+      "standoffHeightMm": -3.94999972,
+      "exportedPlacedStep": {
+        "minX": -3.9149987,
+        "maxX": 3.4850013,
+        "minY": -3.8259987,
+        "maxY": 4.294742376841,
+        "minZ": -3.95,
+        "maxZ": 8.55,
+        "points": 5621
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 0.0,
+        "maxX": 7.4,
+        "minY": 12.483999,
+        "maxY": 20.60474,
+        "minZ": 0.807001,
+        "maxZ": 13.307001
+      },
+      "solidworksBoxMm": {
+        "MinX": 7.439999999192537e-06,
+        "MinY": 12.483999160000002,
+        "MinZ": 0.8070008999999994,
+        "MaxX": 7.4000074399999995,
+        "MaxY": 20.60474023684134,
+        "MaxZ": 13.3070009
+      },
+      "residualMm": {
+        "minX": -7e-06,
+        "maxX": -7e-06,
+        "minY": 0.0,
+        "maxY": 0.0,
+        "minZ": 0.0,
+        "maxZ": 0.0
+      },
+      "note": null
+    },
+    {
+      "designator": "T1",
+      "componentPositionMm": {
+        "x": 49.254473,
+        "y": 72.409263
+      },
+      "standoffHeightMm": -1.38729974,
+      "exportedPlacedStep": {
+        "minX": -1.31300092,
+        "maxX": 19.32099908,
+        "minY": -11.71499996,
+        "maxY": 2.78500004,
+        "minZ": -17.73603190861,
+        "maxZ": 4.51270026,
+        "points": 730
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 22.541472,
+        "maxX": 43.175472,
+        "minY": 35.294263,
+        "maxY": 49.794263,
+        "minZ": -15.541731,
+        "maxZ": 6.707001
+      },
+      "solidworksBoxMm": {
+        "MinX": 22.54148019999998,
+        "MinY": 35.2942634,
+        "MinZ": 0.8070011799999997,
+        "MaxX": 43.17548019999998,
+        "MaxY": 49.7942634,
+        "MaxZ": 6.707001179999999
+      },
+      "residualMm": {
+        "minX": -8e-06,
+        "maxX": -8e-06,
+        "minY": -0.0,
+        "maxY": -0.0,
+        "minZ": -16.348732,
+        "maxZ": 0.0
+      },
+      "note": "T1 exported STEP includes the full lead/frame body; the SOLIDWORKS sub-T1 union is the assembled core/lead set. X/Y and Z-max are the placement control; Z-min is a model/lead-frame difference, not a placement offset."
+    },
+    {
+      "designator": "C32",
+      "componentPositionMm": {
+        "x": 53.4,
+        "y": 56.839998
+      },
+      "standoffHeightMm": 0,
+      "exportedPlacedStep": {
+        "minX": -0.26207874,
+        "maxX": 0.26192126,
+        "minY": -0.49991618,
+        "maxY": 0.50008382,
+        "minZ": -1.604287306883e-17,
+        "maxZ": 0.524,
+        "points": 203
+      },
+      "altiumBoardLocalBoxMm": {
+        "minX": 27.737921,
+        "maxX": 28.261921,
+        "minY": 30.940082,
+        "maxY": 31.940082,
+        "minZ": 0.807001,
+        "maxZ": 1.331001
+      },
+      "solidworksBoxMm": null,
+      "residualMm": null,
+      "note": null
+    }
+  ]
+}

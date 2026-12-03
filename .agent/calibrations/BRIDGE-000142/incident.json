@@ -1,0 +1,16 @@
+{
+  "schema": "ecad-mcad-bridge/br142-incident",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000142",
+  "hresult": "0x80010105",
+  "name": "RPC_E_SERVERFAULT",
+  "stage": "IComponent2.SetTransformAndSolve3",
+  "situation": "The full 142 assembly build faulted while applying the corrected 136/140 transform to a 119 component. The call was not retried.",
+  "beforeFault": "The 142 assembly was opened from the 119 copy; the 7 target references/transforms were being applied in memory.",
+  "afterFault": "No Save3 executed. The 142 assembly on disk remains the byte-identical 119 copy. The 142 sidecar is the 119 sidecar with assemblyFileName updated.",
+  "actions": "All further COM calls stopped immediately. No retry, no document close, no process restart/termination.",
+  "solidWorksProcessAlive": true,
+  "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+  "assemblySourceSha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+  "sidecarSha256": "d05abfa91d103fd15c3069855570911efd6bda52b194c1282432ccfd1cd9f3f5"
+}

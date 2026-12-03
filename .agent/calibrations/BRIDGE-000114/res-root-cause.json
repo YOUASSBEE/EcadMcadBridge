@@ -1,0 +1,30 @@
+{
+  "schema": "ecad-mcad-bridge/calibration-root-cause",
+  "schemaVersion": "1.0.0",
+  "footprint": "RES 0402_1005",
+  "designator": "R43",
+  "source": ".agent/calibrations/BRIDGE-000112/RES-0402_1005.json",
+  "sourceRecordId": "0b27aeead8e92c9ceed1ff63cc5e5d04814125a08cb96f4043e5bcbb51d9352d",
+  "observationsMm": {
+    "componentPositionBoardLocal": [51.29999392, 40.94999176],
+    "altiumModelOriginBoardLocal": [51.29983264, 40.70004052],
+    "altiumModelOriginDelta": [-0.00008128, -0.24995124],
+    "dTop": [-0.00008128, 0.24995124],
+    "dBottomLocal": [-0.00008128, -0.24995124],
+    "dBottomBoardPerD024": [-0.00008128, 0.24995124],
+    "pivotEOperD024": [0, -0.49990248],
+    "stepBodyCenterModelMm": [0, 0.175, 0.25],
+    "stepBodyCenterAfterSideAndStateMm": [0, 0.25, 0],
+    "altiumBodyBoxCenterBoardLocal": [51.29991264, 40.95004002],
+    "recordActualBodyBoxCenterBoardLocal": [51.29991264, 41.449943],
+    "recordActualBodyBoxY": [41.199943, 41.699943]
+  },
+  "rootCause": "The STEP model origin is at the model edge (dBottomLocal Y=-0.24995124), while the STEP body centre is 0.25 mm from that origin. D-024's bottomBoard=(local.X,-local.Y) moves the model origin to +0.24995124 in board Y; the body centre then lands at +0.5 mm. The flip double-counts the side reversal already present in the measured bottom-local model origin. CAP/SOD have near-zero body-centre offsets, so the error was hidden.",
+  "correctRepresentation": "Use the body-centre contract: T(P) * Rz(theta) * T(-P) * T(P,surface) * Rside * T(b) * Rmodel * T(-c), with c the exact STEP body centre and b the authoritative library body centre. The footprint rotates about P; the body centre lands at P + Rz(theta)*Rside*b, independent of where the model origin sits.",
+  "verification": {
+    "R43": { "rotationDeg": 0, "maxLandmarkResidualMm": 0.0000015704, "reopenMaxResidualMm": 0.00000128 },
+    "R44": { "rotationDeg": 90, "maxLandmarkResidualMm": 0.0000011716, "reopenMaxResidualMm": 0.0000010 },
+    "R53": { "rotationDeg": 180, "maxLandmarkResidualMm": 0.0000011716, "reopenMaxResidualMm": 0.0000010 }
+  },
+  "conclusion": "The 0.5 mm displacement is a contract/model-reference error, not a SOLIDWORKS transform or save/reopen error. The existing RES 1.1.0 record is not qualified. A new 2.0.0 research record is proposed; production remains fail-closed."
+}

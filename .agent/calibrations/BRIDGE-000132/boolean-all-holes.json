@@ -1,0 +1,18 @@
+{
+  "schema": "ecad-mcad-bridge/boolean-all-holes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000132",
+  "status": "CutSucceededPersistenceFailed",
+  "holes": 15,
+  "result": "All 15 Operations2 cuts returned error=0 on the copied API body; cylinderCount=19 (4 corner + 15 THT).",
+  "persistence": "CreateBaseFeature(null) on a new part raised RPC_E_SERVERFAULT (0x80010105). No file was saved.",
+  "rpc": {
+    "hresult": "0x80010105",
+    "name": "RPC_E_SERVERFAULT",
+    "stage": "IBody2.CreateBaseFeature",
+    "comStopped": true,
+    "retryAttempted": false,
+    "processTerminated": false
+  },
+  "artifactsCreated": false
+}

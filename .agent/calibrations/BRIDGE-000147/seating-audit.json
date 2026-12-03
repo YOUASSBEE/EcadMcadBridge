@@ -1,0 +1,5993 @@
+{
+  "schema": "ecad-mcad-bridge/br147-seating-audit",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "boardTopMm": 0.80700118,
+  "boardBottomMm": -0.80700118,
+  "planeToleranceMm": 0.02,
+  "flatToleranceMm": 0.01,
+  "source": "Altium components \u002B package models.json \u002B actual SOLIDWORKS 146 assembly face geometry",
+  "summary": {
+    "Validated": 2,
+    "ValidatedWithMultipleSeatingSurfaces": 116,
+    "OperatorConfirmationRequired": 9,
+    "Unknown": 3,
+    "Blocked": 0
+  },
+  "rows": [
+    {
+      "designator": "C1",
+      "componentId": "altium:component:UOOQEMYR",
+      "occurrenceId": "BRIDGE-a0bb7c015f4138bf",
+      "getID": 28,
+      "footprint": "CAP 1210_3225 - 2.5MM",
+      "side": "TopLayer",
+      "componentX": 44.974998,
+      "componentY": 71.645998,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 2.50000008,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 19.574937,
+          "cy": 44.920915,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 19.574937,
+          "cy": 47.570915,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 16
+    },
+    {
+      "designator": "C10",
+      "componentId": "altium:component:FCRKMJUU",
+      "occurrenceId": "BRIDGE-9314b9a4612bb2b0",
+      "getID": 29,
+      "footprint": "CAP 0603_1608",
+      "side": "TopLayer",
+      "componentX": 45.775004,
+      "componentY": 35.79973,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.8239988599999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 21.02493,
+          "cy": 10.399654,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 19.72493,
+          "cy": 10.399654,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 20.37493,
+          "cy": 10.399654,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C11",
+      "componentId": "altium:component:UKPFKMXF",
+      "occurrenceId": "BRIDGE-17118819d578f470",
+      "getID": 30,
+      "footprint": "CAP 1206_3216 - 1.8MM",
+      "side": "TopLayer",
+      "componentX": 39.525001,
+      "componentY": 36.074734,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.7999989399999998,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 12.799925,
+          "cy": 10.674655,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 15.449925,
+          "cy": 10.674655,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.827001,
+          "cx": 14.124925,
+          "cy": 10.674655,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 16
+    },
+    {
+      "designator": "C12",
+      "componentId": "altium:component:XTMAFVRV",
+      "occurrenceId": "BRIDGE-46d5a5ad57f82832",
+      "getID": 31,
+      "footprint": "CAP 0805_2012",
+      "side": "TopLayer",
+      "componentX": 42.875002,
+      "componentY": 27.774737,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/065b8626b8f660b66abc068f35c542b3daede84f82517e0985cc0c3045f0e138.step",
+      "standoffHeightMm": -0.01700022,
+      "overallHeightMm": 1.2569977399999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807,
+          "cx": 17.475047,
+          "cy": 1.574664,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807,
+          "cx": 17.475047,
+          "cy": 3.174664,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819,
+          "cx": 17.475047,
+          "cy": 2.374664,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807,
+      "nearestResidualMm": -1E-06,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C13",
+      "componentId": "altium:component:SFPCFTXK",
+      "occurrenceId": "BRIDGE-7b6a59af99236efd",
+      "getID": 32,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 42.910003,
+      "componentY": 30.924734,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 17.909927,
+          "cy": 5.524657,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.109927,
+          "cy": 5.524657,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 17.509927,
+          "cy": 5.524657,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C14",
+      "componentId": "altium:component:DINQSMLT",
+      "occurrenceId": "BRIDGE-4d1423a70726dceb",
+      "getID": 33,
+      "footprint": "CAP 0603_1608",
+      "side": "TopLayer",
+      "componentX": 45.575004,
+      "componentY": 28.974732,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.8239988599999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 20.82493,
+          "cy": 3.574654,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 19.52493,
+          "cy": 3.574654,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 20.17493,
+          "cy": 3.574654,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C15",
+      "componentId": "altium:component:ELGUYTVW",
+      "occurrenceId": "BRIDGE-f89b551314ca680a",
+      "getID": 34,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.275003,
+      "componentY": 34.424732,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 20.475094,
+          "cy": 9.024811,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 21.275094,
+          "cy": 9.024811,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 20.875094,
+          "cy": 9.024811,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C16",
+      "componentId": "altium:component:CORLRLQK",
+      "occurrenceId": "BRIDGE-1adfd4ab4685cba0",
+      "getID": 35,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 36.825001,
+      "componentY": 28.899734,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 11.025088,
+          "cy": 3.499813,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.825088,
+          "cy": 3.499813,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 11.425088,
+          "cy": 3.499813,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C17",
+      "componentId": "altium:component:HBCMFMNX",
+      "occurrenceId": "BRIDGE-345f485824535008",
+      "getID": 36,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 43.449997,
+      "componentY": 47.200002,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 18.449926,
+          "cy": 21.799923,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.649926,
+          "cy": 21.799923,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 18.049926,
+          "cy": 21.799923,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C18",
+      "componentId": "altium:component:AEMDYIBJ",
+      "occurrenceId": "BRIDGE-fb8efbbd6bc809fe",
+      "getID": 37,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 43.449997,
+      "componentY": 48.350002,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 18.449923,
+          "cy": 22.949921,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.649923,
+          "cy": 22.949921,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 18.049923,
+          "cy": 22.949921,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C19",
+      "componentId": "altium:component:OSQDYDVU",
+      "occurrenceId": "BRIDGE-0ad67643ac18d7ac",
+      "getID": 39,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 38.900001,
+      "componentY": 50.9,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 13.100092,
+          "cy": 25.500079,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 13.900092,
+          "cy": 25.500079,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 13.500092,
+          "cy": 25.500079,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C2",
+      "componentId": "altium:component:HOKYDWLG",
+      "occurrenceId": "BRIDGE-088c84b16e5a62f3",
+      "getID": 40,
+      "footprint": "CAP 1210_3225 - 2.5MM",
+      "side": "TopLayer",
+      "componentX": 41.724994,
+      "componentY": 71.645998,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 2.50000008,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 16.324943,
+          "cy": 44.920915,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 16.324943,
+          "cy": 47.570915,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 16
+    },
+    {
+      "designator": "C20",
+      "componentId": "altium:component:TSNIRJGY",
+      "occurrenceId": "BRIDGE-ab4d9bda6ecde21d",
+      "getID": 41,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 42.150002,
+      "componentY": 55.840003,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 16.750088,
+          "cy": 30.839924,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 16.750088,
+          "cy": 30.039924,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 16.750088,
+          "cy": 30.439924,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C21",
+      "componentId": "altium:component:BBUNBJTI",
+      "occurrenceId": "BRIDGE-e06c267f2f986eb0",
+      "getID": 42,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 48.840001,
+      "componentY": 41.274243,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 23.04009,
+          "cy": 15.874324,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 23.84009,
+          "cy": 15.874324,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 23.44009,
+          "cy": 15.874324,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C22",
+      "componentId": "altium:component:RXKKLDSU",
+      "occurrenceId": "BRIDGE-f0ce3a4b8f78a658",
+      "getID": 43,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 67.349997,
+      "componentY": 43,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 42.349924,
+          "cy": 17.599922,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 41.549924,
+          "cy": 17.599922,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 41.949924,
+          "cy": 17.599922,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C23",
+      "componentId": "altium:component:XIAEUYVJ",
+      "occurrenceId": "BRIDGE-c361cbe9dddd27ec",
+      "getID": 44,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 51.399999,
+      "componentY": 45.400001,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 26.000085,
+          "cy": 20.399914,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 26.000085,
+          "cy": 19.599914,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 26.000085,
+          "cy": 19.999914,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C24",
+      "componentId": "altium:component:HAUPOTFL",
+      "occurrenceId": "BRIDGE-4dc27826d2aa4bfb",
+      "getID": 45,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 48.840001,
+      "componentY": 43.524749,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 23.839928,
+          "cy": 18.12467,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 23.039928,
+          "cy": 18.12467,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 23.439928,
+          "cy": 18.12467,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C25",
+      "componentId": "altium:component:IKPQYLNG",
+      "occurrenceId": "BRIDGE-80675ea4c90f8aee",
+      "getID": 46,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 62.4,
+      "componentY": 58.65,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 37.399923,
+          "cy": 33.249921,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 36.599923,
+          "cy": 33.249921,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 36.999923,
+          "cy": 33.249921,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C26",
+      "componentId": "altium:component:ESVPJHFU",
+      "occurrenceId": "BRIDGE-70ae4ba6ef026bf8",
+      "getID": 47,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 54.65,
+      "componentY": 56.9,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 29.250086,
+          "cy": 31.899919,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 29.250086,
+          "cy": 31.099919,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 29.250086,
+          "cy": 31.499919,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C27",
+      "componentId": "altium:component:CVTQGEML",
+      "occurrenceId": "BRIDGE-6edce305d02cdb02",
+      "getID": 48,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 69.149999,
+      "componentY": 33.649999,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 43.35009,
+          "cy": 8.250077,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 44.15009,
+          "cy": 8.250077,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 43.75009,
+          "cy": 8.250077,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C28",
+      "componentId": "altium:component:DNVKBPNU",
+      "occurrenceId": "BRIDGE-635a6f5bf32472e9",
+      "getID": 49,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 69.149999,
+      "componentY": 32.399999,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 43.35009,
+          "cy": 7.000077,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 44.15009,
+          "cy": 7.000077,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 43.75009,
+          "cy": 7.000077,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C29",
+      "componentId": "altium:component:RKOWLKUD",
+      "occurrenceId": "BRIDGE-27cbd8aec55f44bf",
+      "getID": 50,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 53.4,
+      "componentY": 54.150001,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 28.000086,
+          "cy": 29.149917,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 28.000086,
+          "cy": 28.349917,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 28.000086,
+          "cy": 28.749917,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C3",
+      "componentId": "altium:component:CKQBALJU",
+      "occurrenceId": "BRIDGE-16a7cbe80998143b",
+      "getID": 51,
+      "footprint": "CASE-A-7343-19",
+      "side": "TopLayer",
+      "componentX": 84.999995,
+      "componentY": 53.699999,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/bc3de14d8a3d9b1400238e288c5dbbeee7040d29d589c142a5fc745650581d1e.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.97270116,
+      "status": "Unknown",
+      "reason": "No solid-body faces could be read from the SOLIDWORKS component.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": null,
+      "nearestResidualMm": null,
+      "totalFaces": 0
+    },
+    {
+      "designator": "C30",
+      "componentId": "altium:component:VVWCDDQD",
+      "occurrenceId": "BRIDGE-2b5fb1238995961d",
+      "getID": 52,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 65.149999,
+      "componentY": 54.209998,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 39.749928,
+          "cy": 28.41008,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 39.749928,
+          "cy": 29.21008,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 39.749928,
+          "cy": 28.81008,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C31",
+      "componentId": "altium:component:QKEDUXYG",
+      "occurrenceId": "BRIDGE-656e586a5d5f1016",
+      "getID": 53,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 65.149999,
+      "componentY": 58.65,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 39.350086,
+          "cy": 33.250078,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 40.150086,
+          "cy": 33.250078,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 39.750086,
+          "cy": 33.250078,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C32",
+      "componentId": "altium:component:WMGLQCXM",
+      "occurrenceId": "BRIDGE-873af23fb5bc907c",
+      "getID": 54,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 53.4,
+      "componentY": 56.839998,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 27.999929,
+          "cy": 31.040082,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 27.999929,
+          "cy": 31.840082,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 27.999929,
+          "cy": 31.440082,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C33",
+      "componentId": "altium:component:YYYWXCMO",
+      "occurrenceId": "BRIDGE-cdeaa7ef6a166ef7",
+      "getID": 55,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 69.149999,
+      "componentY": 31.149999,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 44.149923,
+          "cy": 5.74992,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 43.349923,
+          "cy": 5.74992,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 43.749923,
+          "cy": 5.74992,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C34",
+      "componentId": "altium:component:IEHSNVJO",
+      "occurrenceId": "BRIDGE-bb2b75168573f7ac",
+      "getID": 56,
+      "footprint": "CAP 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 81.950001,
+      "componentY": 66.374993,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 56.949928,
+          "cy": 40.975072,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 56.149928,
+          "cy": 40.975072,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.819001,
+          "cx": 56.549928,
+          "cy": 40.975072,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C35",
+      "componentId": "altium:component:KUUSBQGN",
+      "occurrenceId": "BRIDGE-0a1c063c56205ed6",
+      "getID": 57,
+      "footprint": "CAP 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 68.298139,
+      "componentY": 68.5,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 42.898067,
+          "cy": 43.499919,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 42.898067,
+          "cy": 42.699919,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.819001,
+          "cx": 42.898067,
+          "cy": 43.099919,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C36",
+      "componentId": "altium:component:SVOLUPTW",
+      "occurrenceId": "BRIDGE-116911917f767ae0",
+      "getID": 58,
+      "footprint": "CAP 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 74.403712,
+      "componentY": 67.3,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 49.003641,
+          "cy": 42.299919,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 49.003641,
+          "cy": 41.499919,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.819001,
+          "cx": 49.003641,
+          "cy": 41.899919,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C37",
+      "componentId": "altium:component:SQMHHCOO",
+      "occurrenceId": "BRIDGE-65bcf72f3772412d",
+      "getID": 59,
+      "footprint": "CAP 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 81.999993,
+      "componentY": 70.030556,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 56.99992,
+          "cy": 44.630635,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 56.19992,
+          "cy": 44.630635,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.819001,
+          "cx": 56.59992,
+          "cy": 44.630635,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C4",
+      "componentId": "altium:component:RWTWBEER",
+      "occurrenceId": "BRIDGE-285900d91e6cddb2",
+      "getID": 60,
+      "footprint": "CASE-A-7343-19",
+      "side": "TopLayer",
+      "componentX": 80.199718,
+      "componentY": 53.700058,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/1fe0daeb4fe157e9a87ae713c299c39201330c0c73bd8f86c06a0f0940c0a49c.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.97270116,
+      "status": "Unknown",
+      "reason": "No solid-body faces could be read from the SOLIDWORKS component.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": null,
+      "nearestResidualMm": null,
+      "totalFaces": 0
+    },
+    {
+      "designator": "C5",
+      "componentId": "altium:component:LDQTTLHD",
+      "occurrenceId": "BRIDGE-baac932a8dbf51f9",
+      "getID": 61,
+      "footprint": "CASE-A-7343-19",
+      "side": "TopLayer",
+      "componentX": 75.39944,
+      "componentY": 53.700058,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/56ba669298b290de236c63eadaca61dcb95bbfd246b47383d8c4d0a01de261b3.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.97270116,
+      "status": "Unknown",
+      "reason": "No solid-body faces could be read from the SOLIDWORKS component.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": null,
+      "nearestResidualMm": null,
+      "totalFaces": 0
+    },
+    {
+      "designator": "C6",
+      "componentId": "altium:component:XDHAOCVR",
+      "occurrenceId": "BRIDGE-ccda0a5a901a460a",
+      "getID": 62,
+      "footprint": "CAP 1206_3216 - 1.8MM",
+      "side": "TopLayer",
+      "componentX": 46.124998,
+      "componentY": 64.500003,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.7999989399999998,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 20.725084,
+          "cy": 37.774919,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 20.725084,
+          "cy": 40.424919,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.827001,
+          "cx": 20.725084,
+          "cy": 39.099919,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 16
+    },
+    {
+      "designator": "C7",
+      "componentId": "altium:component:NIUMCYGV",
+      "occurrenceId": "BRIDGE-47629038c4bc34b3",
+      "getID": 63,
+      "footprint": "CAP 0603_1608",
+      "side": "TopLayer",
+      "componentX": 37.399999,
+      "componentY": 65.9,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.8239988599999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 11.350085,
+          "cy": 40.500079,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 12.650085,
+          "cy": 40.500079,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 12.000085,
+          "cy": 40.500079,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C8",
+      "componentId": "altium:component:KSAVBNMN",
+      "occurrenceId": "BRIDGE-8a99d2886d1c4e3d",
+      "getID": 64,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 43.15,
+      "componentY": 58.340003,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 17.749929,
+          "cy": 32.540081,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.749929,
+          "cy": 33.340081,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 17.749929,
+          "cy": 32.940081,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "C9",
+      "componentId": "altium:component:ABIQVBJS",
+      "occurrenceId": "BRIDGE-2d3b61424bbf57d5",
+      "getID": 65,
+      "footprint": "CAP 0402_1005",
+      "side": "TopLayer",
+      "componentX": 40.575001,
+      "componentY": 30.484735,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.52399946,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 15.17493,
+          "cy": 4.684818,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 15.17493,
+          "cy": 5.484818,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.819001,
+          "cx": 15.17493,
+          "cy": 5.084818,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 14
+    },
+    {
+      "designator": "D1",
+      "componentId": "altium:component:UOFLTWHJ",
+      "occurrenceId": "BRIDGE-6a37436e166d7d52",
+      "getID": 66,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 39.899999,
+      "componentY": 66.900001,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 14.500007,
+          "cy": 42.700001,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 14.500007,
+          "cy": 41.500001,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 14.500007,
+          "cy": 40.300001,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D2",
+      "componentId": "altium:component:MGESLAHX",
+      "occurrenceId": "BRIDGE-898f6eecd90c3432",
+      "getID": 67,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 47.15,
+      "componentY": 58.999999,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 21.750007,
+          "cy": 32.399999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 21.750007,
+          "cy": 33.599999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 21.750007,
+          "cy": 34.799999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D3",
+      "componentId": "altium:component:WGYJHJOF",
+      "occurrenceId": "BRIDGE-8c7bc6753f563cc5",
+      "getID": 68,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 40.875001,
+      "componentY": 33.149733,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 15.475008,
+          "cy": 8.949733,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 15.475008,
+          "cy": 7.749733,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 15.475008,
+          "cy": 6.549733,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D4",
+      "componentId": "altium:component:WUNPQLDP",
+      "occurrenceId": "BRIDGE-a05c9a06210170a5",
+      "getID": 69,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 53.799999,
+      "componentY": 47.400512,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 27.200007,
+          "cy": 22.000512,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 28.400007,
+          "cy": 22.000512,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 29.600007,
+          "cy": 22.000512,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D5",
+      "componentId": "altium:component:GJOUXQJK",
+      "occurrenceId": "BRIDGE-d014948a151787c8",
+      "getID": 70,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 53.800002,
+      "componentY": 43.900001,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 27.200009,
+          "cy": 18.500001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 28.400009,
+          "cy": 18.500001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 29.600009,
+          "cy": 18.500001,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D6",
+      "componentId": "altium:component:TJEBOMHM",
+      "occurrenceId": "BRIDGE-b874547d6b9a328a",
+      "getID": 71,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 53.799999,
+      "componentY": 42.15,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 27.200007,
+          "cy": 16.75,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 28.400007,
+          "cy": 16.75,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 29.600007,
+          "cy": 16.75,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D7",
+      "componentId": "altium:component:JVCFXLTY",
+      "occurrenceId": "BRIDGE-408b2af45070303d",
+      "getID": 72,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 53.800002,
+      "componentY": 45.650257,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 29.600009,
+          "cy": 20.250257,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 28.400009,
+          "cy": 20.250257,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 27.200009,
+          "cy": 20.250257,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D8",
+      "componentId": "altium:component:SOKNTAMC",
+      "occurrenceId": "BRIDGE-a597d448840b2591",
+      "getID": 73,
+      "footprint": "SOD323",
+      "side": "TopLayer",
+      "componentX": 53.800002,
+      "componentY": 49.150765,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 29.600009,
+          "cy": 23.750765,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 28.400009,
+          "cy": 23.750765,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 27.200009,
+          "cy": 23.750765,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "D9",
+      "componentId": "altium:component:DFSPFOXI",
+      "occurrenceId": "BRIDGE-5b66e211c211b2aa",
+      "getID": 74,
+      "footprint": "SOD323",
+      "side": "BottomLayer",
+      "componentX": 70.775777,
+      "componentY": 65.271292,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.10000034,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 46.575784,
+          "cy": 39.871292,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 45.375784,
+          "cy": 39.871292,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 44.175784,
+          "cy": 39.871292,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": -0,
+      "totalFaces": 41
+    },
+    {
+      "designator": "J1",
+      "componentId": "altium:component:DSEOESKO",
+      "occurrenceId": "BRIDGE-b9f24dd9b8d552fb",
+      "getID": 75,
+      "footprint": "U.FL-R-SMT-1",
+      "side": "TopLayer",
+      "componentX": 91.48494,
+      "componentY": 63.902328,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step",
+      "standoffHeightMm": -0.0010007599999999998,
+      "overallHeightMm": 1.25000004,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "4 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 4,
+      "contactFaces": [
+        {
+          "z": 0.807002,
+          "cx": 64.784948,
+          "cy": 38.502328,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 67.384948,
+          "cy": 38.502328,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 66.084948,
+          "cy": 37.927328,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.808002,
+          "cx": 66.084948,
+          "cy": 38.502328,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807002,
+      "nearestResidualMm": 1E-06,
+      "totalFaces": 64
+    },
+    {
+      "designator": "J2",
+      "componentId": "altium:component:IFWRXQHR",
+      "occurrenceId": "BRIDGE-e87e2cf035219221",
+      "getID": 76,
+      "footprint": "U.FL-R-SMT-1",
+      "side": "TopLayer",
+      "componentX": 37.700001,
+      "componentY": 57.800001,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step",
+      "standoffHeightMm": -0.0010007599999999998,
+      "overallHeightMm": 1.25000004,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "4 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 4,
+      "contactFaces": [
+        {
+          "z": 0.807002,
+          "cx": 12.300008,
+          "cy": 31.100001,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 12.300008,
+          "cy": 33.700001,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 12.875008,
+          "cy": 32.400001,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.808002,
+          "cx": 12.300008,
+          "cy": 32.400001,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807002,
+      "nearestResidualMm": 1E-06,
+      "totalFaces": 64
+    },
+    {
+      "designator": "L1",
+      "componentId": "altium:component:BCEEDHTH",
+      "occurrenceId": "BRIDGE-b93ffc35198e2f0f",
+      "getID": 77,
+      "footprint": "SMD_L13.5-W12.6-H6.2",
+      "side": "TopLayer",
+      "componentX": 80.199995,
+      "componentY": 66.899998,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 6.2127003,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.0254 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.832401,
+      "nearestResidualMm": 0.0254,
+      "totalFaces": 209
+    },
+    {
+      "designator": "L2",
+      "componentId": "altium:component:ETAQXOJF",
+      "occurrenceId": "BRIDGE-6698437f441ab6f2",
+      "getID": 78,
+      "footprint": "SMD3x3(1212)",
+      "side": "TopLayer",
+      "componentX": 40.17501,
+      "componentY": 27.724732,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 0,
+      "modelAsset": "assets/3d/42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.39999974,
+      "status": "OperatorConfirmationRequired",
+      "reason": "Altium model is a basic 3D model (no STEP body); seating surface cannot be derived from STEP geometry.",
+      "contactFaceCount": 1,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 14.775021,
+          "cy": 2.324732,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 24
+    },
+    {
+      "designator": "P1",
+      "componentId": "altium:component:ONSBUKYD",
+      "occurrenceId": "BRIDGE-da7cc04a5e9b9e0d",
+      "getID": 79,
+      "footprint": "CONN-TH_2P-P3.81",
+      "side": "TopLayer",
+      "componentX": 29.314999,
+      "componentY": 56.919998,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 3.700007,
+          "cy": 29.84987,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 3.700007,
+          "cy": 33.65987,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 347
+    },
+    {
+      "designator": "P2",
+      "componentId": "altium:component:AWBUJNMD",
+      "occurrenceId": "BRIDGE-8f48eb39a2528f13",
+      "getID": 80,
+      "footprint": "CONN-TH_2P-P3.81",
+      "side": "TopLayer",
+      "componentX": 91.485001,
+      "componentY": 57.190002,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 66.300007,
+          "cy": 33.460131,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 66.300007,
+          "cy": 29.650131,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 347
+    },
+    {
+      "designator": "P3",
+      "componentId": "altium:component:POUJSYOF",
+      "occurrenceId": "BRIDGE-ba890971b3373bb9",
+      "getID": 81,
+      "footprint": "CONN-TH_2P-P3.81",
+      "side": "TopLayer",
+      "componentX": 29.314999,
+      "componentY": 49.309998,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 3.700007,
+          "cy": 22.23987,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 3.700007,
+          "cy": 26.04987,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 347
+    },
+    {
+      "designator": "P4",
+      "componentId": "altium:component:CUMNEHBW",
+      "occurrenceId": "BRIDGE-e7d4a93552b63323",
+      "getID": 82,
+      "footprint": "CONN-TH_2P-P3.81",
+      "side": "TopLayer",
+      "componentX": 91.485001,
+      "componentY": 49.580002,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 66.300007,
+          "cy": 25.850131,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 66.300007,
+          "cy": 22.040131,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 347
+    },
+    {
+      "designator": "P5",
+      "componentId": "altium:component:IHSIWDUT",
+      "occurrenceId": "BRIDGE-01198a88e7d5758f",
+      "getID": 83,
+      "footprint": "CONN-TH_2P-P3.81",
+      "side": "TopLayer",
+      "componentX": 29.314999,
+      "componentY": 41.709998,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 3.700007,
+          "cy": 14.63987,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 3.700007,
+          "cy": 18.44987,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 347
+    },
+    {
+      "designator": "Q1",
+      "componentId": "altium:component:CXDDVJCO",
+      "occurrenceId": "BRIDGE-f4ad60dad57bb531",
+      "getID": 84,
+      "footprint": "DFN-8_3x3",
+      "side": "TopLayer",
+      "componentX": 71.269743,
+      "componentY": 71.699999,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.80000094,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "5 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 5,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 45.544751,
+          "cy": 44.864999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 45.869751,
+          "cy": 46.914999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 46.844751,
+          "cy": 44.864999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 44.894751,
+          "cy": 44.864999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 46.194751,
+          "cy": 44.864999,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 143
+    },
+    {
+      "designator": "Q2",
+      "componentId": "altium:component:KSIJIDWQ",
+      "occurrenceId": "BRIDGE-be5f9f8d67c8167b",
+      "getID": 85,
+      "footprint": "DFN-8_3x3",
+      "side": "TopLayer",
+      "componentX": 70.869739,
+      "componentY": 63.000001,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.80000094,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "5 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 5,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 45.144747,
+          "cy": 36.165001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 45.469747,
+          "cy": 38.215001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 46.444747,
+          "cy": 36.165001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 44.494747,
+          "cy": 36.165001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 45.794746,
+          "cy": 36.165001,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 143
+    },
+    {
+      "designator": "Q3",
+      "componentId": "altium:component:JBSUKBIQ",
+      "occurrenceId": "BRIDGE-9143f573dec0e023",
+      "getID": 86,
+      "footprint": "DFN-8_3x3",
+      "side": "TopLayer",
+      "componentX": 42.874999,
+      "componentY": 66.725002,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.80000094,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "5 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 5,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 17.800007,
+          "cy": 42.760002,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.475007,
+          "cy": 40.710002,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 16.500007,
+          "cy": 42.760002,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 18.450007,
+          "cy": 42.760002,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.150007,
+          "cy": 42.760002,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 143
+    },
+    {
+      "designator": "Q4",
+      "componentId": "altium:component:CIHQPSLW",
+      "occurrenceId": "BRIDGE-d74845e48d0c7734",
+      "getID": 87,
+      "footprint": "DFN-8_3x3",
+      "side": "TopLayer",
+      "componentX": 42.874997,
+      "componentY": 62.250002,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.80000094,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "5 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 5,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 17.150004,
+          "cy": 35.415002,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.475004,
+          "cy": 37.465002,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 18.450004,
+          "cy": 35.415002,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 16.500004,
+          "cy": 35.415002,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.800004,
+          "cy": 35.415002,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 143
+    },
+    {
+      "designator": "Q5",
+      "componentId": "altium:component:IMKYGVMW",
+      "occurrenceId": "BRIDGE-444a6ad79b5a1720",
+      "getID": 88,
+      "footprint": "SOT-323-3(SC-70)",
+      "side": "TopLayer",
+      "componentX": 40.154606,
+      "componentY": 47.15,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3.step",
+      "standoffHeightMm": -0.07500111999999999,
+      "overallHeightMm": 1.1010011,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807002,
+          "cx": 14.775773,
+          "cy": 22.779325,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 15.404614,
+          "cy": 20.720674,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 14.104614,
+          "cy": 20.720674,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807002,
+      "nearestResidualMm": 1E-06,
+      "totalFaces": 286
+    },
+    {
+      "designator": "Q6",
+      "componentId": "altium:component:BLTVICNI",
+      "occurrenceId": "BRIDGE-3e6c8f4ffc25c345",
+      "getID": 89,
+      "footprint": "SOT-323-3(SC-70)",
+      "side": "TopLayer",
+      "componentX": 37.656371,
+      "componentY": 47.165999,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3.step",
+      "standoffHeightMm": -0.07500111999999999,
+      "overallHeightMm": 1.1010011,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": 0.807002,
+          "cx": 12.277538,
+          "cy": 22.795325,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 12.906379,
+          "cy": 20.736674,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 11.606379,
+          "cy": 20.736674,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807002,
+      "nearestResidualMm": 1E-06,
+      "totalFaces": 286
+    },
+    {
+      "designator": "R1",
+      "componentId": "altium:component:XDNRDAHR",
+      "occurrenceId": "BRIDGE-b20625f2fc18567f",
+      "getID": 90,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 36.65,
+      "componentY": 67.974997,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 11.249962,
+          "cy": 42.950084,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.249962,
+          "cy": 42.200084,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R10",
+      "componentId": "altium:component:OWBWTPDN",
+      "occurrenceId": "BRIDGE-33a3172d214844a4",
+      "getID": 91,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 35.525001,
+      "componentY": 36.099735,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 10.12496,
+          "cy": 11.074813,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 10.12496,
+          "cy": 10.324813,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R11",
+      "componentId": "altium:component:QRAIGMDO",
+      "occurrenceId": "BRIDGE-d6b8f56093af096e",
+      "getID": 92,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 42.34975,
+      "componentY": 32.726589,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 16.949709,
+          "cy": 7.701666,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 16.949709,
+          "cy": 6.951666,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R12",
+      "componentId": "altium:component:CNFIEANJ",
+      "occurrenceId": "BRIDGE-e6046a6578cbdbc0",
+      "getID": 93,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 43.449999,
+      "componentY": 32.724733,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 18.050058,
+          "cy": 6.949649,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 18.050058,
+          "cy": 7.699649,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R13",
+      "componentId": "altium:component:DAMLHKRT",
+      "occurrenceId": "BRIDGE-c742e9e55561a5ea",
+      "getID": 94,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 48.575001,
+      "componentY": 51.050002,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 23.174962,
+          "cy": 26.025078,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 23.174962,
+          "cy": 25.275078,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R14",
+      "componentId": "altium:component:CCFAKGLF",
+      "occurrenceId": "BRIDGE-665c4ba9ea5a84cc",
+      "getID": 95,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 48.575001,
+      "componentY": 48.575001,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 23.17506,
+          "cy": 22.799922,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 23.17506,
+          "cy": 23.549922,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R15",
+      "componentId": "altium:component:HYVJFPDN",
+      "occurrenceId": "BRIDGE-7075146b417b30f9",
+      "getID": 96,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.650001,
+      "componentY": 50.375002,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 20.874924,
+          "cy": 24.974956,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 21.624924,
+          "cy": 24.974956,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R16",
+      "componentId": "altium:component:UDPJUIDW",
+      "occurrenceId": "BRIDGE-23f51eaaf7184281",
+      "getID": 97,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.650011,
+      "componentY": 48.125014,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 20.874937,
+          "cy": 22.724968,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 21.624937,
+          "cy": 22.724968,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R17",
+      "componentId": "altium:component:JGHFOCVA",
+      "occurrenceId": "BRIDGE-05c5fd261462cb98",
+      "getID": 98,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.650001,
+      "componentY": 51.475251,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 21.62509,
+          "cy": 26.075303,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 20.87509,
+          "cy": 26.075303,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R18",
+      "componentId": "altium:component:HMYMTYOS",
+      "occurrenceId": "BRIDGE-c11867e7c3dcaeb6",
+      "getID": 99,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.650013,
+      "componentY": 49.250016,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 21.625105,
+          "cy": 23.850062,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 20.875105,
+          "cy": 23.850062,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R19",
+      "componentId": "altium:component:SYBPRHOW",
+      "occurrenceId": "BRIDGE-cf0301e4d532fcca",
+      "getID": 100,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 44.500251,
+      "componentY": 55.65,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 19.100215,
+          "cy": 30.625084,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 19.100215,
+          "cy": 29.875084,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R2",
+      "componentId": "altium:component:JKGSDDIP",
+      "occurrenceId": "BRIDGE-4961d4342c20ceb5",
+      "getID": 101,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 38.15,
+      "componentY": 67.975002,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 12.749959,
+          "cy": 42.950081,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 12.749959,
+          "cy": 42.200081,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R20",
+      "componentId": "altium:component:JDFOITAQ",
+      "occurrenceId": "BRIDGE-df12212d72513a0b",
+      "getID": 102,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.525,
+      "componentY": 52.725002,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 21.500094,
+          "cy": 27.325051,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 20.750094,
+          "cy": 27.325051,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R21",
+      "componentId": "altium:component:XMFAOXBV",
+      "occurrenceId": "BRIDGE-446e5d1adc823d6c",
+      "getID": 103,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 43.4,
+      "componentY": 55.65,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 17.999961,
+          "cy": 30.625087,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 17.999961,
+          "cy": 29.875087,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R22",
+      "componentId": "altium:component:FOEOECDB",
+      "occurrenceId": "BRIDGE-aa9a6e24862b08fa",
+      "getID": 104,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 38.649999,
+      "componentY": 52.399999,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 12.874925,
+          "cy": 26.999951,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 13.624925,
+          "cy": 26.999951,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R23",
+      "componentId": "altium:component:SHUXRFXR",
+      "occurrenceId": "BRIDGE-825149d535a64750",
+      "getID": 105,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 39.474999,
+      "componentY": 44.874703,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 13.699925,
+          "cy": 19.474654,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 14.449925,
+          "cy": 19.474654,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R24",
+      "componentId": "altium:component:VDKDFGAQ",
+      "occurrenceId": "BRIDGE-7fd95fb0a7a41b73",
+      "getID": 106,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 34.825,
+      "componentY": 38.900001,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 9.049924,
+          "cy": 13.499957,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 9.799924,
+          "cy": 13.499957,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R25",
+      "componentId": "altium:component:YPIMABWM",
+      "occurrenceId": "BRIDGE-f74c2d65d404c40f",
+      "getID": 107,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 39.400002,
+      "componentY": 43.649999,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 13.624929,
+          "cy": 18.24995,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 14.374929,
+          "cy": 18.24995,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R26",
+      "componentId": "altium:component:JTETQPJD",
+      "occurrenceId": "BRIDGE-dcadf6eecaea5f3c",
+      "getID": 108,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 37.399999,
+      "componentY": 38.900001,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 12.375088,
+          "cy": 13.50005,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.625088,
+          "cy": 13.50005,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R27",
+      "componentId": "altium:component:OAHJYWUE",
+      "occurrenceId": "BRIDGE-f06dc89c21672110",
+      "getID": 109,
+      "footprint": "RES 0603_1608",
+      "side": "TopLayer",
+      "componentX": 40.050001,
+      "componentY": 38.900001,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.4499991,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 15.299928,
+          "cy": 13.499957,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 13.999928,
+          "cy": 13.499957,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 45
+    },
+    {
+      "designator": "R28",
+      "componentId": "altium:component:JNOMUFBK",
+      "occurrenceId": "BRIDGE-79a9e9ba6f362e11",
+      "getID": 110,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 44.071972,
+      "componentY": 41.32197,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 19.047058,
+          "cy": 15.922018,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 18.297058,
+          "cy": 15.922018,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R29",
+      "componentId": "altium:component:HPOQJLKI",
+      "occurrenceId": "BRIDGE-e3e8b34c849d96de",
+      "getID": 111,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 51.399999,
+      "componentY": 43.15,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 25.999958,
+          "cy": 18.125081,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 25.999958,
+          "cy": 17.375081,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R3",
+      "componentId": "altium:component:BJTCTFFJ",
+      "occurrenceId": "BRIDGE-f64e01c6967a0b61",
+      "getID": 112,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 45.65,
+      "componentY": 58.575003,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 20.250057,
+          "cy": 32.799922,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 20.250057,
+          "cy": 33.549922,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R30",
+      "componentId": "altium:component:KAXINJYF",
+      "occurrenceId": "BRIDGE-14281aa2017c6667",
+      "getID": 113,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 46.522229,
+      "componentY": 41.32197,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 21.497317,
+          "cy": 15.922018,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 20.747317,
+          "cy": 15.922018,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R31",
+      "componentId": "altium:component:CIFAFUVE",
+      "occurrenceId": "BRIDGE-52a8c896cae13885",
+      "getID": 114,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 48.975,
+      "componentY": 42.399996,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 23.199926,
+          "cy": 16.999948,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 23.949926,
+          "cy": 16.999948,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R32",
+      "componentId": "altium:component:GOQXGGLI",
+      "occurrenceId": "BRIDGE-27076d7bce9f6253",
+      "getID": 115,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 51.974996,
+      "componentY": 40.65,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 26.950085,
+          "cy": 15.250049,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 26.200085,
+          "cy": 15.250049,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R33",
+      "componentId": "altium:component:QMSIQXJQ",
+      "occurrenceId": "BRIDGE-7afab3aff4c11fe3",
+      "getID": 116,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 48.975,
+      "componentY": 44.650002,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 23.950089,
+          "cy": 19.250051,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 23.200089,
+          "cy": 19.250051,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R34",
+      "componentId": "altium:component:QFHOKBEM",
+      "occurrenceId": "BRIDGE-ea8467d8a30ab223",
+      "getID": 117,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 66.399999,
+      "componentY": 56.650001,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 41.000056,
+          "cy": 30.87492,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 41.000056,
+          "cy": 31.62492,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R35",
+      "componentId": "altium:component:GUCWPYYR",
+      "occurrenceId": "BRIDGE-ce7ceb81ce50460c",
+      "getID": 118,
+      "footprint": "RES 0603_1608",
+      "side": "TopLayer",
+      "componentX": 63.050001,
+      "componentY": 29.900001,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.4499991,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 38.299927,
+          "cy": 4.49996,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 36.999927,
+          "cy": 4.49996,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 45
+    },
+    {
+      "designator": "R36",
+      "componentId": "altium:component:JHHTJMYM",
+      "occurrenceId": "BRIDGE-81f734aad1e425e7",
+      "getID": 119,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 66.649999,
+      "componentY": 54.075002,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 41.250055,
+          "cy": 28.299921,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 41.250055,
+          "cy": 29.049921,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R37",
+      "componentId": "altium:component:JBGOYFHB",
+      "occurrenceId": "BRIDGE-1ff9d576d6e8c791",
+      "getID": 120,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 65.149999,
+      "componentY": 30.4,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 39.749958,
+          "cy": 5.375081,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 39.749958,
+          "cy": 4.625081,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R38",
+      "componentId": "altium:component:TBYTHIIU",
+      "occurrenceId": "BRIDGE-c6069a2b845a572e",
+      "getID": 121,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 66.399999,
+      "componentY": 30.4,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 40.999958,
+          "cy": 5.375081,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 40.999958,
+          "cy": 4.625081,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R39",
+      "componentId": "altium:component:SBVUSKGT",
+      "occurrenceId": "BRIDGE-94011b3579b9403b",
+      "getID": 122,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 54.65,
+      "componentY": 54.325002,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 29.249959,
+          "cy": 29.300083,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 29.249959,
+          "cy": 28.550083,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R4",
+      "componentId": "altium:component:SMBYYCLK",
+      "occurrenceId": "BRIDGE-d0539630743114cf",
+      "getID": 123,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 44.399998,
+      "componentY": 58.575001,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 19.000054,
+          "cy": 32.79992,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 19.000054,
+          "cy": 33.54992,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R40",
+      "componentId": "altium:component:BWRUUAQU",
+      "occurrenceId": "BRIDGE-b8b450dc65ff11c2",
+      "getID": 124,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 63.65,
+      "componentY": 54.150001,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 38.249959,
+          "cy": 29.125082,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 38.249959,
+          "cy": 28.375082,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R41",
+      "componentId": "altium:component:PJSQLQBE",
+      "occurrenceId": "BRIDGE-c7310e677f6fe519",
+      "getID": 125,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 69.149999,
+      "componentY": 34.899999,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 43.374925,
+          "cy": 9.49995,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 44.124925,
+          "cy": 9.49995,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R42",
+      "componentId": "altium:component:CETEUAVG",
+      "occurrenceId": "BRIDGE-96e0264e18c5f648",
+      "getID": 126,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 69.149999,
+      "componentY": 29.874487,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 44.125088,
+          "cy": 4.474536,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 43.375088,
+          "cy": 4.474536,
+          "nx": -0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R43",
+      "componentId": "altium:component:TKEBPVOU",
+      "occurrenceId": "BRIDGE-cc25cc276f12228e",
+      "getID": 127,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 76.699994,
+      "componentY": 66.349992,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 50.924921,
+          "cy": 40.95004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 51.674921,
+          "cy": 40.95004,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 51.299921,
+          "cy": 40.95004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R44",
+      "componentId": "altium:component:OVDOTPWB",
+      "occurrenceId": "BRIDGE-f33253172248b592",
+      "getID": 128,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 73.176859,
+      "componentY": 67.3,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 47.776819,
+          "cy": 41.524919,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 47.776819,
+          "cy": 42.274919,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 47.776819,
+          "cy": 41.899919,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R45",
+      "componentId": "altium:component:WOTWTOKE",
+      "occurrenceId": "BRIDGE-38930763b7d97c6e",
+      "getID": 129,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 71.3,
+      "componentY": 68.000001,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 46.275088,
+          "cy": 42.599953,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 45.525088,
+          "cy": 42.599953,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 45.900088,
+          "cy": 42.599953,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R46",
+      "componentId": "altium:component:PAWIWXQL",
+      "occurrenceId": "BRIDGE-a956cdfe60e3a134",
+      "getID": 130,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 76.699994,
+      "componentY": 64.949992,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 50.924921,
+          "cy": 39.55004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 51.674921,
+          "cy": 39.55004,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 51.299921,
+          "cy": 39.55004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R47",
+      "componentId": "altium:component:ISEKAXYB",
+      "occurrenceId": "BRIDGE-4ac4749ce39e99f5",
+      "getID": 131,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 70.199994,
+      "componentY": 66.798147,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 45.175083,
+          "cy": 41.398099,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 44.425083,
+          "cy": 41.398099,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 44.800083,
+          "cy": 41.398099,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R48",
+      "componentId": "altium:component:LBRAXJVM",
+      "occurrenceId": "BRIDGE-2c8be4ed6dfaacbc",
+      "getID": 132,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 81.799994,
+      "componentY": 65.14814,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 56.775082,
+          "cy": 39.748092,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 56.025082,
+          "cy": 39.748092,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 56.400082,
+          "cy": 39.748092,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R49",
+      "componentId": "altium:component:UHQTCQWW",
+      "occurrenceId": "BRIDGE-7a8f9ba868eeb6b1",
+      "getID": 133,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 81.799994,
+      "componentY": 63.946286,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 56.775082,
+          "cy": 38.546238,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 56.025082,
+          "cy": 38.546238,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 56.400082,
+          "cy": 38.546238,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R5",
+      "componentId": "altium:component:HTEGXVQL",
+      "occurrenceId": "BRIDGE-c143178208d3addf",
+      "getID": 134,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 40.650003,
+      "componentY": 58.575001,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 15.250054,
+          "cy": 32.799917,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 15.250054,
+          "cy": 33.549917,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R50",
+      "componentId": "altium:component:LDESCJFJ",
+      "occurrenceId": "BRIDGE-ccb3f531d16d3d97",
+      "getID": 135,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 76.699994,
+      "componentY": 68.849992,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 50.924921,
+          "cy": 43.45004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 51.674921,
+          "cy": 43.45004,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 51.299921,
+          "cy": 43.45004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R51",
+      "componentId": "altium:component:SHRXMCKH",
+      "occurrenceId": "BRIDGE-51dcad968f788498",
+      "getID": 136,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 76.699994,
+      "componentY": 67.449992,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 50.924921,
+          "cy": 42.05004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 51.674921,
+          "cy": 42.05004,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 51.299921,
+          "cy": 42.05004,
+          "nx": -0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R52",
+      "componentId": "altium:component:JRGABDXC",
+      "occurrenceId": "BRIDGE-23dab4cc7053ad1a",
+      "getID": 137,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 81.799994,
+      "componentY": 68.803703,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 56.775082,
+          "cy": 43.403655,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 56.025082,
+          "cy": 43.403655,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 56.400082,
+          "cy": 43.403655,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R53",
+      "componentId": "altium:component:LGNSDMJH",
+      "occurrenceId": "BRIDGE-bfbfdacf6078cdeb",
+      "getID": 138,
+      "footprint": "RES 0402_1005",
+      "side": "BottomLayer",
+      "componentX": 81.799994,
+      "componentY": 67.601849,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "3 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 3,
+      "contactFaces": [
+        {
+          "z": -0.807001,
+          "cx": 56.775082,
+          "cy": 42.201801,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.807001,
+          "cx": 56.025082,
+          "cy": 42.201801,
+          "nx": -0,
+          "ny": -0,
+          "nz": 1
+        },
+        {
+          "z": -0.827001,
+          "cx": 56.400082,
+          "cy": 42.201801,
+          "nx": 0,
+          "ny": -0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R6",
+      "componentId": "altium:component:LIGNWANI",
+      "occurrenceId": "BRIDGE-658d5552c4a8196b",
+      "getID": 139,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 41.9,
+      "componentY": 58.575003,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 16.500056,
+          "cy": 32.799927,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 16.500056,
+          "cy": 33.549927,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R7",
+      "componentId": "altium:component:DPTDCSJV",
+      "occurrenceId": "BRIDGE-9b2cbfaf80c45f39",
+      "getID": 140,
+      "footprint": "RES 1206_3216",
+      "side": "TopLayer",
+      "componentX": 38.625003,
+      "componentY": 61.299992,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.5999987999999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 11.87501,
+          "cy": 35.899932,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 14.57501,
+          "cy": 35.899932,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": -0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R8",
+      "componentId": "altium:component:SBSLLENV",
+      "occurrenceId": "BRIDGE-6e7f009bfd62021d",
+      "getID": 141,
+      "footprint": "RES 1206_3216",
+      "side": "TopLayer",
+      "componentX": 38.550002,
+      "componentY": 63.849992,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.5999987999999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 11.800009,
+          "cy": 38.449932,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 14.500009,
+          "cy": 38.449932,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": -0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "R9",
+      "componentId": "altium:component:CIIOQWHV",
+      "occurrenceId": "BRIDGE-775460e64c109fd4",
+      "getID": 142,
+      "footprint": "RES 0402_1005",
+      "side": "TopLayer",
+      "componentX": 36.625253,
+      "componentY": 36.099735,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.34999929999999996,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "2 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 2,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 11.225307,
+          "cy": 10.324651,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.225307,
+          "cy": 11.074651,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 44
+    },
+    {
+      "designator": "T1",
+      "componentId": "altium:component:SEHXEQAG",
+      "occurrenceId": "BRIDGE-4059ed63d02e0399",
+      "getID": 143,
+      "footprint": "MDM15-1V05M",
+      "side": "TopLayer",
+      "componentX": 49.254473,
+      "componentY": 72.409263,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+      "standoffHeightMm": -1.38729974,
+      "overallHeightMm": 4.51270116,
+      "status": "Validated",
+      "reason": "One horizontal planar seating face lies on the board surface.",
+      "contactFaceCount": 1,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 31.14348,
+          "cy": 42.544263,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": -0,
+      "totalFaces": 110
+    },
+    {
+      "designator": "T2",
+      "componentId": "altium:component:AJUTETLU",
+      "occurrenceId": "BRIDGE-1d64b303abfe8da5",
+      "getID": 144,
+      "footprint": "PA0173NL",
+      "side": "TopLayer",
+      "componentX": 60.249996,
+      "componentY": 43.999998,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 0,
+      "modelAsset": "assets/3d/ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 4.0599995,
+      "status": "OperatorConfirmationRequired",
+      "reason": "Altium model is a basic 3D model (no STEP body); seating surface cannot be derived from STEP geometry.",
+      "contactFaceCount": 1,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 34.850004,
+          "cy": 18.599998,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 24
+    },
+    {
+      "designator": "U1",
+      "componentId": "altium:component:KYMDOEEH",
+      "occurrenceId": "BRIDGE-561be299193ebce6",
+      "getID": 145,
+      "footprint": "SOT-23-5",
+      "side": "TopLayer",
+      "componentX": 45.850002,
+      "componentY": 31.774989,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.1126977999999998,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.025399 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.8324,
+      "nearestResidualMm": 0.025399,
+      "totalFaces": 55
+    },
+    {
+      "designator": "U10",
+      "componentId": "altium:component:QSDVIWOB",
+      "occurrenceId": "BRIDGE-84d98e5876dedfeb",
+      "getID": 146,
+      "footprint": "SOT-23-5",
+      "side": "TopLayer",
+      "componentX": 65.650001,
+      "componentY": 33.900001,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.1126977999999998,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.025399 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.8324,
+      "nearestResidualMm": 0.025399,
+      "totalFaces": 55
+    },
+    {
+      "designator": "U11",
+      "componentId": "altium:component:CNUPMQBS",
+      "occurrenceId": "BRIDGE-77406b4699372526",
+      "getID": 147,
+      "footprint": "WDFN-8(2x2)",
+      "side": "BottomLayer",
+      "componentX": 79.176509,
+      "componentY": 65.649991,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.9200006999999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "8 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 8,
+      "contactFaces": [
+        {
+          "z": -0.807002,
+          "cx": 54.576517,
+          "cy": 39.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 54.576517,
+          "cy": 39.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 52.976517,
+          "cy": 39.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 54.576517,
+          "cy": 40.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 52.976517,
+          "cy": 40.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 54.576517,
+          "cy": 40.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 52.976517,
+          "cy": 40.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 52.976517,
+          "cy": 39.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807002,
+      "nearestResidualMm": -0,
+      "totalFaces": 47
+    },
+    {
+      "designator": "U12",
+      "componentId": "altium:component:GJNGADML",
+      "occurrenceId": "BRIDGE-7ffdfc83795516b9",
+      "getID": 148,
+      "footprint": "WDFN-8(2x2)",
+      "side": "BottomLayer",
+      "componentX": 79.199994,
+      "componentY": 68.149991,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.9200006999999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "8 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 8,
+      "contactFaces": [
+        {
+          "z": -0.807002,
+          "cx": 54.600002,
+          "cy": 41.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 54.600002,
+          "cy": 42.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 53.000002,
+          "cy": 42.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 54.600002,
+          "cy": 42.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 53.000002,
+          "cy": 42.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 54.600002,
+          "cy": 43.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 53.000002,
+          "cy": 43.499991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        },
+        {
+          "z": -0.807002,
+          "cx": 53.000002,
+          "cy": 41.999991,
+          "nx": 0,
+          "ny": 0,
+          "nz": 1
+        }
+      ],
+      "nearestHorizontalZ": -0.807002,
+      "nearestResidualMm": -0,
+      "totalFaces": 47
+    },
+    {
+      "designator": "U2",
+      "componentId": "altium:component:ASHNWTKT",
+      "occurrenceId": "BRIDGE-e16f4c0353637ca8",
+      "getID": 149,
+      "footprint": "DFN-8-1EP_4x4mm_P0.8mm_EP2x3mm",
+      "side": "TopLayer",
+      "componentX": 37.650001,
+      "componentY": 32.149999,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/4672964215aa4510e5189d958d9ad3e5259af86a4b80262051b78f0663c358ef.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.9200006999999999,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "9 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 9,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 12.250009,
+          "cy": 6.749999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.050009,
+          "cy": 8.549999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.050009,
+          "cy": 4.949999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.850009,
+          "cy": 8.549999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 11.850009,
+          "cy": 4.949999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 12.650009,
+          "cy": 8.549999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 12.650009,
+          "cy": 4.949999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 13.450009,
+          "cy": 4.949999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 13.450009,
+          "cy": 8.549999,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 53
+    },
+    {
+      "designator": "U3",
+      "componentId": "altium:component:GYPNLMRO",
+      "occurrenceId": "BRIDGE-13983a8d88c1e705",
+      "getID": 150,
+      "footprint": "QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias",
+      "side": "TopLayer",
+      "componentX": 42.650004,
+      "componentY": 51.650006,
+      "rotation": 270,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/f268b1e82b8745131ba38ce292eb1a0a2030e7a878ac3f0129347012e2f22854.step",
+      "standoffHeightMm": -0.0050012599999999996,
+      "overallHeightMm": 0.90000074,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "22 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 22,
+      "contactFaces": [
+        {
+          "z": 0.812002,
+          "cx": 17.250011,
+          "cy": 26.250006,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 19.000011,
+          "cy": 25.750006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 19.000011,
+          "cy": 26.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 16.250011,
+          "cy": 24.500006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 19.000011,
+          "cy": 25.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 19.000011,
+          "cy": 27.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 15.500011,
+          "cy": 26.750006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 16.750011,
+          "cy": 28.000006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 19.000011,
+          "cy": 26.750006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 17.750011,
+          "cy": 24.500006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 15.500011,
+          "cy": 25.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 17.250011,
+          "cy": 24.500006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 15.500011,
+          "cy": 25.750006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 16.750011,
+          "cy": 24.500006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 18.250011,
+          "cy": 28.000006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 15.500011,
+          "cy": 27.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 17.250011,
+          "cy": 28.000006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 17.250011,
+          "cy": 26.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 18.250011,
+          "cy": 24.500006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 16.250011,
+          "cy": 28.000006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 17.750011,
+          "cy": 28.000006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807002,
+          "cx": 15.500011,
+          "cy": 26.250006,
+          "nx": 0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807002,
+      "nearestResidualMm": 1E-06,
+      "totalFaces": 180
+    },
+    {
+      "designator": "U4",
+      "componentId": "altium:component:HBFSESKN",
+      "occurrenceId": "BRIDGE-27643ed08d475cac",
+      "getID": 151,
+      "footprint": "SOT-23-5",
+      "side": "TopLayer",
+      "componentX": 38.465506,
+      "componentY": 41.399998,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.1126977999999998,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.025399 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.8324,
+      "nearestResidualMm": 0.025399,
+      "totalFaces": 55
+    },
+    {
+      "designator": "U5",
+      "componentId": "altium:component:FXSGJJOY",
+      "occurrenceId": "BRIDGE-77263e5dc54d27d9",
+      "getID": 152,
+      "footprint": "SOT-23-6",
+      "side": "TopLayer",
+      "componentX": 66.849998,
+      "componentY": 40.300001,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/601e604cd09001410799c60bc8d92966407cbe5a5105e6a62156709706198407.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.29999994,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "6 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 6,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 42.400006,
+          "cy": 16.282418,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 41.450006,
+          "cy": 16.282418,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 40.500006,
+          "cy": 16.282418,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 42.400006,
+          "cy": 13.517583,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 41.450006,
+          "cy": 13.517583,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 40.500006,
+          "cy": 13.517583,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": -0,
+      "totalFaces": 74
+    },
+    {
+      "designator": "U6",
+      "componentId": "altium:component:OXASLYPY",
+      "occurrenceId": "BRIDGE-1e722f26bab08598",
+      "getID": 153,
+      "footprint": "SOT-23-5",
+      "side": "TopLayer",
+      "componentX": 45.146968,
+      "componentY": 43.82197,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 1.1126977999999998,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.025399 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.8324,
+      "nearestResidualMm": 0.025399,
+      "totalFaces": 55
+    },
+    {
+      "designator": "U7",
+      "componentId": "altium:component:DFEUBMSC",
+      "occurrenceId": "BRIDGE-7e700adea9204ecb",
+      "getID": 154,
+      "footprint": "SOT-353_SC-70-5",
+      "side": "TopLayer",
+      "componentX": 64.399747,
+      "componentY": 56.650001,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7262be9766fb932b854050ab3b39b9cd0c70c465ce1c6ac8fc69044dfe3e0f5d.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.95000064,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "5 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 5,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 39.949754,
+          "cy": 30.600001,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 39.949754,
+          "cy": 31.900001,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 38.049754,
+          "cy": 30.600001,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 38.049754,
+          "cy": 31.900001,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 38.049754,
+          "cy": 31.250001,
+          "nx": 0,
+          "ny": 0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 65
+    },
+    {
+      "designator": "U8",
+      "componentId": "altium:component:QDPNRVTV",
+      "occurrenceId": "BRIDGE-52daa80f8c1ddbd2",
+      "getID": 155,
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "side": "TopLayer",
+      "componentX": 58.999999,
+      "componentY": 55.402711,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/3a43c30f85df84a46f7a811d70f537f4954705952036b0e4529a19de2e15a1f2.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 1.8499988399999998,
+      "status": "ValidatedWithMultipleSeatingSurfaces",
+      "reason": "8 distinct seating faces/pads lie on the board surface.",
+      "contactFaceCount": 8,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 36.361957,
+          "cy": 28.097711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 36.361957,
+          "cy": 29.367711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 36.361957,
+          "cy": 30.637711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 36.361957,
+          "cy": 31.907711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 30.838056,
+          "cy": 31.907711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 30.838056,
+          "cy": 30.637711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 30.838056,
+          "cy": 29.367711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        },
+        {
+          "z": 0.807001,
+          "cx": 30.838056,
+          "cy": 28.097711,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": -0,
+      "totalFaces": 99
+    },
+    {
+      "designator": "U9",
+      "componentId": "altium:component:UHDSVXSB",
+      "occurrenceId": "BRIDGE-483870c61b93a6b8",
+      "getID": 156,
+      "footprint": "SMD_4P-L3.2-W2.5",
+      "side": "TopLayer",
+      "componentX": 50.65,
+      "componentY": 56.149999,
+      "rotation": 0,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22.step",
+      "standoffHeightMm": 0,
+      "overallHeightMm": 0.6400012599999999,
+      "status": "Validated",
+      "reason": "One horizontal planar seating face lies on the board surface.",
+      "contactFaceCount": 1,
+      "contactFaces": [
+        {
+          "z": 0.807001,
+          "cx": 25.250921,
+          "cy": 30.749086,
+          "nx": -0,
+          "ny": -0,
+          "nz": -1
+        }
+      ],
+      "nearestHorizontalZ": 0.807001,
+      "nearestResidualMm": 0,
+      "totalFaces": 16
+    },
+    {
+      "designator": "UA1",
+      "componentId": "altium:component:NGWHJOUV",
+      "occurrenceId": "BRIDGE-756c04180f7c61dc",
+      "getID": 157,
+      "footprint": "SOP-4_4.4x2.6mm_P1.27mm",
+      "side": "TopLayer",
+      "componentX": 34.865252,
+      "componentY": 43.899999,
+      "rotation": 90,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 2.10769962,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.025399 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.8324,
+      "nearestResidualMm": 0.025399,
+      "totalFaces": 51
+    },
+    {
+      "designator": "UA2",
+      "componentId": "altium:component:QDFXPNTV",
+      "occurrenceId": "BRIDGE-5c90dd0266c058ae",
+      "getID": 158,
+      "footprint": "SOP-4_4.4x2.6mm_P1.27mm",
+      "side": "TopLayer",
+      "componentX": 58.999996,
+      "componentY": 32.300857,
+      "rotation": 180,
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853.step",
+      "standoffHeightMm": 0.0127,
+      "overallHeightMm": 2.10769962,
+      "status": "OperatorConfirmationRequired",
+      "reason": "No face lies within tolerance of the board surface; nearest horizontal face is 0.025399 mm from the board plane.",
+      "contactFaceCount": 0,
+      "contactFaces": [],
+      "nearestHorizontalZ": 0.8324,
+      "nearestResidualMm": 0.025399,
+      "totalFaces": 51
+    }
+  ]
+}

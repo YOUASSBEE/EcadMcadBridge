@@ -1,0 +1,317 @@
+{
+  "schema": "ecad-mcad-bridge/br147-universal-seating-contract",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "status": "partial",
+  "principle": "A component is placed so the actual seating surface of its placed Altium 3D model coincides with the PCB surface it contacts in Altium 3D. The seating surface is a geometric property of the placed model, not a bbox/StandoffHeight/origin/designator rule.",
+  "sourceTaxonomy": {
+    "AltiumProvided": "Position, rotation, side, footprint, body/model metadata, pad/hole data read from Altium.",
+    "AltiumModelDerived": "Face-level seating geometry and placement solved from the placed STEP/model geometry and the Altium component transform.",
+    "OperatorConfirmed": "A contact plane confirmed by the operator visually. P1-P5 and T1 final transforms in BRIDGE-000146 are the current operator-confirmed fixtures.",
+    "Unknown": "No usable model/body or ambiguous geometry; automatic placement must stop."
+  },
+  "componentPlacement": {
+    "fields": [
+      "boardComponentId",
+      "designator",
+      "footprintId",
+      "pcbRevision",
+      "boardSide",
+      "componentPosition",
+      "componentOrientation",
+      "modelAssetId",
+      "modelTransform",
+      "modelLocalCoordinateSystem",
+      "globalTransform",
+      "sourceProvenance",
+      "validationStatus"
+    ],
+    "componentPosition": "PCB-frame x/y (IU/mm) from Altium; board-local = position - board origin.",
+    "componentOrientation": "Altium rotation and side; Bottom uses the actual Altium flip, not a simplified mirror.",
+    "modelAssetId": "SHA-256 of the placed STEP/model asset (or stable model hash for non-STEP).",
+    "modelTransform": "Placed model state from Altium; the exported placed body is already in the component frame, so the model-to-component transform is identity for the exported body.",
+    "globalTransform": "T_component = Translate(componentPosition) * Rz(componentRotation) * SideTransform(side). The contract solves t_z from the seating plane; X/Y and orientation come from Altium."
+  },
+  "componentSeatingGeometry": {
+    "fields": [
+      "geometrySource",
+      "localCoordinateSystem",
+      "seatingSurfaceDescription",
+      "supportSurfaces",
+      "surfacePosition",
+      "surfaceOrientation",
+      "sourceModelSurfaceRef",
+      "positionRelativeToPcb",
+      "method",
+      "confidence",
+      "residualMm"
+    ],
+    "supportSurfaces": "One or more distinct planar faces/pads. Multiple support surfaces are expected for SMD/THT pads and multi-body models; they are not collapsed to one horizontal plane.",
+    "method": "Transform each model face to the PCB frame; select planar faces whose plane lies on the board top/bottom within tolerance and whose normal opposes the board normal. Collect all distinct faces/pads.",
+    "P1-P5": {
+      "supportFaces": 2,
+      "contactZmm": 0.80700118,
+      "localSeatingOffsetMm": 0.05,
+      "finalZmm": 0.75700118,
+      "residualMm": 0
+    },
+    "T1": {
+      "supportFaces": 1,
+      "contactZmm": 0.80700118,
+      "localSeatingOffsetMm": 1.4,
+      "finalZmm": -0.59299882,
+      "residualMm": 0
+    }
+  },
+  "transformContract": {
+    "units": "Altium PCB coordinates: IU/mm; board origin from IPCB_Board.GetState_XOrigin/YOrigin; SOLIDWORKS assembly in mm.",
+    "top": "board surface Z = +0.80700118; contact face normal must point -Z.",
+    "bottom": "board surface Z = -0.80700118; contact face normal must point +Z; use the actual Altium component/model transform, no sign-only mirror.",
+    "solve": "Given a seating plane point p_seat in the component frame: t_z = boardSurfaceZ - (R_component * p_seat).z. X/Y and R come from Altium. No designator-specific constants.",
+    "multiModelMultiBody": "Evaluate every body/model of the component; a single component may have multiple seating faces/models. The component is Blocked for auto placement if the set is ambiguous.",
+    "standoffHeight": "Not used as a universal Z source. It is retained as Altium metadata/provenance only."
+  },
+  "validationStatuses": {
+    "Validated": "Exactly one distinct seating face at the board surface.",
+    "ValidatedWithMultipleSeatingSurfaces": "Two or more distinct seating faces/pads at the board surface; no ambiguity in the set.",
+    "OperatorConfirmationRequired": "No face at the board surface, a basic/non-STEP model, or a geometry whose contact plane is ambiguous. Auto placement blocked.",
+    "Unknown": "No usable body/face; auto placement blocked.",
+    "Blocked": "Identity/API/geometry failure that prevents a safe decision; auto placement blocked."
+  },
+  "audit": {
+    "components": 130,
+    "checked": 130,
+    "top": 112,
+    "bottom": 18,
+    "summary": {
+      "Validated": 2,
+      "ValidatedWithMultipleSeatingSurfaces": 116,
+      "OperatorConfirmationRequired": 9,
+      "Unknown": 3,
+      "Blocked": 0
+    },
+    "topSummary": {
+      "Validated": 2,
+      "ValidatedWithMultipleSeatingSurfaces": 98,
+      "OperatorConfirmationRequired": 9,
+      "Unknown": 3,
+      "Blocked": 0
+    },
+    "bottomSummary": {
+      "Validated": 0,
+      "ValidatedWithMultipleSeatingSurfaces": 18,
+      "OperatorConfirmationRequired": 0,
+      "Unknown": 0,
+      "Blocked": 0
+    },
+    "controls": [
+      {
+        "designator": "P1",
+        "status": "ValidatedWithMultipleSeatingSurfaces",
+        "seatingFaces": [
+          {
+            "z": 0.807001,
+            "cx": 3.700007,
+            "cy": 29.84987,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          },
+          {
+            "z": 0.807001,
+            "cx": 3.700007,
+            "cy": 33.65987,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          }
+        ],
+        "residualMm": 0,
+        "confirmedTransform": 0.75700118
+      },
+      {
+        "designator": "P2",
+        "status": "ValidatedWithMultipleSeatingSurfaces",
+        "seatingFaces": [
+          {
+            "z": 0.807001,
+            "cx": 66.300007,
+            "cy": 33.460131,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          },
+          {
+            "z": 0.807001,
+            "cx": 66.300007,
+            "cy": 29.650131,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          }
+        ],
+        "residualMm": 0,
+        "confirmedTransform": 0.75700118
+      },
+      {
+        "designator": "P3",
+        "status": "ValidatedWithMultipleSeatingSurfaces",
+        "seatingFaces": [
+          {
+            "z": 0.807001,
+            "cx": 3.700007,
+            "cy": 22.23987,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          },
+          {
+            "z": 0.807001,
+            "cx": 3.700007,
+            "cy": 26.04987,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          }
+        ],
+        "residualMm": 0,
+        "confirmedTransform": 0.75700118
+      },
+      {
+        "designator": "P4",
+        "status": "ValidatedWithMultipleSeatingSurfaces",
+        "seatingFaces": [
+          {
+            "z": 0.807001,
+            "cx": 66.300007,
+            "cy": 25.850131,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          },
+          {
+            "z": 0.807001,
+            "cx": 66.300007,
+            "cy": 22.040131,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          }
+        ],
+        "residualMm": 0,
+        "confirmedTransform": 0.75700118
+      },
+      {
+        "designator": "P5",
+        "status": "ValidatedWithMultipleSeatingSurfaces",
+        "seatingFaces": [
+          {
+            "z": 0.807001,
+            "cx": 3.700007,
+            "cy": 14.63987,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          },
+          {
+            "z": 0.807001,
+            "cx": 3.700007,
+            "cy": 18.44987,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          }
+        ],
+        "residualMm": 0,
+        "confirmedTransform": 0.75700118
+      },
+      {
+        "designator": "T1",
+        "status": "Validated",
+        "seatingFaces": [
+          {
+            "z": 0.807001,
+            "cx": 31.14348,
+            "cy": 42.544263,
+            "nx": 0,
+            "ny": 0,
+            "nz": -1
+          }
+        ],
+        "residualMm": 0,
+        "confirmedTransform": -0.59299882
+      }
+    ],
+    "operatorConfirmationRequired": [
+      {
+        "designator": "L1",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "U1",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "U4",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "U6",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "U10",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "UA1",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "UA2",
+        "reason": "nearest horizontal face 0.0254 mm above board top"
+      },
+      {
+        "designator": "L2",
+        "reason": "basic 3D model (SMD3x3(1212)); no STEP body"
+      },
+      {
+        "designator": "T2",
+        "reason": "basic 3D model (PA0173NL); no STEP body"
+      }
+    ],
+    "unknown": [
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "confirmedTransforms": {
+      "P1-P5": 0.75700118,
+      "T1": -0.59299882,
+      "unchangedFromBRIDGE000146": true
+    }
+  },
+  "tht": {
+    "P1-P5": "Pin-tip faces at the component minimum Z match the Altium pad board-local origins with residual 1e-6 mm; hole sizes 1.399997 mm.",
+    "T1": "BRIDGE-000141: 5 pin centers match 5 Altium THT pads within 0.021 mm; hole sizes 1.2/1.5 mm.",
+    "principle": "THT pin/hole geometry is an additional check; body seating remains the universal seating-plane rule."
+  },
+  "migrationPlan": [
+    "Add the contract records to Core without activating production placement.",
+    "Implement a seating-surface extractor over the placed STEP geometry and component transform.",
+    "Make placement solve Z from the seating plane; keep X/Y/orientation from Altium.",
+    "Carry source provenance and validation status through the representation manifest.",
+    "Preserve P1-P5/T1 final transforms as operator-confirmed regression fixtures; do not alter operator-placement-final.json.",
+    "Block auto placement for OperatorConfirmationRequired/Unknown/Blocked.",
+    "Keep Bottom production disabled until separate qualification.",
+    "Add 130-component regression and THT/pad tests before any production activation."
+  ],
+  "productionDisabled": {
+    "placementTransformBuilder": "unchanged",
+    "operatorPlacementFinal": "unchanged",
+    "representationPlan": "unchanged",
+    "identitySchema": "unchanged",
+    "bottomPlacement": "disabled",
+    "repeatSync": "not run"
+  }
+}
