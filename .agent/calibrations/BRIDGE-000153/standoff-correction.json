@@ -1,0 +1,44 @@
+{
+  "schema": "ecad-mcad-bridge/br153-standoff-correction",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "status": "prepared-blocked-rpc",
+  "operatorInstruction": "Lower the component by its StandoffHeight value.",
+  "rule": "For Top components with StandoffHeightMm > 0, apply deltaZ = -StandoffHeightMm to the placed transform.",
+  "appliesTo": [
+    { "designator": "L1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U4", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U6", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U10", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "UA1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "UA2", "standoffMm": 0.0127, "offsetMm": -0.0127 }
+  ],
+  "excluded": [
+    {
+      "designator": "Q5",
+      "standoffMm": -0.07500112,
+      "reason": "Negative standoff is the lead depth. Q5 has three contact faces at the board; lowering by 0.075 mm would sink the leads."
+    },
+    {
+      "designator": "Q6",
+      "standoffMm": -0.07500112,
+      "reason": "Same as Q5."
+    },
+    {
+      "designator": "P1-P5, T1, C12, U3, J1/J2",
+      "reason": "Negative standoff; the current placement already puts a contact face on the board."
+    },
+    {
+      "designator": "C3/C4/C5",
+      "reason": "Geometryless; not placed."
+    }
+  ],
+  "expectedResult": "The seven components move down 0.0127 mm. Their gap reduces from about 0.0254 mm to about 0.0127 mm; the dz + localMin part of the gap remains.",
+  "blocker": "The rebuild attempt hit COMException 0x80010108 RPC_E_DISCONNECTED. All COM calls were stopped. The existing assembly was not modified.",
+  "assemblyUnchanged": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "sha256": "7f56964182b08328cadf8d0ff9963e7ee9fc6c845197f7d7382219fc82f2b343"
+  },
+  "nextStep": "Restart SOLIDWORKS, then rerun the Top-only build harness with the standoff offset; save/reopen/verify, rewrite the sidecar, and recapture screenshots/probe."
+}
