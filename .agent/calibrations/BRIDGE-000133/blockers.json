@@ -6,16 +6,19 @@
   "blockers": [
     {
       "id": "B1",
-      "detail": "No clean SOLIDWORKS session: PID 13464 is the session that raised RPC_E_SERVERFAULT in BRIDGE-000132."
+      "detail": "CreateFeatureFromBody3/2 created a surface-imported feature with 0 solid bodies; Save/Reopen persisted 0 bodies."
     },
     {
       "id": "B2",
-      "detail": "Runtime persistence fixture not executed; no COM calls made in 133."
+      "detail": "CreateFeatureFromBody4 not exposed by the compile-time interop surface used here; CreateBaseFeature caused RPC in 132."
     },
     {
       "id": "B3",
-      "detail": "Operator must restart SOLIDWORKS manually; then CreateFeatureFromBody4 can be tested."
+      "detail": "No valid persistence, so scaling to 15 holes was not performed."
+    },
+    {
+      "id": "B4",
+      "detail": "No RPC occurred in this fixture; session remained usable."
     }
-  ],
-  "operatorAction": "Close/restart SOLIDWORKS manually, then rerun BRIDGE-000133 persistence fixture."
+  ]
 }

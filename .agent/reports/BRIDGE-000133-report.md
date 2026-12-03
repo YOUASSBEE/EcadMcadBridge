@@ -17,15 +17,13 @@ related: [BRIDGE-000132, BRIDGE-000131, BRIDGE-000130]
 
 ## 1. Итог
 
-**Status: `blocked`** — требуется чистая SOLIDWORKS-сессия.
+**Status: `blocked`** — persistence method не найден.
 
-BRIDGE-000132 завершился `RPC_E_SERVERFAULT (0x80010105)` на
-`IBody2.CreateBaseFeature`. Единственный процесс SOLIDWORKS —
-PID 13464 — это та же сессия. По правилу задачи после RPC нельзя делать
-дальнейшие COM-вызовы в этой сессии. Поэтому persistence fixture не
-запускался, COM-вызовов в 133 не было.
-
-Документированный кандидат найден: **`IPartDoc.CreateFeatureFromBody4`**.
+Preflight чистой сессии прошёл: PID **33356**, revision 34.3.2, 0 документов.
+Один persistence fixture выполнен: `Operations2(SWBODYCUT)` успешен
+(5 цилиндров), но `CreateFeatureFromBody3` создал surface-imported feature
+с **0 solid bodies**. После Save/Reopen Part содержит 0 solid bodies.
+Масштабирование до 15 отверстий не выполнялось.
 
 ## 2. Проверенные API-методы
 
@@ -53,36 +51,54 @@ Evidence: `.agent/calibrations/BRIDGE-000133/session-state.json`.
 - чистой сессии нет;
 - COM-вызовов в 133 не выполнялось.
 
-## 4. Что не выполнялось
+## 4. Что выполнено в runtime
 
-- Persistence fixture не создан и не запущен.
-- Один cut и 15 cuts не пересохранялись.
-- Save/Reopen не выполнялись.
-- Скриншоты не создавались.
-- Assembly не создавалась.
+- Preflight: PID 33356, revision 34.3.2, 0 документов.
+- Persistence fixture создан и запущен.
+- Один cut выполнен: `error=0`, 5 цилиндров на API body.
+- `CreateFeatureFromBody3` создал feature, но Part содержит 0 solid bodies.
+- Save/Reopen выполнен: 0 solid bodies, 0 цилиндров.
+- Скриншоты и Assembly не создавались.
 - Исходный PcbDoc/STEP и артефакты 119–132 не изменялись.
 - Bottom placement не включался.
 
-## 5. Требуемое действие оператора
+## 5. Следующее необходимое действие
 
-1. Вручную закрыть/перезапустить SOLIDWORKS (PID 13464).
-2. Сообщить, что чистая сессия готова.
-3. После этого выполнить fixture:
-   - новый Part;
-   - `Copy2(true)` исходного board body;
-   - один `Operations2(SWBODYCUT)`;
-   - `IPartDoc.CreateFeatureFromBody4(apiBody, true, 0)`;
-   - Save/Close/Reopen;
-   - проверить bbox, 4 corner holes, 1 тестовое отверстие.
-4. Если один cut сохранится — повторить для 15 отверстий.
+1. Найти документированный способ передать API body в Part с сохранением
+   solid body (текущий `CreateFeatureFromBody3/2` даёт surface feature).
+2. Проверить `CreateFeatureFromBody4` в версии interop, где он доступен,
+   либо другой документированный вариант.
+3. После успешного одного cut — масштабировать до 15.
 
 ## 6. Blockers
 
 | ID | Область | Что нужно |
 |---|---|---|
-| B1 | clean session | PID 13464 — сессия после RPC; нужен ручной restart. |
-| B2 | runtime fixture | Не запускался; нет COM-вызовов в 133. |
-| B3 | persistence | `CreateFeatureFromBody4` ещё не проверен. |
+| B1 | persistence method | `CreateFeatureFromBody3/2` создаёт surface-imported feature с 0 solid bodies; `CreateBaseFeature` ранее дал RPC; `CreateFeatureFromBody4` недоступен в compile-time interop. |
+| B2 | runtime fixture | Выполнен: один cut успешен, но Part сохраняет 0 solid bodies. |
+| B3 | scaling | 15 отверстий не масштабировались, пока не работает persistence. |
+
+## 6a. Runtime fixture (продолжение)
+
+- Preflight: PID **33356** (отличается от 13464), revision 34.3.2, 0 документов.
+- Исходное тело: 4 цилиндра, bbox `0,0,-1.614002 … 70,50,0`.
+- `Copy2(true)` + один `Operations2(SWBODYCUT)`: `error=0`, 5 цилиндров.
+- `CreateFeatureFromBody3(apiBody,true,0)`: feature
+  `Поверхность-Импортированный1`, **0 solid bodies**.
+- Save/Reopen: Part открылся, но **0 solid bodies**, 0 цилиндров, bbox null.
+- RPC не возник; COM-сессия осталась доступной.
+
+Evidence:
+
+- `.agent/calibrations/BRIDGE-000133/runtime-preflight.json`
+- `.agent/calibrations/BRIDGE-000133/one-hole-fixture.json`
+
+Part/STEP сохранены как диагностические:
+
+- `persistence-one-hole.SLDPRT`;
+- `persistence-one-hole.step`.
+
+Они **не являются валидной PCB** и не используются.
 
 ## 7. Проверки
 
