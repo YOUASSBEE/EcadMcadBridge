@@ -97,9 +97,13 @@ Evidence: `.agent/calibrations/BRIDGE-000153/placement-table.json`.
 - 109 Top + board — `verified`, реальные GetID записаны.
 - 18 Bottom — `bottom-not-placed-pending-confirmation`.
 - C3/C4/C5 — `geometryless-not-placed`.
-- X/Y и orientation взяты из подтверждённого BRIDGE-000146 placement.
-- P1–P5 и T1 используют подтверждённые transforms;
-  `operator-placement-final.json` не изменялся.
+- X/Y и orientation взяты из BRIDGE-000146 placement.
+- **P1–P5 и T1 в текущей сборке стоят по pre-operator `build-log.json`**
+  (P1–P5 Z `4.7570009`, T1 Z `0.80700118`), поэтому висят. Причина:
+  build-log — это исходная сборка, а не подтверждённый
+  `operator-arrangement`. Подготовлена пересборка с
+  `operator-arrangement` (P1–P5 Z `0.75700118`, T1 Z `−0.59299882`);
+  применение заблокировано RPC. Evidence: `p1p5-correction.json`.
 - Семь компонентов (`L1, U1, U4, U6, U10, UA1, UA2`) опущены на
   `−StandoffHeight = −0.0127 мм`; их зазор уменьшился с 0.0254 до
   0.0127 мм. Остаток — `dz + localMin`, не standoff.
