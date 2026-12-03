@@ -1,0 +1,193 @@
+{
+  "schema": "ecad-mcad-bridge/dblib-resolution",
+  "schemaVersion": "1.0.0",
+  "database": "D:\\Git\\gortpowerlib\\gortpower.sqlite",
+  "footprints": [
+    {
+      "footprint": "SMD_L13.5-W12.6-H6.2",
+      "dblibTable": "Fixed Inductors",
+      "linkedFootprintPath": "SMD_L13.5-W12.6-H6.2.PcbLib",
+      "resolvedPcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\Fixed Inductors\\SMD_L13.5-W12.6-H6.2.PcbLib",
+      "pcbLibSha256": "453cae16c01b2dd98de93d9286e92e853260f01bce082338c5eab70aa85fb883",
+      "footprintProvenance": "Complete",
+      "databaseRecordProvenance": "Complete",
+      "components": [
+        {
+          "designator": "L1",
+          "componentId": "altium:component:BCEEDHTH",
+          "comment": "MDA1365-470M",
+          "stepSha256": "2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167",
+          "dbRecordId": 21,
+          "dbRecordMpn": "MDA1365-470M",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "footprint": "DFN-8_3x3",
+      "dblibTable": "Single FETs, MOSFETs",
+      "linkedFootprintPath": "DFN-8_3x3.PcbLib",
+      "resolvedPcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\DFN\\DFN-8_3x3.PcbLib",
+      "pcbLibSha256": "36e0759a1e0ccf707b990374b78b6bfdd04e00c7f8c2fae59d75ddc986f36bd0",
+      "footprintProvenance": "Complete",
+      "databaseRecordProvenance": "Complete",
+      "components": [
+        {
+          "designator": "Q4",
+          "componentId": "altium:component:CIHQPSLW",
+          "comment": "ZH012T2G-L",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 19,
+          "dbRecordMpn": "ZH012T2G-L",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        },
+        {
+          "designator": "Q1",
+          "componentId": "altium:component:CXDDVJCO",
+          "comment": "LWN3016AD3",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 18,
+          "dbRecordMpn": "LWN3016AD3",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        },
+        {
+          "designator": "Q3",
+          "componentId": "altium:component:JBSUKBIQ",
+          "comment": "TPM1503PD8L",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 17,
+          "dbRecordMpn": "TPM1503PD8L",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        },
+        {
+          "designator": "Q2",
+          "componentId": "altium:component:KSIJIDWQ",
+          "comment": "LWN3016AD3",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 18,
+          "dbRecordMpn": "LWN3016AD3",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "footprint": "CAP 1210_3225 - 2.5MM",
+      "dblibTable": "Ceramic Capacitors",
+      "linkedFootprintPath": "CAP 1210_3225 - 2.5MM.PCBLIB",
+      "resolvedPcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\Capacitor - MLCC\\CAP 1210_3225 - 2.5MM.PCBLIB",
+      "pcbLibSha256": "5a975bb8cbceb1590925648da2fc44e8e789220f9754e088bd6a939aed7c32a5",
+      "footprintProvenance": "Complete",
+      "databaseRecordProvenance": "Incomplete",
+      "components": [
+        {
+          "designator": "C2",
+          "componentId": "altium:component:HOKYDWLG",
+          "comment": "=VALUE",
+          "stepSha256": "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+          "dbRecordId": null,
+          "dbRecordMpn": null,
+          "componentRecordMapping": "ProvenanceIncomplete",
+          "reason": "Component Comment is not an MPN (e.g. =VALUE); footprint-level PcbLib path is proven, record-level key is not."
+        },
+        {
+          "designator": "C1",
+          "componentId": "altium:component:UOOQEMYR",
+          "comment": "=VALUE",
+          "stepSha256": "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+          "dbRecordId": null,
+          "dbRecordMpn": null,
+          "componentRecordMapping": "ProvenanceIncomplete",
+          "reason": "Component Comment is not an MPN (e.g. =VALUE); footprint-level PcbLib path is proven, record-level key is not."
+        }
+      ],
+      "databaseRecordCandidates": [
+        {
+          "id": 13,
+          "mpn": "GRM32ER71H106KA12L",
+          "manufacturer": "muRata",
+          "description": "10uF ±10% 50V Ceramic Capacitor X7R 1210",
+          "package": "1210",
+          "capacitance": "10uF",
+          "voltageRating": "50V",
+          "footprintPath": "CAP 1210_3225 - 2.5MM.PCBLIB"
+        },
+        {
+          "id": 61,
+          "mpn": "FS32X106K101EGG",
+          "manufacturer": "PSA",
+          "description": "CAP CER 10uF 100V X7R 1210",
+          "package": "1210",
+          "capacitance": "10uF",
+          "voltageRating": "100V",
+          "footprintPath": "CAP 1210_3225 - 2.5MM.PCBLIB"
+        }
+      ],
+      "databaseRecordCandidatesCount": 2,
+      "resolution": "Two DbLib records share this footprint and both are electrically plausible for C1/C2. The PCB component comment is the unexpanded formula =VALUE, so no MPN/value is available to select a row. No heuristic is used; the database record key stays null."
+    }
+  ],
+  "c1c2Investigation": {
+    "designators": [
+      "C1",
+      "C2"
+    ],
+    "componentIds": {
+      "C1": "altium:component:UOOQEMYR",
+      "C2": "altium:component:HOKYDWLG"
+    },
+    "boardComment": "=VALUE",
+    "boardFootprint": "CAP 1210_3225 - 2.5MM",
+    "snapshotFieldsAvailable": [
+      "id",
+      "designator",
+      "comment",
+      "footprint",
+      "sourceUniqueId",
+      "placement",
+      "height"
+    ],
+    "snapshotHasValueOrMpn": false,
+    "dblibRowsSharingFootprint": 2,
+    "stableRecordKeyFound": false,
+    "heuristicUsed": false,
+    "footprintProvenance": {
+      "status": "Complete",
+      "pcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\Capacitor - MLCC\\CAP 1210_3225 - 2.5MM.PCBLIB",
+      "pcbLibSha256": "5a975bb8cbceb1590925648da2fc44e8e789220f9754e088bd6a939aed7c32a5"
+    },
+    "databaseRecordProvenance": {
+      "status": "Incomplete",
+      "databaseRecordKey": null,
+      "candidateIds": [
+        13,
+        61
+      ],
+      "reason": "The footprint matches two records; the PCB data contains no MPN or value to disambiguate them."
+    },
+    "stepProvenance": {
+      "status": "Complete",
+      "note": "STEP SHA-256 is stored separately from both provenance sources."
+    },
+    "blocksGeometry": false,
+    "blockReason": "Only the database-record key is unknown; footprint identity and calibration/STEP identity are unaffected."
+  },
+  "summary": {
+    "footprintsResolved": 3,
+    "pcbLibHashesResolved": 3,
+    "footprintProvenanceComplete": 3,
+    "databaseRecordProvenanceComplete": 5,
+    "databaseRecordProvenanceIncomplete": 2,
+    "databaseRecordProvenanceNotApplicable": 123,
+    "incompleteDesignators": [
+      "C1",
+      "C2"
+    ],
+    "heuristicLinksUsed": 0,
+    "blocksGeometry": false
+  }
+}
