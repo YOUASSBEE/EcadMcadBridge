@@ -8,8 +8,8 @@ created: 2026-12-04T19:30:00+03:00
 updated: 2026-12-04T19:30:00+03:00
 base: source
 branch: agent/BRIDGE-000146-full-devboard-reconstruction
-commit: PENDING
-pr:
+commit: 84a565b
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/107
 related: [BRIDGE-000145, BRIDGE-000144, BRIDGE-000143, BRIDGE-000141, BRIDGE-000140, BRIDGE-000136, BRIDGE-000119]
 ---
 
@@ -230,8 +230,9 @@ Production-код не менялся.
 ## 13. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000146-full-devboard-reconstruction`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge.
+- Implementation commit: `84a565b`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/107 (base `source`).
+- Ветка стоит поверх BRIDGE-000145 (PR #106); merge не выполнялся.
 
 ## 14. История изменений
 
