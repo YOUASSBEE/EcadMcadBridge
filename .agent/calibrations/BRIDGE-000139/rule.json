@@ -1,0 +1,17 @@
+{
+  "schema": "ecad-mcad-bridge/br139-standoff-rule",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "rule": "For a Top placement: originZ = boardTop + |StandoffHeight| + Dz, and the housing bottom is originZ transformed with the component/model rotation plus the housing body local minimum along the board normal.",
+  "evidence": {
+    "P1-P5": "StandoffHeight=-3.94999972, Dz=0 -> originZ=4.7570009; housing local minZ=-3.95 -> housing bottom=0.807001=boardTop.",
+    "T1": "StandoffHeight=-1.38729974, Dz=-1.38729974 -> originZ=0.80700118; housing local minZ=-3.4 with RotX=90 maps to assembly bottom=0.807001=boardTop."
+  },
+  "standoffAlreadyIncludesDz": false,
+  "reason": "T1 has StandoffHeight == Dz numerically, yet both are required: using only one changes the measured bottom. P1-P5 have Dz=0 and still need the standoff magnitude.",
+  "componentHeightIsMountingSource": false,
+  "componentHeightReason": "Component.Height is null in the package and is not a mounting plane.",
+  "bodySelection": "Use the component body (SDK ComponentBody) for StandoffHeight/OverallHeight. For geometry verification, use the housing solid (largest local volume / extent); pins, leads and pin fragments are not the mounting surface. Ambiguous multi-body components are fail-closed.",
+  "bottomPlacement": "Production Bottom placement remains disabled; BodyProjection=Top for all six.",
+  "reference119Warning": "The BRIDGE-000119 read-only reference sidecar uses the pre-121 signed transforms (P Z=-3.143, T1 Z=-1.9676) and sinks; it is not the target contract."
+}

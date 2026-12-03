@@ -1,0 +1,62 @@
+{
+  "schema": "ecad-mcad-bridge/br150-fixtures",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000150",
+  "source": "Deterministic C# fixtures in tests/EcadMcadBridge.Core.Tests/Seating/SeatingFixtureCatalog.cs, built from BRIDGE-000147 seating-audit.json and BRIDGE-000148 gap-analysis.json/basic-models.json/geometryless.json.",
+  "board": {
+    "topZMm": 0.80700118,
+    "bottomZMm": -0.80700118,
+    "thicknessMm": 1.61400236
+  },
+  "controls": [
+    { "designator": "P1", "category": "operator-confirmed THT", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 2, "geometryAvailability": "Available" },
+    { "designator": "P2", "category": "operator-confirmed THT", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 2, "geometryAvailability": "Available" },
+    { "designator": "P3", "category": "operator-confirmed THT", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 2, "geometryAvailability": "Available" },
+    { "designator": "P4", "category": "operator-confirmed THT", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 2, "geometryAvailability": "Available" },
+    { "designator": "P5", "category": "operator-confirmed THT", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 2, "geometryAvailability": "Available" },
+    { "designator": "T1", "category": "operator-confirmed THT", "side": "Top", "status": "Validated", "gapMm": 0, "surfaces": 1, "geometryAvailability": "Available" },
+    { "designator": "J1", "category": "subassembly", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 4, "geometryAvailability": "Available" },
+    { "designator": "J2", "category": "subassembly", "side": "Top", "status": "ValidatedWithMultipleSeatingSurfaces", "gapMm": 0, "surfaces": 4, "geometryAvailability": "Available" },
+    { "designator": "L2", "category": "Basic 3D model", "side": "Top", "status": "Validated", "gapMm": 0, "surfaces": 1, "geometryAvailability": "Available", "note": "Exact Altium-exported STEP, no substitution." },
+    { "designator": "T2", "category": "Basic 3D model", "side": "Top", "status": "Validated", "gapMm": 0, "surfaces": 1, "geometryAvailability": "Available", "note": "Exact Altium-exported STEP, no substitution." }
+  ],
+  "physicalGap": [
+    { "designator": "L1", "standoffMm": 0.0127, "dzMm": 0.2126996, "localMinZMm": -0.2, "gapMm": 0.0253996, "status": "ConfirmedPhysicalGap" },
+    { "designator": "U1", "standoffMm": 0.0127, "dzMm": 0.5626989, "localMinZMm": -0.55, "gapMm": 0.0253989, "status": "ConfirmedPhysicalGap" },
+    { "designator": "U4", "standoffMm": 0.0127, "dzMm": 0.5626989, "localMinZMm": -0.55, "gapMm": 0.0253989, "status": "ConfirmedPhysicalGap" },
+    { "designator": "U6", "standoffMm": 0.0127, "dzMm": 0.5626989, "localMinZMm": -0.55, "gapMm": 0.0253989, "status": "ConfirmedPhysicalGap" },
+    { "designator": "U10", "standoffMm": 0.0127, "dzMm": 0.5626989, "localMinZMm": -0.55, "gapMm": 0.0253989, "status": "ConfirmedPhysicalGap" },
+    { "designator": "UA1", "standoffMm": 0.0127, "dzMm": 1.10769908, "localMinZMm": -1.095, "gapMm": 0.02539908, "status": "ConfirmedPhysicalGap" },
+    { "designator": "UA2", "standoffMm": 0.0127, "dzMm": 1.10769908, "localMinZMm": -1.095, "gapMm": 0.02539908, "status": "ConfirmedPhysicalGap" }
+  ],
+  "geometryless": [
+    { "designator": "C3", "componentId": "altium:component:CKQBALJU", "status": "NotApplicable", "geometryAvailability": "Geometryless", "surfaces": 0 },
+    { "designator": "C4", "componentId": "altium:component:RWTWBEER", "status": "NotApplicable", "geometryAvailability": "Geometryless", "surfaces": 0 },
+    { "designator": "C5", "componentId": "altium:component:LDQTTLHD", "status": "NotApplicable", "geometryAvailability": "Geometryless", "surfaces": 0 }
+  ],
+  "otherGeometryTypes": [
+    { "designator": "C1", "type": "two support pads", "status": "ValidatedWithMultipleSeatingSurfaces", "surfaces": 2 },
+    { "designator": "C10", "type": "pads at 0 and 0.012 mm", "status": "ValidatedWithMultipleSeatingSurfaces", "surfaces": 3 },
+    { "designator": "U3", "type": "QFN pads and thermal pad", "status": "ValidatedWithMultipleSeatingSurfaces", "surfaces": 3 },
+    { "designator": "U9", "type": "single seating face", "status": "Validated", "surfaces": 1 },
+    { "designator": "C34", "type": "Bottom multiple pads", "status": "ValidatedWithMultipleSeatingSurfaces", "surfaces": 3 },
+    { "designator": "MULTIBODY", "type": "two bodies, same plane", "status": "ValidatedWithMultipleSeatingSurfaces", "surfaces": 2, "bodies": 2 },
+    { "designator": "MULTIMODEL", "type": "two models, same plane, different assets", "status": "ValidatedWithMultipleSeatingSurfaces", "surfaces": 2, "assetSha256": null }
+  ],
+  "failClosed": [
+    { "designator": "AMBIGUOUS", "expectedStatus": "Blocked", "expectedCode": "SEAT-002", "condition": "two plausible seating planes, no provenance" },
+    { "designator": "NONPLANAR", "expectedStatus": "Blocked", "expectedCode": "SEAT-015", "condition": "planarity residual above tolerance" },
+    { "designator": "BADASSET", "expectedStatus": "Blocked", "expectedCode": "SEAT-007", "condition": "missing/invalid asset hash" },
+    { "designator": "MISMATCH", "expectedStatus": "Blocked", "expectedCode": "SEAT-007", "condition": "asset does not match the expected source model hash" },
+    { "designator": "NONRIGID", "expectedStatus": "Blocked", "expectedCode": "SEAT-004", "condition": "non-rigid placed transform" },
+    { "designator": "INVALIDBOARD", "expectedStatus": "Blocked", "expectedCode": "SEAT-003", "condition": "invalid board surface reference" },
+    { "designator": "UNKNOWNUNITS", "expectedStatus": "Blocked", "expectedCode": "SEAT-006", "condition": "units other than mm" },
+    { "designator": "UNKNOWNCS", "expectedStatus": "Blocked", "expectedCode": "SEAT-005", "condition": "unknown coordinate system" },
+    { "designator": "PROJMISMATCH", "expectedStatus": "Blocked", "expectedCode": "SEAT-014", "condition": "side/projection mismatch" },
+    { "designator": "MULTIBODY-DISAGREE", "expectedStatus": "Blocked", "expectedCode": "SEAT-013", "condition": "bodies disagree on the seating plane" }
+  ],
+  "geometryUnavailable": [
+    { "designator": "UNAVAILABLE", "expectedStatus": "OperatorConfirmed", "expectedAvailability": "Unavailable", "expectedExtraction": "GeometryUnavailable", "surfaces": 1, "condition": "no transferable body, scoped operator plane" },
+    { "designator": "NOGEOM", "expectedStatus": "Unknown", "expectedAvailability": "Unavailable", "expectedExtraction": "GeometryUnavailable", "surfaces": 0, "condition": "no body, no reliable seating source" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "ecad-mcad-bridge/br148-regression-tests",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "newTests": [
+    "Geometryless_PreservesEcadIdentityWithoutGeometry"
+  ],
+  "results": {
+    "core": "284/284",
+    "altium": "321/321",
+    "solidworks": "449/449",
+    "total": "1054/1054"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "ecad-mcad-bridge/br150-shadow-sample",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000150",
+  "note": "Illustrative serialized results produced by ComponentSeatingExtractor on the deterministic fixtures. These samples are evidence of the diagnostic result shape; they do not mutate any Assembly or sidecar.",
+  "samples": [
+    {
+      "input": "P1",
+      "componentId": "altium:component:ONSBUKYD",
+      "designator": "P1",
+      "pcbRevision": "pcb:0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+      "assetSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "seatingStatus": "ValidatedWithMultipleSeatingSurfaces",
+      "geometryAvailability": "Available",
+      "extractionStatus": "Extracted",
+      "gapMm": 0,
+      "gapProvenance": { "kind": "PhysicalContact", "sumMm": 0 },
+      "bodies": 1,
+      "seatingSurfaces": [
+        { "planePointBoardMm": [3.700007, 29.84987, 0.80700118], "planeNormalBoard": [0, 0, -1], "distanceToSurfaceMm": 0 },
+        { "planePointBoardMm": [3.700007, 33.65987, 0.80700118], "planeNormalBoard": [0, 0, -1], "distanceToSurfaceMm": 0 }
+      ],
+      "diagnostics": []
+    },
+    {
+      "input": "L1",
+      "componentId": "altium:component:BCEEDHTH",
+      "designator": "L1",
+      "assetSha256": "2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryAvailability": "Available",
+      "extractionStatus": "Extracted",
+      "gapMm": 0.0253996,
+      "gapProvenance": {
+        "kind": "StandoffPlusDzPlusLocalMin",
+        "standoffHeightMm": 0.0127,
+        "dzMm": 0.2126996,
+        "localMinZMm": -0.2,
+        "sumMm": 0.0253996,
+        "toleranceMm": 1e-6
+      },
+      "bodies": 1,
+      "seatingSurfaces": [
+        { "planePointBoardMm": [0, 0, 0.83240078], "planeNormalBoard": [0, 0, -1], "distanceToSurfaceMm": 0.0253996 }
+      ],
+      "diagnostics": []
+    },
+    {
+      "input": "C3",
+      "componentId": "altium:component:CKQBALJU",
+      "designator": "C3",
+      "assetSha256": null,
+      "seatingStatus": "NotApplicable",
+      "geometryAvailability": "Geometryless",
+      "extractionStatus": "Geometryless",
+      "gapMm": null,
+      "bodies": 0,
+      "seatingSurfaces": [],
+      "diagnostics": [{ "code": "SEAT-011", "severity": "Info" }]
+    },
+    {
+      "input": "AMBIGUOUS",
+      "componentId": "altium:component:AMBIGUOUS",
+      "designator": "AMBIGUOUS",
+      "seatingStatus": "Blocked",
+      "geometryAvailability": "Available",
+      "extractionStatus": "Blocked",
+      "seatingSurfaces": [],
+      "diagnostics": [{ "code": "SEAT-002", "severity": "Error" }]
+    },
+    {
+      "input": "UNAVAILABLE",
+      "componentId": "altium:component:UNAVAILABLE",
+      "designator": "UNAVAILABLE",
+      "seatingStatus": "OperatorConfirmed",
+      "geometryAvailability": "Unavailable",
+      "extractionStatus": "GeometryUnavailable",
+      "gapMm": 0,
+      "gapProvenance": { "kind": "OperatorConfirmed", "sumMm": 0 },
+      "seatingSurfaces": [{ "surfaceId": "operator-surface-1", "method": "OperatorConfirmed" }],
+      "diagnostics": [{ "code": "SEAT-010", "severity": "Warning" }]
+    }
+  ]
+}

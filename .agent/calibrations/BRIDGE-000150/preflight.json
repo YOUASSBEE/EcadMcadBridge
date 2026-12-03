@@ -1,0 +1,78 @@
+{
+  "schema": "ecad-mcad-bridge/br150-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000150",
+  "capturedAt": "2026-12-03",
+  "purpose": "Read-only preflight for the Stage A seating extractor. No merge, no production placement change, no Repeat Sync.",
+  "integration": {
+    "baseBranch": "agent/BRIDGE-000149-universal-seating-migration-plan",
+    "baseHead": "d34e491",
+    "sourceHead": "0549a80",
+    "newBranch": "agent/BRIDGE-000150-seating-extractor-core",
+    "pr108": { "state": "open", "head": "76d45f9", "merged": false },
+    "pr109": { "state": "open", "head": "38a4444", "merged": false },
+    "pr110": { "state": "open", "head": "d34e491", "base": "source", "merged": false }
+  },
+  "documentsPresent": [
+    ".agent/calibrations/BRIDGE-000147/contract.json",
+    ".agent/calibrations/BRIDGE-000147/seating-audit.json",
+    ".agent/calibrations/BRIDGE-000148/contract-148.json",
+    ".agent/calibrations/BRIDGE-000148/gap-analysis.json",
+    ".agent/calibrations/BRIDGE-000148/basic-models.json",
+    ".agent/calibrations/BRIDGE-000148/geometryless.json",
+    ".agent/calibrations/BRIDGE-000149/extractor-contract.json",
+    ".agent/calibrations/BRIDGE-000149/placement-contract.json",
+    ".agent/calibrations/BRIDGE-000149/coordinate-transform-contract.md",
+    ".agent/calibrations/BRIDGE-000149/regression-matrix.json",
+    ".agent/calibrations/BRIDGE-000149/open-questions.json"
+  ],
+  "hashes": {
+    "pcbDoc": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "assembly146": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecar146": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10",
+    "operatorPlacementFinal": "6ee034698965e57d1d8108fb110aa0a60bf46e83235ee364c238ecf6e05a6ad9",
+    "representationPlan": "193edde68642fa44073abeadabe9df42641934793ade2880bb89259f1be3392a"
+  },
+  "apiContracts": {
+    "altiumSdk": "4.0.1 / AD 26.12.2.9",
+    "reusedConfirmedApis": [
+      "C-104 IPCB_ComponentBody.GetStandoffHeight/GetOverallHeight/GetBodyProjection",
+      "C-110 IPCB_Model.GetState(out rx, ry, rz, dz)",
+      "C-116 IPCB_ModelHelper.GetOrigin",
+      "C-124 IComponent2.GetID / IAssemblyDoc.GetComponentByID"
+    ],
+    "newSdkApis": [],
+    "note": "BRIDGE-000150 adds no Altium SDK call. The extractor consumes metadata and geometry already produced by the confirmed extraction path; the Altium integration test only exercises existing mappers."
+  },
+  "baselineTests": {
+    "core": 284,
+    "altium": 321,
+    "solidWorks": 449,
+    "total": 1054
+  },
+  "environment": {
+    "altiumProcess": { "name": "X2", "pid": 30536, "responding": true },
+    "altiumDesigner": "26.12.2.9",
+    "solidWorks": "2026 SP3.2",
+    "dotnetSdk": "10",
+    "edaServer": "0.8.2",
+    "comCallsMade": false,
+    "note": "The Altium session was inspected with a process query only. No COM call, no document open and no runtime placement run was performed in this task."
+  },
+  "inventory": {
+    "components": 130,
+    "top": 112,
+    "bottom": 18,
+    "geometryAvailable": 127,
+    "geometryless": 3,
+    "identities": 131
+  },
+  "constraintsAcknowledged": [
+    "Do not change PlacementTransformBuilder or the production placement formula.",
+    "Do not implement the UniversalSeatingPlacementTransformBuilder; it stays a contract.",
+    "Do not change the representation plan, operator-placement-final.json, identity schema, Assembly or sidecar.",
+    "Do not activate Bottom or run Repeat Sync.",
+    "Do not merge PR #107/#108/#109/#110.",
+    "Stop COM calls immediately on RPC loss; do not kill processes."
+  ]
+}

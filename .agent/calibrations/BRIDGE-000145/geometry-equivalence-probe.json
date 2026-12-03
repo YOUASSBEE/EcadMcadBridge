@@ -1,0 +1,177 @@
+{
+  "schema": "ecad-mcad-bridge/br145-geometry-probe",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "rows": [
+    {
+      "designator": "J1",
+      "nestedAssembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step.SLDASM",
+      "nested": {
+        "status": "ok",
+        "topLevel": 1,
+        "solidBodies": 0,
+        "bbox": null
+      },
+      "flat118": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        }
+      },
+      "flat116": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        }
+      }
+    },
+    {
+      "designator": "J2",
+      "nestedAssembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step.SLDASM",
+      "nested": {
+        "status": "ok",
+        "topLevel": 1,
+        "solidBodies": 0,
+        "bbox": null
+      },
+      "flat118": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        }
+      },
+      "flat116": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        }
+      }
+    },
+    {
+      "designator": "L2",
+      "nestedAssembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step.SLDASM",
+      "nested": {
+        "status": "ok",
+        "topLevel": 1,
+        "solidBodies": 0,
+        "bbox": null
+      },
+      "flat118": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.500002,
+          "minZ": 0,
+          "maxX": 1.500002,
+          "maxY": 1.500002,
+          "maxZ": 1.4
+        }
+      },
+      "flat116": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.500002,
+          "minZ": 0,
+          "maxX": 1.500002,
+          "maxY": 1.500002,
+          "maxZ": 1.4
+        }
+      }
+    },
+    {
+      "designator": "T1",
+      "nestedAssembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step.SLDASM",
+      "nested": {
+        "status": "ok",
+        "topLevel": 10,
+        "solidBodies": 0,
+        "bbox": null
+      },
+      "flat118": {
+        "status": "ok",
+        "solidBodies": 10,
+        "bboxMm": {
+          "minX": -7.25,
+          "minY": 0,
+          "minZ": -9.59,
+          "maxX": 7.25,
+          "maxY": 5.9,
+          "maxZ": 11.044
+        }
+      },
+      "flat116": {
+        "status": "ok",
+        "solidBodies": 10,
+        "bboxMm": {
+          "minX": -7.25,
+          "minY": 0,
+          "minZ": -9.59,
+          "maxX": 7.25,
+          "maxY": 5.9,
+          "maxZ": 11.044
+        }
+      }
+    },
+    {
+      "designator": "T2",
+      "nestedAssembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step.SLDASM",
+      "nested": {
+        "status": "ok",
+        "topLevel": 1,
+        "solidBodies": 0,
+        "bbox": null
+      },
+      "flat118": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -4.318,
+          "minY": -4.191,
+          "minZ": 0,
+          "maxX": 4.318,
+          "maxY": 4.191,
+          "maxZ": 4.06
+        }
+      },
+      "flat116": {
+        "status": "ok",
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -4.318,
+          "minY": -4.191,
+          "minZ": 0,
+          "maxX": 4.318,
+          "maxY": 4.191,
+          "maxZ": 4.06
+        }
+      }
+    }
+  ]
+}

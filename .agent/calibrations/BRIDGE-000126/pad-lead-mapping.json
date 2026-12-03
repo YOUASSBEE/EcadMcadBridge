@@ -1,0 +1,8 @@
+{
+  "schema": "ecad-mcad-bridge/pad-lead-mapping",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000126",
+  "status": "Blocked",
+  "mapping": [],
+  "reason": "No proven physical lead identity for T1 or P1-P5; 15 pads cannot be mapped to STEP bodies without nearest-neighbour guessing."
+}

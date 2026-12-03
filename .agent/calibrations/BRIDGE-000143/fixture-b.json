@@ -1,0 +1,11 @@
+{
+  "schema": "ecad-mcad-bridge/br143-fixture-b",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "stage": {
+    "stage": "replace-failed",
+    "detail": "",
+    "at": "2026-12-03T17:02:39.7653240+00:00"
+  },
+  "result": "ReplaceReference returned rc=1 and path empty; stopped before SetTransformAndSolve3. No RPC."
+}

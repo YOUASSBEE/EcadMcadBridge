@@ -1,0 +1,178 @@
+{
+  "schema": "ecad-mcad-bridge/body-clearance-placement-correction",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000120",
+  "sourceAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
+  "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000120\\BRIDGE-000120-Dev-board.SLDASM",
+  "targetAssemblySha256": "ea0a9ab1a7da277a06b08bfcf7819bde17dbd1f904f0890b02ddcb3f2c70ae98",
+  "pcbTopSurfaceMm": 0.80700118,
+  "contractChange": "Top standoff uses its magnitude; an exact duplicate negative Dz is applied once.",
+  "changedDesignators": [
+    "C12",
+    "J1",
+    "J2",
+    "Q5",
+    "Q6",
+    "U3"
+  ],
+  "verifiedOccurrences": 130,
+  "failedDesignators": [],
+  "components": [
+    {
+      "designator": "T1",
+      "componentId": null,
+      "side": "Top",
+      "standoffHeightMm": -1.38729974,
+      "modelDzMm": -1.38729974,
+      "before": {
+        "modelOriginZmm": -1.9675983000000001,
+        "bodyBottomZmm": -1.9675983000000004,
+        "bodyBottomRelativeToPcbTopMm": -2.774599,
+        "bodyTopZmm": 0.9824016999999996,
+        "bodyHeightMm": 2.95,
+        "bodyBottomRelativeToModelOriginMm": -0.0,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "after": {
+        "modelOriginZmm": 0.807001,
+        "bodyBottomZmm": 2.194301,
+        "bodyBottomRelativeToPcbTopMm": 1.3873,
+        "bodyTopZmm": 8.094301,
+        "bodyHeightMm": 5.9,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "bodyOutsidePcb": true,
+      "saveReopenResidualMm": 0
+    },
+    {
+      "designator": "P1",
+      "componentId": null,
+      "side": "Top",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "before": {
+        "modelOriginZmm": -3.14299854,
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9,
+        "bodyTopZmm": 5.407001460000001,
+        "bodyHeightMm": 12.5,
+        "bodyBottomRelativeToModelOriginMm": -3.95,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "after": {
+        "modelOriginZmm": 0.807001,
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001,
+        "bodyHeightMm": 12.5,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "bodyOutsidePcb": true,
+      "saveReopenResidualMm": 0
+    },
+    {
+      "designator": "P2",
+      "componentId": null,
+      "side": "Top",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "before": {
+        "modelOriginZmm": -3.14299854,
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9,
+        "bodyTopZmm": 5.407001460000001,
+        "bodyHeightMm": 12.5,
+        "bodyBottomRelativeToModelOriginMm": -3.95,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "after": {
+        "modelOriginZmm": 0.807001,
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001,
+        "bodyHeightMm": 12.5,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "bodyOutsidePcb": true,
+      "saveReopenResidualMm": 0
+    },
+    {
+      "designator": "P3",
+      "componentId": null,
+      "side": "Top",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "before": {
+        "modelOriginZmm": -3.14299854,
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9,
+        "bodyTopZmm": 5.407001460000001,
+        "bodyHeightMm": 12.5,
+        "bodyBottomRelativeToModelOriginMm": -3.95,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "after": {
+        "modelOriginZmm": 0.807001,
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001,
+        "bodyHeightMm": 12.5,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "bodyOutsidePcb": true,
+      "saveReopenResidualMm": 0
+    },
+    {
+      "designator": "P4",
+      "componentId": null,
+      "side": "Top",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "before": {
+        "modelOriginZmm": -3.14299854,
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9,
+        "bodyTopZmm": 5.407001460000001,
+        "bodyHeightMm": 12.5,
+        "bodyBottomRelativeToModelOriginMm": -3.95,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "after": {
+        "modelOriginZmm": 0.807001,
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001,
+        "bodyHeightMm": 12.5,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "bodyOutsidePcb": true,
+      "saveReopenResidualMm": 0
+    },
+    {
+      "designator": "P5",
+      "componentId": null,
+      "side": "Top",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "before": {
+        "modelOriginZmm": -3.14299854,
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9,
+        "bodyTopZmm": 5.407001460000001,
+        "bodyHeightMm": 12.5,
+        "bodyBottomRelativeToModelOriginMm": -3.95,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "after": {
+        "modelOriginZmm": 0.807001,
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001,
+        "bodyHeightMm": 12.5,
+        "pcbTopSurfaceMm": 0.80700118
+      },
+      "bodyOutsidePcb": true,
+      "saveReopenResidualMm": 0
+    }
+  ]
+}

@@ -39,7 +39,7 @@ internal sealed record ExportPipelineResult(
     ExportRequestResult Outcome,
     string Message,
     bool Warning,
-    TopOnlyFilterResult? Selection = null);
+    TwoSidedFilterResult? Selection = null);
 
 /// <summary>
 /// Whole-request export operation. Reservation happens in <see cref="ExportRequestCoordinator"/>
@@ -61,7 +61,7 @@ internal sealed class ExportRequestPipeline
     private readonly ExportPackageWriter _writePackage;
     private readonly IReadOnlyList<string> _baseCapabilities;
     private readonly Action<string, string, string> _write;
-    private readonly ExportTopOnlyFilter? _topOnlyFilter;
+    private readonly ExportTwoSidedFilter? _twoSidedFilter;
 
     public ExportRequestPipeline(
         ExportRequestCoordinator coordinator,
@@ -75,7 +75,7 @@ internal sealed class ExportRequestPipeline
         ExportPackageWriter writePackage,
         IReadOnlyList<string> baseCapabilities,
         Action<string, string, string> write,
-        ExportTopOnlyFilter? topOnlyFilter = null)
+        ExportTwoSidedFilter? twoSidedFilter = null)
     {
         _coordinator = coordinator;
         _gate = gate;
@@ -88,7 +88,7 @@ internal sealed class ExportRequestPipeline
         _writePackage = writePackage;
         _baseCapabilities = baseCapabilities;
         _write = write;
-        _topOnlyFilter = topOnlyFilter;
+        _twoSidedFilter = twoSidedFilter;
     }
 
     public ExportPipelineResult Execute(string requestId)
@@ -111,7 +111,7 @@ internal sealed class ExportRequestPipeline
                 gate.Error ?? "Export gate rejected the request.");
 
         string? tempDirectory = null;
-        TopOnlyFilterResult? selection = null;
+        TwoSidedFilterResult? selection = null;
         var secondaryErrors = new List<string>();
         ExportInvocationResult result;
         try
@@ -168,23 +168,23 @@ internal sealed class ExportRequestPipeline
     private ExportInvocationResult RunCore(
         ExportInvocation invocation,
         Action<string> captureWorkspace,
-        Action<TopOnlyFilterResult?> captureSelection)
+        Action<TwoSidedFilterResult?> captureSelection)
     {
         captureSelection(null);
         AltiumBoardSnapshotResult? snapshot = null;
-        if (_topOnlyFilter is not null)
+        if (_twoSidedFilter is not null)
         {
             var source = _readSnapshot()
                 ?? throw new InvalidOperationException("Snapshot reader returned no result.");
             LogAdapterWarnings(source);
 
-            var filtered = _topOnlyFilter(source)
-                ?? throw new InvalidOperationException("Top-only filter returned no result.");
+            var filtered = _twoSidedFilter(source)
+                ?? throw new InvalidOperationException("Two-sided filter returned no result.");
             captureSelection(filtered);
             if (!filtered.Allowed || filtered.Snapshot is null)
                 return new ExportInvocationResult(
                     ExportRequestStatus.GateRejected,
-                    filtered.Error ?? "Top-only selection was rejected.");
+                    filtered.Error ?? "Two-sided selection was rejected.");
             snapshot = filtered.Snapshot;
         }
 

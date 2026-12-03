@@ -1,0 +1,68 @@
+{
+  "schema": "ecad-mcad-bridge/br149-open-questions",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "purpose": "Questions that require SDK or runtime evidence before the affected stage can activate. They do not block the planning deliverables, but they block the corresponding future PRs.",
+  "items": [
+    {
+      "id": "OQ-01",
+      "question": "What is the exact Altium transform for a Bottom component, including rotation and flip, for all four quarter-turn rotations?",
+      "why": "The current RotX(180) + calibration is not evidence of the actual flip.",
+      "blocks": "Stage D / BRIDGE-000156",
+      "evidenceNeeded": "Controlled fixture with a non-symmetric bottom body at 0/90/180/-90, compared with the placed model and the exported STEP.",
+      "relatedApi": ["IPCB_Component.FlipComponent", "IPCB_ComponentBody.GetBodyProjection", "IPCB_Model.GetState", "IPCB_Model.GetRotation"],
+      "status": "open"
+    },
+    {
+      "id": "OQ-02",
+      "question": "Does IPCB_Model.GetOrigin provide a Z component, and how is a non-zero model origin Z represented in the exported STEP?",
+      "why": "The current code reads only X/Y and assumes asset origin Z = 0.",
+      "blocks": "Stage A for models with a non-zero origin Z; Stage D",
+      "evidenceNeeded": "A model with a deliberately offset origin, exported and re-imported, compared with Altium 3D.",
+      "relatedApi": ["IPCB_ModelHelper.GetOrigin", "CoordPoint.X/Y/Z", "ExportToStep"],
+      "status": "open"
+    },
+    {
+      "id": "OQ-03",
+      "question": "Does the exported AP214 STEP preserve the original planar seating faces exactly, or only a tessellation, and what is the maximum face-fit error?",
+      "why": "The extractor needs a reliable plane fit tolerance.",
+      "blocks": "Stage A/B tolerance calibration",
+      "evidenceNeeded": "Measure known planar faces on P1-P5/T1/L1 exports; compare B-Rep plane parameters with the tessellated mesh.",
+      "relatedApi": ["SaveModelToFile", "ExportToStep"],
+      "status": "open"
+    },
+    {
+      "id": "OQ-04",
+      "question": "How is SW-SYNC-CLEANUP-STATUS resolved: what exactly distinguishes Bridge-owned CAD files from open user documents?",
+      "why": "Sync must not close user documents and must not delete user data.",
+      "blocks": "Stage C ownership-safe apply",
+      "evidenceNeeded": "Ownership design + test with a user document open during apply.",
+      "relatedApi": ["SolidWorksDocumentTracker", "IModelDoc2.GetPathName", "OpenDoc6 ownership metadata"],
+      "status": "open"
+    },
+    {
+      "id": "OQ-05",
+      "question": "For multi-body components, is the body order and body identity stable across re-export and reopen?",
+      "why": "Sidecar identity uses BodyOrdinal; a reorder would break the mapping.",
+      "blocks": "Stage A/B for multi-body",
+      "evidenceNeeded": "Re-export the same component and compare body ordinals and geometry hashes.",
+      "relatedApi": ["AltiumBodyOrdinalTracker", "GetID", "GetComponentByID"],
+      "status": "open"
+    },
+    {
+      "id": "OQ-06",
+      "question": "What is the correct per-category residual for STEP tessellation under SOLIDWORKS import, including very small parts?",
+      "why": "The regression matrix needs evidence-based tolerances.",
+      "blocks": "Stage B acceptance",
+      "evidenceNeeded": "Measure residuals for all 130 in shadow mode and fit a distribution per geometry size.",
+      "status": "open"
+    }
+  ],
+  "notOpen": [
+    "Physical gap 0.0254 mm for L1/U1/U4/U6/U10/UA1/UA2 — resolved by BRIDGE-000148.",
+    "L2/T2 exact exported STEP availability — resolved by BRIDGE-000148.",
+    "C3/C4/C5 Geometryless policy — resolved by D-043 and BRIDGE-000148.",
+    "P1-P5/T1/J1/J2 confirmed transforms — resolved by BRIDGE-000146."
+  ],
+  "conclusion": "The plan is complete for Stages A-C (extraction, shadow validation, controlled Top activation design). Stage D and a few extraction tolerances remain gated by the questions above; the plan is therefore reported as partial, not fully ready for activation."
+}

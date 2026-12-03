@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br140-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000140",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "The documented PCB query exposes StandoffHeight/OverallHeight/bounds/Component/Identifier but not live BodyProjection, SnapCount, SnapPoints, Model.Origin/Rotation, ModelState or ModelType. Those fields are taken from the read-only package SDK export; SnapPoints could not be obtained without reflection/undocumented API or DelphiScript, which are forbidden."
+    },
+    {
+      "id": "L2",
+      "detail": "T1 exported STEP includes a lead/frame body extending to local Z -17.736; the SOLIDWORKS sub-T1 union is the assembled core/lead set. X/Y and Z-max match exactly; the Z-min difference is a model/lead-frame difference, not a placement offset. Pins/leads are not the mounting surface."
+    },
+    {
+      "id": "L3",
+      "detail": "C32 is the SMD control; it is not part of the 7-part THT test assembly, so only the Altium placed STEP is reported for it."
+    },
+    {
+      "id": "L4",
+      "detail": "Raytraced angled renders require the optional eda-agent[render3d] dependency; the real Altium 3D window screenshots were used instead (general, left/side, T1, P1-P5)."
+    },
+    {
+      "id": "L5",
+      "detail": "Production Bottom placement remains disabled; no Bottom occurrences were touched."
+    }
+  ]
+}

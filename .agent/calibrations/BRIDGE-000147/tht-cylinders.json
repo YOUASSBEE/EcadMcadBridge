@@ -1,0 +1,32 @@
+[
+  {
+    "designator": "P1",
+    "getID": 79,
+    "cylinders": []
+  },
+  {
+    "designator": "P2",
+    "getID": 80,
+    "cylinders": []
+  },
+  {
+    "designator": "P3",
+    "getID": 81,
+    "cylinders": []
+  },
+  {
+    "designator": "P4",
+    "getID": 82,
+    "cylinders": []
+  },
+  {
+    "designator": "P5",
+    "getID": 83,
+    "cylinders": []
+  },
+  {
+    "designator": "T1",
+    "getID": 143,
+    "cylinders": []
+  }
+]
