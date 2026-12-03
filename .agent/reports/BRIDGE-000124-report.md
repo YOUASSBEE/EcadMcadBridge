@@ -8,8 +8,8 @@ created: 2026-12-03T18:35:00+03:00
 updated: 2026-12-03T18:35:00+03:00
 base: source
 branch: agent/BRIDGE-000124-tht-geometry-recovery
-commit: PENDING
-pr:
+commit: ea1390e
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/87
 related: [BRIDGE-000123, BRIDGE-000122, BRIDGE-000121]
 ---
 
@@ -159,8 +159,9 @@ Evidence: `.agent/calibrations/BRIDGE-000124/p1-p5-lead-provenance.json`.
 
 ## 10. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `ea1390e`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/87 (base `source`).
+- Ветка стоит поверх BRIDGE-000123 (#86); merge не выполнялся.
 
 ## 11. История
 
