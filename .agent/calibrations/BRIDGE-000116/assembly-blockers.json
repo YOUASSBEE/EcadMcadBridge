@@ -1,0 +1,89 @@
+{
+    "schema":  "ecad-mcad-bridge/assembly-blockers",
+    "schemaVersion":  "1.0.0",
+    "packageId":  "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+    "componentCount":  130,
+    "heightStatusCounts":  [
+                               {
+                                   "status":  "Qualified",
+                                   "count":  41
+                               },
+                               {
+                                   "status":  "QualifiedWithDocumentedDerivation",
+                                   "count":  89
+                               }
+                           ],
+    "placementEligible":  122,
+    "placementBlocked":  8,
+    "blockedComponents":  [
+                              {
+                                  "designator":  "T2",
+                                  "componentId":  "altium:component:AJUTETLU",
+                                  "footprint":  "PA0173NL",
+                                  "side":  "top",
+                                  "stepSha":  "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "C3",
+                                  "componentId":  "altium:component:CKQBALJU",
+                                  "footprint":  "CASE-A-7343-19",
+                                  "side":  "top",
+                                  "stepSha":  "bc3de14d8a3d9b1400238e288c5dbbeee7040d29d589c142a5fc745650581d1e",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "J1",
+                                  "componentId":  "altium:component:DSEOESKO",
+                                  "footprint":  "U.FL-R-SMT-1",
+                                  "side":  "top",
+                                  "stepSha":  "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "L2",
+                                  "componentId":  "altium:component:ETAQXOJF",
+                                  "footprint":  "SMD3x3(1212)",
+                                  "side":  "top",
+                                  "stepSha":  "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "J2",
+                                  "componentId":  "altium:component:IFWRXQHR",
+                                  "footprint":  "U.FL-R-SMT-1",
+                                  "side":  "top",
+                                  "stepSha":  "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "C5",
+                                  "componentId":  "altium:component:LDQTTLHD",
+                                  "footprint":  "CASE-A-7343-19",
+                                  "side":  "top",
+                                  "stepSha":  "56ba669298b290de236c63eadaca61dcb95bbfd246b47383d8c4d0a01de261b3",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "C4",
+                                  "componentId":  "altium:component:RWTWBEER",
+                                  "footprint":  "CASE-A-7343-19",
+                                  "side":  "top",
+                                  "stepSha":  "1fe0daeb4fe157e9a87ae713c299c39201330c0c73bd8f86c06a0f0940c0a49c",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              },
+                              {
+                                  "designator":  "T1",
+                                  "componentId":  "altium:component:SEHXEQAG",
+                                  "footprint":  "MDM15-1V05M",
+                                  "side":  "top",
+                                  "stepSha":  "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+                                  "reason":  "STEP asset has no solid body bounding box / AddComponent4 returned null"
+                              }
+                          ],
+    "provenancePartialFootprints":  [
+                                        "SMD_L13.5-W12.6-H6.2",
+                                        "DFN-8_3x3",
+                                        "CAP 1210_3225 - 2.5MM"
+                                    ]
+}

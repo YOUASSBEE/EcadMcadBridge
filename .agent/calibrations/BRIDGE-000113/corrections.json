@@ -1,0 +1,90 @@
+{
+    "schema":  "ecad-mcad-bridge/calibration-correction",
+    "schemaVersion":  "1.0.0",
+    "sourceRecord":  ".agent/calibrations/BRIDGE-000112/RES-0402_1005.json",
+    "sourceRecordId":  "0b27aeead8e92c9ceed1ff63cc5e5d04814125a08cb96f4043e5bcbb51d9352d",
+    "failure":  "Existing RES record places the body 0.49990348 mm off Altium body-box center in board-local Y.",
+    "method":  "Body-centre transform: R = T(P)*Rz(theta)*T(-P)*Rx(180)*Rz(rz)*Ry(ry)*Rx(rx); translation solved from Altium body-box centre, independent of ModelOrigin/record offsets. No Y flip.",
+    "correctedCandidates":  [
+                                {
+                                    "designator":  "R43",
+                                    "rotationDeg":  0,
+                                    "status":  "corrected-candidate",
+                                    "maxLandmarkResidualMm":  9.9999999747524271E-07,
+                                    "reopenMaxLandmarkResidualMm":  9.9999999747524271E-07,
+                                    "expectedBox":  {
+                                                        "MinX":  50.79991363999999,
+                                                        "MinY":  40.700040519999995,
+                                                        "MinZ":  -1.15700048,
+                                                        "MaxX":  51.79991164,
+                                                        "MaxY":  41.20003952,
+                                                        "MaxZ":  -0.80700118
+                                                    },
+                                    "actualBox":  {
+                                                      "MinX":  50.799912639999995,
+                                                      "MinY":  40.700040019999996,
+                                                      "MinZ":  -1.1570008299999999,
+                                                      "MaxX":  51.799912639999995,
+                                                      "MaxY":  41.200040019999996,
+                                                      "MaxZ":  -0.8070008299999999
+                                                  },
+                                    "saved":  true,
+                                    "reopened":  true,
+                                    "noIntersection":  true
+                                },
+                                {
+                                    "designator":  "R44",
+                                    "rotationDeg":  90,
+                                    "status":  "corrected-candidate",
+                                    "maxLandmarkResidualMm":  1.00000000458067E-06,
+                                    "reopenMaxLandmarkResidualMm":  1.00000000458067E-06,
+                                    "expectedBox":  {
+                                                        "MinX":  47.526811220000006,
+                                                        "MinY":  41.399919739999994,
+                                                        "MinZ":  -1.15700048,
+                                                        "MaxX":  48.026810219999994,
+                                                        "MaxY":  42.39991774,
+                                                        "MaxZ":  -0.80700118
+                                                    },
+                                    "actualBox":  {
+                                                      "MinX":  47.52681072,
+                                                      "MinY":  41.39991874,
+                                                      "MinZ":  -1.1570008299999999,
+                                                      "MaxX":  48.02681072,
+                                                      "MaxY":  42.399918740000004,
+                                                      "MaxZ":  -0.8070008299999999
+                                                  },
+                                    "saved":  true,
+                                    "reopened":  true,
+                                    "noIntersection":  true
+                                },
+                                {
+                                    "designator":  "R53",
+                                    "rotationDeg":  180,
+                                    "status":  "corrected-candidate",
+                                    "maxLandmarkResidualMm":  9.9999999036981535E-07,
+                                    "reopenMaxLandmarkResidualMm":  9.9999999036981535E-07,
+                                    "expectedBox":  {
+                                                        "MinX":  55.90007615999999,
+                                                        "MinY":  41.951800780000006,
+                                                        "MinZ":  -1.15700048,
+                                                        "MaxX":  56.90007416000001,
+                                                        "MaxY":  42.451799779999995,
+                                                        "MaxZ":  -0.80700118
+                                                    },
+                                    "actualBox":  {
+                                                      "MinX":  55.90007516,
+                                                      "MinY":  41.95180028,
+                                                      "MinZ":  -1.1570008299999999,
+                                                      "MaxX":  56.90007516,
+                                                      "MaxY":  42.45180028,
+                                                      "MaxZ":  -0.8070008299999999
+                                                  },
+                                    "saved":  true,
+                                    "reopened":  true,
+                                    "noIntersection":  true
+                                }
+                            ],
+    "schemaStatus":  "Not representable by D-024 1.1.0 (validator requires bottomBoardY=-bottomLocalY and normalizedRz=0); requires a documented extension before any production record.",
+    "productionRecordCreated":  false
+}

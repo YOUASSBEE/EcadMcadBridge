@@ -1,0 +1,3528 @@
+{
+  "schema": "ecad-mcad-bridge/full-assembly-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000119",
+  "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
+  "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+  "sidecarPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.bridge-sync.json",
+  "saved": true,
+  "closedBridgeOwnedAssembly": true,
+  "reopened": true,
+  "board": {
+    "getID": 27,
+    "fixedAfterReopen": true,
+    "transformResidualMm": 0
+  },
+  "occurrences": [
+    {
+      "designator": "C1",
+      "getID": 28,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 18.324936719999997,
+        "minY": 44.645914620000006,
+        "minZ": 0.8070011799999999,
+        "maxX": 20.82493672,
+        "maxY": 47.84591462,
+        "maxZ": 3.30700118
+      },
+      "boundingBoxAfter": {
+        "minX": 18.324936719999997,
+        "minY": 44.645914620000006,
+        "minZ": 0.8070011799999999,
+        "maxX": 20.82493672,
+        "maxY": 47.84591462,
+        "maxZ": 3.30700118
+      }
+    },
+    {
+      "designator": "C10",
+      "getID": 29,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 19.57493004,
+        "minY": 9.987654079999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.17493004,
+        "maxY": 10.811654079999997,
+        "maxZ": 1.63100118
+      },
+      "boundingBoxAfter": {
+        "minX": 19.57493004,
+        "minY": 9.987654079999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.17493004,
+        "maxY": 10.811654079999997,
+        "maxZ": 1.63100118
+      }
+    },
+    {
+      "designator": "C11",
+      "getID": 30,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 12.524924760000003,
+        "minY": 9.874654799999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 15.724924760000006,
+        "maxY": 11.474654799999998,
+        "maxZ": 2.6070011799999997
+      },
+      "boundingBoxAfter": {
+        "minX": 12.524924760000003,
+        "minY": 9.874654799999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 15.724924760000006,
+        "maxY": 11.474654799999998,
+        "maxZ": 2.6070011799999997
+      }
+    },
+    {
+      "designator": "C12",
+      "getID": 31,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 16.838046580000004,
+        "minY": 1.3746637799999986,
+        "minZ": 0.7729997200000001,
+        "maxX": 18.11204658,
+        "maxY": 3.374663779999999,
+        "maxZ": 2.04699972
+      },
+      "boundingBoxAfter": {
+        "minX": 16.838046580000004,
+        "minY": 1.3746637799999986,
+        "minZ": 0.7729997200000001,
+        "maxX": 18.11204658,
+        "maxY": 3.374663779999999,
+        "maxZ": 2.04699972
+      }
+    },
+    {
+      "designator": "C13",
+      "getID": 32,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 17.00992688,
+        "minY": 5.262657479999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.00992688,
+        "maxY": 5.786657479999999,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 17.00992688,
+        "minY": 5.262657479999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.00992688,
+        "maxY": 5.786657479999999,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C14",
+      "getID": 33,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 19.374930440000004,
+        "minY": 3.1626537600000004,
+        "minZ": 0.8070011799999999,
+        "maxX": 20.97493044,
+        "maxY": 3.986653760000001,
+        "maxZ": 1.63100118
+      },
+      "boundingBoxAfter": {
+        "minX": 19.374930440000004,
+        "minY": 3.1626537600000004,
+        "minZ": 0.8070011799999999,
+        "maxX": 20.97493044,
+        "maxY": 3.986653760000001,
+        "maxZ": 1.63100118
+      }
+    },
+    {
+      "designator": "C15",
+      "getID": 34,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.375094139999998,
+        "minY": 8.7628105,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.375094139999998,
+        "maxY": 9.286810500000001,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.375094139999998,
+        "minY": 8.7628105,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.375094139999998,
+        "maxY": 9.286810500000001,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C16",
+      "getID": 35,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 10.925087639999997,
+        "minY": 3.23781266,
+        "minZ": 0.8070011799999999,
+        "maxX": 11.925087639999997,
+        "maxY": 3.7618126600000004,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 10.925087639999997,
+        "minY": 3.23781266,
+        "minZ": 0.8070011799999999,
+        "maxX": 11.925087639999997,
+        "maxY": 3.7618126600000004,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C17",
+      "getID": 36,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 17.549925799999997,
+        "minY": 21.53792337999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.549925799999997,
+        "maxY": 22.061923379999993,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 17.549925799999997,
+        "minY": 21.53792337999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.549925799999997,
+        "maxY": 22.061923379999993,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C18",
+      "getID": 37,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 17.54992326,
+        "minY": 22.68792107999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.54992326,
+        "maxY": 23.21192107999999,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 17.54992326,
+        "minY": 22.68792107999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.54992326,
+        "maxY": 23.21192107999999,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C19",
+      "getID": 39,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 13.000092380000002,
+        "minY": 25.23807854,
+        "minZ": 0.8070011799999999,
+        "maxX": 14.000092380000002,
+        "maxY": 25.762078539999997,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 13.000092380000002,
+        "minY": 25.23807854,
+        "minZ": 0.8070011799999999,
+        "maxX": 14.000092380000002,
+        "maxY": 25.762078539999997,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C2",
+      "getID": 40,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 15.074943220000002,
+        "minY": 44.645914620000006,
+        "minZ": 0.8070011799999999,
+        "maxX": 17.574943220000005,
+        "maxY": 47.84591462,
+        "maxZ": 3.30700118
+      },
+      "boundingBoxAfter": {
+        "minX": 15.074943220000002,
+        "minY": 44.645914620000006,
+        "minZ": 0.8070011799999999,
+        "maxX": 17.574943220000005,
+        "maxY": 47.84591462,
+        "maxZ": 3.30700118
+      }
+    },
+    {
+      "designator": "C20",
+      "getID": 41,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 16.488088419999997,
+        "minY": 29.939923879999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 17.01208842,
+        "maxY": 30.939923879999995,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 16.488088419999997,
+        "minY": 29.939923879999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 17.01208842,
+        "maxY": 30.939923879999995,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C21",
+      "getID": 42,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 22.940090279999996,
+        "minY": 15.612324359999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.940090279999996,
+        "maxY": 16.136324359999996,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 22.940090279999996,
+        "minY": 15.612324359999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.940090279999996,
+        "maxY": 16.136324359999996,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C22",
+      "getID": 43,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 41.44992372,
+        "minY": 17.337921619999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 42.44992372,
+        "maxY": 17.861921619999993,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 41.44992372,
+        "minY": 17.337921619999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 42.44992372,
+        "maxY": 17.861921619999993,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C23",
+      "getID": 44,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 25.73808516,
+        "minY": 19.499914280000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 26.262085160000005,
+        "maxY": 20.499914280000002,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 25.73808516,
+        "minY": 19.499914280000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 26.262085160000005,
+        "maxY": 20.499914280000002,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C24",
+      "getID": 45,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 22.939927719999993,
+        "minY": 17.862670379999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.939927719999993,
+        "maxY": 18.386670379999998,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 22.939927719999993,
+        "minY": 17.862670379999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.939927719999993,
+        "maxY": 18.386670379999998,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C25",
+      "getID": 46,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 36.49992346000001,
+        "minY": 32.987920800000005,
+        "minZ": 0.8070011799999999,
+        "maxX": 37.49992346000001,
+        "maxY": 33.511920800000006,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 36.49992346000001,
+        "minY": 32.987920800000005,
+        "minZ": 0.8070011799999999,
+        "maxX": 37.49992346000001,
+        "maxY": 33.511920800000006,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C26",
+      "getID": 47,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 28.988086279999997,
+        "minY": 30.99991922,
+        "minZ": 0.8070011799999999,
+        "maxX": 29.512086280000002,
+        "maxY": 31.99991922,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 28.988086279999997,
+        "minY": 30.99991922,
+        "minZ": 0.8070011799999999,
+        "maxX": 29.512086280000002,
+        "maxY": 31.99991922,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C27",
+      "getID": 48,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 43.2500903,
+        "minY": 7.988077480000001,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.2500903,
+        "maxY": 8.512077480000002,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 43.2500903,
+        "minY": 7.988077480000001,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.2500903,
+        "maxY": 8.512077480000002,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C28",
+      "getID": 49,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 43.2500903,
+        "minY": 6.738077439999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.2500903,
+        "maxY": 7.262077439999999,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 43.2500903,
+        "minY": 6.738077439999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.2500903,
+        "maxY": 7.262077439999999,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C29",
+      "getID": 50,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.73808624,
+        "minY": 28.2499171,
+        "minZ": 0.8070011799999999,
+        "maxX": 28.26208624,
+        "maxY": 29.2499171,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.73808624,
+        "minY": 28.2499171,
+        "minZ": 0.8070011799999999,
+        "maxX": 28.26208624,
+        "maxY": 29.2499171,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C3",
+      "getID": 51,
+      "representationKind": "Geometryless",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 0,
+      "solidBodiesAfter": 0,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": null,
+      "boundingBoxAfter": null
+    },
+    {
+      "designator": "C30",
+      "getID": 52,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 39.48792811999999,
+        "minY": 28.310079539999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 40.01192811999999,
+        "maxY": 29.31007954,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 39.48792811999999,
+        "minY": 28.310079539999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 40.01192811999999,
+        "maxY": 29.31007954,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C31",
+      "getID": 53,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 39.25008559999999,
+        "minY": 32.988078279999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 40.25008559999999,
+        "maxY": 33.51207828,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 39.25008559999999,
+        "minY": 32.988078279999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 40.25008559999999,
+        "maxY": 33.51207828,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C32",
+      "getID": 54,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.737928759999996,
+        "minY": 30.940081899999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 28.26192876,
+        "maxY": 31.940081899999992,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.737928759999996,
+        "minY": 30.940081899999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 28.26192876,
+        "maxY": 31.940081899999992,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C33",
+      "getID": 55,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 43.249922659999996,
+        "minY": 5.4879199199999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.249922659999996,
+        "maxY": 6.0119199199999995,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 43.249922659999996,
+        "minY": 5.4879199199999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.249922659999996,
+        "maxY": 6.0119199199999995,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C34",
+      "getID": 56,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 56.04992781999999,
+        "minY": 40.71307198000001,
+        "minZ": -1.33100068,
+        "maxX": 57.04992781999999,
+        "maxY": 41.23707198,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 56.04992781999999,
+        "minY": 40.71307198000001,
+        "minZ": -1.33100068,
+        "maxX": 57.04992781999999,
+        "maxY": 41.23707198,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "C35",
+      "getID": 57,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 42.63606736,
+        "minY": 42.599919160000006,
+        "minZ": -1.33100068,
+        "maxX": 43.16006736,
+        "maxY": 43.599919160000006,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 42.63606736,
+        "minY": 42.599919160000006,
+        "minZ": -1.33100068,
+        "maxX": 43.16006736,
+        "maxY": 43.599919160000006,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "C36",
+      "getID": 58,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 48.74164062,
+        "minY": 41.39991901999999,
+        "minZ": -1.33100068,
+        "maxX": 49.26564061999999,
+        "maxY": 42.39991901999999,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 48.74164062,
+        "minY": 41.39991901999999,
+        "minZ": -1.33100068,
+        "maxX": 49.26564061999999,
+        "maxY": 42.39991901999999,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "C37",
+      "getID": 59,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 56.099920100000006,
+        "minY": 44.36863490000001,
+        "minZ": -1.33100068,
+        "maxX": 57.099920100000006,
+        "maxY": 44.892634900000004,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 56.099920100000006,
+        "minY": 44.36863490000001,
+        "minZ": -1.33100068,
+        "maxX": 57.099920100000006,
+        "maxY": 44.892634900000004,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "C4",
+      "getID": 60,
+      "representationKind": "Geometryless",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 0,
+      "solidBodiesAfter": 0,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": null,
+      "boundingBoxAfter": null
+    },
+    {
+      "designator": "C5",
+      "getID": 61,
+      "representationKind": "Geometryless",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 0,
+      "solidBodiesAfter": 0,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": null,
+      "boundingBoxAfter": null
+    },
+    {
+      "designator": "C6",
+      "getID": 62,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 19.92508428,
+        "minY": 37.49991926,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.525084279999998,
+        "maxY": 40.699919259999994,
+        "maxZ": 2.6070011799999997
+      },
+      "boundingBoxAfter": {
+        "minX": 19.92508428,
+        "minY": 37.49991926,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.525084279999998,
+        "maxY": 40.699919259999994,
+        "maxZ": 2.6070011799999997
+      }
+    },
+    {
+      "designator": "C7",
+      "getID": 63,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 11.20008522,
+        "minY": 40.088079019999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 12.80008522,
+        "maxY": 40.91207902,
+        "maxZ": 1.63100118
+      },
+      "boundingBoxAfter": {
+        "minX": 11.20008522,
+        "minY": 40.088079019999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 12.80008522,
+        "maxY": 40.91207902,
+        "maxZ": 1.63100118
+      }
+    },
+    {
+      "designator": "C8",
+      "getID": 64,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 17.48792894,
+        "minY": 32.44008144,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.011928940000004,
+        "maxY": 33.44008144,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 17.48792894,
+        "minY": 32.44008144,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.011928940000004,
+        "maxY": 33.44008144,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "C9",
+      "getID": 65,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 14.912930280000001,
+        "minY": 4.584818379999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 15.436930280000002,
+        "maxY": 5.584818379999999,
+        "maxZ": 1.33100118
+      },
+      "boundingBoxAfter": {
+        "minX": 14.912930280000001,
+        "minY": 4.584818379999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 15.436930280000002,
+        "maxY": 5.584818379999999,
+        "maxZ": 1.33100118
+      }
+    },
+    {
+      "designator": "D1",
+      "getID": 66,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 13.875006559999997,
+        "minY": 40.25000081999998,
+        "minZ": 0.80700118,
+        "maxX": 15.12500656,
+        "maxY": 42.75000081999999,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 13.875006559999997,
+        "minY": 40.25000081999998,
+        "minZ": 0.80700118,
+        "maxX": 15.12500656,
+        "maxY": 42.75000081999999,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D2",
+      "getID": 67,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 21.125007299999993,
+        "minY": 32.34999884,
+        "minZ": 0.80700118,
+        "maxX": 22.375007299999993,
+        "maxY": 34.84999884,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 21.125007299999993,
+        "minY": 32.34999884,
+        "minZ": 0.80700118,
+        "maxX": 22.375007299999993,
+        "maxY": 34.84999884,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D3",
+      "getID": 68,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 14.850008419999998,
+        "minY": 6.499733040000002,
+        "minZ": 0.80700118,
+        "maxX": 16.100008419999998,
+        "maxY": 8.999733040000002,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 14.850008419999998,
+        "minY": 6.499733040000002,
+        "minZ": 0.80700118,
+        "maxX": 16.100008419999998,
+        "maxY": 8.999733040000002,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D4",
+      "getID": 69,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.1500067,
+        "minY": 21.37551226,
+        "minZ": 0.80700118,
+        "maxX": 29.650006700000002,
+        "maxY": 22.62551226,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.1500067,
+        "minY": 21.37551226,
+        "minZ": 0.80700118,
+        "maxX": 29.650006700000002,
+        "maxY": 22.62551226,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D5",
+      "getID": 70,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.15000924,
+        "minY": 17.8750011,
+        "minZ": 0.80700118,
+        "maxX": 29.65000924,
+        "maxY": 19.125001100000002,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.15000924,
+        "minY": 17.8750011,
+        "minZ": 0.80700118,
+        "maxX": 29.65000924,
+        "maxY": 19.125001100000002,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D6",
+      "getID": 71,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.1500067,
+        "minY": 16.124999519999996,
+        "minZ": 0.80700118,
+        "maxX": 29.650006700000002,
+        "maxY": 17.374999519999996,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.1500067,
+        "minY": 16.124999519999996,
+        "minZ": 0.80700118,
+        "maxX": 29.650006700000002,
+        "maxY": 17.374999519999996,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D7",
+      "getID": 72,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.150009239999996,
+        "minY": 19.625256679999996,
+        "minZ": 0.80700118,
+        "maxX": 29.650009239999996,
+        "maxY": 20.875256679999996,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.150009239999996,
+        "minY": 19.625256679999996,
+        "minZ": 0.80700118,
+        "maxX": 29.650009239999996,
+        "maxY": 20.875256679999996,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D8",
+      "getID": 73,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 27.150009239999996,
+        "minY": 23.125765299999994,
+        "minZ": 0.80700118,
+        "maxX": 29.650009239999996,
+        "maxY": 24.375765299999994,
+        "maxZ": 1.90700118
+      },
+      "boundingBoxAfter": {
+        "minX": 27.150009239999996,
+        "minY": 23.125765299999994,
+        "minZ": 0.80700118,
+        "maxX": 29.650009239999996,
+        "maxY": 24.375765299999994,
+        "maxZ": 1.90700118
+      }
+    },
+    {
+      "designator": "D9",
+      "getID": 74,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 4,
+      "solidBodiesAfter": 4,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 44.12578428,
+        "minY": 39.24629186,
+        "minZ": -1.9070011800000004,
+        "maxX": 46.62578428,
+        "maxY": 40.49629186,
+        "maxZ": -0.8070011800000001
+      },
+      "boundingBoxAfter": {
+        "minX": 44.12578428,
+        "minY": 39.24629186,
+        "minZ": -1.9070011800000004,
+        "maxX": 46.62578428,
+        "maxY": 40.49629186,
+        "maxZ": -0.8070011800000001
+      }
+    },
+    {
+      "designator": "J1",
+      "getID": 75,
+      "representationKind": "Subassembly",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 2,
+      "nestedChildrenAfter": 2,
+      "boundingBoxBefore": {
+        "minX": 64.58494783999998,
+        "minY": 36.95232837999998,
+        "minZ": 0.80500042,
+        "maxX": 67.58494784,
+        "maxY": 40.052328379999985,
+        "maxZ": 2.0560004199999997
+      },
+      "boundingBoxAfter": {
+        "minX": 64.58494783999998,
+        "minY": 36.95232837999998,
+        "minZ": 0.80500042,
+        "maxX": 67.58494784,
+        "maxY": 40.052328379999985,
+        "maxZ": 2.0560004199999997
+      }
+    },
+    {
+      "designator": "J2",
+      "getID": 76,
+      "representationKind": "Subassembly",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 2,
+      "nestedChildrenAfter": 2,
+      "boundingBoxBefore": {
+        "minX": 10.750008420000002,
+        "minY": 30.900001239999995,
+        "minZ": 0.80500042,
+        "maxX": 13.85000842,
+        "maxY": 33.900001239999995,
+        "maxZ": 2.0560004199999997
+      },
+      "boundingBoxAfter": {
+        "minX": 10.750008420000002,
+        "minY": 30.900001239999995,
+        "minZ": 0.80500042,
+        "maxX": 13.85000842,
+        "maxY": 33.900001239999995,
+        "maxZ": 2.0560004199999997
+      }
+    },
+    {
+      "designator": "L1",
+      "getID": 77,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 3,
+      "solidBodiesAfter": 3,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 48.50008344,
+        "minY": 34.74991700000001,
+        "minZ": 0.8324007799999991,
+        "maxX": 61.10008343999999,
+        "maxY": 48.24991700000001,
+        "maxZ": 7.03240078
+      },
+      "boundingBoxAfter": {
+        "minX": 48.50008344,
+        "minY": 34.74991700000001,
+        "minZ": 0.8324007799999991,
+        "maxX": 61.10008343999999,
+        "maxY": 48.24991700000001,
+        "maxZ": 7.03240078
+      }
+    },
+    {
+      "designator": "L2",
+      "getID": 78,
+      "representationKind": "Subassembly",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 3,
+      "nestedChildrenAfter": 3,
+      "boundingBoxBefore": {
+        "minX": 13.27502044,
+        "minY": 0.8247303799999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 16.275022059999998,
+        "maxY": 3.8247345399999997,
+        "maxZ": 2.2070009199999996
+      },
+      "boundingBoxAfter": {
+        "minX": 13.27502044,
+        "minY": 0.8247303799999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 16.275022059999998,
+        "maxY": 3.8247345399999997,
+        "maxZ": 2.2070009199999996
+      }
+    },
+    {
+      "designator": "P1",
+      "getID": 79,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 17,
+      "solidBodiesAfter": 17,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 7.439999999327845e-06,
+        "minY": 27.693999220000002,
+        "minZ": -7.09299854,
+        "maxX": 7.40000744,
+        "maxY": 35.81474029684134,
+        "maxZ": 5.407001460000001
+      },
+      "boundingBoxAfter": {
+        "minX": 7.439999999327845e-06,
+        "minY": 27.693999220000002,
+        "minZ": -7.09299854,
+        "maxX": 7.40000744,
+        "maxY": 35.81474029684134,
+        "maxZ": 5.407001460000001
+      }
+    },
+    {
+      "designator": "P2",
+      "getID": 80,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 17,
+      "solidBodiesAfter": 17,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 62.6000075,
+        "minY": 27.495260083158662,
+        "minZ": -7.09299854,
+        "maxX": 70.0000075,
+        "maxY": 35.61600116,
+        "maxZ": 5.407001460000001
+      },
+      "boundingBoxAfter": {
+        "minX": 62.6000075,
+        "minY": 27.495260083158662,
+        "minZ": -7.09299854,
+        "maxX": 70.0000075,
+        "maxY": 35.61600116,
+        "maxZ": 5.407001460000001
+      }
+    },
+    {
+      "designator": "P3",
+      "getID": 81,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 17,
+      "solidBodiesAfter": 17,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 7.439999999327845e-06,
+        "minY": 20.0839992,
+        "minZ": -7.09299854,
+        "maxX": 7.40000744,
+        "maxY": 28.204740276841342,
+        "maxZ": 5.407001460000001
+      },
+      "boundingBoxAfter": {
+        "minX": 7.439999999327845e-06,
+        "minY": 20.0839992,
+        "minZ": -7.09299854,
+        "maxX": 7.40000744,
+        "maxY": 28.204740276841342,
+        "maxZ": 5.407001460000001
+      }
+    },
+    {
+      "designator": "P4",
+      "getID": 82,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 17,
+      "solidBodiesAfter": 17,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 62.6000075,
+        "minY": 19.88526006315866,
+        "minZ": -7.09299854,
+        "maxX": 70.0000075,
+        "maxY": 28.00600114,
+        "maxZ": 5.407001460000001
+      },
+      "boundingBoxAfter": {
+        "minX": 62.6000075,
+        "minY": 19.88526006315866,
+        "minZ": -7.09299854,
+        "maxX": 70.0000075,
+        "maxY": 28.00600114,
+        "maxZ": 5.407001460000001
+      }
+    },
+    {
+      "designator": "P5",
+      "getID": 83,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 17,
+      "solidBodiesAfter": 17,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 7.439999999327845e-06,
+        "minY": 12.483999160000002,
+        "minZ": -7.09299854,
+        "maxX": 7.40000744,
+        "maxY": 20.60474023684134,
+        "maxZ": 5.407001460000001
+      },
+      "boundingBoxAfter": {
+        "minX": 7.439999999327845e-06,
+        "minY": 12.483999160000002,
+        "minZ": -7.09299854,
+        "maxX": 7.40000744,
+        "maxY": 20.60474023684134,
+        "maxZ": 5.407001460000001
+      }
+    },
+    {
+      "designator": "Q1",
+      "getID": 84,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 7,
+      "solidBodiesAfter": 7,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 44.219750779999984,
+        "minY": 44.649998839999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 47.51975077999998,
+        "maxY": 47.94999883999999,
+        "maxZ": 1.6070011800000001
+      },
+      "boundingBoxAfter": {
+        "minX": 44.219750779999984,
+        "minY": 44.649998839999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 47.51975077999998,
+        "maxY": 47.94999883999999,
+        "maxZ": 1.6070011800000001
+      }
+    },
+    {
+      "designator": "Q2",
+      "getID": 85,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 7,
+      "solidBodiesAfter": 7,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 43.81974650000001,
+        "minY": 35.950001,
+        "minZ": 0.8070011799999999,
+        "maxX": 47.119746500000005,
+        "maxY": 39.250001,
+        "maxZ": 1.6070011800000001
+      },
+      "boundingBoxAfter": {
+        "minX": 43.81974650000001,
+        "minY": 35.950001,
+        "minZ": 0.8070011799999999,
+        "maxX": 47.119746500000005,
+        "maxY": 39.250001,
+        "maxZ": 1.6070011800000001
+      }
+    },
+    {
+      "designator": "Q3",
+      "getID": 86,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 7,
+      "solidBodiesAfter": 7,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 15.82500696,
+        "minY": 39.67500244,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.125006959999997,
+        "maxY": 42.97500244,
+        "maxZ": 1.6070011800000001
+      },
+      "boundingBoxAfter": {
+        "minX": 15.82500696,
+        "minY": 39.67500244,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.125006959999997,
+        "maxY": 42.97500244,
+        "maxZ": 1.6070011800000001
+      }
+    },
+    {
+      "designator": "Q4",
+      "getID": 87,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 7,
+      "solidBodiesAfter": 7,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 15.82500442,
+        "minY": 35.2000025,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.125004419999996,
+        "maxY": 38.500002499999994,
+        "maxZ": 1.6070011800000001
+      },
+      "boundingBoxAfter": {
+        "minX": 15.82500442,
+        "minY": 35.2000025,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.125004419999996,
+        "maxY": 38.500002499999994,
+        "maxZ": 1.6070011800000001
+      }
+    },
+    {
+      "designator": "Q5",
+      "getID": 88,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 14,
+      "solidBodiesAfter": 14,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 13.754613619999999,
+        "minY": 20.699999679999998,
+        "minZ": 0.6570000600000091,
+        "maxX": 15.754613619999997,
+        "maxY": 22.799999679999996,
+        "maxZ": 1.83300006
+      },
+      "boundingBoxAfter": {
+        "minX": 13.754613619999999,
+        "minY": 20.699999679999998,
+        "minZ": 0.6570000600000091,
+        "maxX": 15.754613619999997,
+        "maxY": 22.799999679999996,
+        "maxZ": 1.83300006
+      }
+    },
+    {
+      "designator": "Q6",
+      "getID": 89,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 14,
+      "solidBodiesAfter": 14,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 11.256378840000002,
+        "minY": 20.71599914,
+        "minZ": 0.6570000600000091,
+        "maxX": 13.25637884,
+        "maxY": 22.81599914,
+        "maxZ": 1.83300006
+      },
+      "boundingBoxAfter": {
+        "minX": 11.256378840000002,
+        "minY": 20.71599914,
+        "minZ": 0.6570000600000091,
+        "maxX": 13.25637884,
+        "maxY": 22.81599914,
+        "maxZ": 1.83300006
+      }
+    },
+    {
+      "designator": "R1",
+      "getID": 90,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 10.999961760000001,
+        "minY": 42.07508375999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 11.499961760000001,
+        "maxY": 43.07508375999999,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 10.999961760000001,
+        "minY": 42.07508375999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 11.499961760000001,
+        "maxY": 43.07508375999999,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R10",
+      "getID": 91,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 9.8749602,
+        "minY": 10.199813499999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 10.3749602,
+        "maxY": 11.199813499999998,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 9.8749602,
+        "minY": 10.199813499999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 10.3749602,
+        "maxY": 11.199813499999998,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R11",
+      "getID": 92,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 16.699709059999996,
+        "minY": 6.826665560000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 17.19970906,
+        "maxY": 7.826665560000003,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 16.699709059999996,
+        "minY": 6.826665560000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 17.19970906,
+        "maxY": 7.826665560000003,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R12",
+      "getID": 93,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 17.80005838,
+        "minY": 6.824648799999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.300058380000003,
+        "maxY": 7.8246487999999985,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 17.80005838,
+        "minY": 6.824648799999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.300058380000003,
+        "maxY": 7.8246487999999985,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R13",
+      "getID": 94,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 22.92496204,
+        "minY": 25.150078240000003,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.42496204,
+        "maxY": 26.150078240000003,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 22.92496204,
+        "minY": 25.150078240000003,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.42496204,
+        "maxY": 26.150078240000003,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R14",
+      "getID": 95,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 22.92505956,
+        "minY": 22.6749219,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.42505956,
+        "maxY": 23.674921900000005,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 22.92505956,
+        "minY": 22.6749219,
+        "minZ": 0.8070011799999999,
+        "maxX": 23.42505956,
+        "maxY": 23.674921900000005,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R15",
+      "getID": 96,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.74992448,
+        "minY": 24.724955899999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.74992448,
+        "maxY": 25.224955899999998,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.74992448,
+        "minY": 24.724955899999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.74992448,
+        "maxY": 25.224955899999998,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R16",
+      "getID": 97,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.74993718,
+        "minY": 22.47496802,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.74993718,
+        "maxY": 22.97496802,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.74993718,
+        "minY": 22.47496802,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.74993718,
+        "maxY": 22.97496802,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R17",
+      "getID": 98,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.75008957999999,
+        "minY": 25.825302679999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.750089579999994,
+        "maxY": 26.325302679999997,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.75008957999999,
+        "minY": 25.825302679999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.750089579999994,
+        "maxY": 26.325302679999997,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R18",
+      "getID": 99,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.750104819999997,
+        "minY": 23.600062019999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.750104819999997,
+        "maxY": 24.100062019999992,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.750104819999997,
+        "minY": 23.600062019999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.750104819999997,
+        "maxY": 24.100062019999992,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R19",
+      "getID": 100,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 18.8502153,
+        "minY": 29.750084279999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.3502153,
+        "maxY": 30.750084279999996,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 18.8502153,
+        "minY": 29.750084279999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.3502153,
+        "maxY": 30.750084279999996,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R2",
+      "getID": 101,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 12.49995876,
+        "minY": 42.075081219999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 12.999958760000002,
+        "maxY": 43.075081219999994,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 12.49995876,
+        "minY": 42.075081219999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 12.999958760000002,
+        "maxY": 43.075081219999994,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R20",
+      "getID": 102,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.625093639999996,
+        "minY": 27.07505125999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.625093639999996,
+        "maxY": 27.575051259999995,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.625093639999996,
+        "minY": 27.07505125999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.625093639999996,
+        "maxY": 27.575051259999995,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R21",
+      "getID": 103,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 17.74996096,
+        "minY": 29.75008682,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.24996096,
+        "maxY": 30.75008682,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 17.74996096,
+        "minY": 29.75008682,
+        "minZ": 0.8070011799999999,
+        "maxX": 18.24996096,
+        "maxY": 30.75008682,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R22",
+      "getID": 104,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 12.74992524,
+        "minY": 26.749950579999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 13.74992524,
+        "maxY": 27.249950579999997,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 12.74992524,
+        "minY": 26.749950579999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 13.74992524,
+        "maxY": 27.249950579999997,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R23",
+      "getID": 105,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 13.57492486,
+        "minY": 19.224654479999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 14.57492486,
+        "maxY": 19.724654479999998,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 13.57492486,
+        "minY": 19.224654479999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 14.57492486,
+        "maxY": 19.724654479999998,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R24",
+      "getID": 106,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 8.924924,
+        "minY": 13.249957260000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 9.924924,
+        "maxY": 13.749957260000002,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 8.924924,
+        "minY": 13.249957260000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 9.924924,
+        "maxY": 13.749957260000002,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R25",
+      "getID": 107,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 13.499928819999996,
+        "minY": 17.999950300000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 14.499928819999997,
+        "maxY": 18.499950300000002,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 13.499928819999996,
+        "minY": 17.999950300000002,
+        "minZ": 0.8070011799999999,
+        "maxX": 14.499928819999997,
+        "maxY": 18.499950300000002,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R26",
+      "getID": 108,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 11.500087760000005,
+        "minY": 13.250049699999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 12.500087760000005,
+        "maxY": 13.750049699999998,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 11.500087760000005,
+        "minY": 13.250049699999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 12.500087760000005,
+        "maxY": 13.750049699999998,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R27",
+      "getID": 109,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 13.849927520000001,
+        "minY": 13.099956959999998,
+        "minZ": 0.80700118,
+        "maxX": 15.449927520000001,
+        "maxY": 13.899956959999997,
+        "maxZ": 1.2570011799999998
+      },
+      "boundingBoxAfter": {
+        "minX": 13.849927520000001,
+        "minY": 13.099956959999998,
+        "minZ": 0.80700118,
+        "maxX": 15.449927520000001,
+        "maxY": 13.899956959999997,
+        "maxZ": 1.2570011799999998
+      }
+    },
+    {
+      "designator": "R28",
+      "getID": 110,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 18.17205816,
+        "minY": 15.672018439999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.17205816,
+        "maxY": 16.17201843999999,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 18.17205816,
+        "minY": 15.672018439999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.17205816,
+        "maxY": 16.17201843999999,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R29",
+      "getID": 111,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 25.749957659999996,
+        "minY": 17.250081339999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 26.249957659999996,
+        "maxY": 18.250081339999998,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 25.749957659999996,
+        "minY": 17.250081339999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 26.249957659999996,
+        "maxY": 18.250081339999998,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R3",
+      "getID": 112,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.000056519999994,
+        "minY": 32.67492222,
+        "minZ": 0.8070011799999999,
+        "maxX": 20.500056519999994,
+        "maxY": 33.67492222,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.000056519999994,
+        "minY": 32.67492222,
+        "minZ": 0.8070011799999999,
+        "maxX": 20.500056519999994,
+        "maxY": 33.67492222,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R30",
+      "getID": 113,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 20.622317419999995,
+        "minY": 15.672018439999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.622317419999995,
+        "maxY": 16.17201843999999,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 20.622317419999995,
+        "minY": 15.672018439999992,
+        "minZ": 0.8070011799999999,
+        "maxX": 21.622317419999995,
+        "maxY": 16.17201843999999,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R31",
+      "getID": 114,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 23.07492618,
+        "minY": 16.74994772,
+        "minZ": 0.8070011799999999,
+        "maxX": 24.074926180000002,
+        "maxY": 17.24994772,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 23.07492618,
+        "minY": 16.74994772,
+        "minZ": 0.8070011799999999,
+        "maxX": 24.074926180000002,
+        "maxY": 17.24994772,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R32",
+      "getID": 115,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 26.075085279999996,
+        "minY": 15.000048739999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 27.075085279999996,
+        "maxY": 15.500048739999997,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 26.075085279999996,
+        "minY": 15.000048739999997,
+        "minZ": 0.8070011799999999,
+        "maxX": 27.075085279999996,
+        "maxY": 15.500048739999997,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R33",
+      "getID": 116,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 23.075088739999998,
+        "minY": 19.000050899999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 24.07508874,
+        "maxY": 19.500050899999994,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 23.075088739999998,
+        "minY": 19.000050899999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 24.07508874,
+        "maxY": 19.500050899999994,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R34",
+      "getID": 117,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 40.75005566,
+        "minY": 30.749919719999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 41.25005566,
+        "maxY": 31.74991971999999,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 40.75005566,
+        "minY": 30.749919719999994,
+        "minZ": 0.8070011799999999,
+        "maxX": 41.25005566,
+        "maxY": 31.74991971999999,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R35",
+      "getID": 118,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 36.84992724000001,
+        "minY": 4.099959719999998,
+        "minZ": 0.80700118,
+        "maxX": 38.44992724000001,
+        "maxY": 4.899959719999998,
+        "maxZ": 1.2570011799999998
+      },
+      "boundingBoxAfter": {
+        "minX": 36.84992724000001,
+        "minY": 4.099959719999998,
+        "minZ": 0.80700118,
+        "maxX": 38.44992724000001,
+        "maxY": 4.899959719999998,
+        "maxZ": 1.2570011799999998
+      }
+    },
+    {
+      "designator": "R36",
+      "getID": 119,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 41.00005515999999,
+        "minY": 28.174921059999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 41.50005515999999,
+        "maxY": 29.17492106,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 41.00005515999999,
+        "minY": 28.174921059999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 41.50005515999999,
+        "maxY": 29.17492106,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R37",
+      "getID": 120,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 39.4999581,
+        "minY": 4.500081439999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 39.9999581,
+        "maxY": 5.500081439999995,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 39.4999581,
+        "minY": 4.500081439999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 39.9999581,
+        "maxY": 5.500081439999995,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R38",
+      "getID": 121,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 40.74995813999999,
+        "minY": 4.500081439999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 41.24995813999999,
+        "maxY": 5.500081439999995,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 40.74995813999999,
+        "minY": 4.500081439999996,
+        "minZ": 0.8070011799999999,
+        "maxX": 41.24995813999999,
+        "maxY": 5.500081439999995,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R39",
+      "getID": 122,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 28.999958779999993,
+        "minY": 28.425083120000004,
+        "minZ": 0.8070011799999999,
+        "maxX": 29.499958779999996,
+        "maxY": 29.425083120000004,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 28.999958779999993,
+        "minY": 28.425083120000004,
+        "minZ": 0.8070011799999999,
+        "maxX": 29.499958779999996,
+        "maxY": 29.425083120000004,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R4",
+      "getID": 123,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 18.750053939999994,
+        "minY": 32.674919679999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.250053939999994,
+        "maxY": 33.674919679999995,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 18.750053939999994,
+        "minY": 32.674919679999995,
+        "minZ": 0.8070011799999999,
+        "maxX": 19.250053939999994,
+        "maxY": 33.674919679999995,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R40",
+      "getID": 124,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 37.999958559999996,
+        "minY": 28.2500822,
+        "minZ": 0.8070011799999999,
+        "maxX": 38.499958559999996,
+        "maxY": 29.2500822,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 37.999958559999996,
+        "minY": 28.2500822,
+        "minZ": 0.8070011799999999,
+        "maxX": 38.499958559999996,
+        "maxY": 29.2500822,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R41",
+      "getID": 125,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 43.24992519999999,
+        "minY": 9.24995002,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.24992519999999,
+        "maxY": 9.74995002,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 43.24992519999999,
+        "minY": 9.24995002,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.24992519999999,
+        "maxY": 9.74995002,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R42",
+      "getID": 126,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 43.25008776,
+        "minY": 4.224535620000001,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.25008776,
+        "maxY": 4.724535620000001,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 43.25008776,
+        "minY": 4.224535620000001,
+        "minZ": 0.8070011799999999,
+        "maxX": 44.25008776,
+        "maxY": 4.724535620000001,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R43",
+      "getID": 127,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 50.799920539999995,
+        "minY": 40.700039759999996,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 41.200039759999996,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 50.799920539999995,
+        "minY": 40.700039759999996,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 41.200039759999996,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R44",
+      "getID": 128,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 47.5268186,
+        "minY": 41.39991901999999,
+        "minZ": -1.15700068,
+        "maxX": 48.0268186,
+        "maxY": 42.39991902,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 47.5268186,
+        "minY": 41.39991901999999,
+        "minZ": -1.15700068,
+        "maxX": 48.0268186,
+        "maxY": 42.39991902,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R45",
+      "getID": 129,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 45.400088260000004,
+        "minY": 42.349953160000005,
+        "minZ": -1.15700068,
+        "maxX": 46.400088260000004,
+        "maxY": 42.849953160000005,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 45.400088260000004,
+        "minY": 42.349953160000005,
+        "minZ": -1.15700068,
+        "maxX": 46.400088260000004,
+        "maxY": 42.849953160000005,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R46",
+      "getID": 130,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 50.799920539999995,
+        "minY": 39.30004002,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 39.80004002,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 50.799920539999995,
+        "minY": 39.30004002,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 39.80004002,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R47",
+      "getID": 131,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 44.30008284,
+        "minY": 41.14809882000001,
+        "minZ": -1.15700068,
+        "maxX": 45.30008284000001,
+        "maxY": 41.64809882000001,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 44.30008284,
+        "minY": 41.14809882000001,
+        "minZ": -1.15700068,
+        "maxX": 45.30008284000001,
+        "maxY": 41.64809882000001,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R48",
+      "getID": 132,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 55.900082499999996,
+        "minY": 39.498091960000004,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 39.998091960000004,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 55.900082499999996,
+        "minY": 39.498091960000004,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 39.998091960000004,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R49",
+      "getID": 133,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 55.900082499999996,
+        "minY": 38.29623762000001,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 38.79623762000001,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 55.900082499999996,
+        "minY": 38.29623762000001,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 38.79623762000001,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R5",
+      "getID": 134,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 15.000053819999998,
+        "minY": 32.67491714,
+        "minZ": 0.8070011799999999,
+        "maxX": 15.500053819999998,
+        "maxY": 33.67491714,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 15.000053819999998,
+        "minY": 32.67491714,
+        "minZ": 0.8070011799999999,
+        "maxX": 15.500053819999998,
+        "maxY": 33.67491714,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R50",
+      "getID": 135,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 50.799920539999995,
+        "minY": 43.20003984,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 43.70003984,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 50.799920539999995,
+        "minY": 43.20003984,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 43.70003984,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R51",
+      "getID": 136,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 50.799920539999995,
+        "minY": 41.80004009999999,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 42.30004009999999,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 50.799920539999995,
+        "minY": 41.80004009999999,
+        "minZ": -1.15700068,
+        "maxX": 51.799920539999995,
+        "maxY": 42.30004009999999,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R52",
+      "getID": 137,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 55.900082499999996,
+        "minY": 43.15365488,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 43.65365488,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 55.900082499999996,
+        "minY": 43.15365488,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 43.65365488,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R53",
+      "getID": 138,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 55.900082499999996,
+        "minY": 41.95180054,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 42.45180054,
+        "maxZ": -0.8070006799999999
+      },
+      "boundingBoxAfter": {
+        "minX": 55.900082499999996,
+        "minY": 41.95180054,
+        "minZ": -1.15700068,
+        "maxX": 56.900082499999996,
+        "maxY": 42.45180054,
+        "maxZ": -0.8070006799999999
+      }
+    },
+    {
+      "designator": "R6",
+      "getID": 139,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 16.2500564,
+        "minY": 32.67492729999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 16.7500564,
+        "maxY": 33.6749273,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 16.2500564,
+        "minY": 32.67492729999999,
+        "minZ": 0.8070011799999999,
+        "maxX": 16.7500564,
+        "maxY": 33.6749273,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "R7",
+      "getID": 140,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 11.625010379999997,
+        "minY": 35.09993168,
+        "minZ": 0.8070011799999995,
+        "maxX": 14.825010379999998,
+        "maxY": 36.69993168,
+        "maxZ": 1.40700118
+      },
+      "boundingBoxAfter": {
+        "minX": 11.625010379999997,
+        "minY": 35.09993168,
+        "minZ": 0.8070011799999995,
+        "maxX": 14.825010379999998,
+        "maxY": 36.69993168,
+        "maxZ": 1.40700118
+      }
+    },
+    {
+      "designator": "R8",
+      "getID": 141,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 11.550009260000001,
+        "minY": 37.64993165999999,
+        "minZ": 0.8070011799999995,
+        "maxX": 14.750009260000002,
+        "maxY": 39.249931659999994,
+        "maxZ": 1.40700118
+      },
+      "boundingBoxAfter": {
+        "minX": 11.550009260000001,
+        "minY": 37.64993165999999,
+        "minZ": 0.8070011799999995,
+        "maxX": 14.750009260000002,
+        "maxY": 39.249931659999994,
+        "maxZ": 1.40700118
+      }
+    },
+    {
+      "designator": "R9",
+      "getID": 142,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 2,
+      "solidBodiesAfter": 2,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 10.975306980000003,
+        "minY": 10.199650939999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 11.475306980000003,
+        "maxY": 11.199650939999998,
+        "maxZ": 1.15700118
+      },
+      "boundingBoxAfter": {
+        "minX": 10.975306980000003,
+        "minY": 10.199650939999998,
+        "minZ": 0.8070011799999999,
+        "maxX": 11.475306980000003,
+        "maxY": 11.199650939999998,
+        "maxZ": 1.15700118
+      }
+    },
+    {
+      "designator": "T1",
+      "getID": 143,
+      "representationKind": "Subassembly",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 10,
+      "solidBodiesAfter": 10,
+      "nestedChildrenBefore": 11,
+      "nestedChildrenAfter": 11,
+      "boundingBoxBefore": {
+        "minX": 22.541480199999963,
+        "minY": 35.2942634,
+        "minZ": -1.9675983000000006,
+        "maxX": 43.17548019999999,
+        "maxY": 49.7942634,
+        "maxZ": 3.9324017
+      },
+      "boundingBoxAfter": {
+        "minX": 22.541480199999963,
+        "minY": 35.2942634,
+        "minZ": -1.9675983000000006,
+        "maxX": 43.17548019999999,
+        "maxY": 49.7942634,
+        "maxZ": 3.9324017
+      }
+    },
+    {
+      "designator": "T2",
+      "getID": 144,
+      "representationKind": "Subassembly",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 3,
+      "nestedChildrenAfter": 3,
+      "boundingBoxBefore": {
+        "minX": 30.532003959999994,
+        "minY": 14.408998360000002,
+        "minZ": 0.8070011800000001,
+        "maxX": 39.16800395999999,
+        "maxY": 22.790998360000003,
+        "maxZ": 4.867000679999999
+      },
+      "boundingBoxAfter": {
+        "minX": 30.532003959999994,
+        "minY": 14.408998360000002,
+        "minZ": 0.8070011800000001,
+        "maxX": 39.16800395999999,
+        "maxY": 22.790998360000003,
+        "maxZ": 4.867000679999999
+      }
+    },
+    {
+      "designator": "U1",
+      "getID": 145,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 18.950009899999998,
+        "minY": 5.124988519999999,
+        "minZ": 0.83240008,
+        "maxX": 21.9500099,
+        "maxY": 7.624988519999999,
+        "maxZ": 1.9324000800000003
+      },
+      "boundingBoxAfter": {
+        "minX": 18.950009899999998,
+        "minY": 5.124988519999999,
+        "minZ": 0.83240008,
+        "maxX": 21.9500099,
+        "maxY": 7.624988519999999,
+        "maxZ": 1.9324000800000003
+      }
+    },
+    {
+      "designator": "U10",
+      "getID": 146,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 39.00000839999999,
+        "minY": 7.0000007800000015,
+        "minZ": 0.83240008,
+        "maxX": 41.5000084,
+        "maxY": 10.00000078,
+        "maxZ": 1.9324000800000003
+      },
+      "boundingBoxAfter": {
+        "minX": 39.00000839999999,
+        "minY": 7.0000007800000015,
+        "minZ": 0.83240008,
+        "maxX": 41.5000084,
+        "maxY": 10.00000078,
+        "maxZ": 1.9324000800000003
+      }
+    },
+    {
+      "designator": "U11",
+      "getID": 147,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 52.77651677999999,
+        "minY": 39.25999061999999,
+        "minZ": -1.72700168,
+        "maxX": 54.776516779999994,
+        "maxY": 41.239990619999986,
+        "maxZ": -0.8070016799999998
+      },
+      "boundingBoxAfter": {
+        "minX": 52.77651677999999,
+        "minY": 39.25999061999999,
+        "minZ": -1.72700168,
+        "maxX": 54.776516779999994,
+        "maxY": 41.239990619999986,
+        "maxZ": -0.8070016799999998
+      }
+    },
+    {
+      "designator": "U12",
+      "getID": 148,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 52.80000161999999,
+        "minY": 41.75999069999999,
+        "minZ": -1.72700168,
+        "maxX": 54.80000161999999,
+        "maxY": 43.73999069999998,
+        "maxZ": -0.8070016799999998
+      },
+      "boundingBoxAfter": {
+        "minX": 52.80000161999999,
+        "minY": 41.75999069999999,
+        "minZ": -1.72700168,
+        "maxX": 54.80000161999999,
+        "maxY": 43.73999069999998,
+        "maxZ": -0.8070016799999998
+      }
+    },
+    {
+      "designator": "U2",
+      "getID": 149,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 10.260008519999998,
+        "minY": 4.749999199999998,
+        "minZ": 0.80700118,
+        "maxX": 14.240008519999998,
+        "maxY": 8.749999199999998,
+        "maxZ": 1.7270011799999998
+      },
+      "boundingBoxAfter": {
+        "minX": 10.260008519999998,
+        "minY": 4.749999199999998,
+        "minZ": 0.80700118,
+        "maxX": 14.240008519999998,
+        "maxY": 8.749999199999998,
+        "maxZ": 1.7270011799999998
+      }
+    },
+    {
+      "designator": "U3",
+      "getID": 150,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 22,
+      "solidBodiesAfter": 22,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 15.25001122,
+        "minY": 24.250005919999996,
+        "minZ": 0.7969999200000001,
+        "maxX": 19.25001122,
+        "maxY": 28.25000592,
+        "maxZ": 1.70199992
+      },
+      "boundingBoxAfter": {
+        "minX": 15.25001122,
+        "minY": 24.250005919999996,
+        "minZ": 0.7969999200000001,
+        "maxX": 19.25001122,
+        "maxY": 28.25000592,
+        "maxZ": 1.70199992
+      }
+    },
+    {
+      "designator": "U4",
+      "getID": 151,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 11.815513619999999,
+        "minY": 14.499998479999997,
+        "minZ": 0.83240008,
+        "maxX": 14.31551362,
+        "maxY": 17.49999848,
+        "maxZ": 1.9324000800000003
+      },
+      "boundingBoxAfter": {
+        "minX": 11.815513619999999,
+        "minY": 14.499998479999997,
+        "minZ": 0.83240008,
+        "maxX": 14.31551362,
+        "maxY": 17.49999848,
+        "maxZ": 1.9324000800000003
+      }
+    },
+    {
+      "designator": "U5",
+      "getID": 152,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 39.950006,
+        "minY": 13.400000679999998,
+        "minZ": 0.8070011799999862,
+        "maxX": 42.95000600000001,
+        "maxY": 16.400000679999998,
+        "maxZ": 2.10700118
+      },
+      "boundingBoxAfter": {
+        "minX": 39.950006,
+        "minY": 13.400000679999998,
+        "minZ": 0.8070011799999862,
+        "maxX": 42.95000600000001,
+        "maxY": 16.400000679999998,
+        "maxZ": 2.10700118
+      }
+    },
+    {
+      "designator": "U6",
+      "getID": 153,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 18.496975999999997,
+        "minY": 16.921969759999996,
+        "minZ": 0.83240008,
+        "maxX": 20.996976,
+        "maxY": 19.92196976,
+        "maxZ": 1.9324000800000003
+      },
+      "boundingBoxAfter": {
+        "minX": 18.496975999999997,
+        "minY": 16.921969759999996,
+        "minZ": 0.83240008,
+        "maxX": 20.996976,
+        "maxY": 19.92196976,
+        "maxZ": 1.9324000800000003
+      }
+    },
+    {
+      "designator": "U7",
+      "getID": 154,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 37.94975436,
+        "minY": 30.250000999999997,
+        "minZ": 0.8070011799999844,
+        "maxX": 40.04975436,
+        "maxY": 32.250001,
+        "maxZ": 1.7570011799999998
+      },
+      "boundingBoxAfter": {
+        "minX": 37.94975436,
+        "minY": 30.250000999999997,
+        "minZ": 0.8070011799999844,
+        "maxX": 40.04975436,
+        "maxY": 32.250001,
+        "maxZ": 1.7570011799999998
+      }
+    },
+    {
+      "designator": "U8",
+      "getID": 155,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 30.602506460000004,
+        "minY": 27.550211139999995,
+        "minZ": 0.8070011800000001,
+        "maxX": 36.597506460000005,
+        "maxY": 32.455211139999996,
+        "maxZ": 2.65700118
+      },
+      "boundingBoxAfter": {
+        "minX": 30.602506460000004,
+        "minY": 27.550211139999995,
+        "minZ": 0.8070011800000001,
+        "maxX": 36.597506460000005,
+        "maxY": 32.455211139999996,
+        "maxZ": 2.65700118
+      }
+    },
+    {
+      "designator": "U9",
+      "getID": 156,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 23.650707195242997,
+        "minY": 29.498666384661995,
+        "minZ": 0.8070011800000001,
+        "maxX": 26.851135588277,
+        "maxY": 31.999505591817996,
+        "maxZ": 1.44700118
+      },
+      "boundingBoxAfter": {
+        "minX": 23.650707195242997,
+        "minY": 29.498666384661995,
+        "minZ": 0.8070011800000001,
+        "maxX": 26.851135588277,
+        "maxY": 31.999505591817996,
+        "maxZ": 1.44700118
+      }
+    },
+    {
+      "designator": "UA1",
+      "getID": 157,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 8.165259200000001,
+        "minY": 14.999998560000002,
+        "minZ": 0.8324002599999999,
+        "maxX": 10.765259200000004,
+        "maxY": 21.99999856,
+        "maxZ": 2.9274002599999998
+      },
+      "boundingBoxAfter": {
+        "minX": 8.165259200000001,
+        "minY": 14.999998560000002,
+        "minZ": 0.8324002599999999,
+        "maxX": 10.765259200000004,
+        "maxY": 21.99999856,
+        "maxZ": 2.9274002599999998
+      }
+    },
+    {
+      "designator": "UA2",
+      "getID": 158,
+      "representationKind": "Part",
+      "reopenStatus": "Verified",
+      "reopenResidualMm": 0,
+      "solidBodiesBefore": 1,
+      "solidBodiesAfter": 1,
+      "nestedChildrenBefore": 0,
+      "nestedChildrenAfter": 0,
+      "boundingBoxBefore": {
+        "minX": 30.100003920000002,
+        "minY": 5.60085742,
+        "minZ": 0.8324002599999999,
+        "maxX": 37.100003920000006,
+        "maxY": 8.200857420000002,
+        "maxZ": 2.9274002599999998
+      },
+      "boundingBoxAfter": {
+        "minX": 30.100003920000002,
+        "minY": 5.60085742,
+        "minZ": 0.8324002599999999,
+        "maxX": 37.100003920000006,
+        "maxY": 8.200857420000002,
+        "maxZ": 2.9274002599999998
+      }
+    }
+  ],
+  "counts": {
+    "logical": 130,
+    "reopenedVerified": 130,
+    "geometrylessWithBody": 0
+  },
+  "nestedTransforms": {
+    "status": "Preserved",
+    "maxResidualMm": 0,
+    "evidence": "nested-transform-verification.json",
+    "subassemblies": [
+      {
+        "designator": "J1",
+        "actualChildCount": 1,
+        "sourceChildCount": 1,
+        "maxResidualMm": 0
+      },
+      {
+        "designator": "J2",
+        "actualChildCount": 1,
+        "sourceChildCount": 1,
+        "maxResidualMm": 0
+      },
+      {
+        "designator": "L2",
+        "actualChildCount": 1,
+        "sourceChildCount": 1,
+        "maxResidualMm": 0
+      },
+      {
+        "designator": "T1",
+        "actualChildCount": 1,
+        "sourceChildCount": 1,
+        "maxResidualMm": 0
+      },
+      {
+        "designator": "T2",
+        "actualChildCount": 1,
+        "sourceChildCount": 1,
+        "maxResidualMm": 0
+      }
+    ]
+  }
+}
