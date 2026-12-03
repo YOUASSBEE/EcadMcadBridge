@@ -1,8 +1,8 @@
 {
   "schema": "ecad-mcad-bridge/br154-artifact-integrity",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.3.0",
   "task": "BRIDGE-000154",
-  "note": "BRIDGE-000146 and BRIDGE-000153 were not modified. PcbDoc was not modified. BRIDGE-000154 is a new assembly and a new editable PCB part.",
+  "note": "BRIDGE-000146 and BRIDGE-000153 were not modified. PcbDoc was not modified. BRIDGE-000154 is a new assembly and a new editable PCB part with the top-edge notch.",
   "hashes": {
     "pcbDoc": {
       "path": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
@@ -32,17 +32,17 @@
     "assembly154": {
       "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.SLDASM",
       "exists": true,
-      "sha256": "35a30752f428f592858c205dffee662c8116431b44edc8dad3661ce8f43fd304"
+      "sha256": "dfbc86d63f532427346419fa7b1a98d6a473b320c68268c290cb7faca1ab5f10"
     },
     "sidecar154": {
       "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.bridge-sync.json",
       "exists": true,
-      "sha256": "ccc647bba2606c89b8d53c5ca73a71584b0714fb1163a5b73f64d845813ec18b"
+      "sha256": "e84128baf63a1d6c9bcd01d1cfaa535dc481a987e0d78f2f42765270164b8aaa"
     },
     "editablePcb": {
       "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_editable.SLDPRT",
       "exists": true,
-      "sha256": "625db42b01485ac50aaee7c39da8b0238ab58eeab566ec831b48e4fbf2dcd857"
+      "sha256": "31808c425399f61a9cd103fb7b2bc43418d713803c3e1d8069ca9b8f7c05196f"
     },
     "operatorPlacementFinal": {
       "path": "D:\\Git\\Projects\\EcadMcadBridge\\.agent\\calibrations\\BRIDGE-000146\\operator-placement-final.json",

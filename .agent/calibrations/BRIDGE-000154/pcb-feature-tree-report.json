@@ -1,14 +1,15 @@
 {
   "schema": "ecad-mcad-bridge/br154-pcb-feature-tree-report",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000154",
   "status": "passed",
   "partPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_editable.SLDPRT",
   "thicknessMm": 1.61400236,
   "outline": "PCB_Outline_Extrude (sketch \u002B extrude)",
+  "topNotch": "PCB_TopNotch_Cut (X 30.039..37.139, Z 35.109..50)",
   "padHoles": 15,
   "mountingCutouts": 4,
-  "holeMode": "inner contours in the same editable sketch as the outer contour",
+  "holeMode": "inner contours in the outline sketch",
   "featureNames": [
     "Favorites",
     "History",
@@ -30,6 +31,8 @@
     "Tables",
     "\u042D\u0441\u043A\u0438\u04371",
     "PCB_Outline_Extrude",
+    "\u042D\u0441\u043A\u0438\u04372",
+    "PCB_TopNotch_Cut",
     "Notes",
     "Notes Area",
     "Notes1___EndTag___",
@@ -47,5 +50,5 @@
     1.614002,
     50
   ],
-  "note": "Native feature-based PCB. Pad holes and mounting cutouts are editable inner contours in the outline sketch; the board rebuilds from the sketch and extrude."
+  "note": "Native feature-based PCB with the top-edge notch restored. Pad holes and mounting cutouts are editable inner contours; the notch is a separate editable cut feature."
 }

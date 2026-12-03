@@ -1,10 +1,10 @@
 {
   "schema": "ecad-mcad-bridge/br154-save-reopen-report",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.2.0",
   "task": "BRIDGE-000154",
   "status": "passed",
   "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.SLDASM",
-  "assemblySha256": "35a30752f428f592858c205dffee662c8116431b44edc8dad3661ce8f43fd304",
+  "assemblySha256": "dfbc86d63f532427346419fa7b1a98d6a473b320c68268c290cb7faca1ab5f10",
   "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.bridge-sync.json",
   "placed": 128,
   "reopened": 128,

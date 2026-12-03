@@ -1,18 +1,22 @@
 {
   "schema": "ecad-mcad-bridge/br154-placement-transform-report",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.2.0",
   "task": "BRIDGE-000154",
   "contract": {
-    "top": "boardTop + StandoffHeight",
-    "bottom": "boardBottom - StandoffHeight",
-    "p_reference": [
-      0,
-      0,
-      0
+    "top": "boardTop + StandoffHeight - (R * p_reference).z",
+    "bottom": "boardBottom - StandoffHeight - (R * p_reference).z",
+    "p_reference": "local point of the component that carries the standoff reference: lowest geometry point for Top Parts, highest geometry point for Bottom Parts, model origin for the T1 subassembly",
+    "semantics": "StandoffHeight is measured from the component origin (operator clarification 2026-12-04); the p_reference term removes that origin offset so the model lands where the standoff says.",
+    "notUsed": [
+      "Dz",
+      "localMinZ as a height",
+      "bbox height",
+      "BRIDGE-000146/000153 numeric fitting"
     ]
   },
   "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.SLDASM",
-  "assemblySha256": "35a30752f428f592858c205dffee662c8116431b44edc8dad3661ce8f43fd304",
+  "assemblySha256": "dfbc86d63f532427346419fa7b1a98d6a473b320c68268c290cb7faca1ab5f10",
+  "formulaResidualMaxMm": 2.220446049250313e-16,
   "counts": {
     "total": 130,
     "verified": 127,
@@ -23,11 +27,18 @@
     {
       "designator": "C1",
       "componentId": "altium:component:UOOQEMYR",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.55,
+        -0.0,
+        -1.2
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000002,
+      "deltaZmm": 2.220446049250313e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 118,
       "occurrenceName": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b-1",
       "verified": true,
@@ -36,11 +47,18 @@
     {
       "designator": "C10",
       "componentId": "altium:component:FCRKMJUU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.512,
+        0,
+        0.4
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 130,
       "occurrenceName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f-1",
       "verified": true,
@@ -49,11 +67,18 @@
     {
       "designator": "C11",
       "componentId": "altium:component:UKPFKMXF",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.55,
+        0,
+        0.75
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 33,
       "occurrenceName": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380-1",
       "verified": true,
@@ -62,11 +87,18 @@
     {
       "designator": "C12",
       "componentId": "altium:component:XTMAFVRV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -0.01700022,
+      "pReferenceLocal": [
+        -0.612,
+        1.262,
+        -0.637
+      ],
       "oldZmm": 1.4440001599999999,
-      "newZmm": 0.79000096,
-      "deltaZmm": -0.6539991999999999,
+      "newZmm": 1.4270009791964209,
+      "deltaZmm": -0.016999180803578984,
+      "lowestPointGapMm": -0.017,
       "getID": 127,
       "occurrenceName": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238-1",
       "verified": true,
@@ -75,11 +107,18 @@
     {
       "designator": "C13",
       "componentId": "altium:component:SFPCFTXK",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 89,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-1",
       "verified": true,
@@ -88,11 +127,18 @@
     {
       "designator": "C14",
       "componentId": "altium:component:DINQSMLT",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.512,
+        0,
+        0.4
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 131,
       "occurrenceName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f-2",
       "verified": true,
@@ -101,11 +147,18 @@
     {
       "designator": "C15",
       "componentId": "altium:component:ELGUYTVW",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 90,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-2",
       "verified": true,
@@ -114,11 +167,18 @@
     {
       "designator": "C16",
       "componentId": "altium:component:CORLRLQK",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 91,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-3",
       "verified": true,
@@ -127,11 +187,18 @@
     {
       "designator": "C17",
       "componentId": "altium:component:HBCMFMNX",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 92,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-4",
       "verified": true,
@@ -140,11 +207,18 @@
     {
       "designator": "C18",
       "componentId": "altium:component:AEMDYIBJ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 93,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-5",
       "verified": true,
@@ -153,11 +227,18 @@
     {
       "designator": "C19",
       "componentId": "altium:component:OSQDYDVU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 94,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-6",
       "verified": true,
@@ -166,11 +247,18 @@
     {
       "designator": "C2",
       "componentId": "altium:component:HOKYDWLG",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.55,
+        0,
+        -1.2
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0,
       "getID": 119,
       "occurrenceName": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b-2",
       "verified": true,
@@ -179,11 +267,18 @@
     {
       "designator": "C20",
       "componentId": "altium:component:TSNIRJGY",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 95,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-7",
       "verified": true,
@@ -192,11 +287,18 @@
     {
       "designator": "C21",
       "componentId": "altium:component:BBUNBJTI",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 96,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-8",
       "verified": true,
@@ -205,11 +307,18 @@
     {
       "designator": "C22",
       "componentId": "altium:component:RXKKLDSU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 97,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-9",
       "verified": true,
@@ -218,11 +327,18 @@
     {
       "designator": "C23",
       "componentId": "altium:component:XIAEUYVJ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 98,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-10",
       "verified": true,
@@ -231,11 +347,18 @@
     {
       "designator": "C24",
       "componentId": "altium:component:HAUPOTFL",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 99,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-11",
       "verified": true,
@@ -244,11 +367,18 @@
     {
       "designator": "C25",
       "componentId": "altium:component:IKPQYLNG",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 100,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-12",
       "verified": true,
@@ -257,11 +387,18 @@
     {
       "designator": "C26",
       "componentId": "altium:component:ESVPJHFU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 101,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-13",
       "verified": true,
@@ -270,11 +407,18 @@
     {
       "designator": "C27",
       "componentId": "altium:component:CVTQGEML",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        -0.0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 102,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-14",
       "verified": true,
@@ -283,11 +427,18 @@
     {
       "designator": "C28",
       "componentId": "altium:component:DNVKBPNU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 103,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-15",
       "verified": true,
@@ -296,11 +447,18 @@
     {
       "designator": "C29",
       "componentId": "altium:component:RKOWLKUD",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 104,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-16",
       "verified": true,
@@ -309,11 +467,14 @@
     {
       "designator": "C3",
       "componentId": "altium:component:CKQBALJU",
+      "kind": "Geometryless",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
-      "oldZmm": 1.83240172,
-      "newZmm": 0.81970118,
-      "deltaZmm": -1.01270054,
+      "pReferenceLocal": null,
+      "oldZmm": null,
+      "newZmm": null,
+      "deltaZmm": null,
+      "lowestPointGapMm": null,
       "getID": null,
       "occurrenceName": null,
       "verified": false,
@@ -322,11 +483,18 @@
     {
       "designator": "C30",
       "componentId": "altium:component:VVWCDDQD",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 105,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-17",
       "verified": true,
@@ -335,11 +503,18 @@
     {
       "designator": "C31",
       "componentId": "altium:component:QKEDUXYG",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 106,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-18",
       "verified": true,
@@ -348,11 +523,18 @@
     {
       "designator": "C32",
       "componentId": "altium:component:WMGLQCXM",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        -0.0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 107,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-19",
       "verified": true,
@@ -361,11 +543,18 @@
     {
       "designator": "C33",
       "componentId": "altium:component:YYYWXCMO",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 108,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-20",
       "verified": true,
@@ -374,11 +563,18 @@
     {
       "designator": "C34",
       "componentId": "altium:component:IEHSNVJO",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        -0.0,
+        0.25
+      ],
       "oldZmm": -0.80700068,
-      "newZmm": -0.80700118,
-      "deltaZmm": -4.999999999588667e-07,
+      "newZmm": -0.8070011800000001,
+      "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -2.138002,
       "getID": 109,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-21",
       "verified": true,
@@ -387,11 +583,18 @@
     {
       "designator": "C35",
       "componentId": "altium:component:KUUSBQGN",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": -0.80700068,
       "newZmm": -0.80700118,
       "deltaZmm": -4.999999999588667e-07,
+      "lowestPointGapMm": -2.138002,
       "getID": 110,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-22",
       "verified": true,
@@ -400,11 +603,18 @@
     {
       "designator": "C36",
       "componentId": "altium:component:SVOLUPTW",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": -0.80700068,
       "newZmm": -0.80700118,
       "deltaZmm": -4.999999999588667e-07,
+      "lowestPointGapMm": -2.138002,
       "getID": 111,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-23",
       "verified": true,
@@ -413,11 +623,18 @@
     {
       "designator": "C37",
       "componentId": "altium:component:SQMHHCOO",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        -0.0,
+        0.25
+      ],
       "oldZmm": -0.80700068,
-      "newZmm": -0.80700118,
-      "deltaZmm": -4.999999999588667e-07,
+      "newZmm": -0.8070011800000001,
+      "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -2.138002,
       "getID": 112,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-24",
       "verified": true,
@@ -426,11 +643,14 @@
     {
       "designator": "C4",
       "componentId": "altium:component:RWTWBEER",
+      "kind": "Geometryless",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
-      "oldZmm": 1.83240172,
-      "newZmm": 0.81970118,
-      "deltaZmm": -1.01270054,
+      "pReferenceLocal": null,
+      "oldZmm": null,
+      "newZmm": null,
+      "deltaZmm": null,
+      "lowestPointGapMm": null,
       "getID": null,
       "occurrenceName": null,
       "verified": false,
@@ -439,11 +659,14 @@
     {
       "designator": "C5",
       "componentId": "altium:component:LDQTTLHD",
+      "kind": "Geometryless",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
-      "oldZmm": 1.83240172,
-      "newZmm": 0.81970118,
-      "deltaZmm": -1.01270054,
+      "pReferenceLocal": null,
+      "oldZmm": null,
+      "newZmm": null,
+      "deltaZmm": null,
+      "lowestPointGapMm": null,
       "getID": null,
       "occurrenceName": null,
       "verified": false,
@@ -452,11 +675,18 @@
     {
       "designator": "C6",
       "componentId": "altium:component:XDHAOCVR",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.55,
+        0,
+        0.75
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 34,
       "occurrenceName": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380-2",
       "verified": true,
@@ -465,11 +695,18 @@
     {
       "designator": "C7",
       "componentId": "altium:component:NIUMCYGV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.512,
+        0,
+        0.4
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 132,
       "occurrenceName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f-3",
       "verified": true,
@@ -478,11 +715,18 @@
     {
       "designator": "C8",
       "componentId": "altium:component:KSAVBNMN",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 113,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-25",
       "verified": true,
@@ -491,11 +735,18 @@
     {
       "designator": "C9",
       "componentId": "altium:component:ABIQVBJS",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.312,
+        -0.0,
+        0.25
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 114,
       "occurrenceName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-26",
       "verified": true,
@@ -504,11 +755,18 @@
     {
       "designator": "D1",
       "componentId": "altium:component:UOFLTWHJ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 133,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-1",
       "verified": true,
@@ -517,11 +775,18 @@
     {
       "designator": "D2",
       "componentId": "altium:component:MGESLAHX",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 134,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-2",
       "verified": true,
@@ -530,11 +795,18 @@
     {
       "designator": "D3",
       "componentId": "altium:component:WGYJHJOF",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 135,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-3",
       "verified": true,
@@ -543,11 +815,18 @@
     {
       "designator": "D4",
       "componentId": "altium:component:WUNPQLDP",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 136,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-4",
       "verified": true,
@@ -556,11 +835,18 @@
     {
       "designator": "D5",
       "componentId": "altium:component:GJOUXQJK",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000003,
+      "deltaZmm": 3.3306690738754696e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 137,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-5",
       "verified": true,
@@ -569,11 +855,18 @@
     {
       "designator": "D6",
       "componentId": "altium:component:TJEBOMHM",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000003,
+      "deltaZmm": 3.3306690738754696e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 138,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-6",
       "verified": true,
@@ -582,11 +875,18 @@
     {
       "designator": "D7",
       "componentId": "altium:component:JVCFXLTY",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 139,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-7",
       "verified": true,
@@ -595,11 +895,18 @@
     {
       "designator": "D8",
       "componentId": "altium:component:SOKNTAMC",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 140,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-8",
       "verified": true,
@@ -608,11 +915,18 @@
     {
       "designator": "D9",
       "componentId": "altium:component:DFSPFOXI",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.771172,
+        -0.0,
+        -0.546172
+      ],
       "oldZmm": -0.8070011800000001,
-      "newZmm": -0.80700118,
-      "deltaZmm": 1.1102230246251565e-16,
+      "newZmm": -0.8070011800000005,
+      "deltaZmm": -4.440892098500626e-16,
+      "lowestPointGapMm": -2.714002,
       "getID": 141,
       "occurrenceName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-9",
       "verified": true,
@@ -621,11 +935,18 @@
     {
       "designator": "J1",
       "componentId": "altium:component:DSEOESKO",
+      "kind": "Subassembly",
       "side": "TopLayer",
       "standoffHeightMm": -0.0010007599999999998,
+      "pReferenceLocal": [
+        0.0,
+        0.0,
+        0.0
+      ],
       "oldZmm": 0.80800194,
       "newZmm": 0.8060004199999999,
       "deltaZmm": -0.00200152000000009,
+      "lowestPointGapMm": -0.002001,
       "getID": 28,
       "occurrenceName": "sub-J1-1",
       "verified": true,
@@ -634,11 +955,18 @@
     {
       "designator": "J2",
       "componentId": "altium:component:IFWRXQHR",
+      "kind": "Subassembly",
       "side": "TopLayer",
       "standoffHeightMm": -0.0010007599999999998,
+      "pReferenceLocal": [
+        0.0,
+        0.0,
+        0.0
+      ],
       "oldZmm": 0.80800194,
       "newZmm": 0.8060004199999999,
       "deltaZmm": -0.00200152000000009,
+      "lowestPointGapMm": -0.002001,
       "getID": 29,
       "occurrenceName": "sub-J2-1",
       "verified": true,
@@ -647,11 +975,18 @@
     {
       "designator": "L1",
       "componentId": "altium:component:BCEEDHTH",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        4.45,
+        -2.35,
+        -0.2
+      ],
       "oldZmm": 1.0324007800000001,
-      "newZmm": 0.81970118,
-      "deltaZmm": -0.2126996000000001,
+      "newZmm": 1.019701174947575,
+      "deltaZmm": -0.012699605052425067,
+      "lowestPointGapMm": 0.0127,
       "getID": 120,
       "occurrenceName": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621-1",
       "verified": true,
@@ -660,11 +995,18 @@
     {
       "designator": "L2",
       "componentId": "altium:component:ETAQXOJF",
+      "kind": "Subassembly",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.0,
+        0.0,
+        0.0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 30,
       "occurrenceName": "sub-L2-1",
       "verified": true,
@@ -673,11 +1015,18 @@
     {
       "designator": "P1",
       "componentId": "altium:component:ONSBUKYD",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -3.9499997199999997,
+      "pReferenceLocal": [
+        -0.181618,
+        0.25,
+        -3.95
+      ],
       "oldZmm": 0.7570011800000004,
-      "newZmm": -3.14299854,
-      "deltaZmm": -3.8999997200000003,
+      "newZmm": 0.8070012692651369,
+      "deltaZmm": 0.05000008926513655,
+      "lowestPointGapMm": -3.95,
       "getID": 151,
       "occurrenceName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-1",
       "verified": true,
@@ -686,11 +1035,18 @@
     {
       "designator": "P2",
       "componentId": "altium:component:AWBUJNMD",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -3.9499997199999997,
+      "pReferenceLocal": [
+        -0.181618,
+        0.25,
+        -3.95
+      ],
       "oldZmm": 0.7570011800000004,
-      "newZmm": -3.14299854,
-      "deltaZmm": -3.8999997200000003,
+      "newZmm": 0.8070012692651369,
+      "deltaZmm": 0.05000008926513655,
+      "lowestPointGapMm": -3.95,
       "getID": 152,
       "occurrenceName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-2",
       "verified": true,
@@ -699,11 +1055,18 @@
     {
       "designator": "P3",
       "componentId": "altium:component:POUJSYOF",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -3.9499997199999997,
+      "pReferenceLocal": [
+        -0.181618,
+        0.25,
+        -3.95
+      ],
       "oldZmm": 0.7570011800000004,
-      "newZmm": -3.14299854,
-      "deltaZmm": -3.8999997200000003,
+      "newZmm": 0.8070012692651369,
+      "deltaZmm": 0.05000008926513655,
+      "lowestPointGapMm": -3.95,
       "getID": 153,
       "occurrenceName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-3",
       "verified": true,
@@ -712,11 +1075,18 @@
     {
       "designator": "P4",
       "componentId": "altium:component:CUMNEHBW",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -3.9499997199999997,
+      "pReferenceLocal": [
+        -0.181618,
+        0.25,
+        -3.95
+      ],
       "oldZmm": 0.7570011800000004,
-      "newZmm": -3.14299854,
-      "deltaZmm": -3.8999997200000003,
+      "newZmm": 0.8070012692651369,
+      "deltaZmm": 0.05000008926513655,
+      "lowestPointGapMm": -3.95,
       "getID": 154,
       "occurrenceName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-4",
       "verified": true,
@@ -725,11 +1095,18 @@
     {
       "designator": "P5",
       "componentId": "altium:component:IHSIWDUT",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -3.9499997199999997,
+      "pReferenceLocal": [
+        -0.181618,
+        0.25,
+        -3.95
+      ],
       "oldZmm": 0.7570011800000004,
-      "newZmm": -3.14299854,
-      "deltaZmm": -3.8999997200000003,
+      "newZmm": 0.8070012692651369,
+      "deltaZmm": 0.05000008926513655,
+      "lowestPointGapMm": -3.95,
       "getID": 155,
       "occurrenceName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-5",
       "verified": true,
@@ -738,11 +1115,18 @@
     {
       "designator": "Q1",
       "componentId": "altium:component:CXDDVJCO",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.65,
+        -0.0,
+        -1.125
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000002,
+      "deltaZmm": 2.220446049250313e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 121,
       "occurrenceName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-1",
       "verified": true,
@@ -751,11 +1135,18 @@
     {
       "designator": "Q2",
       "componentId": "altium:component:KSIJIDWQ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.65,
+        0,
+        -1.125
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0,
       "getID": 122,
       "occurrenceName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-2",
       "verified": true,
@@ -764,11 +1155,18 @@
     {
       "designator": "Q3",
       "componentId": "altium:component:JBSUKBIQ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.65,
+        -0.0,
+        -1.125
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000002,
+      "deltaZmm": 2.220446049250313e-16,
+      "lowestPointGapMm": 0.0,
       "getID": 123,
       "occurrenceName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-3",
       "verified": true,
@@ -777,11 +1175,18 @@
     {
       "designator": "Q4",
       "componentId": "altium:component:CIHQPSLW",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.65,
+        0,
+        -1.125
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0,
       "getID": 124,
       "occurrenceName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-4",
       "verified": true,
@@ -790,11 +1195,18 @@
     {
       "designator": "Q5",
       "componentId": "altium:component:IMKYGVMW",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -0.07500111999999999,
+      "pReferenceLocal": [
+        -0.128841,
+        1.05,
+        -0.075
+      ],
       "oldZmm": 0.8820023,
-      "newZmm": 0.73200006,
-      "deltaZmm": -0.15000224000000006,
+      "newZmm": 0.8070000635623088,
+      "deltaZmm": -0.07500223643769122,
+      "lowestPointGapMm": -0.075001,
       "getID": 143,
       "occurrenceName": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52-1",
       "verified": true,
@@ -803,11 +1215,18 @@
     {
       "designator": "Q6",
       "componentId": "altium:component:BLTVICNI",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -0.07500111999999999,
+      "pReferenceLocal": [
+        -0.128841,
+        1.05,
+        -0.075
+      ],
       "oldZmm": 0.8820023,
-      "newZmm": 0.73200006,
-      "deltaZmm": -0.15000224000000006,
+      "newZmm": 0.8070000635623088,
+      "deltaZmm": -0.07500223643769122,
+      "lowestPointGapMm": -0.075001,
       "getID": 144,
       "occurrenceName": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52-2",
       "verified": true,
@@ -816,11 +1235,18 @@
     {
       "designator": "R1",
       "componentId": "altium:component:XDNRDAHR",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 40,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-1",
       "verified": true,
@@ -829,11 +1255,18 @@
     {
       "designator": "R10",
       "componentId": "altium:component:OWBWTPDN",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 41,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-2",
       "verified": true,
@@ -842,11 +1275,18 @@
     {
       "designator": "R11",
       "componentId": "altium:component:QRAIGMDO",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 42,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-3",
       "verified": true,
@@ -855,11 +1295,18 @@
     {
       "designator": "R12",
       "componentId": "altium:component:CNFIEANJ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 43,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-4",
       "verified": true,
@@ -868,11 +1315,18 @@
     {
       "designator": "R13",
       "componentId": "altium:component:DAMLHKRT",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 44,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-5",
       "verified": true,
@@ -881,11 +1335,18 @@
     {
       "designator": "R14",
       "componentId": "altium:component:CCFAKGLF",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 45,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-6",
       "verified": true,
@@ -894,11 +1355,18 @@
     {
       "designator": "R15",
       "componentId": "altium:component:HYVJFPDN",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 46,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-7",
       "verified": true,
@@ -907,11 +1375,18 @@
     {
       "designator": "R16",
       "componentId": "altium:component:UDPJUIDW",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 47,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-8",
       "verified": true,
@@ -920,11 +1395,18 @@
     {
       "designator": "R17",
       "componentId": "altium:component:JGHFOCVA",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 48,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-9",
       "verified": true,
@@ -933,11 +1415,18 @@
     {
       "designator": "R18",
       "componentId": "altium:component:HMYMTYOS",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 49,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-10",
       "verified": true,
@@ -946,11 +1435,18 @@
     {
       "designator": "R19",
       "componentId": "altium:component:SYBPRHOW",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 50,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-11",
       "verified": true,
@@ -959,11 +1455,18 @@
     {
       "designator": "R2",
       "componentId": "altium:component:JKGSDDIP",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 51,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-12",
       "verified": true,
@@ -972,11 +1475,18 @@
     {
       "designator": "R20",
       "componentId": "altium:component:JDFOITAQ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 52,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-13",
       "verified": true,
@@ -985,11 +1495,18 @@
     {
       "designator": "R21",
       "componentId": "altium:component:XMFAOXBV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 53,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-14",
       "verified": true,
@@ -998,11 +1515,18 @@
     {
       "designator": "R22",
       "componentId": "altium:component:FOEOECDB",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 54,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-15",
       "verified": true,
@@ -1011,11 +1535,18 @@
     {
       "designator": "R23",
       "componentId": "altium:component:SHUXRFXR",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 55,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-16",
       "verified": true,
@@ -1024,11 +1555,18 @@
     {
       "designator": "R24",
       "componentId": "altium:component:VDKDFGAQ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 56,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-17",
       "verified": true,
@@ -1037,11 +1575,18 @@
     {
       "designator": "R25",
       "componentId": "altium:component:YPIMABWM",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 57,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-18",
       "verified": true,
@@ -1050,11 +1595,18 @@
     {
       "designator": "R26",
       "componentId": "altium:component:JTETQPJD",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 58,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-19",
       "verified": true,
@@ -1063,11 +1615,18 @@
     {
       "designator": "R27",
       "componentId": "altium:component:OAHJYWUE",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.5,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 36,
       "occurrenceName": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68-1",
       "verified": true,
@@ -1076,11 +1635,18 @@
     {
       "designator": "R28",
       "componentId": "altium:component:JNOMUFBK",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 59,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-20",
       "verified": true,
@@ -1089,11 +1655,18 @@
     {
       "designator": "R29",
       "componentId": "altium:component:HPOQJLKI",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 60,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-21",
       "verified": true,
@@ -1102,11 +1675,18 @@
     {
       "designator": "R3",
       "componentId": "altium:component:BJTCTFFJ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 61,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-22",
       "verified": true,
@@ -1115,11 +1695,18 @@
     {
       "designator": "R30",
       "componentId": "altium:component:KAXINJYF",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 62,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-23",
       "verified": true,
@@ -1128,11 +1715,18 @@
     {
       "designator": "R31",
       "componentId": "altium:component:CIFAFUVE",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 63,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-24",
       "verified": true,
@@ -1141,11 +1735,18 @@
     {
       "designator": "R32",
       "componentId": "altium:component:GOQXGGLI",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 64,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-25",
       "verified": true,
@@ -1154,11 +1755,18 @@
     {
       "designator": "R33",
       "componentId": "altium:component:QMSIQXJQ",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 65,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-26",
       "verified": true,
@@ -1167,11 +1775,18 @@
     {
       "designator": "R34",
       "componentId": "altium:component:QFHOKBEM",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 66,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-27",
       "verified": true,
@@ -1180,11 +1795,18 @@
     {
       "designator": "R35",
       "componentId": "altium:component:GUCWPYYR",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.5,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 37,
       "occurrenceName": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68-2",
       "verified": true,
@@ -1193,11 +1815,18 @@
     {
       "designator": "R36",
       "componentId": "altium:component:JHHTJMYM",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 67,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-28",
       "verified": true,
@@ -1206,11 +1835,18 @@
     {
       "designator": "R37",
       "componentId": "altium:component:JBGOYFHB",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 68,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-29",
       "verified": true,
@@ -1219,11 +1855,18 @@
     {
       "designator": "R38",
       "componentId": "altium:component:TBYTHIIU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 69,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-30",
       "verified": true,
@@ -1232,11 +1875,18 @@
     {
       "designator": "R39",
       "componentId": "altium:component:SBVUSKGT",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        -0.0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 70,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-31",
       "verified": true,
@@ -1245,11 +1895,18 @@
     {
       "designator": "R4",
       "componentId": "altium:component:SMBYYCLK",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 71,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-32",
       "verified": true,
@@ -1258,11 +1915,18 @@
     {
       "designator": "R40",
       "componentId": "altium:component:BWRUUAQU",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 72,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-33",
       "verified": true,
@@ -1271,11 +1935,18 @@
     {
       "designator": "R41",
       "componentId": "altium:component:PJSQLQBE",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 73,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-34",
       "verified": true,
@@ -1284,11 +1955,18 @@
     {
       "designator": "R42",
       "componentId": "altium:component:CETEUAVG",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 74,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-35",
       "verified": true,
@@ -1297,11 +1975,18 @@
     {
       "designator": "R43",
       "componentId": "altium:component:TKEBPVOU",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 75,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-36",
       "verified": true,
@@ -1310,11 +1995,18 @@
     {
       "designator": "R44",
       "componentId": "altium:component:OVDOTPWB",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 76,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-37",
       "verified": true,
@@ -1323,11 +2015,18 @@
     {
       "designator": "R45",
       "componentId": "altium:component:WOTWTOKE",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 77,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-38",
       "verified": true,
@@ -1336,11 +2035,18 @@
     {
       "designator": "R46",
       "componentId": "altium:component:PAWIWXQL",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 78,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-39",
       "verified": true,
@@ -1349,11 +2055,18 @@
     {
       "designator": "R47",
       "componentId": "altium:component:ISEKAXYB",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 79,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-40",
       "verified": true,
@@ -1362,11 +2075,18 @@
     {
       "designator": "R48",
       "componentId": "altium:component:LBRAXJVM",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 80,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-41",
       "verified": true,
@@ -1375,11 +2095,18 @@
     {
       "designator": "R49",
       "componentId": "altium:component:UHQTCQWW",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 81,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-42",
       "verified": true,
@@ -1388,11 +2115,18 @@
     {
       "designator": "R5",
       "componentId": "altium:component:HTEGXVQL",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 82,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-43",
       "verified": true,
@@ -1401,11 +2135,18 @@
     {
       "designator": "R50",
       "componentId": "altium:component:LDESCJFJ",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 83,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-44",
       "verified": true,
@@ -1414,11 +2155,18 @@
     {
       "designator": "R51",
       "componentId": "altium:component:SHRXMCKH",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 84,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-45",
       "verified": true,
@@ -1427,11 +2175,18 @@
     {
       "designator": "R52",
       "componentId": "altium:component:JRGABDXC",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 85,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-46",
       "verified": true,
@@ -1440,11 +2195,18 @@
     {
       "designator": "R53",
       "componentId": "altium:component:LGNSDMJH",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": -0.8070006799999999,
       "newZmm": -0.80700118,
       "deltaZmm": -5.00000000069889e-07,
+      "lowestPointGapMm": -1.964002,
       "getID": 86,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-47",
       "verified": true,
@@ -1453,11 +2215,18 @@
     {
       "designator": "R6",
       "componentId": "altium:component:LIGNWANI",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 87,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-48",
       "verified": true,
@@ -1466,11 +2235,18 @@
     {
       "designator": "R7",
       "componentId": "altium:component:DPTDCSJV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -1.6,
+        -0.0,
+        0
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0,
       "getID": 116,
       "occurrenceName": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68-1",
       "verified": true,
@@ -1479,11 +2255,18 @@
     {
       "designator": "R8",
       "componentId": "altium:component:SBSLLENV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -1.6,
+        -0.0,
+        0
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000004,
+      "deltaZmm": 4.440892098500626e-16,
+      "lowestPointGapMm": 0,
       "getID": 117,
       "occurrenceName": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68-2",
       "verified": true,
@@ -1492,11 +2275,18 @@
     {
       "designator": "R9",
       "componentId": "altium:component:CIIOQWHV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.25,
+        0,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 88,
       "occurrenceName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-49",
       "verified": true,
@@ -1505,11 +2295,18 @@
     {
       "designator": "T1",
       "componentId": "altium:component:SEHXEQAG",
+      "kind": "Subassembly",
       "side": "TopLayer",
       "standoffHeightMm": -1.38729974,
+      "pReferenceLocal": [
+        0.0,
+        0.0,
+        0.0
+      ],
       "oldZmm": -0.5929988200000065,
       "newZmm": -0.58029856,
       "deltaZmm": 0.012700260000006458,
+      "lowestPointGapMm": -1.3873,
       "getID": 31,
       "occurrenceName": "sub-T1-38e3d25f57bd-1",
       "verified": true,
@@ -1518,11 +2315,18 @@
     {
       "designator": "T2",
       "componentId": "altium:component:AJUTETLU",
+      "kind": "Subassembly",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        0.0,
+        0.0,
+        0.0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 32,
       "occurrenceName": "sub-T2-1",
       "verified": true,
@@ -1531,11 +2335,18 @@
     {
       "designator": "U1",
       "componentId": "altium:component:KYMDOEEH",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        -1.175,
+        -0.55,
+        -1.026945
+      ],
       "oldZmm": 1.38240008,
-      "newZmm": 0.81970118,
-      "deltaZmm": -0.5626989,
+      "newZmm": 1.369701177019768,
+      "deltaZmm": -0.012698902980232019,
+      "lowestPointGapMm": 0.0127,
       "getID": 147,
       "occurrenceName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-1",
       "verified": true,
@@ -1544,11 +2355,18 @@
     {
       "designator": "U10",
       "componentId": "altium:component:QSDVIWOB",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        -1.175,
+        -0.55,
+        -1.026945
+      ],
       "oldZmm": 1.38240008,
-      "newZmm": 0.81970118,
-      "deltaZmm": -0.5626989,
+      "newZmm": 1.3697011770197678,
+      "deltaZmm": -0.01269890298023224,
+      "lowestPointGapMm": 0.0127,
       "getID": 148,
       "occurrenceName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-2",
       "verified": true,
@@ -1557,11 +2375,18 @@
     {
       "designator": "U11",
       "componentId": "altium:component:CNUPMQBS",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.0,
+        -0.125,
+        0
+      ],
       "oldZmm": -0.8070016799999999,
-      "newZmm": -0.80700118,
-      "deltaZmm": 4.999999999588667e-07,
+      "newZmm": -0.8070011800000001,
+      "deltaZmm": 4.999999998478444e-07,
+      "lowestPointGapMm": -2.534002,
       "getID": 128,
       "occurrenceName": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e-1",
       "verified": true,
@@ -1570,11 +2395,18 @@
     {
       "designator": "U12",
       "componentId": "altium:component:GJNGADML",
+      "kind": "Part",
       "side": "BottomLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.0,
+        -0.125,
+        0
+      ],
       "oldZmm": -0.8070016799999999,
-      "newZmm": -0.80700118,
-      "deltaZmm": 4.999999999588667e-07,
+      "newZmm": -0.8070011800000001,
+      "deltaZmm": 4.999999998478444e-07,
+      "lowestPointGapMm": -2.534002,
       "getID": 129,
       "occurrenceName": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e-2",
       "verified": true,
@@ -1583,11 +2415,18 @@
     {
       "designator": "U2",
       "componentId": "altium:component:ASHNWTKT",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -1.0,
+        1.03,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 146,
       "occurrenceName": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb-1",
       "verified": true,
@@ -1596,11 +2435,18 @@
     {
       "designator": "U3",
       "componentId": "altium:component:GYPNLMRO",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": -0.0050012599999999996,
+      "pReferenceLocal": [
+        -2.0,
+        0.375,
+        -0.005
+      ],
       "oldZmm": 0.81200244,
-      "newZmm": 0.80199992,
-      "deltaZmm": -0.010002520000000015,
+      "newZmm": 0.8069999198736894,
+      "deltaZmm": -0.005002520126310639,
+      "lowestPointGapMm": -0.005001,
       "getID": 145,
       "occurrenceName": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d-1",
       "verified": true,
@@ -1609,11 +2455,18 @@
     {
       "designator": "U4",
       "componentId": "altium:component:HBFSESKN",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        -1.175,
+        -0.55,
+        -1.026945
+      ],
       "oldZmm": 1.38240008,
-      "newZmm": 0.81970118,
-      "deltaZmm": -0.5626989,
+      "newZmm": 1.3697011770197678,
+      "deltaZmm": -0.01269890298023224,
+      "lowestPointGapMm": 0.0127,
       "getID": 149,
       "occurrenceName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-3",
       "verified": true,
@@ -1622,11 +2475,18 @@
     {
       "designator": "U5",
       "componentId": "altium:component:FXSGJJOY",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -1.264835,
+        -0.7,
+        -0.0
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000139,
+      "deltaZmm": 1.3877787807814457e-14,
+      "lowestPointGapMm": 0.0,
       "getID": 115,
       "occurrenceName": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67-1",
       "verified": true,
@@ -1635,11 +2495,18 @@
     {
       "designator": "U6",
       "componentId": "altium:component:OXASLYPY",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        -1.175,
+        -0.55,
+        -1.026945
+      ],
       "oldZmm": 1.38240008,
-      "newZmm": 0.81970118,
-      "deltaZmm": -0.5626989,
+      "newZmm": 1.3697011770197678,
+      "deltaZmm": -0.01269890298023224,
+      "lowestPointGapMm": 0.0127,
       "getID": 150,
       "occurrenceName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-4",
       "verified": true,
@@ -1648,11 +2515,18 @@
     {
       "designator": "U7",
       "componentId": "altium:component:DFEUBMSC",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        -0.7625,
+        1.05,
+        -0.0
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000156,
+      "deltaZmm": 1.5654144647214707e-14,
+      "lowestPointGapMm": 0,
       "getID": 35,
       "occurrenceName": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3-1",
       "verified": true,
@@ -1661,11 +2535,18 @@
     {
       "designator": "U8",
       "componentId": "altium:component:QDPNRVTV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        2.9975,
+        -2.11,
+        -0.0
+      ],
       "oldZmm": 0.80700118,
-      "newZmm": 0.80700118,
-      "deltaZmm": 0.0,
+      "newZmm": 0.8070011800000001,
+      "deltaZmm": 1.1102230246251565e-16,
+      "lowestPointGapMm": 0,
       "getID": 39,
       "occurrenceName": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da-1",
       "verified": true,
@@ -1674,11 +2555,18 @@
     {
       "designator": "U9",
       "componentId": "altium:component:UHDSVXSB",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0,
+      "pReferenceLocal": [
+        1.575222,
+        1.153438,
+        0
+      ],
       "oldZmm": 0.80700118,
       "newZmm": 0.80700118,
       "deltaZmm": 0.0,
+      "lowestPointGapMm": 0,
       "getID": 142,
       "occurrenceName": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d-1",
       "verified": true,
@@ -1687,11 +2575,18 @@
     {
       "designator": "UA1",
       "componentId": "altium:component:NGWHJOUV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        -3.5,
+        -1.095,
+        -0.445
+      ],
       "oldZmm": 1.92740026,
-      "newZmm": 0.81970118,
-      "deltaZmm": -1.10769908,
+      "newZmm": 1.9147011359670687,
+      "deltaZmm": -0.012699124032931275,
+      "lowestPointGapMm": 0.0127,
       "getID": 125,
       "occurrenceName": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210-1",
       "verified": true,
@@ -1700,11 +2595,18 @@
     {
       "designator": "UA2",
       "componentId": "altium:component:QDFXPNTV",
+      "kind": "Part",
       "side": "TopLayer",
       "standoffHeightMm": 0.0127,
+      "pReferenceLocal": [
+        -3.5,
+        -1.095,
+        -0.445
+      ],
       "oldZmm": 1.92740026,
-      "newZmm": 0.81970118,
-      "deltaZmm": -1.10769908,
+      "newZmm": 1.9147011359670687,
+      "deltaZmm": -0.012699124032931275,
+      "lowestPointGapMm": 0.0127,
       "getID": 126,
       "occurrenceName": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210-2",
       "verified": true,
