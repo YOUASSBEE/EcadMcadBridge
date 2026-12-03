@@ -1,0 +1,10 @@
+{
+  "schema": "ecad-mcad-bridge/br148-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "files": [
+    ".agent/DECISIONS.md",
+    "tests/EcadMcadBridge.Core.Tests/PackageRepresentationManifestTests.cs"
+  ],
+  "summary": "Added D-043 Geometryless policy and one identity-preservation test. No production placement, placement formula, operator-placement-final.json, representation plan, identity schema or Bottom placement changed."
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "ecad-mcad-bridge/br150-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000150",
+  "productionChanges": false,
+  "newProductionFiles": [
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/SeatingContracts.cs",
+      "purpose": "Seating request/result contracts, statuses, geometry availability, gap provenance, diagnostics."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/ComponentSeatingExtractor.cs",
+      "purpose": "Pure Core seating extraction: local faces + placed transform + board surface -> ComponentSeatingExtractionResult."
+    }
+  ],
+  "newTestFiles": [
+    "tests/EcadMcadBridge.Core.Tests/Seating/SeatingFixtureCatalog.cs",
+    "tests/EcadMcadBridge.Core.Tests/Seating/ComponentSeatingExtractorTests.cs",
+    "tests/EcadMcadBridge.Altium.Tests/SeatingExtractionAltiumIntegrationTests.cs"
+  ],
+  "newEvidenceFiles": [
+    ".agent/calibrations/BRIDGE-000150/preflight.json",
+    ".agent/calibrations/BRIDGE-000150/fixtures.json",
+    ".agent/calibrations/BRIDGE-000150/tolerance-rationale.md",
+    ".agent/calibrations/BRIDGE-000150/surface-identity.md",
+    ".agent/calibrations/BRIDGE-000150/test-summary.json",
+    ".agent/calibrations/BRIDGE-000150/shadow-sample.json",
+    ".agent/calibrations/BRIDGE-000150/code-changes.json",
+    ".agent/reports/BRIDGE-000150-report.md"
+  ],
+  "unchanged": [
+    "src/EcadMcadBridge.Core/Placement/PlacementTransformBuilder.cs",
+    "src/EcadMcadBridge.Core/Placement/BottomTransformContract.cs",
+    "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksPlacementRequestBuilder.cs",
+    ".agent/calibrations/BRIDGE-000146/operator-placement-final.json",
+    ".agent/calibrations/BRIDGE-000146/placement-requests.json",
+    "BRIDGE-000146 Assembly and sidecar",
+    "identity schema",
+    "representation plan",
+    "Bottom production state"
+  ],
+  "noNewAltiumSdkApi": true,
+  "noSolidWorksComInCore": true,
+  "noRepeatSync": true,
+  "sourceHashes": {
+    "pcbDoc": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "assembly146": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecar146": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10",
+    "operatorPlacementFinal": "6ee034698965e57d1d8108fb110aa0a60bf46e83235ee364c238ecf6e05a6ad9",
+    "representationPlan": "193edde68642fa44073abeadabe9df42641934793ade2880bb89259f1be3392a"
+  }
+}

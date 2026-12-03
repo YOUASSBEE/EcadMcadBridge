@@ -1,0 +1,8 @@
+{
+  "units": "mil",
+  "components": [
+    { "designator": "R43", "footprint": "RES 0402_1005", "side": "bottom", "left": 2999.9966, "bottom": 2602.3638, "right": 3039.3666, "top": 2622.0488, "overallHeight": 13.7795 },
+    { "designator": "R44", "footprint": "RES 0402_1005", "side": "bottom", "left": 2871.1343, "bottom": 2629.9181, "right": 2890.8193, "top": 2669.2881, "overallHeight": 13.7795 },
+    { "designator": "R53", "footprint": "RES 0402_1005", "side": "bottom", "left": 3200.7904, "bottom": 2651.6457, "right": 3240.1604, "top": 2671.3307, "overallHeight": 13.7795 }
+  ]
+}

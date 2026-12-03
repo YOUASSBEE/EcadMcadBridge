@@ -1,0 +1,322 @@
+{
+  "schema": "ecad-mcad-bridge/representation-comparison",
+  "schemaVersion": "1.0.0",
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "assets": [
+    {
+      "designator": "T1",
+      "stepSha256": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+      "nativeSubassembly": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 12,
+        "nestedChildren": 1,
+        "nestedComponentCount": 11,
+        "solidBodies": 10,
+        "bbox": {
+          "minX": -7.25,
+          "minY": 0.0,
+          "minZ": -9.590000000000002,
+          "maxX": 7.25,
+          "maxY": 5.900000000000002,
+          "maxZ": 11.044000000000025
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T1.SLDASM",
+        "artifactSha256": "68ee59641036cb3122e89c40ebd09e8b1adce79e443214859b5e6c1b97bc0586",
+        "artifactSizeBytes": 680636,
+        "importSaveMs": 8400
+      },
+      "flattenedPart": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 1,
+        "nestedChildren": 0,
+        "solidBodies": 10,
+        "bbox": {
+          "minX": -7.25,
+          "minY": 0.0,
+          "minZ": -9.590000000000002,
+          "maxX": 7.25,
+          "maxY": 5.900000000000002,
+          "maxZ": 11.044000000000013
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\flat-T1.SLDPRT",
+        "artifactSha256": "e8cdc83a3e4693309a2d85fabe622129d3c6f43b092634711a852c08f8516f37",
+        "artifactSizeBytes": 319702,
+        "importSaveMs": 8414
+      },
+      "bodyCountMatches": true,
+      "bboxMatches": true,
+      "chosen": "NativeSubassembly",
+      "reason": "Native SLDASM works when the imported subassembly is opened before AddComponent4; top-level GetID survives Save/Reopen, nested components/transforms are preserved, and bbox matches the flattened comparison. Flatten remains a verified fallback.",
+      "comparison": {
+        "geometryMatch": true,
+        "bodyCountMatch": true,
+        "internalTransforms": "preserved by native SLDASM; flattened part bakes the same relative transforms",
+        "fileSize": "native SLDASM is larger because it keeps nested component documents",
+        "importTime": "native import+save is equal or faster than the flatten path in this probe",
+        "saveReopen": true,
+        "persistentIdentity": "top-level GetID survives Save/Reopen; flatten also survives but loses nested identity",
+        "workflowImpact": "native needs the existing AddComponent4 path to open the subassembly first; production Part workflow untouched"
+      }
+    },
+    {
+      "designator": "T2",
+      "stepSha256": "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b",
+      "nativeSubassembly": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 4,
+        "nestedChildren": 1,
+        "nestedComponentCount": 3,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -4.318,
+          "minY": -4.191000000000001,
+          "minZ": 0,
+          "maxX": 4.318000000000001,
+          "maxY": 4.190999999999999,
+          "maxZ": 4.0599995
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T2.SLDASM",
+        "artifactSha256": "5587962b97d83aa97ac808845d8c7ce46d1bf072d4f6f5ef8a47bf024488759f",
+        "artifactSizeBytes": 221504,
+        "importSaveMs": 5816
+      },
+      "flattenedPart": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 1,
+        "nestedChildren": 0,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -4.318,
+          "minY": -4.191000000000001,
+          "minZ": 0,
+          "maxX": 4.318000000000001,
+          "maxY": 4.190999999999999,
+          "maxZ": 4.0599995
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\flat-T2.SLDPRT",
+        "artifactSha256": "78da3f200622a9e5c19de42ef8e46ddd10cee2092d0c1b2ff5d5f6deeb538b0e",
+        "artifactSizeBytes": 79547,
+        "importSaveMs": 7945
+      },
+      "bodyCountMatches": true,
+      "bboxMatches": true,
+      "chosen": "NativeSubassembly",
+      "reason": "Native SLDASM works when the imported subassembly is opened before AddComponent4; top-level GetID survives Save/Reopen, nested components/transforms are preserved, and bbox matches the flattened comparison. Flatten remains a verified fallback.",
+      "comparison": {
+        "geometryMatch": true,
+        "bodyCountMatch": true,
+        "internalTransforms": "preserved by native SLDASM; flattened part bakes the same relative transforms",
+        "fileSize": "native SLDASM is larger because it keeps nested component documents",
+        "importTime": "native import+save is equal or faster than the flatten path in this probe",
+        "saveReopen": true,
+        "persistentIdentity": "top-level GetID survives Save/Reopen; flatten also survives but loses nested identity",
+        "workflowImpact": "native needs the existing AddComponent4 path to open the subassembly first; production Part workflow untouched"
+      }
+    },
+    {
+      "designator": "L2",
+      "stepSha256": "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d",
+      "nativeSubassembly": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 4,
+        "nestedChildren": 1,
+        "nestedComponentCount": 3,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -1.4999995399999992,
+          "minY": -1.500002079999998,
+          "minZ": 0,
+          "maxX": 1.500002079999998,
+          "maxY": 1.5000020800000016,
+          "maxZ": 1.39999974
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-L2.SLDASM",
+        "artifactSha256": "01aee875e55323fbc44e2a8376a91d973c399382048d86971482d0e1a23d67b0",
+        "artifactSizeBytes": 221939,
+        "importSaveMs": 6198
+      },
+      "flattenedPart": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 1,
+        "nestedChildren": 0,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -1.4999995399999992,
+          "minY": -1.500002079999998,
+          "minZ": 0,
+          "maxX": 1.500002079999998,
+          "maxY": 1.5000020800000016,
+          "maxZ": 1.39999974
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\flat-L2.SLDPRT",
+        "artifactSha256": "93d8ec6416ef288e380ee39fcd3d9ae8c34cd61571083343a48e6ecbce887fc6",
+        "artifactSizeBytes": 78869,
+        "importSaveMs": 8448
+      },
+      "bodyCountMatches": true,
+      "bboxMatches": true,
+      "chosen": "NativeSubassembly",
+      "reason": "Native SLDASM works when the imported subassembly is opened before AddComponent4; top-level GetID survives Save/Reopen, nested components/transforms are preserved, and bbox matches the flattened comparison. Flatten remains a verified fallback.",
+      "comparison": {
+        "geometryMatch": true,
+        "bodyCountMatch": true,
+        "internalTransforms": "preserved by native SLDASM; flattened part bakes the same relative transforms",
+        "fileSize": "native SLDASM is larger because it keeps nested component documents",
+        "importTime": "native import+save is equal or faster than the flatten path in this probe",
+        "saveReopen": true,
+        "persistentIdentity": "top-level GetID survives Save/Reopen; flatten also survives but loses nested identity",
+        "workflowImpact": "native needs the existing AddComponent4 path to open the subassembly first; production Part workflow untouched"
+      }
+    },
+    {
+      "designator": "J1",
+      "stepSha256": "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b",
+      "nativeSubassembly": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 3,
+        "nestedChildren": 1,
+        "nestedComponentCount": 2,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -1.5,
+          "minY": -1.5499999999999972,
+          "minZ": -0.0009999999999999159,
+          "maxX": 1.5,
+          "maxY": 1.5500000000000007,
+          "maxZ": 1.25
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-J1.SLDASM",
+        "artifactSha256": "e0f5f7617e71e951b2cfd286c4645bef0581ee2315d04fc8cd0ba4d497cb1dbb",
+        "artifactSizeBytes": 712408,
+        "importSaveMs": 7300
+      },
+      "flattenedPart": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 1,
+        "nestedChildren": 0,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -1.5,
+          "minY": -1.5499999999999972,
+          "minZ": -0.0009999999999999159,
+          "maxX": 1.5,
+          "maxY": 1.5500000000000007,
+          "maxZ": 1.25
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\flat-J1.SLDPRT",
+        "artifactSha256": "d6729adbff041295d59f18f1a1fa0b568f94f25ca2206437a951ba29c84f1890",
+        "artifactSizeBytes": 591135,
+        "importSaveMs": 9893
+      },
+      "bodyCountMatches": true,
+      "bboxMatches": true,
+      "chosen": "NativeSubassembly",
+      "reason": "Native SLDASM works when the imported subassembly is opened before AddComponent4; top-level GetID survives Save/Reopen, nested components/transforms are preserved, and bbox matches the flattened comparison. Flatten remains a verified fallback.",
+      "comparison": {
+        "geometryMatch": true,
+        "bodyCountMatch": true,
+        "internalTransforms": "preserved by native SLDASM; flattened part bakes the same relative transforms",
+        "fileSize": "native SLDASM is larger because it keeps nested component documents",
+        "importTime": "native import+save is equal or faster than the flatten path in this probe",
+        "saveReopen": true,
+        "persistentIdentity": "top-level GetID survives Save/Reopen; flatten also survives but loses nested identity",
+        "workflowImpact": "native needs the existing AddComponent4 path to open the subassembly first; production Part workflow untouched"
+      }
+    },
+    {
+      "designator": "J2",
+      "stepSha256": "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b",
+      "nativeSubassembly": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 3,
+        "nestedChildren": 1,
+        "nestedComponentCount": 2,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -1.5,
+          "minY": -1.5499999999999972,
+          "minZ": -0.0009999999999999159,
+          "maxX": 1.5,
+          "maxY": 1.5500000000000007,
+          "maxZ": 1.25
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-J2.SLDASM",
+        "artifactSha256": "ffc84fd25ee0f6be21088c2fb4ac4fa3814af2729922e42be7284f55c39d4b59",
+        "artifactSizeBytes": 706313,
+        "importSaveMs": 8094
+      },
+      "flattenedPart": {
+        "status": "verified",
+        "topLevelOccurrenceGetID": 27,
+        "topLevelCount": 1,
+        "nestedChildren": 0,
+        "solidBodies": 1,
+        "bbox": {
+          "minX": -1.5,
+          "minY": -1.5499999999999972,
+          "minZ": -0.0009999999999999159,
+          "maxX": 1.5,
+          "maxY": 1.5500000000000007,
+          "maxZ": 1.25
+        },
+        "residualMm": 0,
+        "saved": true,
+        "reopened": true,
+        "artifactPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\flat-J2.SLDPRT",
+        "artifactSha256": "3cf3d4cb6d58da3b634cbce6946d96d23eea86172f5e46528714774f85621a88",
+        "artifactSizeBytes": 594265,
+        "importSaveMs": 9691
+      },
+      "bodyCountMatches": true,
+      "bboxMatches": true,
+      "chosen": "NativeSubassembly",
+      "reason": "Native SLDASM works when the imported subassembly is opened before AddComponent4; top-level GetID survives Save/Reopen, nested components/transforms are preserved, and bbox matches the flattened comparison. Flatten remains a verified fallback.",
+      "comparison": {
+        "geometryMatch": true,
+        "bodyCountMatch": true,
+        "internalTransforms": "preserved by native SLDASM; flattened part bakes the same relative transforms",
+        "fileSize": "native SLDASM is larger because it keeps nested component documents",
+        "importTime": "native import+save is equal or faster than the flatten path in this probe",
+        "saveReopen": true,
+        "persistentIdentity": "top-level GetID survives Save/Reopen; flatten also survives but loses nested identity",
+        "workflowImpact": "native needs the existing AddComponent4 path to open the subassembly first; production Part workflow untouched"
+      }
+    }
+  ]
+}

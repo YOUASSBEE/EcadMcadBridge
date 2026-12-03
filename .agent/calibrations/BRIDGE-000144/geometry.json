@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br144-geometry",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "basis": "The seven-component assembly uses the same persistent assets and transforms as BRIDGE-136/139; BRIDGE-140 verified P1-P5 control points exactly, BRIDGE-141 verified T1 complete 10-body geometry and the 5 pin-to-pad correspondence.",
+  "t1": {
+    "bodies": 10,
+    "zRangeMm": [
+      -1.3873,
+      4.5127
+    ],
+    "pins": 5,
+    "pinPadResidualMm": "0.015-0.021",
+    "housingBottomMm": 0.807001
+  },
+  "p1p5": {
+    "bboxResidualMm": "<= 8e-6",
+    "housingBottomMm": 0.807001
+  },
+  "pcb": {
+    "bboxMm": "0..70 x 0..50 x -0.807..0.807",
+    "topMm": 0.807001
+  },
+  "topPlacement": "matches BRIDGE-140 Altium placed STEP and BRIDGE-141 T1 body inventory",
+  "bottomPlacement": "not activated",
+  "note": "Transform equality alone is not the geometry proof; the screenshots and the 140/141 body/pad measurements are the geometry evidence."
+}

@@ -1,0 +1,392 @@
+{
+  "schema": "ecad-mcad-bridge/br147-tht-audit",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "principle": "THT pin geometry is checked against Altium pad/hole origins; no drill-center corrections are applied. The body seating is still governed by the universal seating-plane contract.",
+  "components": [
+    {
+      "designator": "P1",
+      "method": "horizontal pin-tip faces at component min Z compared to Altium pad board-local origins",
+      "tips": [
+        {
+          "x": 3.900007,
+          "y": 29.599999,
+          "z": -3.192999
+        },
+        {
+          "x": 3.900007,
+          "y": 33.409999,
+          "z": -3.192999
+        }
+      ],
+      "pads": [
+        {
+          "name": "1",
+          "x": 29.3,
+          "y": 58.809999,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "Vin"
+        },
+        {
+          "name": "2",
+          "x": 29.3,
+          "y": 54.999999,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "Vin"
+        }
+      ],
+      "matches": [
+        {
+          "tip": {
+            "x": 3.900007,
+            "y": 29.599999,
+            "z": -3.192999
+          },
+          "pad": "2",
+          "padBoardLocal": {
+            "x": 3.9,
+            "y": 29.599999
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        },
+        {
+          "tip": {
+            "x": 3.900007,
+            "y": 33.409999,
+            "z": -3.192999
+          },
+          "pad": "1",
+          "padBoardLocal": {
+            "x": 3.9,
+            "y": 33.409999
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        }
+      ],
+      "status": "Validated",
+      "maxResidualMm": 7e-06
+    },
+    {
+      "designator": "P2",
+      "method": "horizontal pin-tip faces at component min Z compared to Altium pad board-local origins",
+      "tips": [
+        {
+          "x": 66.100007,
+          "y": 33.710001,
+          "z": -3.192999
+        },
+        {
+          "x": 66.100007,
+          "y": 29.900001,
+          "z": -3.192999
+        }
+      ],
+      "pads": [
+        {
+          "name": "1",
+          "x": 91.5,
+          "y": 55.300001,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "VOUT"
+        },
+        {
+          "name": "2",
+          "x": 91.5,
+          "y": 59.110001,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "VOUT"
+        }
+      ],
+      "matches": [
+        {
+          "tip": {
+            "x": 66.100007,
+            "y": 33.710001,
+            "z": -3.192999
+          },
+          "pad": "2",
+          "padBoardLocal": {
+            "x": 66.1,
+            "y": 33.710001
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        },
+        {
+          "tip": {
+            "x": 66.100007,
+            "y": 29.900001,
+            "z": -3.192999
+          },
+          "pad": "1",
+          "padBoardLocal": {
+            "x": 66.1,
+            "y": 29.900001
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        }
+      ],
+      "status": "Validated",
+      "maxResidualMm": 7e-06
+    },
+    {
+      "designator": "P3",
+      "method": "horizontal pin-tip faces at component min Z compared to Altium pad board-local origins",
+      "tips": [
+        {
+          "x": 3.900007,
+          "y": 21.989999,
+          "z": -3.192999
+        },
+        {
+          "x": 3.900007,
+          "y": 25.799999,
+          "z": -3.192999
+        }
+      ],
+      "pads": [
+        {
+          "name": "1",
+          "x": 29.3,
+          "y": 51.199999,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "PGND"
+        },
+        {
+          "name": "2",
+          "x": 29.3,
+          "y": 47.389999,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "PGND"
+        }
+      ],
+      "matches": [
+        {
+          "tip": {
+            "x": 3.900007,
+            "y": 21.989999,
+            "z": -3.192999
+          },
+          "pad": "2",
+          "padBoardLocal": {
+            "x": 3.9,
+            "y": 21.989999
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        },
+        {
+          "tip": {
+            "x": 3.900007,
+            "y": 25.799999,
+            "z": -3.192999
+          },
+          "pad": "1",
+          "padBoardLocal": {
+            "x": 3.9,
+            "y": 25.799999
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        }
+      ],
+      "status": "Validated",
+      "maxResidualMm": 7e-06
+    },
+    {
+      "designator": "P4",
+      "method": "horizontal pin-tip faces at component min Z compared to Altium pad board-local origins",
+      "tips": [
+        {
+          "x": 66.100007,
+          "y": 26.100001,
+          "z": -3.192999
+        },
+        {
+          "x": 66.100007,
+          "y": 22.290001,
+          "z": -3.192999
+        }
+      ],
+      "pads": [
+        {
+          "name": "1",
+          "x": 91.5,
+          "y": 47.690001,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "GND"
+        },
+        {
+          "name": "2",
+          "x": 91.5,
+          "y": 51.500001,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "GND"
+        }
+      ],
+      "matches": [
+        {
+          "tip": {
+            "x": 66.100007,
+            "y": 26.100001,
+            "z": -3.192999
+          },
+          "pad": "2",
+          "padBoardLocal": {
+            "x": 66.1,
+            "y": 26.100001
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        },
+        {
+          "tip": {
+            "x": 66.100007,
+            "y": 22.290001,
+            "z": -3.192999
+          },
+          "pad": "1",
+          "padBoardLocal": {
+            "x": 66.1,
+            "y": 22.290001
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        }
+      ],
+      "status": "Validated",
+      "maxResidualMm": 7e-06
+    },
+    {
+      "designator": "P5",
+      "method": "horizontal pin-tip faces at component min Z compared to Altium pad board-local origins",
+      "tips": [
+        {
+          "x": 3.900007,
+          "y": 14.389999,
+          "z": -3.192999
+        },
+        {
+          "x": 3.900007,
+          "y": 18.199999,
+          "z": -3.192999
+        }
+      ],
+      "pads": [
+        {
+          "name": "1",
+          "x": 29.3,
+          "y": 43.599999,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "NetP5_1"
+        },
+        {
+          "name": "2",
+          "x": 29.3,
+          "y": 39.789999,
+          "hole_size": 1.399997,
+          "layer": "MultiLayer",
+          "net": "PGND"
+        }
+      ],
+      "matches": [
+        {
+          "tip": {
+            "x": 3.900007,
+            "y": 14.389999,
+            "z": -3.192999
+          },
+          "pad": "2",
+          "padBoardLocal": {
+            "x": 3.9,
+            "y": 14.389999
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        },
+        {
+          "tip": {
+            "x": 3.900007,
+            "y": 18.199999,
+            "z": -3.192999
+          },
+          "pad": "1",
+          "padBoardLocal": {
+            "x": 3.9,
+            "y": 18.199999
+          },
+          "holeMm": 1.399997,
+          "residualMm": 7e-06
+        }
+      ],
+      "status": "Validated",
+      "maxResidualMm": 7e-06
+    },
+    {
+      "designator": "T1",
+      "method": "BRIDGE-000141 pin/pad comparison (5 pins from placed STEP vs 5 Altium THT pads)",
+      "pads": [
+        {
+          "pad": "1",
+          "x": 49.254473,
+          "y": 72.409263,
+          "hole": 1.2
+        },
+        {
+          "pad": "2",
+          "x": 49.254473,
+          "y": 67.961764,
+          "hole": 1.2
+        },
+        {
+          "pad": "3",
+          "x": 49.254473,
+          "y": 63.514265,
+          "hole": 1.2
+        },
+        {
+          "pad": "4",
+          "x": 67.175471,
+          "y": 72.394265,
+          "hole": 1.5
+        },
+        {
+          "pad": "5",
+          "x": 67.175471,
+          "y": 63.504265,
+          "hole": 1.5
+        }
+      ],
+      "pinCenters": [
+        {
+          "stepSolidIndex": 2,
+          "x": 67.1755,
+          "y": 63.4843
+        },
+        {
+          "stepSolidIndex": 3,
+          "x": 67.1755,
+          "y": 72.3743
+        }
+      ],
+      "maxResidualMm": 0.021,
+      "status": "Validated"
+    }
+  ],
+  "summary": {
+    "validated": 6,
+    "operatorConfirmationRequired": 0
+  }
+}

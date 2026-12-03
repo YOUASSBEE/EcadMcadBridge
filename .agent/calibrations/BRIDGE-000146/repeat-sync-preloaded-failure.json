@@ -1,0 +1,9 @@
+{
+  "schema": "ecad-mcad-bridge/br146-repeat-preloaded-failure",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "result": "not-run",
+  "error": "RPC_E_DISCONNECTED (0x80010108) at IModelDoc2.GetPathName",
+  "stage": "preloaded repeat-sync attempt before Preview/Sync",
+  "note": "The first Repeat Sync already returned NoOp; the preloaded second attempt was an additional cleanup verification and failed before Sync."
+}

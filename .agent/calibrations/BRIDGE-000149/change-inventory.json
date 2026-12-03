@@ -1,0 +1,186 @@
+{
+  "schema": "ecad-mcad-bridge/br149-change-inventory",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "note": "Planning inventory only. BRIDGE-000149 changes no source file.",
+  "newFiles": [
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/ComponentSeatingExtractor.cs",
+      "type": "class",
+      "stage": "A",
+      "pr": 1,
+      "purpose": "Placed-model seating extraction."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/SeatingContracts.cs",
+      "type": "contracts",
+      "stage": "A",
+      "pr": 1,
+      "purpose": "ComponentSeatingGeometry, SeatingSurface, GapProvenance, SeatingDiagnostic, enums."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/UniversalSeatingPlacementTransformBuilder.cs",
+      "type": "class",
+      "stage": "B",
+      "pr": 2,
+      "purpose": "Universal transform solve (Top/Bottom, gap, multi-surface)."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/PlacementSolution.cs",
+      "type": "contract",
+      "stage": "B",
+      "pr": 2,
+      "purpose": "Output of the universal builder."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/Br149ShadowComparison.cs",
+      "type": "class",
+      "stage": "B",
+      "pr": 2,
+      "purpose": "Legacy vs universal comparison and classification."
+    },
+    {
+      "path": "tests/EcadMcadBridge.Core.Tests/ComponentSeatingExtractorTests.cs",
+      "type": "tests",
+      "stage": "A",
+      "pr": 1
+    },
+    {
+      "path": "tests/EcadMcadBridge.Core.Tests/UniversalSeatingPlacementTransformBuilderTests.cs",
+      "type": "tests",
+      "stage": "B",
+      "pr": 2
+    },
+    {
+      "path": "tests/EcadMcadBridge.Core.Tests/SeatingGapPolicyTests.cs",
+      "type": "tests",
+      "stage": "B",
+      "pr": 2
+    },
+    {
+      "path": "tools/EcadMcadBridge.SeatingShadows/",
+      "type": "diagnostic harness",
+      "stage": "A/B",
+      "pr": 3,
+      "purpose": "Runs shadow extraction/transform on the 130 and writes the report; read-only, no Assembly mutation."
+    }
+  ],
+  "adaptFiles": [
+    {
+      "path": "src/EcadMcadBridge.Altium/Adapter/AltiumComponentModelReader.cs",
+      "class": "AltiumComponentModelReader",
+      "stage": "A",
+      "pr": 1,
+      "change": "Expose per-body asset hash, model hash and a reproducible asset↔model binding; optionally expose local geometry pointer."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Model/ComponentModels.cs",
+      "class": "ComponentModelCatalog / ComponentBodyEntry",
+      "stage": "A",
+      "pr": 4,
+      "change": "Add geometryAvailability and seating provenance fields, backward compatible."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Packaging/PackageRepresentationManifest.cs",
+      "class": "PackageRepresentationManifest",
+      "stage": "A",
+      "pr": 4,
+      "change": "Carry the independent geometry axis; keep 148 validation."
+    },
+    {
+      "path": "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksPlacementRequestBuilder.cs",
+      "class": "SolidWorksPlacementRequestBuilder",
+      "stage": "C",
+      "pr": 5,
+      "change": "Call extractor + universal builder; remove standoff-driven Z; keep selection and diagnostic plumbing."
+    },
+    {
+      "path": "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksPlacementPlan.cs",
+      "class": "SolidWorksPlacementPlan",
+      "stage": "C",
+      "pr": 5,
+      "change": "Carry seating status, geometry availability, gap and source."
+    },
+    {
+      "path": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncPreviewService.cs",
+      "class": "BridgeSyncPreviewService",
+      "stage": "C",
+      "pr": 5,
+      "change": "Show seating source, gap and fail-closed diagnostics."
+    },
+    {
+      "path": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeAssemblyState.cs",
+      "class": "BridgeAssemblyState",
+      "stage": "C",
+      "pr": 5,
+      "change": "Persist seating provenance and gap; keep identity schema compatible."
+    },
+    {
+      "path": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncApplyService.cs",
+      "class": "BridgeSyncApplyService",
+      "stage": "C",
+      "pr": 5,
+      "change": "Use the same decision function as Preview; per-component fail-closed."
+    }
+  ],
+  "replaceFiles": [
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/PlacementTransformBuilder.cs",
+      "class": "PlacementTransformBuilder",
+      "stage": "E",
+      "pr": 8,
+      "change": "Remove after production migration and Repeat Sync NoOp; keep as legacy oracle during A–C."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/BottomTransformContract.cs",
+      "class": "BottomTransformContract",
+      "stage": "D/E",
+      "pr": [6, 8],
+      "change": "Replace only after the actual Altium bottom transform is proven."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/FootprintCalibrationRecord.cs",
+      "class": "FootprintCalibrationRecord / V2",
+      "stage": "E",
+      "pr": 8,
+      "change": "Retire for Top; keep only if a verified Bottom contract needs it."
+    }
+  ],
+  "unchangedFiles": [
+    "src/EcadMcadBridge.Core/Placement/Matrix4x4D.cs",
+    "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksTransformConverter.cs",
+    "src/EcadMcadBridge.SolidWorks/Placement/BoardPlacementTransformBuilder.cs",
+    "src/EcadMcadBridge.SolidWorks/Importing/SolidWorksImportPlan.cs",
+    "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeMultiComponentAssemblyService.cs",
+    "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeOccurrenceIdentity.cs",
+    "src/EcadMcadBridge.Altium/Adapter/PcbSnapshotReader.cs"
+  ],
+  "frozenFor149": [
+    "src/EcadMcadBridge.Core/Placement/PlacementTransformBuilder.cs",
+    "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksPlacementRequestBuilder.cs",
+    ".agent/calibrations/BRIDGE-000146/operator-placement-final.json",
+    ".agent/calibrations/BRIDGE-000146/placement-requests.json",
+    "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "BRIDGE-000146 Assembly and sidecar"
+  ],
+  "testsToAdd": [
+    "Geometryless identity preserved, zero body (extend BRIDGE-000148 test)",
+    "Physical gap preserved and not compensated",
+    "Bbox minimum rejected as seating surface",
+    "StandoffHeight never used as Z",
+    "Model rotation applied once",
+    "Dz applied once",
+    "Multiple seating surfaces not collapsed",
+    "Multi-body disagreement blocks",
+    "Bottom uses actual side transform, not RotX(180)",
+    "Fail-closed diagnostic for every SEAT code",
+    "Operator confirmation scoped to component/revision/asset",
+    "130/130 coverage and 131/131 identity after reopen"
+  ],
+  "estimatedSize": {
+    "newProductionLines": "600-900",
+    "newTestLines": "700-1100",
+    "filesChanged": 12,
+    "prs": 8
+  }
+}

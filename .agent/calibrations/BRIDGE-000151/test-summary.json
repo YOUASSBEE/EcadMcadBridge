@@ -1,0 +1,53 @@
+{
+  "schema": "ecad-mcad-bridge/br151-test-summary",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "build": { "configuration": "Release", "warnings": 0, "errors": 0 },
+  "tests": {
+    "core": 364,
+    "altium": 323,
+    "solidWorks": 449,
+    "total": 1136,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline": {
+    "core": 330,
+    "altium": 323,
+    "solidWorks": 449,
+    "total": 1102
+  },
+  "newTests": {
+    "coreBuilder": 34,
+    "altiumExtended": "The existing L1 integration test now also runs the universal builder end to end."
+  },
+  "shadowHarness": {
+    "project": "tools/EcadMcadBridge.SeatingShadow",
+    "command": "dotnet run --project tools/EcadMcadBridge.SeatingShadow -c Release -- <repo-root>",
+    "rows": 130,
+    "validated": 109,
+    "operatorConfirmationRequired": 18,
+    "unknown": 0,
+    "blocked": 0,
+    "geometryless": 3
+  },
+  "covered": [
+    "Control transforms P1-P5, T1, J1/J2, C1, C10, U3, L2/T2, U9",
+    "Seven physical gaps with provenance and no compensation",
+    "Bottom shadow stays OperatorConfirmationRequired",
+    "Geometryless has no transform",
+    "Blocked/Unknown extraction blocks or leaves the builder Unknown",
+    "Reference residual above tolerance blocks the builder",
+    "Revision/asset/side/board/transform mismatch blocks the builder",
+    "Missing seating surface returns Unknown",
+    "Deterministic repeated build",
+    "All 130 Dev-board components in shadow mode",
+    "Residual distribution by side and surface type",
+    "Bottom evidence for all 18 components"
+  ],
+  "notCovered": [
+    "Production activation of the universal builder (Stage C).",
+    "Independently proven Bottom transform (OQ-151-01).",
+    "A real STEP face provider independent of the BRIDGE-000147 audit (OQ-151-02)."
+  ]
+}

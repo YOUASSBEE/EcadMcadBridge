@@ -1,0 +1,39 @@
+{
+  "schema": "ecad-mcad-bridge/br143-fixture-c",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "apiSequence": [
+    "NewDocument(assembly)",
+    "AssemblyDoc.AddComponents3([pcb, cacheP1], [boardT, newP1T])",
+    "Transform2.ArrayData",
+    "SaveAs3",
+    "CloseDoc",
+    "OpenDoc6",
+    "Transform2.ArrayData"
+  ],
+  "matchesBeforeSave": true,
+  "matchesAfterReopen": true,
+  "expected": [
+    6.123233995736766e-17,
+    -1,
+    0,
+    1,
+    6.123233995736766e-17,
+    0,
+    0,
+    0,
+    1,
+    0.0039000074399999996,
+    0.02959999922,
+    0.0047570009,
+    1,
+    0,
+    0,
+    0
+  ],
+  "residual": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  }
+}

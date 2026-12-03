@@ -1,0 +1,10 @@
+{
+  "schema": "ecad-mcad-bridge/tht-interference-report",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000128",
+  "bodyToBoard": "All six housings had zero bbox clearance to PCB top in BRIDGE-000122.",
+  "leadToBoard": "ProvenanceIncomplete: STEP lead bodies do not extend below housing bottom, so lead-through-hole interference cannot be measured.",
+  "holeToBody": "Holes are present; no body/lead fit check possible without confirmed lead geometry.",
+  "visualResult": "Side view shows housings on the perforated board; no visible body penetration.",
+  "sections": "Not produced: SOLIDWORKS API used in this task has no supported section-view creation method."
+}

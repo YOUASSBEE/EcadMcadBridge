@@ -1,0 +1,280 @@
+{
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "board": {
+    "ThicknessMm": 1.61400236,
+    "OriginX": 25.4,
+    "OriginY": 25.4,
+    "TopSurfaceZ": 0.80700118,
+    "BottomSurfaceZ": -0.80700118
+  },
+  "results": [
+    {
+      "Footprint": "CAP 0402_1005",
+      "Designator": "C34",
+      "Status": "validated",
+      "RecordVsIndependentTranslationMm": 0.0001562153958413255,
+      "RecordVsIndependentRotationMax": 0,
+      "LandmarkMaxResidualMm": 0.0001584799999960751,
+      "ReopenLandmarkMaxResidualMm": 0.0001584799999960751,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 56.04991838,
+        "MinY": 40.71306818,
+        "MinZ": -1.33100064,
+        "MaxX": 57.04991892,
+        "MaxY": 41.23707272000001,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 56.04991737999998,
+        "MinY": 40.71291424000002,
+        "MinZ": -1.33100118,
+        "MaxX": 57.04991737999998,
+        "MaxY": 41.23691424000001,
+        "MaxZ": -0.8070011799999999
+      },
+      "ReopenedBox": {
+        "MinX": 56.04991737999998,
+        "MinY": 40.71291424000002,
+        "MinZ": -1.33100118,
+        "MaxX": 57.04991737999998,
+        "MaxY": 41.23691424000001,
+        "MaxZ": -0.8070011799999999
+      },
+      "NoIntersection": true,
+      "Reason": null
+    },
+    {
+      "Footprint": "RES 0402_1005",
+      "Designator": "R43",
+      "Status": "validated",
+      "RecordVsIndependentTranslationMm": 0.4999029800001242,
+      "RecordVsIndependentRotationMax": 0,
+      "LandmarkMaxResidualMm": 0.4999034800000004,
+      "ReopenLandmarkMaxResidualMm": 0.4999034800000004,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 50.79991363999999,
+        "MinY": 40.700040519999995,
+        "MinZ": -1.15700048,
+        "MaxX": 51.79991164,
+        "MaxY": 41.20003952,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 50.799912639999995,
+        "MinY": 41.199943,
+        "MinZ": -1.15700118,
+        "MaxX": 51.799912639999995,
+        "MaxY": 41.699943,
+        "MaxZ": -0.8070011799999999
+      },
+      "ReopenedBox": {
+        "MinX": 50.799912639999995,
+        "MinY": 41.199943,
+        "MinZ": -1.15700118,
+        "MaxX": 51.799912639999995,
+        "MaxY": 41.699943,
+        "MaxZ": -0.8070011799999999
+      },
+      "NoIntersection": true,
+      "Reason": null
+    },
+    {
+      "Footprint": "SOD323",
+      "Designator": "D9",
+      "Status": "validated",
+      "RecordVsIndependentTranslationMm": 1.699999999660308E-07,
+      "RecordVsIndependentRotationMax": 0,
+      "LandmarkMaxResidualMm": 3.399999999320613E-07,
+      "ReopenLandmarkMaxResidualMm": 3.399999999320613E-07,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 44.12577661999999,
+        "MinY": 39.246291840000005,
+        "MinZ": -1.9070015200000001,
+        "MaxX": 46.625776699999996,
+        "MaxY": 40.496291879999994,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 44.125776659999985,
+        "MinY": 39.24629186,
+        "MinZ": -1.9070011800000002,
+        "MaxX": 46.625776659999985,
+        "MaxY": 40.49629186,
+        "MaxZ": -0.8070011799999999
+      },
+      "ReopenedBox": {
+        "MinX": 44.125776659999985,
+        "MinY": 39.24629186,
+        "MinZ": -1.9070011800000002,
+        "MaxX": 46.625776659999985,
+        "MaxY": 40.49629186,
+        "MaxZ": -0.8070011799999999
+      },
+      "NoIntersection": true,
+      "Reason": null
+    },
+    {
+      "Footprint": "WDFN-8(2x2)",
+      "Designator": "U11",
+      "Status": "blocked",
+      "RecordVsIndependentTranslationMm": "NaN",
+      "RecordVsIndependentRotationMax": "NaN",
+      "LandmarkMaxResidualMm": 5.600000037020436E-07,
+      "ReopenLandmarkMaxResidualMm": 5.600000037020436E-07,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 52.77650862000001,
+        "MinY": 39.25999006,
+        "MinZ": -1.72700188,
+        "MaxX": 54.7765097,
+        "MaxY": 41.23999118,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 52.77650916,
+        "MinY": 39.259990619999996,
+        "MinZ": -1.72700153,
+        "MaxX": 54.77650916000001,
+        "MaxY": 41.23999061999999,
+        "MaxZ": -0.8070015299999997
+      },
+      "ReopenedBox": {
+        "MinX": 52.77650916,
+        "MinY": 39.259990619999996,
+        "MinZ": -1.72700153,
+        "MaxX": 54.77650916000001,
+        "MaxY": 41.23999061999999,
+        "MaxZ": -0.8070015299999997
+      },
+      "NoIntersection": true,
+      "Reason": "No record; independent transform evaluated only."
+    }
+  ],
+  "corrected": [
+    {
+      "Footprint": "RES 0402_1005",
+      "Designator": "R43",
+      "Status": "blocked",
+      "RecordVsIndependentTranslationMm": "NaN",
+      "RecordVsIndependentRotationMax": "NaN",
+      "LandmarkMaxResidualMm": 9.999999974752427E-07,
+      "ReopenLandmarkMaxResidualMm": 9.999999974752427E-07,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 50.79991363999999,
+        "MinY": 40.700040519999995,
+        "MinZ": -1.15700048,
+        "MaxX": 51.79991164,
+        "MaxY": 41.20003952,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 50.799912639999995,
+        "MinY": 40.700040019999996,
+        "MinZ": -1.1570008299999999,
+        "MaxX": 51.799912639999995,
+        "MaxY": 41.200040019999996,
+        "MaxZ": -0.8070008299999999
+      },
+      "ReopenedBox": {
+        "MinX": 50.799912639999995,
+        "MinY": 40.700040019999996,
+        "MinZ": -1.1570008299999999,
+        "MaxX": 51.799912639999995,
+        "MaxY": 41.200040019999996,
+        "MaxZ": -0.8070008299999999
+      },
+      "NoIntersection": true,
+      "Reason": "No record; independent transform evaluated only."
+    },
+    {
+      "Footprint": "RES 0402_1005",
+      "Designator": "R44",
+      "Status": "blocked",
+      "RecordVsIndependentTranslationMm": "NaN",
+      "RecordVsIndependentRotationMax": "NaN",
+      "LandmarkMaxResidualMm": 1.00000000458067E-06,
+      "ReopenLandmarkMaxResidualMm": 1.00000000458067E-06,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 47.526811220000006,
+        "MinY": 41.399919739999994,
+        "MinZ": -1.15700048,
+        "MaxX": 48.026810219999994,
+        "MaxY": 42.39991774,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 47.52681072,
+        "MinY": 41.39991874,
+        "MinZ": -1.1570008299999999,
+        "MaxX": 48.02681072,
+        "MaxY": 42.399918740000004,
+        "MaxZ": -0.8070008299999999
+      },
+      "ReopenedBox": {
+        "MinX": 47.52681072,
+        "MinY": 41.39991874,
+        "MinZ": -1.1570008299999999,
+        "MaxX": 48.02681072,
+        "MaxY": 42.399918740000004,
+        "MaxZ": -0.8070008299999999
+      },
+      "NoIntersection": true,
+      "Reason": "No record; independent transform evaluated only."
+    },
+    {
+      "Footprint": "RES 0402_1005",
+      "Designator": "R53",
+      "Status": "blocked",
+      "RecordVsIndependentTranslationMm": "NaN",
+      "RecordVsIndependentRotationMax": "NaN",
+      "LandmarkMaxResidualMm": 9.999999903698154E-07,
+      "ReopenLandmarkMaxResidualMm": 9.999999903698154E-07,
+      "Saved": true,
+      "Reopened": true,
+      "TransformResidualMm": 0,
+      "ExpectedBox": {
+        "MinX": 55.90007615999999,
+        "MinY": 41.951800780000006,
+        "MinZ": -1.15700048,
+        "MaxX": 56.90007416000001,
+        "MaxY": 42.451799779999995,
+        "MaxZ": -0.80700118
+      },
+      "ActualBox": {
+        "MinX": 55.90007516,
+        "MinY": 41.95180028,
+        "MinZ": -1.1570008299999999,
+        "MaxX": 56.90007516,
+        "MaxY": 42.45180028,
+        "MaxZ": -0.8070008299999999
+      },
+      "ReopenedBox": {
+        "MinX": 55.90007516,
+        "MinY": 41.95180028,
+        "MinZ": -1.1570008299999999,
+        "MaxX": 56.90007516,
+        "MaxY": 42.45180028,
+        "MaxZ": -0.8070008299999999
+      },
+      "NoIntersection": true,
+      "Reason": "No record; independent transform evaluated only."
+    }
+  ]
+}

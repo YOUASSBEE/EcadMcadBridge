@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/br143-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "base": "BRIDGE-000141, HEAD a15e418",
+  "failedExperiment": "BRIDGE-000142, PR #103, HEAD 380b55b",
+  "freshSolidWorks": {
+    "pid": 21836,
+    "startedAt": "2026-12-03T20:00:09",
+    "openDocuments": 0,
+    "note": "Operator-provided fresh session; previous PID 31372 gone."
+  },
+  "prStatus": "PR #95-#103 open, not merged",
+  "target": "P1 (119 sidecar id 79); first target in the 142 loop",
+  "originalArtifacts": {
+    "pcbDoc": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "pcbSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f"
+  },
+  "testFiles": {
+    "fixture-A": "ee798387323ae555a23bce84c26ee01517e8c7a119c6179a27a109d9271782bc",
+    "fixture-B": "032ced3800289901d5ef5dd670ae76e9ced89b244fc71dc69188fb321974ddb1",
+    "fixture-C": "da01f1f6ef7992e322901808945831f8430dfb155debc14f9f42b3c6913178b2"
+  }
+}

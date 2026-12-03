@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br148-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "The seven 0.0254 mm gaps are physical Altium-defined model gaps; they are not rounded or compensated. At screenshot resolution 25.4 um is not visually resolvable; gap-analysis.json carries the exact measurement."
+    },
+    {
+      "id": "L2",
+      "detail": "L2/T2 Altium source is a Basic 3D model, but the package contains the exact Altium-exported STEP of that basic body; no substitute or synthetic model was used. Geometry availability is recorded separately from seating."
+    },
+    {
+      "id": "L3",
+      "detail": "C3/C4/C5 remain Geometryless logical occurrences with no 3D body; no fake CAD body is created."
+    },
+    {
+      "id": "L4",
+      "detail": "Altium angled/raytraced 3D render requires the optional eda-agent[render3d] path tracer, which is not installed; Altium top/bottom flat renders and SOLIDWORKS 3D views are provided."
+    },
+    {
+      "id": "L5",
+      "detail": "Production placement, operator-placement-final.json, representation plan, identity schema, Bottom placement and Repeat Sync were not changed or run."
+    }
+  ]
+}
