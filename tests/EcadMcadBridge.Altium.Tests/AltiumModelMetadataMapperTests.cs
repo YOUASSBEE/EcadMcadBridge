@@ -62,6 +62,9 @@ public sealed class AltiumModelMetadataMapperTests
     public void RotationIsSeparateAndFiniteOnly()
     {
         Assert.Equal(90, AltiumModelMetadataMapper.MapRotation(90));
+        Assert.Equal(0, AltiumModelMetadataMapper.MapRotation(360));
+        Assert.Equal(0, AltiumModelMetadataMapper.MapRotation(-360));
+        Assert.Equal(-90, AltiumModelMetadataMapper.MapRotation(270));
         Assert.Null(AltiumModelMetadataMapper.MapRotation(double.NaN));
         Assert.Null(AltiumModelMetadataMapper.MapRotation(double.PositiveInfinity));
     }
