@@ -8,8 +8,8 @@ created: 2026-12-03T12:10:00+03:00
 updated: 2026-12-03T12:10:00+03:00
 base: source
 branch: agent/BRIDGE-000116-dev-board-assembly-acceptance
-commit: PENDING
-pr:
+commit: 03054a7
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/79
 related: [BRIDGE-000115, BRIDGE-000114, BRIDGE-000113, BRIDGE-000112, BRIDGE-000024]
 ---
 
@@ -195,8 +195,10 @@ All Top placement tests pass. This task did not change Top placement code.
 
 ## 11. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: will be added in a follow-up commit.
+- Implementation/report commit: `03054a7`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/79 (base `source`).
+- Стек: PR #79 стоит поверх BRIDGE-000115 (#78) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 12. History
 
