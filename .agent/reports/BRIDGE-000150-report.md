@@ -8,8 +8,8 @@ created: 2026-12-03T00:00:00+03:00
 updated: 2026-12-03T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000150-seating-extractor-core
-commit: PENDING
-pr:
+commit: e5d2b3f
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/111
 related: [BRIDGE-000149, BRIDGE-000148, BRIDGE-000147, BRIDGE-000146]
 ---
 
@@ -269,9 +269,10 @@ Assembly, sidecar, PcbDoc.
 ## 8. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000150-seating-extractor-core`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge; #107–#110 остаются
-  открытыми.
+- Implementation commit: `e5d2b3f`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/111 (base `source`).
+- Ветка стоит поверх BRIDGE-000149; merge не выполнялся, #107–#110
+  остаются открытыми.
 
 ## 9. История изменений
 
