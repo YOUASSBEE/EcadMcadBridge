@@ -8,8 +8,8 @@ created: 2026-12-03T11:15:00+03:00
 updated: 2026-12-03T11:15:00+03:00
 base: source
 branch: agent/BRIDGE-000115-schema2-bottom-acceptance
-commit: PENDING
-pr:
+commit: 6693b7b
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/78
 related: [BRIDGE-000114, BRIDGE-000113, BRIDGE-000112, BRIDGE-000024]
 ---
 
@@ -250,8 +250,10 @@ Before a separate activation decision:
 
 ## 12. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: will be added in a follow-up commit.
+- Implementation/report commit: `6693b7b`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/78 (base `source`).
+- Стек: PR #78 стоит поверх BRIDGE-000114 (#77) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 13. History
 
