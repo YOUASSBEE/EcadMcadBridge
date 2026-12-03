@@ -8,8 +8,8 @@ created: 2026-12-03T13:10:00+03:00
 updated: 2026-12-03T13:10:00+03:00
 base: source
 branch: agent/BRIDGE-000119-full-dev-board-assembly
-commit: PENDING
-pr:
+commit: b6eff13
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/82
 related: [BRIDGE-000118, BRIDGE-000117, BRIDGE-000116, BRIDGE-000115, BRIDGE-000109]
 ---
 
@@ -310,8 +310,10 @@ Evidence: `.agent/calibrations/BRIDGE-000119/resource-metrics.json`.
 
 ## 13. Commit SHA и PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `b6eff13`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/82 (base `source`).
+- Ветка стоит поверх BRIDGE-000118 (#81) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 14. История
 
