@@ -1,0 +1,13 @@
+{
+  "schema": "ecad-mcad-bridge/br132-rpc",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000132",
+  "hresult": "0x80010105",
+  "name": "RPC_E_SERVERFAULT",
+  "stage": "IBody2.CreateBaseFeature",
+  "comStopped": true,
+  "retryAttempted": false,
+  "processTerminated": false,
+  "documentsClosed": false,
+  "note": "All further COM calls were stopped immediately. No automatic recovery was attempted."
+}
