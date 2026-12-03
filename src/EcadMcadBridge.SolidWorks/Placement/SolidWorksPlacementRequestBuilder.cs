@@ -1,4 +1,7 @@
 using System.Globalization;
+using System.IO;
+using System.Security.Cryptography;
+using EcadMcadBridge.Core.Diagnostics;
 using EcadMcadBridge.Core.Model;
 using EcadMcadBridge.Core.Packaging;
 using EcadMcadBridge.Core.Placement;
@@ -19,7 +22,9 @@ public static class SolidWorksPlacementRequestBuilder
         PackageReadResult package,
         SolidWorksImportPlan importPlan,
         IReadOnlyCollection<string>? designators = null,
-        int maxComponents = DefaultMaxComponents)
+        int maxComponents = DefaultMaxComponents,
+        FootprintCalibrationCatalog? calibrationCatalog = null,
+        bool enableBottomPlacement = false)
     {
         ArgumentNullException.ThrowIfNull(package);
         ArgumentNullException.ThrowIfNull(importPlan);
@@ -112,6 +117,8 @@ public static class SolidWorksPlacementRequestBuilder
                         boardOrigin,
                         topSurface,
                         bottomSurface,
+                        calibrationCatalog,
+                        enableBottomPlacement,
                         diagnostics,
                         out var request))
                 {
@@ -294,6 +301,8 @@ public static class SolidWorksPlacementRequestBuilder
         Vector2Mm boardOrigin,
         double topSurface,
         double bottomSurface,
+        FootprintCalibrationCatalog? calibrationCatalog,
+        bool enableBottomPlacement,
         List<SolidWorksDiagnostic> diagnostics,
         out SolidWorksPlacementRequest? request)
     {
@@ -309,18 +318,6 @@ public static class SolidWorksPlacementRequestBuilder
         if (body.AssetPath is null || !assets.TryGetValue(body.AssetPath, out var asset))
         {
             AddUnsupported(diagnostics, "SW-PLC-005", path, "Body has no STEP asset in the import plan.");
-            return false;
-        }
-
-        if (instance.Placement.Side != BoardSide.Top)
-        {
-            AddUnsupported(diagnostics, "SW-PLC-006", path, "Only Top component side is supported.");
-            return false;
-        }
-
-        if (body.BodyProjection != ComponentBodyProjection.Top)
-        {
-            AddUnsupported(diagnostics, "SW-PLC-007", path, "Only Top BodyProjection is supported.");
             return false;
         }
 
@@ -406,55 +403,171 @@ public static class SolidWorksPlacementRequestBuilder
         var boardX = componentX - boardOrigin.X;
         var boardY = componentY - boardOrigin.Y;
 
-        var requestModel = new PlacementTransformRequest
+        if (instance.Placement.Side == BoardSide.Top)
         {
-            ComponentPositionBoardMm = new Vector2Mm(boardX, boardY),
-            ComponentRotationDeg = componentRotation,
-            ComponentSide = ComponentSide.Top,
-            BodyProjection = BodyProjection.Top,
-            FootprintCalibration = new FootprintOriginCalibration(localOffset, null),
-            AssetOriginLocalMm = Vector3Mm.Zero,
-            ModelState = new ModelStateInput(rx, ry, rz, dz),
-            ModelStateSource = ModelStateSource.PlacedBodyEffective,
-            BoardSurfaceFrame = new BoardSurfaceFrame(topSurface, bottomSurface),
-            StandoffHeightMm = standoff,
-            ModelRepresentation = ModelRepresentation.GenericEmbedded,
-            ModelSourceOrigin = ModelSourceOrigin.Embedded,
-        };
-
-        var result = PlacementTransformBuilder.Build(requestModel);
-        if (!result.IsSupported || result.Transform is null)
-        {
-            foreach (var diagnostic in result.Diagnostics)
+            if (body.BodyProjection != ComponentBodyProjection.Top)
             {
-                diagnostics.Add(new SolidWorksDiagnostic(
-                    "SW-PLC-020",
-                    SolidWorksDiagnosticSeverity.Warning,
-                    path,
-                    diagnostic.Code + ": " + diagnostic.Message));
+                AddUnsupported(diagnostics, "SW-PLC-007", path, "Only Top BodyProjection is supported.");
+                return false;
             }
 
-            return false;
+            var requestModel = new PlacementTransformRequest
+            {
+                ComponentPositionBoardMm = new Vector2Mm(boardX, boardY),
+                ComponentRotationDeg = componentRotation,
+                ComponentSide = ComponentSide.Top,
+                BodyProjection = BodyProjection.Top,
+                FootprintCalibration = new FootprintOriginCalibration(localOffset, null),
+                AssetOriginLocalMm = Vector3Mm.Zero,
+                ModelState = new ModelStateInput(rx, ry, rz, dz),
+                ModelStateSource = ModelStateSource.PlacedBodyEffective,
+                BoardSurfaceFrame = new BoardSurfaceFrame(topSurface, bottomSurface),
+                StandoffHeightMm = standoff,
+                ModelRepresentation = ModelRepresentation.GenericEmbedded,
+                ModelSourceOrigin = ModelSourceOrigin.Embedded,
+            };
+
+            var topResult = PlacementTransformBuilder.Build(requestModel);
+            if (!topResult.IsSupported || topResult.Transform is null)
+            {
+                foreach (var diagnostic in topResult.Diagnostics)
+                {
+                    diagnostics.Add(new SolidWorksDiagnostic(
+                        "SW-PLC-020",
+                        SolidWorksDiagnosticSeverity.Warning,
+                        path,
+                        diagnostic.Code + ": " + diagnostic.Message));
+                }
+
+                return false;
+            }
+
+            request = new SolidWorksPlacementRequest(
+                instance.Id,
+                instance.Designator,
+                body.BodyOrdinal,
+                body.AssetPath,
+                asset.NativePartPath,
+                topResult.Transform.Value,
+                topResult.NormalizedModelState,
+                body.ModelStateSource.ToString(),
+                body.BodyProjection,
+                BoardSide.Top,
+                standoff,
+                body.OverallHeight.Mm,
+                modelRotation,
+                new Vector2Mm(originX - boardOrigin.X, originY - boardOrigin.Y),
+                localOffset,
+                boardOrigin);
+            return true;
         }
 
-        request = new SolidWorksPlacementRequest(
-            instance.Id,
-            instance.Designator,
-            body.BodyOrdinal,
-            body.AssetPath,
-            asset.NativePartPath,
-            result.Transform.Value,
-            result.NormalizedModelState,
-            body.ModelStateSource.ToString(),
-            body.BodyProjection,
-            BoardSide.Top,
-            standoff,
-            body.OverallHeight.Mm,
-            modelRotation,
-            new Vector2Mm(originX - boardOrigin.X, originY - boardOrigin.Y),
-            localOffset,
-            boardOrigin);
-        return true;
+        if (instance.Placement.Side == BoardSide.Bottom)
+        {
+            if (!enableBottomPlacement || calibrationCatalog is null)
+            {
+                AddUnsupported(
+                    diagnostics,
+                    "SW-PLC-006",
+                    path,
+                    "Bottom placement is disabled; no activation policy and calibration catalog were supplied.");
+                return false;
+            }
+
+            if (body.BodyProjection != ComponentBodyProjection.Bottom)
+            {
+                AddUnsupported(diagnostics, "SW-PLC-007", path, "Bottom placement requires BodyProjection=Bottom.");
+                return false;
+            }
+
+            var assetSha = ResolveAssetSha(body.AssetPath, asset);
+            if (!calibrationCatalog.TryMatch(
+                    instance.Footprint ?? string.Empty,
+                    assetSha,
+                    body.BodyOrdinal,
+                    out var calibration)
+                || calibration is null)
+            {
+                AddUnsupported(
+                    diagnostics,
+                    "SW-PLC-006",
+                    path,
+                    "No qualified schema 2.0 calibration matches footprint/asset/body.");
+                return false;
+            }
+
+            var expectedRotation = ModelRotation.FromEulerDegrees(
+                rx,
+                ry,
+                AngleNormalizer.NormalizeDegrees(rz + componentRotation));
+            if (!calibration.GetModelRotation().NearlyEquals(expectedRotation, 1e-6))
+            {
+                AddUnsupported(
+                    diagnostics,
+                    "SW-PLC-006",
+                    path,
+                    "The schema 2.0 calibration model rotation is stale for the package model state.");
+                return false;
+            }
+
+            if (body.OverallHeight.Mm is not { } overallHeight || !double.IsFinite(overallHeight))
+            {
+                AddUnsupported(diagnostics, "SW-PLC-019", path, "OverallHeight is required for Bottom placement.");
+                return false;
+            }
+
+            var expectedBodyCenterZ = standoff + overallHeight / 2.0;
+            if (Math.Abs(calibration.GetBodyCenterLocal().Z - expectedBodyCenterZ) > 0.01)
+            {
+                AddUnsupported(
+                    diagnostics,
+                    "SW-PLC-006",
+                    path,
+                    "The schema 2.0 calibration body centre is stale for the package body height/standoff.");
+                return false;
+            }
+
+            var bottomMatrix = BottomTransformContract.Build(new BottomTransformRequest
+            {
+                FootprintOriginBoardMm = new Vector2Mm(boardX, boardY),
+                FootprintRotationDeg = componentRotation,
+                ComponentSide = ComponentSide.Bottom,
+                ModelRotation = calibration.GetModelRotation(),
+                BodyCenterModelMm = calibration.GetBodyCenterModel(),
+                BodyCenterLocalMm = calibration.GetBodyCenterLocal(),
+                BoardSurfaceFrame = new BoardSurfaceFrame(topSurface, bottomSurface),
+            });
+
+            request = new SolidWorksPlacementRequest(
+                instance.Id,
+                instance.Designator,
+                body.BodyOrdinal,
+                body.AssetPath,
+                asset.NativePartPath,
+                bottomMatrix,
+                new ModelStateInput(rx, ry, rz, dz),
+                body.ModelStateSource.ToString(),
+                ComponentBodyProjection.Bottom,
+                BoardSide.Bottom,
+                standoff,
+                body.OverallHeight.Mm,
+                modelRotation,
+                new Vector2Mm(originX - boardOrigin.X, originY - boardOrigin.Y),
+                localOffset,
+                boardOrigin);
+            return true;
+        }
+
+        AddUnsupported(diagnostics, "SW-PLC-006", path, "Unsupported component side.");
+        return false;
+    }
+
+    private static string ResolveAssetSha(string assetPath, SolidWorksStepAsset asset)
+    {
+        var name = Path.GetFileNameWithoutExtension(assetPath);
+        if (name.Length == 64 && name.All(ch => ch is >= '0' and <= '9' or >= 'a' and <= 'f'))
+            return name;
+        return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(asset.FullPath))).ToLowerInvariant();
     }
 
     private static string ReferenceKey(SolidWorksBodyReference reference) =>
