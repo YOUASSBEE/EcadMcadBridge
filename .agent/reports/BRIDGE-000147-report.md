@@ -8,8 +8,8 @@ created: 2026-12-04T22:00:00+03:00
 updated: 2026-12-04T22:00:00+03:00
 base: source
 branch: agent/BRIDGE-000147-universal-seating-contract
-commit: PENDING
-pr:
+commit: 5475ec3
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/108
 related: [BRIDGE-000146, BRIDGE-000145, BRIDGE-000141, BRIDGE-000140, BRIDGE-000136, BRIDGE-000119]
 ---
 
@@ -244,8 +244,9 @@ Production-код не менялся.
 ## 14. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000147-universal-seating-contract`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge.
+- Implementation commit: `5475ec3`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/108 (base `source`).
+- Ветка стоит поверх BRIDGE-000146 (PR #107); merge не выполнялся.
 
 ## 15. История изменений
 
