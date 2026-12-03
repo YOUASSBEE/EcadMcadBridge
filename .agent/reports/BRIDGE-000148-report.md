@@ -8,8 +8,8 @@ created: 2026-12-04T23:00:00+03:00
 updated: 2026-12-04T23:00:00+03:00
 base: source
 branch: agent/BRIDGE-000148-seating-ambiguity-resolution
-commit: PENDING
-pr:
+commit: e94496d
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/109
 related: [BRIDGE-000147, BRIDGE-000146, BRIDGE-000145, BRIDGE-000141, BRIDGE-000140]
 ---
 
@@ -215,8 +215,9 @@ Production placement не менялся.
 ## 12. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000148-seating-ambiguity-resolution`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge.
+- Implementation commit: `e94496d`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/109 (base `source`).
+- Ветка стоит поверх BRIDGE-000147 (PR #108); merge не выполнялся.
 
 ## 13. История изменений
 
