@@ -1,0 +1,23 @@
+{
+  "schema": "ecad-mcad-bridge/br144-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "Only the seven target components are validated. The other 123 occurrences are not part of this assembly; no full 130 rebuild and no Temp-to-BridgeCache migration."
+    },
+    {
+      "id": "L2",
+      "detail": "No sidecar, production Sync or Repeat Sync NoOp is in scope."
+    },
+    {
+      "id": "L3",
+      "detail": "Fixture and seven-component transforms are exact; geometry acceptance relies on the BRIDGE-140/141 body/pad evidence for the same persistent assets."
+    },
+    {
+      "id": "L4",
+      "detail": "Bottom placement was not activated."
+    }
+  ]
+}

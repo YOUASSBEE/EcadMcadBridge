@@ -1,0 +1,133 @@
+{
+  "schema": "ecad-mcad-bridge/br137-runtime-acceptance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000137",
+  "pid": 31372,
+  "comState": "connected",
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000136\\tht-pcb-assembly.SLDASM",
+  "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000136\\tht-pcb-assembly.bridge-sync.json",
+  "coldPreviewAfterReopen": {
+    "topLevel": 7,
+    "allComponents": 18,
+    "preserved": 7,
+    "restoreTotal": 7,
+    "restore": [
+      {
+        "getID": 28,
+        "BridgeOccurrenceId": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-1",
+        "BridgeComponentId": "altium:component:ONSBUKYD",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-1",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": false,
+        "isBoard": false
+      },
+      {
+        "getID": 31,
+        "BridgeOccurrenceId": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-4",
+        "BridgeComponentId": "altium:component:CUMNEHBW",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-4",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": false,
+        "isBoard": false
+      },
+      {
+        "getID": 29,
+        "BridgeOccurrenceId": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-2",
+        "BridgeComponentId": "altium:component:AWBUJNMD",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-2",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": false,
+        "isBoard": false
+      },
+      {
+        "getID": 32,
+        "BridgeOccurrenceId": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-5",
+        "BridgeComponentId": "altium:component:IHSIWDUT",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-5",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": false,
+        "isBoard": false
+      },
+      {
+        "getID": 30,
+        "BridgeOccurrenceId": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-3",
+        "BridgeComponentId": "altium:component:POUJSYOF",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-3",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": false,
+        "isBoard": false
+      },
+      {
+        "getID": 33,
+        "BridgeOccurrenceId": "sub-T1-38e3d25f57bd-1",
+        "BridgeComponentId": "altium:component:SEHXEQAG",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "sub-T1-38e3d25f57bd-1",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": false,
+        "isBoard": false
+      },
+      {
+        "getID": 27,
+        "BridgeOccurrenceId": "solid-fifteen-holes-3ade78d5301c-1",
+        "BridgeComponentId": "board",
+        "BodyOrdinal": 0,
+        "found": true,
+        "name": "solid-fifteen-holes-3ade78d5301c-1",
+        "partMatches": true,
+        "transformMatches": true,
+        "suppressed": false,
+        "fixedFlag": true,
+        "isBoard": true
+      }
+    ],
+    "previewStatus": 1,
+    "repeatSyncAllowed": true,
+    "actualAssemblyVerified": true,
+    "blockerCount": 0,
+    "warningCount": 6,
+    "reason": "The occurrence display name differs from the deterministic Bridge name; identity is GetID-based: ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-1"
+  },
+  "repeatSync": {
+    "add": 0,
+    "preserveTopLevel": 7,
+    "replace": 0,
+    "conflict": 0,
+    "noOp": true
+  },
+  "hashes": {
+    "assemblySha256Before": "e4f82940bee32fe9ac6427b7872cec379713b4c4662859c60c5aa3d7cb08f9b8",
+    "assemblySha256After": "e4f82940bee32fe9ac6427b7872cec379713b4c4662859c60c5aa3d7cb08f9b8",
+    "sidecarSha256Before": "b8dd01678021ad1edd887ee488db2886db9aead34d10118a739729a063603374",
+    "sidecarSha256After": "b8dd01678021ad1edd887ee488db2886db9aead34d10118a739729a063603374",
+    "stable": true
+  },
+  "secondPreviewAfterNoOp": {
+    "status": 1,
+    "repeatSyncAllowed": true,
+    "blockerCount": 0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br142-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000142",
+  "files": [],
+  "summary": "No production code or acceptance artifact changed. The build harness is a temporary probe."
+}

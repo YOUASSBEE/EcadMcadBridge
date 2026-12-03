@@ -1,0 +1,35 @@
+{
+  "schema": "ecad-mcad-bridge/br138-composition",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000138",
+  "source": "D:\\Git\\Projects\\EcadMcadBridge\\.agent\\calibrations\\BRIDGE-000119\\assembly-inventory.json",
+  "counts": {
+    "logical": 130,
+    "geometric": 127,
+    "geometryless": 3,
+    "top": 112,
+    "bottom": 18,
+    "subassembly": 5
+  },
+  "board": {
+    "getID": 27,
+    "fixed": true,
+    "nativePartFileName": "board-8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc.SLDPRT"
+  },
+  "geometryless": [
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "sides": {
+    "Top": 112,
+    "Bottom": 18
+  },
+  "kinds": {
+    "Part": 122,
+    "Subassembly": 5,
+    "Geometryless": 3
+  },
+  "duplicateGetId": [],
+  "duplicateBridgeOccurrenceId": []
+}

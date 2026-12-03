@@ -1,0 +1,20 @@
+{
+  "schema": "ecad-mcad-bridge/body-clearance-resource-metrics",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000120",
+  "applyMs": 111683,
+  "reopenMs": 11935,
+  "repeatReadMs": 15999,
+  "repeatPreviewMs": 102,
+  "repeatSyncMs": 13854,
+  "verifiedOccurrences": 130,
+  "changedDesignators": [
+    "C12",
+    "J1",
+    "J2",
+    "Q5",
+    "Q6",
+    "U3"
+  ],
+  "rpcFault": false
+}

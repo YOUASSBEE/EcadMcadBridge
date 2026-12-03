@@ -1,0 +1,14 @@
+{
+  "schema": "ecad-mcad-bridge/br134-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000134",
+  "solidWorksPid": 33356,
+  "previousTaskPid": 33356,
+  "responding": true,
+  "revision": "34.3.2",
+  "openDocumentsBeforeFixture": 0,
+  "comConnected": true,
+  "secondInstanceStarted": false,
+  "rpcServerFaultObserved": false,
+  "note": "Same live session used successfully by the BRIDGE-000133 fixture; no server fault. A harness-level RPC_E_DISCONNECTED occurred only after CloseDoc when reading a closed Feature pointer; not a session fault."
+}
