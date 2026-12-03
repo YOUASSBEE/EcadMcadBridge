@@ -78,6 +78,25 @@ public sealed class SeatingExtractionAltiumIntegrationTests
         Assert.Equal(0.0253996, result.Geometry.GapProvenance.SumMm!.Value, 9);
         Assert.Equal(0.2126996, result.Geometry.GapProvenance.DzMm!.Value, 9);
         Assert.Equal(0.0127, result.Geometry.GapProvenance.StandoffHeightMm!.Value, 9);
+
+        var solution = UniversalSeatingPlacementTransformBuilder.Build(new UniversalPlacementRequest
+        {
+            Extraction = result,
+            PcbRevision = request.PcbRevision,
+            ComponentId = request.ComponentId,
+            Designator = request.Designator,
+            Side = request.Side,
+            BoardSurface = request.BoardSurface,
+            PlacedModelTransform = transform,
+            AssetSha256 = AssetL1,
+            ReferenceTransform = transform,
+        });
+
+        Assert.Equal(UniversalPlacementStatus.Validated, solution.Status);
+        Assert.NotNull(solution.Transform);
+        Assert.Equal(transform[2, 3], solution.Transform!.Value[2, 3], 9);
+        Assert.True(solution.GapPreserved);
+        Assert.Equal(0, solution.GapResidualMm!.Value, 9);
     }
 
     [Fact]

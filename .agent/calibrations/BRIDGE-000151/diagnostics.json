@@ -1,0 +1,62 @@
+{
+  "schema": "ecad-mcad-bridge/br151-diagnostics",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "codes": [
+    {
+      "code": "SEAT-011",
+      "count": 3,
+      "designators": [
+        "C3",
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "code": "UNI-001",
+      "count": 18,
+      "designators": [
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "D9",
+        "R43",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "U11",
+        "U12"
+      ]
+    }
+  ],
+  "newCodes": [
+    {
+      "code": "UNI-001",
+      "meaning": "Bottom transform is not independently confirmed (OQ-01)."
+    },
+    {
+      "code": "UNI-002",
+      "meaning": "No seating surface is available to solve the transform."
+    },
+    {
+      "code": "UNI-003",
+      "meaning": "The extractor did not produce a placeable seating result."
+    },
+    {
+      "code": "UNI-004",
+      "meaning": "Identity/asset mismatch between request and extraction."
+    },
+    {
+      "code": "UNI-005",
+      "meaning": "The solved placement residual exceeds the category tolerance."
+    }
+  ]
+}

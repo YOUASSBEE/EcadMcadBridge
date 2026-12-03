@@ -1,0 +1,413 @@
+{
+  "schema": "ecad-mcad-bridge/br151-residual-distribution",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "groups": [
+    {
+      "group": "all",
+      "count": 130,
+      "x": {
+        "count": 127,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "y": {
+        "count": 127,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "z": {
+        "count": 127,
+        "min": 0,
+        "max": 1.1799999999340116E-06,
+        "mean": 9.291338596144634E-09,
+        "p95": 1.1102230246251565E-16
+      },
+      "seating": {
+        "count": 127,
+        "min": 0,
+        "max": 1.1799999999340116E-06,
+        "mean": 9.291338596144634E-09,
+        "p95": 1.1102230246251565E-16
+      },
+      "orientation": {
+        "count": 127,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "gap": {
+        "count": 127,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "outliers": [
+        {
+          "designator": "C12",
+          "builderStatus": "Validated",
+          "zResidualMm": 1.1799999999340116E-06,
+          "seatingResidualMm": 1.1799999999340116E-06,
+          "gapResidualMm": 0,
+          "diagnosticCodes": [],
+          "explanation": "The BRIDGE-000147 face audit stores C12\u0027s board Z as 0.807 (three decimals) instead of 0.80700118. The 1.18e-6 mm residual is exactly that input rounding, not a builder error; the value is below the 1e-5 mm source tolerance."
+        }
+      ]
+    },
+    {
+      "group": "top",
+      "count": 112,
+      "x": {
+        "count": 109,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "y": {
+        "count": 109,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "z": {
+        "count": 109,
+        "min": 0,
+        "max": 1.1799999999340116E-06,
+        "mean": 1.0825688083993184E-08,
+        "p95": 1.1102230246251565E-16
+      },
+      "seating": {
+        "count": 109,
+        "min": 0,
+        "max": 1.1799999999340116E-06,
+        "mean": 1.0825688083993184E-08,
+        "p95": 1.1102230246251565E-16
+      },
+      "orientation": {
+        "count": 109,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "gap": {
+        "count": 109,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "outliers": [
+        {
+          "designator": "C12",
+          "builderStatus": "Validated",
+          "zResidualMm": 1.1799999999340116E-06,
+          "seatingResidualMm": 1.1799999999340116E-06,
+          "gapResidualMm": 0,
+          "diagnosticCodes": [],
+          "explanation": "The BRIDGE-000147 face audit stores C12\u0027s board Z as 0.807 (three decimals) instead of 0.80700118. The 1.18e-6 mm residual is exactly that input rounding, not a builder error; the value is below the 1e-5 mm source tolerance."
+        }
+      ]
+    },
+    {
+      "group": "bottom",
+      "count": 18,
+      "x": {
+        "count": 18,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "y": {
+        "count": 18,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "z": {
+        "count": 18,
+        "min": 0,
+        "max": 1.1102230246251565E-16,
+        "mean": 3.0839528461809905E-17,
+        "p95": 1.1102230246251565E-16
+      },
+      "seating": {
+        "count": 18,
+        "min": 0,
+        "max": 1.1102230246251565E-16,
+        "mean": 3.0839528461809905E-17,
+        "p95": 1.1102230246251565E-16
+      },
+      "orientation": {
+        "count": 18,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "gap": {
+        "count": 18,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "outliers": []
+    },
+    {
+      "group": "singleSeatingSurface",
+      "count": 11,
+      "x": {
+        "count": 11,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "y": {
+        "count": 11,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "z": {
+        "count": 11,
+        "min": 0,
+        "max": 1.1102230246251565E-16,
+        "mean": 1.0092936587501423E-17,
+        "p95": 1.1102230246251565E-16
+      },
+      "seating": {
+        "count": 11,
+        "min": 0,
+        "max": 1.1102230246251565E-16,
+        "mean": 1.0092936587501423E-17,
+        "p95": 1.1102230246251565E-16
+      },
+      "orientation": {
+        "count": 11,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "gap": {
+        "count": 11,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "outliers": []
+    },
+    {
+      "group": "multipleSeatingSurfaces",
+      "count": 116,
+      "x": {
+        "count": 116,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "y": {
+        "count": 116,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "z": {
+        "count": 116,
+        "min": 0,
+        "max": 1.1799999999340116E-06,
+        "mean": 1.0172413806890915E-08,
+        "p95": 1.1102230246251565E-16
+      },
+      "seating": {
+        "count": 116,
+        "min": 0,
+        "max": 1.1799999999340116E-06,
+        "mean": 1.0172413806890915E-08,
+        "p95": 1.1102230246251565E-16
+      },
+      "orientation": {
+        "count": 116,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "gap": {
+        "count": 116,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "outliers": [
+        {
+          "designator": "C12",
+          "builderStatus": "Validated",
+          "zResidualMm": 1.1799999999340116E-06,
+          "seatingResidualMm": 1.1799999999340116E-06,
+          "gapResidualMm": 0,
+          "diagnosticCodes": [],
+          "explanation": "The BRIDGE-000147 face audit stores C12\u0027s board Z as 0.807 (three decimals) instead of 0.80700118. The 1.18e-6 mm residual is exactly that input rounding, not a builder error; the value is below the 1e-5 mm source tolerance."
+        }
+      ]
+    },
+    {
+      "group": "physicalGap",
+      "count": 7,
+      "x": {
+        "count": 7,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "y": {
+        "count": 7,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "z": {
+        "count": 7,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "seating": {
+        "count": 7,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "orientation": {
+        "count": 7,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "gap": {
+        "count": 7,
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "p95": 0
+      },
+      "outliers": []
+    },
+    {
+      "group": "multiBody",
+      "count": 0,
+      "x": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "y": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "z": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "seating": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "orientation": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "gap": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "outliers": []
+    },
+    {
+      "group": "multiModel",
+      "count": 0,
+      "x": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "y": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "z": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "seating": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "orientation": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "gap": {
+        "count": 0,
+        "min": null,
+        "max": null,
+        "mean": null,
+        "p95": null
+      },
+      "outliers": []
+    }
+  ]
+}
