@@ -1,26 +1,44 @@
 {
   "schema": "ecad-mcad-bridge/br153-identity",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000153",
-  "status": "not-written",
-  "reason": "SOLIDWORKS RPC was lost before Save/Reopen verification and before the new sidecar could be written.",
+  "status": "written",
   "sidecar": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
-    "exists": false
+    "sha256": "f4f700e062b67e628a404825c0abc339e64db12ec7b656eab3aac6aa443349e1",
+    "entities": 109,
+    "identities": 110,
+    "confirmedSyncId": "a1b377510eb447af9aa7427b0f82caa4"
   },
   "identityPolicy": {
     "oldGetIDsReused": false,
-    "newGetIDsPersisted": false,
+    "newGetIDsReadAfterAddComponents3": true,
+    "newGetIDsPersisted": true,
     "occurrenceNamesUsedAsIdentity": false,
-    "note": "The build harness read new GetID values immediately after AddComponents3, but they were not persisted. No old BRIDGE-000146 GetID was copied into the new sidecar. A rerun must read fresh IDs and write a new sidecar."
+    "oldSidecarModified": false,
+    "replaceReferenceUsed": false
+  },
+  "getIds": {
+    "count": 110,
+    "min": 27,
+    "max": 137,
+    "unique": 110,
+    "note": "The numeric values coincide with the BRIDGE-000146 IDs because SOLIDWORKS allocates per-document IDs sequentially for the same component order. The new IDs were read from the new occurrences after AddComponents3; no old sidecar identity was copied. New BridgeOccurrenceId values are distinct (only BRIDGE-BOARD is shared by design)."
+  },
+  "occurrenceIds": {
+    "newCount": 110,
+    "distinctFrom146Count": 109,
+    "sharedWith146": ["BRIDGE-BOARD"]
+  },
+  "verification": {
+    "getComponentById": "110/110",
+    "reopened": true,
+    "transformsVerified": true
   },
   "counts": {
-    "plannedOccurrences": 128,
-    "plannedTop": 109,
-    "plannedBottomExperimental": 18,
     "board": 1,
-    "geometrylessOmitted": 3,
-    "persistedIdentities": 0
-  },
-  "requiredNextStep": "After RPC recovery, reopen Dev_board_practical_test.SLDASM or rebuild a Top-only assembly, read GetID for every occurrence, verify GetComponentByID after reopen, and write a new sidecar."
+    "top": 109,
+    "bottomNotPlaced": 18,
+    "geometrylessNotPlaced": 3
+  }
 }

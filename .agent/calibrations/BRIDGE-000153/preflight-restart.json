@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/br153-preflight-restart",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "capturedAt": "2026-12-03T23:54:30+03:00",
+  "status": "passed",
+  "operatorAction": "SOLIDWORKS restarted by the operator; unsaved documents closed.",
+  "environment": {
+    "solidWorksProcess": { "name": "SLDWORKS", "pid": 23500, "responding": true, "startedAt": "2026-12-03T23:53:57" },
+    "solidWorksVersion": "34.3.2",
+    "solidWorksBuild": "sw2026_SP03/d260702.008",
+    "connected": true,
+    "rpc": "ok",
+    "activeDocument": "none",
+    "baselineOpenDocuments": 0,
+    "unsavedDocuments": 0
+  },
+  "artifacts": {
+    "pcbDoc": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "assembly146": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecar146": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
+  },
+  "decision": "Clean session; safe to rebuild a Top-only assembly."
+}
