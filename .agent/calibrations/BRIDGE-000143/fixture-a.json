@@ -1,0 +1,20 @@
+{
+  "schema": "ecad-mcad-bridge/br143-fixture-a",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "apiSequence": [
+    "NewDocument(assembly)",
+    "AddComponents3([pcb, oldP1], [boardT, oldP1T])",
+    "SaveAs3",
+    "OpenDoc6",
+    "Component.Transform2 = newP1T",
+    "Transform2.ArrayData",
+    "Component.ReplaceReference(cacheP1)",
+    "GetPathName"
+  ],
+  "transformSetBeforeReplace": true,
+  "replaceRc": 1,
+  "pathAfter": "",
+  "replaceSucceeded": false,
+  "note": "No SetTransformAndSolve3 was called after the failed replacement; the 142 RPC on the unresolved component was not reproduced."
+}

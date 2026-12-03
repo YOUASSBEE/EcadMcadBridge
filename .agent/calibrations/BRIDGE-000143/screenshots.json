@@ -1,0 +1,12 @@
+{
+  "schema": "ecad-mcad-bridge/br143-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "screenshots": [
+    {
+      "view": "fixture-C",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000143\\fixture-C.png",
+      "bytes": 4800054
+    }
+  ]
+}

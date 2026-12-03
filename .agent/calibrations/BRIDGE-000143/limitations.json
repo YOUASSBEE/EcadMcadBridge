@@ -1,0 +1,23 @@
+{
+  "schema": "ecad-mcad-bridge/br143-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "The exact 142 failing target is inferred as P1 because the 142 harness persisted no per-target log. The failing API/state is confirmed on P1 in isolation."
+    },
+    {
+      "id": "L2",
+      "detail": "The internal reason ReplaceReference rejects the 119-to-cache P1 pair is not documented; only the observable rc=1/path-empty behavior is proven."
+    },
+    {
+      "id": "L3",
+      "detail": "Only P1 was tested. The safe AddComponents3 route must be verified for T1 and P2-P5 before BRIDGE-142 is retried."
+    },
+    {
+      "id": "L4",
+      "detail": "No full 130-occurrence assembly, persistent migration, production sync or Repeat Sync was performed."
+    }
+  ]
+}
