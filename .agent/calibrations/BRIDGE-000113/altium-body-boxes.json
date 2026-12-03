@@ -1,0 +1,15 @@
+{
+  "units": "mil",
+  "boardOriginMm": 25.4,
+  "thicknessMm": 1.61400236,
+  "components": [
+    { "designator": "C34", "footprint": "CAP 0402_1005", "side": "bottom", "left": 3206.6897, "bottom": 2602.8767, "right": 3246.0598, "top": 2623.5068, "overallHeight": 20.6299 },
+    { "designator": "C25", "footprint": "CAP 0402_1005", "side": "top", "left": 2437.0046, "bottom": 2298.737, "right": 2476.3747, "top": 2319.3671, "overallHeight": 20.6299 },
+    { "designator": "R43", "footprint": "RES 0402_1005", "side": "bottom", "left": 2999.9966, "bottom": 2602.3638, "right": 3039.3666, "top": 2622.0488, "overallHeight": 13.7795 },
+    { "designator": "R25", "footprint": "RES 0402_1005", "side": "top", "left": 1531.493, "bottom": 1708.6595, "right": 1570.863, "top": 1728.3445, "overallHeight": 13.7795 },
+    { "designator": "D9", "footprint": "SOD323", "side": "bottom", "left": 2737.2353, "bottom": 2545.1296, "right": 2835.6605, "top": 2594.3422, "overallHeight": 43.3071 },
+    { "designator": "D8", "footprint": "SOD323", "side": "top", "left": 2068.8975, "bottom": 1910.4632, "right": 2167.3228, "top": 1959.6758, "overallHeight": 43.3071 },
+    { "designator": "U11", "footprint": "WDFN-8(2x2)", "side": "bottom", "left": 3077.8153, "bottom": 2545.6689, "right": 3156.5555, "top": 2623.6217, "overallHeight": 36.2205 },
+    { "designator": "U12", "footprint": "WDFN-8(2x2)", "side": "bottom", "left": 3078.7399, "bottom": 2644.0941, "right": 3157.4801, "top": 2722.0469, "overallHeight": 36.2205 }
+  ]
+}
