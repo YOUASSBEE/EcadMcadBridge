@@ -26,7 +26,7 @@ Top-only тестовая сборка создана, сохранена, пе�
 - **110/110** новых GetID разрешены через `GetComponentByID` после reopen;
 - максимальный translation residual **3.55e-15 мм**;
 - новый sidecar с 109 entities и 110 identities;
-- **18 реальных скриншотов** SOLIDWORKS;
+- **20 реальных скриншотов** SOLIDWORKS;
 - визуальных дефектов посадки Top не обнаружено.
 
 Bottom остаётся **pending**: 18 Bottom-компонентов намеренно не
@@ -129,7 +129,7 @@ Evidence: `.agent/calibrations/BRIDGE-000153/identity.json`.
 ## 7. Визуальная приёмка
 
 Evidence: `.agent/calibrations/BRIDGE-000153/screenshots.json`.
-Скриншоты: `Acceptance\BRIDGE-000153\screenshots\*.png` (18 шт.).
+Скриншоты: `Acceptance\BRIDGE-000153\screenshots\*.png` (20 шт.).
 
 Сняты:
 
@@ -140,7 +140,8 @@ Evidence: `.agent/calibrations/BRIDGE-000153/screenshots.json`.
 5. close-P1-P5 + side-close-P1-P5;
 6. close-T1 + side-close-T1;
 7. close-J1/J2 + side close-ups;
-8. close-gap-L1/U1/UA1 + side close-ups.
+8. close-gap-L1/U1/UA1 + side close-ups;
+9. close-Q5-Q6 + side-close-Q5-Q6 (SOT-323 leads vs body).
 
 Визуальные выводы:
 
@@ -157,6 +158,37 @@ Evidence: `.agent/calibrations/BRIDGE-000153/screenshots.json`.
 
 Численные residuals не используются как единственное доказательство;
 визуальная проверка выполнена по реальным изображениям.
+
+### 7.1 Seating surface probe
+
+Evidence: `.agent/calibrations/BRIDGE-000153/seating-analysis.md`,
+`seating-probe.json`.
+
+Дополнительно проверены реальные грани SOLIDWORKS: тесселяция каждой
+грани, преобразование в координаты сборки, отбор треугольников с
+нормалью вниз, кластеризация по Z. Посадочная поверхность — **нижний
+кластер контактных граней**, а не низ bounding box и не низ корпуса.
+
+| Статус | Кол-во |
+|---|---:|
+| contact (контактная грань на плате) | 102 |
+| confirmed gap 0.0254 мм | 7 |
+| floating | 0 |
+| sunk | 0 |
+| unknown | 0 |
+
+- **7 компонентов** (`L1, U1, U4, U6, U10, UA1, UA2`) — единственные,
+  у кого самая низкая грань находится на 0.0254 мм выше платы; более
+  низкой грани нет. Это подтверждённый физический gap.
+- **Q5/Q6** — три вывода SOT-323 касаются платы (`gap 0.000001 мм`),
+  а низ корпуса выше на `0.175 мм`. Это реальная геометрия SOT-323:
+  деталь лежит на выводах, а не на корпусе. Опускать её на 0.175 мм
+  нельзя — выводы уйдут в плату.
+- Остальные 102 компонента имеют контактную грань на плате.
+
+Таким образом, «висящие» корпуса Q5/Q6 — это корпус над выводами,
+а не ошибка посадки; единственный реальный зазор — 0.0254 мм у семи
+компонентов.
 
 ## 8. Bottom
 

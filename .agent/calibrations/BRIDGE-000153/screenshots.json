@@ -23,7 +23,9 @@
     { "name": "close-gap-U1", "view": "isometric", "purpose": "U1 physical gap" },
     { "name": "side-close-gap-U1", "view": "right", "purpose": "U1 gap/seat profile" },
     { "name": "close-gap-UA1", "view": "isometric", "purpose": "UA1 physical gap" },
-    { "name": "side-close-gap-UA1", "view": "right", "purpose": "UA1 gap/seat profile" }
+    { "name": "side-close-gap-UA1", "view": "right", "purpose": "UA1 gap/seat profile" },
+    { "name": "close-Q5-Q6", "view": "isometric", "purpose": "Q5/Q6 SOT-323 lead seating" },
+    { "name": "side-close-Q5-Q6", "view": "right", "purpose": "Q5/Q6 lead/body profile" }
   ],
   "notes": [
     "The 0.0254 mm physical gap is below screenshot resolution; exact values remain in BRIDGE-000151 shadow validation.",

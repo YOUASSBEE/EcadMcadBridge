@@ -43,10 +43,10 @@
   },
   "screenshots": {
     "directory": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\screenshots",
-    "count": 18,
+    "count": 20,
     "fullViews": ["isometric", "top", "bottom", "side"],
-    "closeUps": ["close-P1-P5", "close-T1", "close-J1", "close-J2", "close-gap-L1", "close-gap-U1", "close-gap-UA1"],
-    "sideCloseUps": ["side-close-P1-P5", "side-close-T1", "side-close-J1", "side-close-J2", "side-close-gap-L1", "side-close-gap-U1", "side-close-gap-UA1"]
+    "closeUps": ["close-P1-P5", "close-T1", "close-J1", "close-J2", "close-gap-L1", "close-gap-U1", "close-gap-UA1", "close-Q5-Q6"],
+    "sideCloseUps": ["side-close-P1-P5", "side-close-T1", "side-close-J1", "side-close-J2", "side-close-gap-L1", "side-close-gap-U1", "side-close-gap-UA1", "side-close-Q5-Q6"]
   },
   "archivedInvalidArtifact": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\archive\\Dev_board_practical_test_blocked_with_bottom_20261203_235509.SLDASM",
