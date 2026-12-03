@@ -8,8 +8,8 @@ created: 2026-12-03T21:30:00+03:00
 updated: 2026-12-03T21:30:00+03:00
 base: source
 branch: agent/BRIDGE-000128-tht-visual-assembly
-commit: PENDING
-pr:
+commit: c1d9799
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/90
 related: [BRIDGE-000126, BRIDGE-000124, BRIDGE-000122]
 ---
 
@@ -172,8 +172,9 @@ Evidence: `.agent/calibrations/BRIDGE-000128/tht-interference-report.json`.
 
 ## 12. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `c1d9799`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/90 (base `source`).
+- Ветка стоит поверх BRIDGE-000126 (#89); merge не выполнялся.
 
 ## 13. История
 
