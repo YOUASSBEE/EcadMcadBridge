@@ -1,0 +1,328 @@
+{
+  "schema": "ecad-mcad-bridge/solid-body-persistence",
+  "task": "BRIDGE-000134",
+  "preflight": {
+    "pid": 33356,
+    "revision": "34.3.2"
+  },
+  "source": {
+    "cylinders": 4,
+    "bbox": [
+      0,
+      0,
+      -0.00161400236,
+      0.07,
+      0.05,
+      0
+    ]
+  },
+  "apiBody": {
+    "cylindersAfterCuts": 19
+  },
+  "persistence": {
+    "method": "IPartDoc.CreateFeatureFromBody3(apiBody, false, 0)",
+    "featureName": "Импортированный1",
+    "isBase2": true
+  },
+  "saved": {
+    "solids": 1,
+    "surfaces": 0,
+    "cylinders": 19,
+    "bbox": [
+      0,
+      0,
+      -0.00161400236,
+      0.07,
+      0.05,
+      0
+    ],
+    "exported": true
+  },
+  "reopened": {
+    "success": true,
+    "solids": 1,
+    "surfaces": 0,
+    "cylinders": 19,
+    "bbox": [
+      0,
+      0,
+      -0.00161400236,
+      0.07,
+      0.05,
+      0
+    ]
+  },
+  "cylinderMatches": [
+    {
+      "expected": {
+        "x": 41.775471,
+        "y": 38.104265,
+        "radius": 0.75
+      },
+      "observed": {
+        "x": 41.775471,
+        "y": 38.104265,
+        "radius": 0.75
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 41.775471,
+        "y": 46.994265,
+        "radius": 0.75
+      },
+      "observed": {
+        "x": 41.775471,
+        "y": 46.994265,
+        "radius": 0.75
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 23.854473,
+        "y": 47.009263,
+        "radius": 0.6
+      },
+      "observed": {
+        "x": 23.854473,
+        "y": 47.009263,
+        "radius": 0.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 23.854473,
+        "y": 38.114265,
+        "radius": 0.6
+      },
+      "observed": {
+        "x": 23.854473,
+        "y": 38.114265,
+        "radius": 0.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 23.854473,
+        "y": 42.561764,
+        "radius": 0.6
+      },
+      "observed": {
+        "x": 23.854473,
+        "y": 42.561764,
+        "radius": 0.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3.9,
+        "y": 33.409999,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 3.9,
+        "y": 33.409999,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3.9,
+        "y": 29.599999,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 3.9,
+        "y": 29.599999,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 66.1,
+        "y": 29.900001,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 66.1,
+        "y": 29.900001,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 66.1,
+        "y": 33.710001,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 66.1,
+        "y": 33.710001,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3.9,
+        "y": 25.799999,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 3.9,
+        "y": 25.799999,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3.9,
+        "y": 21.989999,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 3.9,
+        "y": 21.989999,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 66.1,
+        "y": 22.290001,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 66.1,
+        "y": 22.290001,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 66.1,
+        "y": 26.100001,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 66.1,
+        "y": 26.100001,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3.9,
+        "y": 18.199999,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 3.9,
+        "y": 18.199999,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3.9,
+        "y": 14.389999,
+        "radius": 0.6999985
+      },
+      "observed": {
+        "x": 3.9,
+        "y": 14.389999,
+        "radius": 0.699998
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3,
+        "y": 3,
+        "radius": 1.6
+      },
+      "observed": {
+        "x": 3,
+        "y": 3,
+        "radius": 1.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 67,
+        "y": 3,
+        "radius": 1.6
+      },
+      "observed": {
+        "x": 67,
+        "y": 3,
+        "radius": 1.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 3,
+        "y": 47,
+        "radius": 1.6
+      },
+      "observed": {
+        "x": 3,
+        "y": 47,
+        "radius": 1.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    },
+    {
+      "expected": {
+        "x": 67,
+        "y": 47,
+        "radius": 1.6
+      },
+      "observed": {
+        "x": 67,
+        "y": 47,
+        "radius": 1.6
+      },
+      "centerResidualMm": 0,
+      "radiusResidualMm": 0
+    }
+  ],
+  "partPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000134\\solid-fifteen-holes.SLDPRT",
+  "stepPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000134\\solid-fifteen-holes.step",
+  "partSha256": "3ade78d5301c30ec375a96627a6ad523ca54ca46e85b798ffd22f6e5e06e1441",
+  "stepSha256": "f67fa09972f5de86f7041530e7e883f01952f41be4a3560ae0dd5ad2788c8c59",
+  "result": "PASSED. 15 THT cuts + 4 corner holes persisted as one solid body; 19 rounded cylinder faces; bbox preserved; Save/Reopen verified."
+}
