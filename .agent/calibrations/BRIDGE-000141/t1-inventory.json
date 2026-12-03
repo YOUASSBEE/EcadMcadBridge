@@ -1,0 +1,280 @@
+{
+  "schema": "ecad-mcad-bridge/br141-t1-inventory",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "altium": {
+    "designator": "T1",
+    "comment": "MDM15-1V05M",
+    "footprint": "MDM15-1V05M",
+    "componentBodyCount": 1,
+    "standoffHeightMm": -1.38729974,
+    "overallHeightMm": 4.51270116,
+    "bodyProjection": "top",
+    "modelHash": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+    "modelState": {
+      "rotXDeg": 90,
+      "rotYDeg": 0,
+      "rotZDeg": -90,
+      "dzMm": -1.38729974
+    }
+  },
+  "step": {
+    "packageStepSolids": 0,
+    "packageStepPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+    "placedStepSolids": 10,
+    "placedStepPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\T1-placed.step",
+    "placedSolidZRangeMm": [
+      -1.3873,
+      4.5127
+    ]
+  },
+  "solidworks": {
+    "subT1Parts": 10,
+    "bodyCount": 10,
+    "zRangeMm": [
+      0.807001,
+      6.707001
+    ]
+  },
+  "bodies": [
+    {
+      "stepSolidIndex": 0,
+      "faces": 14,
+      "edges": 36,
+      "boundsMm": {
+        "minX": -1.313001,
+        "minY": -10.315,
+        "minZ": 2.076338,
+        "maxX": 15.890999,
+        "maxY": 1.385,
+        "maxZ": 2.893657
+      },
+      "sizeMm": {
+        "width": 17.204,
+        "depth": 11.7,
+        "height": 0.817319
+      },
+      "classification": "terminal / lead-frame plate"
+    },
+    {
+      "stepSolidIndex": 1,
+      "faces": 21,
+      "edges": 54,
+      "boundsMm": {
+        "minX": 6.330999,
+        "minY": -11.715,
+        "minZ": 1.5627,
+        "maxX": 13.130999,
+        "maxY": 2.785,
+        "maxZ": 4.5127
+      },
+      "sizeMm": {
+        "width": 6.8,
+        "depth": 14.5,
+        "height": 2.95
+      },
+      "classification": "transformer core / bobbin half"
+    },
+    {
+      "stepSolidIndex": 2,
+      "faces": 13,
+      "edges": 24,
+      "boundsMm": {
+        "minX": 17.020999,
+        "minY": -9.825,
+        "minZ": -1.123661,
+        "maxX": 18.820999,
+        "maxY": -8.025,
+        "maxZ": 2.576339
+      },
+      "sizeMm": {
+        "width": 1.8,
+        "depth": 1.8,
+        "height": 3.7
+      },
+      "classification": "through-hole pin / lead"
+    },
+    {
+      "stepSolidIndex": 3,
+      "faces": 13,
+      "edges": 24,
+      "boundsMm": {
+        "minX": 17.020999,
+        "minY": -0.935,
+        "minZ": -1.123661,
+        "maxX": 18.820999,
+        "maxY": 0.865,
+        "maxZ": 2.576339
+      },
+      "sizeMm": {
+        "width": 1.8,
+        "depth": 1.8,
+        "height": 3.7
+      },
+      "classification": "through-hole pin / lead"
+    },
+    {
+      "stepSolidIndex": 4,
+      "faces": 13,
+      "edges": 24,
+      "boundsMm": {
+        "minX": -0.894001,
+        "minY": -9.81,
+        "minZ": -1.106343,
+        "maxX": 0.905999,
+        "maxY": -8.01,
+        "maxZ": 3.393657
+      },
+      "sizeMm": {
+        "width": 1.8,
+        "depth": 1.8,
+        "height": 4.5
+      },
+      "classification": "unclassified"
+    },
+    {
+      "stepSolidIndex": 5,
+      "faces": 13,
+      "edges": 24,
+      "boundsMm": {
+        "minX": -0.894001,
+        "minY": -5.363,
+        "minZ": -1.106343,
+        "maxX": 0.905999,
+        "maxY": -3.563,
+        "maxZ": 3.393657
+      },
+      "sizeMm": {
+        "width": 1.8,
+        "depth": 1.8,
+        "height": 4.5
+      },
+      "classification": "unclassified"
+    },
+    {
+      "stepSolidIndex": 6,
+      "faces": 13,
+      "edges": 24,
+      "boundsMm": {
+        "minX": -0.894001,
+        "minY": -0.915,
+        "minZ": -1.106343,
+        "maxX": 0.905999,
+        "maxY": 0.885,
+        "maxZ": 3.393657
+      },
+      "sizeMm": {
+        "width": 1.8,
+        "depth": 1.8,
+        "height": 4.5
+      },
+      "classification": "unclassified"
+    },
+    {
+      "stepSolidIndex": 7,
+      "faces": 21,
+      "edges": 54,
+      "boundsMm": {
+        "minX": 6.330999,
+        "minY": -11.715,
+        "minZ": -1.3873,
+        "maxX": 13.130999,
+        "maxY": 2.785,
+        "maxZ": 1.5627
+      },
+      "sizeMm": {
+        "width": 6.8,
+        "depth": 14.5,
+        "height": 2.95
+      },
+      "classification": "transformer core / bobbin half"
+    },
+    {
+      "stepSolidIndex": 8,
+      "faces": 14,
+      "edges": 36,
+      "boundsMm": {
+        "minX": -1.313001,
+        "minY": -10.315,
+        "minZ": 0.0127,
+        "maxX": 15.890999,
+        "maxY": 1.385,
+        "maxZ": 0.830019
+      },
+      "sizeMm": {
+        "width": 17.204,
+        "depth": 11.7,
+        "height": 0.817319
+      },
+      "classification": "terminal / lead-frame plate"
+    },
+    {
+      "stepSolidIndex": 9,
+      "faces": 12,
+      "edges": 30,
+      "boundsMm": {
+        "minX": 3.570999,
+        "minY": -10.325,
+        "minZ": 0.830019,
+        "maxX": 19.320999,
+        "maxY": 1.375,
+        "maxZ": 2.076338
+      },
+      "sizeMm": {
+        "width": 15.75,
+        "depth": 11.7,
+        "height": 1.246319
+      },
+      "classification": "terminal / lead-frame plate"
+    }
+  ],
+  "pinPadCheck": {
+    "pads": [
+      {
+        "pad": "1",
+        "x": 49.254473,
+        "y": 72.409263,
+        "hole": 1.2
+      },
+      {
+        "pad": "2",
+        "x": 49.254473,
+        "y": 67.961764,
+        "hole": 1.2
+      },
+      {
+        "pad": "3",
+        "x": 49.254473,
+        "y": 63.514265,
+        "hole": 1.2
+      },
+      {
+        "pad": "4",
+        "x": 67.175471,
+        "y": 72.394265,
+        "hole": 1.5
+      },
+      {
+        "pad": "5",
+        "x": 67.175471,
+        "y": 63.504265,
+        "hole": 1.5
+      }
+    ],
+    "pinCenters": [
+      {
+        "stepSolidIndex": 2,
+        "x": 67.1755,
+        "y": 63.4843
+      },
+      {
+        "stepSolidIndex": 3,
+        "x": 67.1755,
+        "y": 72.3743
+      }
+    ],
+    "note": "Pin centers are STEP component-frame centers + T1 component position; residual to pad origin is <= 0.021 mm."
+  },
+  "constructionPointZMinMm": -17.73603190861,
+  "conclusion": "The placed T1 STEP has 10 solid bodies spanning -1.3873..4.5127 mm (the component StandoffHeight..OverallHeight). The -17.736 point is a non-solid CARTESIAN_POINT, not a body. No physical solid is below the component standoff."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "ecad-mcad-bridge/body-clearance-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000120",
+  "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000120\\BRIDGE-000120-Dev-board.SLDASM",
+  "assemblySha256": "ea0a9ab1a7da277a06b08bfcf7819bde17dbd1f904f0890b02ddcb3f2c70ae98",
+  "saved": true,
+  "reopened": true,
+  "verifiedOccurrences": 130,
+  "failedDesignators": [],
+  "components": [
+    {
+      "designator": "P1",
+      "getID": 79,
+      "residualMm": 0,
+      "bodyBottomZmm": 0.807001,
+      "clearanceMm": 0,
+      "bodyOutsidePcb": true
+    },
+    {
+      "designator": "P2",
+      "getID": 80,
+      "residualMm": 0,
+      "bodyBottomZmm": 0.807001,
+      "clearanceMm": 0,
+      "bodyOutsidePcb": true
+    },
+    {
+      "designator": "P3",
+      "getID": 81,
+      "residualMm": 0,
+      "bodyBottomZmm": 0.807001,
+      "clearanceMm": 0,
+      "bodyOutsidePcb": true
+    },
+    {
+      "designator": "P4",
+      "getID": 82,
+      "residualMm": 0,
+      "bodyBottomZmm": 0.807001,
+      "clearanceMm": 0,
+      "bodyOutsidePcb": true
+    },
+    {
+      "designator": "P5",
+      "getID": 83,
+      "residualMm": 0,
+      "bodyBottomZmm": 0.807001,
+      "clearanceMm": 0,
+      "bodyOutsidePcb": true
+    },
+    {
+      "designator": "T1",
+      "getID": 143,
+      "residualMm": 0,
+      "bodyBottomZmm": 2.194301,
+      "clearanceMm": 1.3873,
+      "bodyOutsidePcb": true
+    }
+  ]
+}

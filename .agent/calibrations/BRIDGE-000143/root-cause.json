@@ -1,0 +1,18 @@
+{
+  "schema": "ecad-mcad-bridge/br143-root-cause",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "exactFailingOccurrence": "P1, 119 sidecar solidWorksComponentId 79 (inferred: no per-target log was persisted by the 142 harness; P1 was the first target in the loop)",
+  "sequence": [
+    "Component c = top.FirstOrDefault(GetID == target.Id)",
+    "int rc = c.ReplaceReference(cachePath)",
+    "pathOk = c.GetPathName() == cachePath",
+    "MathTransform mt = IMathUtility.CreateTransform(arrayData)",
+    "bool set = c.SetTransformAndSolve3(mt, false)"
+  ],
+  "observed": "On the isolated P1 fixture, ReplaceReference returned rc=1 and GetPathName() became empty. The component is unresolved. BRIDGE-142 did not test pathOk before calling SetTransformAndSolve3.",
+  "cause": "SetTransformAndSolve3 was called on an occurrence whose ReplaceReference had failed and cleared its reference. That unresolved state is the RPC trigger.",
+  "notReproduced": "The RPC itself was deliberately not reproduced: after the ReplaceReference failure the fixture stopped, per the no-retry-after-failure rule.",
+  "whyReplaceFails": "The 119 P1 part and the BridgeCache P1 part are the same source model under different file names; SOLIDWORKS returns rc=1 and clears the path. The product-side internal reason is not documented; the observable failure is reproduced deterministically.",
+  "exactTargetCaveat": "The 142 harness did not persist a per-target log; P1 is inferred from the call order and confirmed as the failing ReplaceReference target in isolation. The mechanism is target-independent."
+}

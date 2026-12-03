@@ -1,0 +1,181 @@
+{
+  "schema": "ecad-mcad-bridge/tht-hole-verification",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000128",
+  "boardPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000128\\tht-perforated-board.SLDPRT",
+  "boardStep": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000128\\tht-perforated-board.step",
+  "solidBodies": 1,
+  "cylindricalFaces": 19,
+  "requestedHoles": 15,
+  "thtCylinders": 15,
+  "matchedHoles": 15,
+  "maxCenterResidualMm": 0.300002,
+  "holes": [
+    {
+      "designator": "T1",
+      "pad": "5",
+      "requestedXmm": 41.775471,
+      "requestedYmm": 38.104265,
+      "actualXmm": 41.775471,
+      "actualYmm": 38.104265,
+      "requestedRadiusMm": 0.75,
+      "actualRadiusMm": 0.75,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "T1",
+      "pad": "4",
+      "requestedXmm": 41.775471,
+      "requestedYmm": 46.994265,
+      "actualXmm": 41.775471,
+      "actualYmm": 46.994265,
+      "requestedRadiusMm": 0.75,
+      "actualRadiusMm": 0.75,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "T1",
+      "pad": "1",
+      "requestedXmm": 23.854473,
+      "requestedYmm": 47.009263,
+      "actualXmm": 23.854473,
+      "actualYmm": 46.994265,
+      "requestedRadiusMm": 0.6,
+      "actualRadiusMm": 0.6,
+      "centerResidualMm": 0.014998
+    },
+    {
+      "designator": "T1",
+      "pad": "3",
+      "requestedXmm": 23.854473,
+      "requestedYmm": 38.114265,
+      "actualXmm": 23.854473,
+      "actualYmm": 38.104265,
+      "requestedRadiusMm": 0.6,
+      "actualRadiusMm": 0.6,
+      "centerResidualMm": 0.01
+    },
+    {
+      "designator": "T1",
+      "pad": "2",
+      "requestedXmm": 23.854473,
+      "requestedYmm": 42.561764,
+      "actualXmm": 23.854473,
+      "actualYmm": 42.561764,
+      "requestedRadiusMm": 0.6,
+      "actualRadiusMm": 0.6,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "P1",
+      "pad": "1",
+      "requestedXmm": 3.9,
+      "requestedYmm": 33.409999,
+      "actualXmm": 3.9,
+      "actualYmm": 33.409999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699998,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "P1",
+      "pad": "2",
+      "requestedXmm": 3.9,
+      "requestedYmm": 29.599999,
+      "actualXmm": 3.9,
+      "actualYmm": 29.599999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699999,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "P2",
+      "pad": "1",
+      "requestedXmm": 66.1,
+      "requestedYmm": 29.900001,
+      "actualXmm": 66.1,
+      "actualYmm": 29.599999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699998,
+      "centerResidualMm": 0.300002
+    },
+    {
+      "designator": "P2",
+      "pad": "2",
+      "requestedXmm": 66.1,
+      "requestedYmm": 33.710001,
+      "actualXmm": 66.1,
+      "actualYmm": 33.409999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699998,
+      "centerResidualMm": 0.300002
+    },
+    {
+      "designator": "P3",
+      "pad": "1",
+      "requestedXmm": 3.9,
+      "requestedYmm": 25.799999,
+      "actualXmm": 3.9,
+      "actualYmm": 25.799999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699999,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "P3",
+      "pad": "2",
+      "requestedXmm": 3.9,
+      "requestedYmm": 21.989999,
+      "actualXmm": 3.9,
+      "actualYmm": 21.989999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699999,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "P4",
+      "pad": "1",
+      "requestedXmm": 66.1,
+      "requestedYmm": 22.290001,
+      "actualXmm": 66.1,
+      "actualYmm": 21.989999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699998,
+      "centerResidualMm": 0.300002
+    },
+    {
+      "designator": "P4",
+      "pad": "2",
+      "requestedXmm": 66.1,
+      "requestedYmm": 26.100001,
+      "actualXmm": 66.1,
+      "actualYmm": 25.799999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699998,
+      "centerResidualMm": 0.300002
+    },
+    {
+      "designator": "P5",
+      "pad": "1",
+      "requestedXmm": 3.9,
+      "requestedYmm": 18.199999,
+      "actualXmm": 3.9,
+      "actualYmm": 18.199999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699999,
+      "centerResidualMm": 0.0
+    },
+    {
+      "designator": "P5",
+      "pad": "2",
+      "requestedXmm": 3.9,
+      "requestedYmm": 14.389999,
+      "actualXmm": 3.9,
+      "actualYmm": 14.389999,
+      "requestedRadiusMm": 0.6999985,
+      "actualRadiusMm": 0.699998,
+      "centerResidualMm": 0.0
+    }
+  ],
+  "note": "The 4 additional cylinders are the original board corner holes (r=1.6 mm). T1 pad centers show up to 0.015 mm hole-vs-pad offset."
+}

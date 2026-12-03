@@ -1,0 +1,23 @@
+{
+  "schema": "ecad-mcad-bridge/br138-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000138",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "Repeat Sync used the confirmed sidecar placement plan, not the raw package plan, because the raw plan lacks BRIDGE-000121 standoff corrections and the 18 Bottom calibration records. Applying it would change placement (forbidden)."
+    },
+    {
+      "id": "L2",
+      "detail": "Production Bottom placement policy remains disabled; the 18 Bottom occurrences are preserved as already confirmed."
+    },
+    {
+      "id": "L3",
+      "detail": "P2/P4 drill center remains unconfirmed; no offsets applied."
+    },
+    {
+      "id": "L4",
+      "detail": "Visual placement does not prove physical lead passage."
+    }
+  ]
+}

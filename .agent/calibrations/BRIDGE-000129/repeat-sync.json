@@ -1,0 +1,8 @@
+{
+  "schema": "ecad-mcad-bridge/br129-repeat-sync",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000129",
+  "status": "NotPerformed",
+  "reason": "No updated 129 assembly exists; BRIDGE-000128 NoOp remains valid for its own assembly.",
+  "br128Reference": "BRIDGE-000128/repeat-sync.json: Preserve 130, NoOp"
+}
