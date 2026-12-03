@@ -1,0 +1,9 @@
+{
+  "source": "Altium lib_set_3d_body read-only",
+  "bodies": [
+    { "footprint": "CAP 0402_1005", "library": "CAP 0402_1005.PCBLIB", "centerXmm": 0.000081, "centerYmm": 0.000079, "standoffMm": 0, "overallHeightMm": 0.523999, "rotationDeg": [90, 0, 0], "modelFile": "0402 cap.STEP" },
+    { "footprint": "RES 0402_1005", "library": "RES 0402_1005.PCBLIB", "centerXmm": -0.000081, "centerYmm": -0.000048, "standoffMm": 0, "overallHeightMm": 0.349999, "rotationDeg": [90, 0, 0], "modelFile": "0402 resistor.STEP" },
+    { "footprint": "SOD323", "library": "SOD323.PcbLib", "centerXmm": 0, "centerYmm": 0, "standoffMm": 0, "overallHeightMm": 1.1, "rotationDeg": [90, 0, 0], "modelFile": "step_temp.STEP" },
+    { "footprint": "WDFN-8(2x2)", "library": "WDFN-8(2x2).PcbLib", "centerXmm": 0, "centerYmm": 0, "standoffMm": 0, "overallHeightMm": 0.920001, "rotationDeg": [0, 0, 90], "modelFile": "DFN-8_2x2mm_P0.5mm.step" }
+  ]
+}

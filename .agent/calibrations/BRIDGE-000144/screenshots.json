@@ -1,0 +1,53 @@
+{
+  "schema": "ecad-mcad-bridge/br144-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "fixtures": [
+    {
+      "designator": "P1",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P1.png"
+    },
+    {
+      "designator": "P2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P2.png"
+    },
+    {
+      "designator": "P3",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P3.png"
+    },
+    {
+      "designator": "P4",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P4.png"
+    },
+    {
+      "designator": "P5",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P5.png"
+    },
+    {
+      "designator": "T1",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-T1.png"
+    },
+    {
+      "designator": "PCB",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-PCB.png"
+    }
+  ],
+  "assembly": [
+    {
+      "view": "isometric",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-isometric.bmp"
+    },
+    {
+      "view": "top",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-top.bmp"
+    },
+    {
+      "view": "bottom",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-bottom.bmp"
+    },
+    {
+      "view": "side",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-side.bmp"
+    }
+  ]
+}

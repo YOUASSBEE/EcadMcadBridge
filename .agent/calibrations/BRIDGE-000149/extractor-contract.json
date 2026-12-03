@@ -1,0 +1,207 @@
+{
+  "schema": "ecad-mcad-bridge/br149-extractor-contract",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "component": "ComponentSeatingExtractor",
+  "status": "design",
+  "responsibility": "Derive the seating geometry of the actually placed Altium 3D model: its local frame, one or more seating surfaces, contact class, physical gap and provenance. The extractor decides seating truth; it does not decide the final assembly transform.",
+  "inputs": {
+    "pcbRevision": "Stable board document revision/hash (PcbDoc SHA-256 or equivalent).",
+    "component": {
+      "componentId": "Bridge ComponentId (altium:component:<uniqueId>).",
+      "designator": "ECAD designator.",
+      "footprint": "Footprint name.",
+      "side": "Top | Bottom from Altium placement.",
+      "positionBoardMm": "Component position in the board-local frame, mm.",
+      "rotationDeg": "Altium component rotation, degrees.",
+      "modelOriginBoardMm": "Model origin in the board-local frame, mm (X/Y; Z provenance if available)."
+    },
+    "bodies": [
+      {
+        "bodyOrdinal": "Stable per-component body ordinal.",
+        "representation": "Generic | Native | Basic | External | Unknown.",
+        "sourceOrigin": "Embedded | External | Unknown.",
+        "bodyProjection": "Top | Bottom | Unknown.",
+        "standoffHeightMm": "Altium metadata; provenance only.",
+        "overallHeightMm": "Altium metadata; diagnostic only.",
+        "modelState": {
+          "rxDeg": "Model rotation X.",
+          "ryDeg": "Model rotation Y.",
+          "rzDeg": "Model rotation Z (placed-effective).",
+          "dzMm": "Model Z offset."
+        },
+        "modelRotationDegRaw": "Altium model rotation; must be zero for the current export contract.",
+        "asset": {
+          "sha256": "Content hash of the exported STEP.",
+          "path": "Package asset path.",
+          "format": "step-ap214 | other",
+          "acquisition": "sdk-export | converted-generic | other"
+        },
+        "localGeometry": {
+          "source": "STEP B-Rep or tessellation.",
+          "units": "mm",
+          "faces": "Planar face list with point and normal, or triangles from which planar regions are fitted."
+        }
+      }
+    ],
+    "boardSurface": {
+      "topZMm": "Top surface Z in the board-local frame.",
+      "bottomZMm": "Bottom surface Z in the board-local frame.",
+      "thicknessMm": "Measured board thickness.",
+      "normalTop": "(0,0,+1)",
+      "normalBottom": "(0,0,-1)"
+    },
+    "toleranceProfile": {
+      "contactToleranceMm": "Distance treated as physical contact (default 1e-4).",
+      "surfaceClusterToleranceMm": "Faces within this distance of the nearest cluster are the same seating plane (default 1e-5).",
+      "planeFitToleranceMm": "Planarity fit tolerance for tessellated faces (default 1e-5).",
+      "gapProvenanceToleranceMm": "Allowed difference between measured gap and standoff+dz+localMin (default 1e-6).",
+      "maxAcceptedGapMm": "Largest gap that may be accepted as physical without operator review (default 0.05).",
+      "angleToleranceDeg": "Normal/plane angle tolerance (default 1e-3)."
+    }
+  },
+  "outputs": {
+    "componentSeatingGeometry": {
+      "componentId": "string",
+      "designator": "string",
+      "pcbRevision": "string",
+      "side": "Top | Bottom",
+      "localCoordinateSystem": {
+        "origin": "Board-local mm",
+        "basis": "3x3",
+        "units": "mm"
+      },
+      "seatingStatus": "Validated | ValidatedWithMultipleSeatingSurfaces | ConfirmedPhysicalGap | OperatorConfirmed | Unknown | Blocked | NotApplicable",
+      "geometryAvailability": "Available | Unavailable | Geometryless",
+      "method": "PlacedModelFaceContact | PlacedModelFaceGap | OperatorConfirmed | Geometryless",
+      "confidence": "0..1",
+      "seatingSurfaces": [
+        {
+          "surfaceId": "Stable id: bodyOrdinal + face index/hash.",
+          "bodyOrdinal": 0,
+          "contactClass": "Support | Contact | Pad",
+          "planePointLocalMm": "Point on the seating plane in F_M.",
+          "planeNormalLocal": "Face normal in F_M, unit length.",
+          "planePointBoardMm": "After component/model transform, in F_B.",
+          "planeNormalBoard": "Unit normal in F_B.",
+          "distanceToSurfaceMm": "Signed absolute distance to the referenced board surface.",
+          "areaMm2": "Contact/support area.",
+          "isPrimary": "True for the faces that define the solve; secondary faces are checked, not solved independently."
+        }
+      ],
+      "supportSurfaces": "All distinct support/contact faces; never collapsed.",
+      "gapMm": "Declared physical gap, >= 0.",
+      "gapProvenance": {
+        "kind": "PhysicalContact | StandoffPlusDzPlusLocalMin | OperatorConfirmed | NotApplicable",
+        "standoffHeightMm": "null or value",
+        "dzMm": "null or value",
+        "localMinMm": "null or value",
+        "sumMm": "null or value",
+        "toleranceMm": "Allowed residual for the provenance check."
+      },
+      "residualMm": "Max measured seating residual for the primary surface set.",
+      "gapDiagnosticMm": "Measured gap minus declared gap.",
+      "diagnostics": ["SeatingDiagnostic"],
+      "sourceProvenance": {
+        "altiumProvided": ["position", "rotation", "side", "footprint", "modelState", "standoffHeight", "overallHeight", "bodyProjection"],
+        "modelDerived": ["faces", "seating planes", "localMin"],
+        "operatorConfirmed": ["optional, scoped"],
+        "unknown": []
+      }
+    }
+  },
+  "algorithm": [
+    "Validate revision, units, frames and finite values.",
+    "Build the placed model transform from Altium placement and model state; do not apply component rotation twice.",
+    "Transform every model face/normal into the board-local frame.",
+    "Reject non-planar or degenerate faces beyond the plane-fit tolerance.",
+    "Keep faces whose normal opposes the referenced board normal within the angle tolerance.",
+    "Group faces by plane distance to the referenced surface, using the surface cluster tolerance.",
+    "Select the nearest cluster; do not use the bounding-box minimum.",
+    "Classify: contact if distance <= contactTolerance; physical gap if distance is explained by standoff+dz+localMin within gapProvenanceTolerance and <= maxAcceptedGap; otherwise Unknown/Blocked.",
+    "Merge multi-body results only when all bodies agree on the same contact plane within tolerance; otherwise Blocked.",
+    "Compute residual and gap diagnostics; never adjust the gap to make the residual zero."
+  ],
+  "statusRules": {
+    "Validated": "One seating surface cluster at the contact plane, gap = 0.",
+    "ValidatedWithMultipleSeatingSurfaces": "Two or more distinct surfaces in the same cluster, gap = 0, all supporting faces verified.",
+    "ConfirmedPhysicalGap": "Nearest seating plane at a non-zero distance explained by Altium provenance; gap stored and preserved.",
+    "OperatorConfirmed": "A human confirmed the exact component/revision/asset; scoped record, not a rule.",
+    "Unknown": "No unambiguous seating plane; automatic placement stops.",
+    "Blocked": "Contract/API/identity failure; automatic placement stops.",
+    "NotApplicable": "Geometryless occurrence with no body; no seating surface exists."
+  },
+  "geometryRules": {
+    "Available": "Exact exported body present and hash-bound to the model.",
+    "Unavailable": "Seating may be validated but no transferable body exists.",
+    "Geometryless": "No 3D body by ECAD policy (D-043); identity preserved."
+  },
+  "forbidden": [
+    "Using the bounding-box minimum as the seating surface.",
+    "Using StandoffHeight as a universal Z/height.",
+    "Designator-, footprint- or side-specific offsets.",
+    "Creating synthetic geometry.",
+    "Rounding or compensating a physical gap.",
+    "Collapsing multiple seating surfaces into an invented plane.",
+    "Applying component rotation twice."
+  ],
+  "diagnostics": [
+    { "code": "SEAT-001", "severity": "error", "meaning": "Unknown seating geometry." },
+    { "code": "SEAT-002", "severity": "error", "meaning": "Ambiguous seating surfaces." },
+    { "code": "SEAT-003", "severity": "error", "meaning": "Missing or invalid board surface reference." },
+    { "code": "SEAT-004", "severity": "error", "meaning": "Invalid or non-finite model transform." },
+    { "code": "SEAT-005", "severity": "error", "meaning": "Unknown coordinate system or frame." },
+    { "code": "SEAT-006", "severity": "error", "meaning": "Incompatible units." },
+    { "code": "SEAT-007", "severity": "error", "meaning": "STEP asset not proven to match the Altium model." },
+    { "code": "SEAT-008", "severity": "error", "meaning": "Missing mandatory provenance." },
+    { "code": "SEAT-009", "severity": "error", "meaning": "Residual exceeds the category tolerance." },
+    { "code": "SEAT-010", "severity": "warning", "meaning": "Geometry unavailable; occurrence retained without a body." },
+    { "code": "SEAT-011", "severity": "info", "meaning": "Geometryless occurrence; no body, no retry loop." },
+    { "code": "SEAT-012", "severity": "warning", "meaning": "Measured gap differs from declared provenance; review required." },
+    { "code": "SEAT-013", "severity": "error", "meaning": "Multi-body/multi-model seating disagreement." },
+    { "code": "SEAT-014", "severity": "error", "meaning": "Side/projection mismatch." },
+    { "code": "SEAT-015", "severity": "error", "meaning": "Non-planar seating face beyond fit tolerance." }
+  ],
+  "controls": [
+    {
+      "designator": "P1",
+      "expectedStatus": "ValidatedWithMultipleSeatingSurfaces",
+      "expectedGapMm": 0,
+      "expectedSurfaces": 2,
+      "expectedContactZmm": 0.80700118
+    },
+    {
+      "designator": "T1",
+      "expectedStatus": "Validated",
+      "expectedGapMm": 0,
+      "expectedSurfaces": 1,
+      "expectedContactZmm": 0.80700118
+    },
+    {
+      "designator": "L1",
+      "expectedStatus": "ConfirmedPhysicalGap",
+      "expectedGapMm": 0.0254,
+      "expectedProvenance": "standoff 0.0127 + dz 0.2126996 + localMin -0.2"
+    },
+    {
+      "designator": "L2",
+      "expectedStatus": "Validated",
+      "expectedGapMm": 0,
+      "expectedGeometryAvailability": "Available",
+      "note": "Altium source is Basic 3D but the exact exported STEP is available."
+    },
+    {
+      "designator": "C3",
+      "expectedStatus": "NotApplicable",
+      "expectedGeometryAvailability": "Geometryless",
+      "note": "No body; identity preserved."
+    }
+  ],
+  "acceptance": [
+    "100% of the 130 components receive an explicit status and diagnostics.",
+    "P1-P5, T1, J1/J2 reproduce BRIDGE-000146 within 1e-9 mm.",
+    "The seven ConfirmedPhysicalGap components keep gap 0.0254 mm with provenance.",
+    "C3/C4/C5 are Geometryless with identity preserved.",
+    "No component is placed from a bounding-box minimum."
+  ]
+}

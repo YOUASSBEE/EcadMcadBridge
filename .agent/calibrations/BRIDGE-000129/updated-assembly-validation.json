@@ -1,0 +1,11 @@
+{
+  "schema": "ecad-mcad-bridge/updated-assembly-validation",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000129",
+  "status": "NotPerformed",
+  "reason": "Correction attempt rejected; no new assembly was created and BRIDGE-000128 assembly was not updated.",
+  "br128AssemblySha256": "b2f48469bf3800fc2345ca91245e292e3aa224256588633cedd303479fdd5836",
+  "br128BoardCurrentSha256": "d92b392baa1eea4b5408f226025f1e3e478650328945d3e2d5b61cf778f21dee",
+  "br128BoardRecordedSha256": "a79087a4cfd63a068e68039616a5be7b1111c9f0403037fd9a95135b3edbab94",
+  "note": "The BRIDGE-000128 board part was re-cut with the original hole set while preparing 129; geometry is the original 128 hole set, but the native file SHA changed. This is disclosed as a process incident."
+}

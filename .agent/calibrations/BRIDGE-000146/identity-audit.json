@@ -1,0 +1,2238 @@
+{
+  "schema": "ecad-mcad-bridge/br146-identity",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "identities": [
+    {
+      "SolidWorksComponentId": 27,
+      "BridgeOccurrenceId": "BRIDGE-BOARD",
+      "BridgeComponentId": "board",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "solid-fifteen-holes-3ade78d5301c.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 28,
+      "BridgeOccurrenceId": "BRIDGE-a0bb7c015f4138bf",
+      "BridgeComponentId": "altium:component:UOOQEMYR",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 29,
+      "BridgeOccurrenceId": "BRIDGE-9314b9a4612bb2b0",
+      "BridgeComponentId": "altium:component:FCRKMJUU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 30,
+      "BridgeOccurrenceId": "BRIDGE-17118819d578f470",
+      "BridgeComponentId": "altium:component:UKPFKMXF",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 31,
+      "BridgeOccurrenceId": "BRIDGE-46d5a5ad57f82832",
+      "BridgeComponentId": "altium:component:XTMAFVRV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 32,
+      "BridgeOccurrenceId": "BRIDGE-7b6a59af99236efd",
+      "BridgeComponentId": "altium:component:SFPCFTXK",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 33,
+      "BridgeOccurrenceId": "BRIDGE-4d1423a70726dceb",
+      "BridgeComponentId": "altium:component:DINQSMLT",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 34,
+      "BridgeOccurrenceId": "BRIDGE-f89b551314ca680a",
+      "BridgeComponentId": "altium:component:ELGUYTVW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 35,
+      "BridgeOccurrenceId": "BRIDGE-1adfd4ab4685cba0",
+      "BridgeComponentId": "altium:component:CORLRLQK",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 36,
+      "BridgeOccurrenceId": "BRIDGE-345f485824535008",
+      "BridgeComponentId": "altium:component:HBCMFMNX",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 37,
+      "BridgeOccurrenceId": "BRIDGE-fb8efbbd6bc809fe",
+      "BridgeComponentId": "altium:component:AEMDYIBJ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 39,
+      "BridgeOccurrenceId": "BRIDGE-0ad67643ac18d7ac",
+      "BridgeComponentId": "altium:component:OSQDYDVU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 40,
+      "BridgeOccurrenceId": "BRIDGE-088c84b16e5a62f3",
+      "BridgeComponentId": "altium:component:HOKYDWLG",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 41,
+      "BridgeOccurrenceId": "BRIDGE-ab4d9bda6ecde21d",
+      "BridgeComponentId": "altium:component:TSNIRJGY",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 42,
+      "BridgeOccurrenceId": "BRIDGE-e06c267f2f986eb0",
+      "BridgeComponentId": "altium:component:BBUNBJTI",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 43,
+      "BridgeOccurrenceId": "BRIDGE-f0ce3a4b8f78a658",
+      "BridgeComponentId": "altium:component:RXKKLDSU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 44,
+      "BridgeOccurrenceId": "BRIDGE-c361cbe9dddd27ec",
+      "BridgeComponentId": "altium:component:XIAEUYVJ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 45,
+      "BridgeOccurrenceId": "BRIDGE-4dc27826d2aa4bfb",
+      "BridgeComponentId": "altium:component:HAUPOTFL",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 46,
+      "BridgeOccurrenceId": "BRIDGE-80675ea4c90f8aee",
+      "BridgeComponentId": "altium:component:IKPQYLNG",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 47,
+      "BridgeOccurrenceId": "BRIDGE-70ae4ba6ef026bf8",
+      "BridgeComponentId": "altium:component:ESVPJHFU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 48,
+      "BridgeOccurrenceId": "BRIDGE-6edce305d02cdb02",
+      "BridgeComponentId": "altium:component:CVTQGEML",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 49,
+      "BridgeOccurrenceId": "BRIDGE-635a6f5bf32472e9",
+      "BridgeComponentId": "altium:component:DNVKBPNU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 50,
+      "BridgeOccurrenceId": "BRIDGE-27cbd8aec55f44bf",
+      "BridgeComponentId": "altium:component:RKOWLKUD",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 51,
+      "BridgeOccurrenceId": "BRIDGE-16a7cbe80998143b",
+      "BridgeComponentId": "altium:component:CKQBALJU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "e8998334528af07386809a3f1545f93f66412cb82ccdf43df6f5222d2bd6b8cd.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 52,
+      "BridgeOccurrenceId": "BRIDGE-2b5fb1238995961d",
+      "BridgeComponentId": "altium:component:VVWCDDQD",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 53,
+      "BridgeOccurrenceId": "BRIDGE-656e586a5d5f1016",
+      "BridgeComponentId": "altium:component:QKEDUXYG",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 54,
+      "BridgeOccurrenceId": "BRIDGE-873af23fb5bc907c",
+      "BridgeComponentId": "altium:component:WMGLQCXM",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 55,
+      "BridgeOccurrenceId": "BRIDGE-cdeaa7ef6a166ef7",
+      "BridgeComponentId": "altium:component:YYYWXCMO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 56,
+      "BridgeOccurrenceId": "BRIDGE-bb2b75168573f7ac",
+      "BridgeComponentId": "altium:component:IEHSNVJO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 57,
+      "BridgeOccurrenceId": "BRIDGE-0a1c063c56205ed6",
+      "BridgeComponentId": "altium:component:KUUSBQGN",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 58,
+      "BridgeOccurrenceId": "BRIDGE-116911917f767ae0",
+      "BridgeComponentId": "altium:component:SVOLUPTW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 59,
+      "BridgeOccurrenceId": "BRIDGE-65bcf72f3772412d",
+      "BridgeComponentId": "altium:component:SQMHHCOO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 60,
+      "BridgeOccurrenceId": "BRIDGE-285900d91e6cddb2",
+      "BridgeComponentId": "altium:component:RWTWBEER",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "076a060be59e991b62e2aecc617f23774c019f5a811ac4dff9b0d5059115301f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 61,
+      "BridgeOccurrenceId": "BRIDGE-baac932a8dbf51f9",
+      "BridgeComponentId": "altium:component:LDQTTLHD",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "917bbf15a94aeb1c858873c4a9fd352bc619891e09bb7ddf7bb38c74d3a37284.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 62,
+      "BridgeOccurrenceId": "BRIDGE-ccda0a5a901a460a",
+      "BridgeComponentId": "altium:component:XDHAOCVR",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 63,
+      "BridgeOccurrenceId": "BRIDGE-47629038c4bc34b3",
+      "BridgeComponentId": "altium:component:NIUMCYGV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 64,
+      "BridgeOccurrenceId": "BRIDGE-8a99d2886d1c4e3d",
+      "BridgeComponentId": "altium:component:KSAVBNMN",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 65,
+      "BridgeOccurrenceId": "BRIDGE-2d3b61424bbf57d5",
+      "BridgeComponentId": "altium:component:ABIQVBJS",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 66,
+      "BridgeOccurrenceId": "BRIDGE-6a37436e166d7d52",
+      "BridgeComponentId": "altium:component:UOFLTWHJ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 67,
+      "BridgeOccurrenceId": "BRIDGE-898f6eecd90c3432",
+      "BridgeComponentId": "altium:component:MGESLAHX",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 68,
+      "BridgeOccurrenceId": "BRIDGE-8c7bc6753f563cc5",
+      "BridgeComponentId": "altium:component:WGYJHJOF",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 69,
+      "BridgeOccurrenceId": "BRIDGE-a05c9a06210170a5",
+      "BridgeComponentId": "altium:component:WUNPQLDP",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 70,
+      "BridgeOccurrenceId": "BRIDGE-d014948a151787c8",
+      "BridgeComponentId": "altium:component:GJOUXQJK",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 71,
+      "BridgeOccurrenceId": "BRIDGE-b874547d6b9a328a",
+      "BridgeComponentId": "altium:component:TJEBOMHM",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 72,
+      "BridgeOccurrenceId": "BRIDGE-408b2af45070303d",
+      "BridgeComponentId": "altium:component:JVCFXLTY",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 73,
+      "BridgeOccurrenceId": "BRIDGE-a597d448840b2591",
+      "BridgeComponentId": "altium:component:SOKNTAMC",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 74,
+      "BridgeOccurrenceId": "BRIDGE-5b66e211c211b2aa",
+      "BridgeComponentId": "altium:component:DFSPFOXI",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 75,
+      "BridgeOccurrenceId": "BRIDGE-b9f24dd9b8d552fb",
+      "BridgeComponentId": "altium:component:DSEOESKO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "sub-J1.SLDASM"
+    },
+    {
+      "SolidWorksComponentId": 76,
+      "BridgeOccurrenceId": "BRIDGE-e87e2cf035219221",
+      "BridgeComponentId": "altium:component:IFWRXQHR",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "sub-J2.SLDASM"
+    },
+    {
+      "SolidWorksComponentId": 77,
+      "BridgeOccurrenceId": "BRIDGE-b93ffc35198e2f0f",
+      "BridgeComponentId": "altium:component:BCEEDHTH",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 78,
+      "BridgeOccurrenceId": "BRIDGE-6698437f441ab6f2",
+      "BridgeComponentId": "altium:component:ETAQXOJF",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "sub-L2.SLDASM"
+    },
+    {
+      "SolidWorksComponentId": 79,
+      "BridgeOccurrenceId": "BRIDGE-da7cc04a5e9b9e0d",
+      "BridgeComponentId": "altium:component:ONSBUKYD",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 80,
+      "BridgeOccurrenceId": "BRIDGE-8f48eb39a2528f13",
+      "BridgeComponentId": "altium:component:AWBUJNMD",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 81,
+      "BridgeOccurrenceId": "BRIDGE-ba890971b3373bb9",
+      "BridgeComponentId": "altium:component:POUJSYOF",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 82,
+      "BridgeOccurrenceId": "BRIDGE-e7d4a93552b63323",
+      "BridgeComponentId": "altium:component:CUMNEHBW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 83,
+      "BridgeOccurrenceId": "BRIDGE-01198a88e7d5758f",
+      "BridgeComponentId": "altium:component:IHSIWDUT",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 84,
+      "BridgeOccurrenceId": "BRIDGE-f4ad60dad57bb531",
+      "BridgeComponentId": "altium:component:CXDDVJCO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 85,
+      "BridgeOccurrenceId": "BRIDGE-be5f9f8d67c8167b",
+      "BridgeComponentId": "altium:component:KSIJIDWQ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 86,
+      "BridgeOccurrenceId": "BRIDGE-9143f573dec0e023",
+      "BridgeComponentId": "altium:component:JBSUKBIQ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 87,
+      "BridgeOccurrenceId": "BRIDGE-d74845e48d0c7734",
+      "BridgeComponentId": "altium:component:CIHQPSLW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 88,
+      "BridgeOccurrenceId": "BRIDGE-444a6ad79b5a1720",
+      "BridgeComponentId": "altium:component:IMKYGVMW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 89,
+      "BridgeOccurrenceId": "BRIDGE-3e6c8f4ffc25c345",
+      "BridgeComponentId": "altium:component:BLTVICNI",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 90,
+      "BridgeOccurrenceId": "BRIDGE-b20625f2fc18567f",
+      "BridgeComponentId": "altium:component:XDNRDAHR",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 91,
+      "BridgeOccurrenceId": "BRIDGE-33a3172d214844a4",
+      "BridgeComponentId": "altium:component:OWBWTPDN",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 92,
+      "BridgeOccurrenceId": "BRIDGE-d6b8f56093af096e",
+      "BridgeComponentId": "altium:component:QRAIGMDO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 93,
+      "BridgeOccurrenceId": "BRIDGE-e6046a6578cbdbc0",
+      "BridgeComponentId": "altium:component:CNFIEANJ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 94,
+      "BridgeOccurrenceId": "BRIDGE-c742e9e55561a5ea",
+      "BridgeComponentId": "altium:component:DAMLHKRT",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 95,
+      "BridgeOccurrenceId": "BRIDGE-665c4ba9ea5a84cc",
+      "BridgeComponentId": "altium:component:CCFAKGLF",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 96,
+      "BridgeOccurrenceId": "BRIDGE-7075146b417b30f9",
+      "BridgeComponentId": "altium:component:HYVJFPDN",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 97,
+      "BridgeOccurrenceId": "BRIDGE-23f51eaaf7184281",
+      "BridgeComponentId": "altium:component:UDPJUIDW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 98,
+      "BridgeOccurrenceId": "BRIDGE-05c5fd261462cb98",
+      "BridgeComponentId": "altium:component:JGHFOCVA",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 99,
+      "BridgeOccurrenceId": "BRIDGE-c11867e7c3dcaeb6",
+      "BridgeComponentId": "altium:component:HMYMTYOS",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 100,
+      "BridgeOccurrenceId": "BRIDGE-cf0301e4d532fcca",
+      "BridgeComponentId": "altium:component:SYBPRHOW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 101,
+      "BridgeOccurrenceId": "BRIDGE-4961d4342c20ceb5",
+      "BridgeComponentId": "altium:component:JKGSDDIP",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 102,
+      "BridgeOccurrenceId": "BRIDGE-df12212d72513a0b",
+      "BridgeComponentId": "altium:component:JDFOITAQ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 103,
+      "BridgeOccurrenceId": "BRIDGE-446e5d1adc823d6c",
+      "BridgeComponentId": "altium:component:XMFAOXBV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 104,
+      "BridgeOccurrenceId": "BRIDGE-aa9a6e24862b08fa",
+      "BridgeComponentId": "altium:component:FOEOECDB",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 105,
+      "BridgeOccurrenceId": "BRIDGE-825149d535a64750",
+      "BridgeComponentId": "altium:component:SHUXRFXR",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 106,
+      "BridgeOccurrenceId": "BRIDGE-7fd95fb0a7a41b73",
+      "BridgeComponentId": "altium:component:VDKDFGAQ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 107,
+      "BridgeOccurrenceId": "BRIDGE-f74c2d65d404c40f",
+      "BridgeComponentId": "altium:component:YPIMABWM",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 108,
+      "BridgeOccurrenceId": "BRIDGE-dcadf6eecaea5f3c",
+      "BridgeComponentId": "altium:component:JTETQPJD",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 109,
+      "BridgeOccurrenceId": "BRIDGE-f06dc89c21672110",
+      "BridgeComponentId": "altium:component:OAHJYWUE",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 110,
+      "BridgeOccurrenceId": "BRIDGE-79a9e9ba6f362e11",
+      "BridgeComponentId": "altium:component:JNOMUFBK",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 111,
+      "BridgeOccurrenceId": "BRIDGE-e3e8b34c849d96de",
+      "BridgeComponentId": "altium:component:HPOQJLKI",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 112,
+      "BridgeOccurrenceId": "BRIDGE-f64e01c6967a0b61",
+      "BridgeComponentId": "altium:component:BJTCTFFJ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 113,
+      "BridgeOccurrenceId": "BRIDGE-14281aa2017c6667",
+      "BridgeComponentId": "altium:component:KAXINJYF",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 114,
+      "BridgeOccurrenceId": "BRIDGE-52a8c896cae13885",
+      "BridgeComponentId": "altium:component:CIFAFUVE",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 115,
+      "BridgeOccurrenceId": "BRIDGE-27076d7bce9f6253",
+      "BridgeComponentId": "altium:component:GOQXGGLI",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 116,
+      "BridgeOccurrenceId": "BRIDGE-7afab3aff4c11fe3",
+      "BridgeComponentId": "altium:component:QMSIQXJQ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 117,
+      "BridgeOccurrenceId": "BRIDGE-ea8467d8a30ab223",
+      "BridgeComponentId": "altium:component:QFHOKBEM",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 118,
+      "BridgeOccurrenceId": "BRIDGE-ce7ceb81ce50460c",
+      "BridgeComponentId": "altium:component:GUCWPYYR",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 119,
+      "BridgeOccurrenceId": "BRIDGE-81f734aad1e425e7",
+      "BridgeComponentId": "altium:component:JHHTJMYM",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 120,
+      "BridgeOccurrenceId": "BRIDGE-1ff9d576d6e8c791",
+      "BridgeComponentId": "altium:component:JBGOYFHB",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 121,
+      "BridgeOccurrenceId": "BRIDGE-c6069a2b845a572e",
+      "BridgeComponentId": "altium:component:TBYTHIIU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 122,
+      "BridgeOccurrenceId": "BRIDGE-94011b3579b9403b",
+      "BridgeComponentId": "altium:component:SBVUSKGT",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 123,
+      "BridgeOccurrenceId": "BRIDGE-d0539630743114cf",
+      "BridgeComponentId": "altium:component:SMBYYCLK",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 124,
+      "BridgeOccurrenceId": "BRIDGE-b8b450dc65ff11c2",
+      "BridgeComponentId": "altium:component:BWRUUAQU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 125,
+      "BridgeOccurrenceId": "BRIDGE-c7310e677f6fe519",
+      "BridgeComponentId": "altium:component:PJSQLQBE",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 126,
+      "BridgeOccurrenceId": "BRIDGE-96e0264e18c5f648",
+      "BridgeComponentId": "altium:component:CETEUAVG",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 127,
+      "BridgeOccurrenceId": "BRIDGE-cc25cc276f12228e",
+      "BridgeComponentId": "altium:component:TKEBPVOU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 128,
+      "BridgeOccurrenceId": "BRIDGE-f33253172248b592",
+      "BridgeComponentId": "altium:component:OVDOTPWB",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 129,
+      "BridgeOccurrenceId": "BRIDGE-38930763b7d97c6e",
+      "BridgeComponentId": "altium:component:WOTWTOKE",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 130,
+      "BridgeOccurrenceId": "BRIDGE-a956cdfe60e3a134",
+      "BridgeComponentId": "altium:component:PAWIWXQL",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 131,
+      "BridgeOccurrenceId": "BRIDGE-4ac4749ce39e99f5",
+      "BridgeComponentId": "altium:component:ISEKAXYB",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 132,
+      "BridgeOccurrenceId": "BRIDGE-2c8be4ed6dfaacbc",
+      "BridgeComponentId": "altium:component:LBRAXJVM",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 133,
+      "BridgeOccurrenceId": "BRIDGE-7a8f9ba868eeb6b1",
+      "BridgeComponentId": "altium:component:UHQTCQWW",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 134,
+      "BridgeOccurrenceId": "BRIDGE-c143178208d3addf",
+      "BridgeComponentId": "altium:component:HTEGXVQL",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 135,
+      "BridgeOccurrenceId": "BRIDGE-ccb3f531d16d3d97",
+      "BridgeComponentId": "altium:component:LDESCJFJ",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 136,
+      "BridgeOccurrenceId": "BRIDGE-51dcad968f788498",
+      "BridgeComponentId": "altium:component:SHRXMCKH",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 137,
+      "BridgeOccurrenceId": "BRIDGE-23dab4cc7053ad1a",
+      "BridgeComponentId": "altium:component:JRGABDXC",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 138,
+      "BridgeOccurrenceId": "BRIDGE-bfbfdacf6078cdeb",
+      "BridgeComponentId": "altium:component:LGNSDMJH",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 139,
+      "BridgeOccurrenceId": "BRIDGE-658d5552c4a8196b",
+      "BridgeComponentId": "altium:component:LIGNWANI",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 140,
+      "BridgeOccurrenceId": "BRIDGE-9b2cbfaf80c45f39",
+      "BridgeComponentId": "altium:component:DPTDCSJV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 141,
+      "BridgeOccurrenceId": "BRIDGE-6e7f009bfd62021d",
+      "BridgeComponentId": "altium:component:SBSLLENV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 142,
+      "BridgeOccurrenceId": "BRIDGE-775460e64c109fd4",
+      "BridgeComponentId": "altium:component:CIIOQWHV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 143,
+      "BridgeOccurrenceId": "BRIDGE-4059ed63d02e0399",
+      "BridgeComponentId": "altium:component:SEHXEQAG",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "sub-T1-38e3d25f57bd.SLDASM"
+    },
+    {
+      "SolidWorksComponentId": 144,
+      "BridgeOccurrenceId": "BRIDGE-1d64b303abfe8da5",
+      "BridgeComponentId": "altium:component:AJUTETLU",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "sub-T2.SLDASM"
+    },
+    {
+      "SolidWorksComponentId": 145,
+      "BridgeOccurrenceId": "BRIDGE-561be299193ebce6",
+      "BridgeComponentId": "altium:component:KYMDOEEH",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 146,
+      "BridgeOccurrenceId": "BRIDGE-84d98e5876dedfeb",
+      "BridgeComponentId": "altium:component:QSDVIWOB",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 147,
+      "BridgeOccurrenceId": "BRIDGE-77406b4699372526",
+      "BridgeComponentId": "altium:component:CNUPMQBS",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 148,
+      "BridgeOccurrenceId": "BRIDGE-7ffdfc83795516b9",
+      "BridgeComponentId": "altium:component:GJNGADML",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 149,
+      "BridgeOccurrenceId": "BRIDGE-e16f4c0353637ca8",
+      "BridgeComponentId": "altium:component:ASHNWTKT",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 150,
+      "BridgeOccurrenceId": "BRIDGE-13983a8d88c1e705",
+      "BridgeComponentId": "altium:component:GYPNLMRO",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 151,
+      "BridgeOccurrenceId": "BRIDGE-27643ed08d475cac",
+      "BridgeComponentId": "altium:component:HBFSESKN",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 152,
+      "BridgeOccurrenceId": "BRIDGE-77263e5dc54d27d9",
+      "BridgeComponentId": "altium:component:FXSGJJOY",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 153,
+      "BridgeOccurrenceId": "BRIDGE-1e722f26bab08598",
+      "BridgeComponentId": "altium:component:OXASLYPY",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 154,
+      "BridgeOccurrenceId": "BRIDGE-7e700adea9204ecb",
+      "BridgeComponentId": "altium:component:DFEUBMSC",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 155,
+      "BridgeOccurrenceId": "BRIDGE-52daa80f8c1ddbd2",
+      "BridgeComponentId": "altium:component:QDPNRVTV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 156,
+      "BridgeOccurrenceId": "BRIDGE-483870c61b93a6b8",
+      "BridgeComponentId": "altium:component:UHDSVXSB",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 157,
+      "BridgeOccurrenceId": "BRIDGE-756c04180f7c61dc",
+      "BridgeComponentId": "altium:component:NGWHJOUV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt"
+    },
+    {
+      "SolidWorksComponentId": 158,
+      "BridgeOccurrenceId": "BRIDGE-5c90dd0266c058ae",
+      "BridgeComponentId": "altium:component:QDFXPNTV",
+      "BodyOrdinal": 0,
+      "BridgeSyncId": "84659aa0-f63e-40ab-9b45-d4cbf1d11cf6",
+      "PartFileName": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt"
+    }
+  ],
+  "entities": [
+    {
+      "ComponentId": "altium:component:UOOQEMYR",
+      "BodyOrdinal": 0,
+      "Designator": "C1",
+      "OccurrenceName": "BRIDGE-a0bb7c015f4138bf",
+      "NativePartFileName": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:FCRKMJUU",
+      "BodyOrdinal": 0,
+      "Designator": "C10",
+      "OccurrenceName": "BRIDGE-9314b9a4612bb2b0",
+      "NativePartFileName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:UKPFKMXF",
+      "BodyOrdinal": 0,
+      "Designator": "C11",
+      "OccurrenceName": "BRIDGE-17118819d578f470",
+      "NativePartFileName": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:XTMAFVRV",
+      "BodyOrdinal": 0,
+      "Designator": "C12",
+      "OccurrenceName": "BRIDGE-46d5a5ad57f82832",
+      "NativePartFileName": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SFPCFTXK",
+      "BodyOrdinal": 0,
+      "Designator": "C13",
+      "OccurrenceName": "BRIDGE-7b6a59af99236efd",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DINQSMLT",
+      "BodyOrdinal": 0,
+      "Designator": "C14",
+      "OccurrenceName": "BRIDGE-4d1423a70726dceb",
+      "NativePartFileName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ELGUYTVW",
+      "BodyOrdinal": 0,
+      "Designator": "C15",
+      "OccurrenceName": "BRIDGE-f89b551314ca680a",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CORLRLQK",
+      "BodyOrdinal": 0,
+      "Designator": "C16",
+      "OccurrenceName": "BRIDGE-1adfd4ab4685cba0",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HBCMFMNX",
+      "BodyOrdinal": 0,
+      "Designator": "C17",
+      "OccurrenceName": "BRIDGE-345f485824535008",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:AEMDYIBJ",
+      "BodyOrdinal": 0,
+      "Designator": "C18",
+      "OccurrenceName": "BRIDGE-fb8efbbd6bc809fe",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:OSQDYDVU",
+      "BodyOrdinal": 0,
+      "Designator": "C19",
+      "OccurrenceName": "BRIDGE-0ad67643ac18d7ac",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HOKYDWLG",
+      "BodyOrdinal": 0,
+      "Designator": "C2",
+      "OccurrenceName": "BRIDGE-088c84b16e5a62f3",
+      "NativePartFileName": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:TSNIRJGY",
+      "BodyOrdinal": 0,
+      "Designator": "C20",
+      "OccurrenceName": "BRIDGE-ab4d9bda6ecde21d",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:BBUNBJTI",
+      "BodyOrdinal": 0,
+      "Designator": "C21",
+      "OccurrenceName": "BRIDGE-e06c267f2f986eb0",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:RXKKLDSU",
+      "BodyOrdinal": 0,
+      "Designator": "C22",
+      "OccurrenceName": "BRIDGE-f0ce3a4b8f78a658",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:XIAEUYVJ",
+      "BodyOrdinal": 0,
+      "Designator": "C23",
+      "OccurrenceName": "BRIDGE-c361cbe9dddd27ec",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HAUPOTFL",
+      "BodyOrdinal": 0,
+      "Designator": "C24",
+      "OccurrenceName": "BRIDGE-4dc27826d2aa4bfb",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:IKPQYLNG",
+      "BodyOrdinal": 0,
+      "Designator": "C25",
+      "OccurrenceName": "BRIDGE-80675ea4c90f8aee",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ESVPJHFU",
+      "BodyOrdinal": 0,
+      "Designator": "C26",
+      "OccurrenceName": "BRIDGE-70ae4ba6ef026bf8",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CVTQGEML",
+      "BodyOrdinal": 0,
+      "Designator": "C27",
+      "OccurrenceName": "BRIDGE-6edce305d02cdb02",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DNVKBPNU",
+      "BodyOrdinal": 0,
+      "Designator": "C28",
+      "OccurrenceName": "BRIDGE-635a6f5bf32472e9",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:RKOWLKUD",
+      "BodyOrdinal": 0,
+      "Designator": "C29",
+      "OccurrenceName": "BRIDGE-27cbd8aec55f44bf",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CKQBALJU",
+      "BodyOrdinal": 0,
+      "Designator": "C3",
+      "OccurrenceName": "BRIDGE-16a7cbe80998143b",
+      "NativePartFileName": "e8998334528af07386809a3f1545f93f66412cb82ccdf43df6f5222d2bd6b8cd.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:VVWCDDQD",
+      "BodyOrdinal": 0,
+      "Designator": "C30",
+      "OccurrenceName": "BRIDGE-2b5fb1238995961d",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QKEDUXYG",
+      "BodyOrdinal": 0,
+      "Designator": "C31",
+      "OccurrenceName": "BRIDGE-656e586a5d5f1016",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:WMGLQCXM",
+      "BodyOrdinal": 0,
+      "Designator": "C32",
+      "OccurrenceName": "BRIDGE-873af23fb5bc907c",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:YYYWXCMO",
+      "BodyOrdinal": 0,
+      "Designator": "C33",
+      "OccurrenceName": "BRIDGE-cdeaa7ef6a166ef7",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:IEHSNVJO",
+      "BodyOrdinal": 0,
+      "Designator": "C34",
+      "OccurrenceName": "BRIDGE-bb2b75168573f7ac",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:KUUSBQGN",
+      "BodyOrdinal": 0,
+      "Designator": "C35",
+      "OccurrenceName": "BRIDGE-0a1c063c56205ed6",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SVOLUPTW",
+      "BodyOrdinal": 0,
+      "Designator": "C36",
+      "OccurrenceName": "BRIDGE-116911917f767ae0",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SQMHHCOO",
+      "BodyOrdinal": 0,
+      "Designator": "C37",
+      "OccurrenceName": "BRIDGE-65bcf72f3772412d",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:RWTWBEER",
+      "BodyOrdinal": 0,
+      "Designator": "C4",
+      "OccurrenceName": "BRIDGE-285900d91e6cddb2",
+      "NativePartFileName": "076a060be59e991b62e2aecc617f23774c019f5a811ac4dff9b0d5059115301f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:LDQTTLHD",
+      "BodyOrdinal": 0,
+      "Designator": "C5",
+      "OccurrenceName": "BRIDGE-baac932a8dbf51f9",
+      "NativePartFileName": "917bbf15a94aeb1c858873c4a9fd352bc619891e09bb7ddf7bb38c74d3a37284.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:XDHAOCVR",
+      "BodyOrdinal": 0,
+      "Designator": "C6",
+      "OccurrenceName": "BRIDGE-ccda0a5a901a460a",
+      "NativePartFileName": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:NIUMCYGV",
+      "BodyOrdinal": 0,
+      "Designator": "C7",
+      "OccurrenceName": "BRIDGE-47629038c4bc34b3",
+      "NativePartFileName": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:KSAVBNMN",
+      "BodyOrdinal": 0,
+      "Designator": "C8",
+      "OccurrenceName": "BRIDGE-8a99d2886d1c4e3d",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ABIQVBJS",
+      "BodyOrdinal": 0,
+      "Designator": "C9",
+      "OccurrenceName": "BRIDGE-2d3b61424bbf57d5",
+      "NativePartFileName": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:UOFLTWHJ",
+      "BodyOrdinal": 0,
+      "Designator": "D1",
+      "OccurrenceName": "BRIDGE-6a37436e166d7d52",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:MGESLAHX",
+      "BodyOrdinal": 0,
+      "Designator": "D2",
+      "OccurrenceName": "BRIDGE-898f6eecd90c3432",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:WGYJHJOF",
+      "BodyOrdinal": 0,
+      "Designator": "D3",
+      "OccurrenceName": "BRIDGE-8c7bc6753f563cc5",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:WUNPQLDP",
+      "BodyOrdinal": 0,
+      "Designator": "D4",
+      "OccurrenceName": "BRIDGE-a05c9a06210170a5",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:GJOUXQJK",
+      "BodyOrdinal": 0,
+      "Designator": "D5",
+      "OccurrenceName": "BRIDGE-d014948a151787c8",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:TJEBOMHM",
+      "BodyOrdinal": 0,
+      "Designator": "D6",
+      "OccurrenceName": "BRIDGE-b874547d6b9a328a",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JVCFXLTY",
+      "BodyOrdinal": 0,
+      "Designator": "D7",
+      "OccurrenceName": "BRIDGE-408b2af45070303d",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SOKNTAMC",
+      "BodyOrdinal": 0,
+      "Designator": "D8",
+      "OccurrenceName": "BRIDGE-a597d448840b2591",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DFSPFOXI",
+      "BodyOrdinal": 0,
+      "Designator": "D9",
+      "OccurrenceName": "BRIDGE-5b66e211c211b2aa",
+      "NativePartFileName": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DSEOESKO",
+      "BodyOrdinal": 0,
+      "Designator": "J1",
+      "OccurrenceName": "BRIDGE-b9f24dd9b8d552fb",
+      "NativePartFileName": "sub-J1.SLDASM",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:IFWRXQHR",
+      "BodyOrdinal": 0,
+      "Designator": "J2",
+      "OccurrenceName": "BRIDGE-e87e2cf035219221",
+      "NativePartFileName": "sub-J2.SLDASM",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:BCEEDHTH",
+      "BodyOrdinal": 0,
+      "Designator": "L1",
+      "OccurrenceName": "BRIDGE-b93ffc35198e2f0f",
+      "NativePartFileName": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ETAQXOJF",
+      "BodyOrdinal": 0,
+      "Designator": "L2",
+      "OccurrenceName": "BRIDGE-6698437f441ab6f2",
+      "NativePartFileName": "sub-L2.SLDASM",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ONSBUKYD",
+      "BodyOrdinal": 0,
+      "Designator": "P1",
+      "OccurrenceName": "BRIDGE-da7cc04a5e9b9e0d",
+      "NativePartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:AWBUJNMD",
+      "BodyOrdinal": 0,
+      "Designator": "P2",
+      "OccurrenceName": "BRIDGE-8f48eb39a2528f13",
+      "NativePartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:POUJSYOF",
+      "BodyOrdinal": 0,
+      "Designator": "P3",
+      "OccurrenceName": "BRIDGE-ba890971b3373bb9",
+      "NativePartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CUMNEHBW",
+      "BodyOrdinal": 0,
+      "Designator": "P4",
+      "OccurrenceName": "BRIDGE-e7d4a93552b63323",
+      "NativePartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:IHSIWDUT",
+      "BodyOrdinal": 0,
+      "Designator": "P5",
+      "OccurrenceName": "BRIDGE-01198a88e7d5758f",
+      "NativePartFileName": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CXDDVJCO",
+      "BodyOrdinal": 0,
+      "Designator": "Q1",
+      "OccurrenceName": "BRIDGE-f4ad60dad57bb531",
+      "NativePartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:KSIJIDWQ",
+      "BodyOrdinal": 0,
+      "Designator": "Q2",
+      "OccurrenceName": "BRIDGE-be5f9f8d67c8167b",
+      "NativePartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JBSUKBIQ",
+      "BodyOrdinal": 0,
+      "Designator": "Q3",
+      "OccurrenceName": "BRIDGE-9143f573dec0e023",
+      "NativePartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CIHQPSLW",
+      "BodyOrdinal": 0,
+      "Designator": "Q4",
+      "OccurrenceName": "BRIDGE-d74845e48d0c7734",
+      "NativePartFileName": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:IMKYGVMW",
+      "BodyOrdinal": 0,
+      "Designator": "Q5",
+      "OccurrenceName": "BRIDGE-444a6ad79b5a1720",
+      "NativePartFileName": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:BLTVICNI",
+      "BodyOrdinal": 0,
+      "Designator": "Q6",
+      "OccurrenceName": "BRIDGE-3e6c8f4ffc25c345",
+      "NativePartFileName": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:XDNRDAHR",
+      "BodyOrdinal": 0,
+      "Designator": "R1",
+      "OccurrenceName": "BRIDGE-b20625f2fc18567f",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:OWBWTPDN",
+      "BodyOrdinal": 0,
+      "Designator": "R10",
+      "OccurrenceName": "BRIDGE-33a3172d214844a4",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QRAIGMDO",
+      "BodyOrdinal": 0,
+      "Designator": "R11",
+      "OccurrenceName": "BRIDGE-d6b8f56093af096e",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CNFIEANJ",
+      "BodyOrdinal": 0,
+      "Designator": "R12",
+      "OccurrenceName": "BRIDGE-e6046a6578cbdbc0",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DAMLHKRT",
+      "BodyOrdinal": 0,
+      "Designator": "R13",
+      "OccurrenceName": "BRIDGE-c742e9e55561a5ea",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CCFAKGLF",
+      "BodyOrdinal": 0,
+      "Designator": "R14",
+      "OccurrenceName": "BRIDGE-665c4ba9ea5a84cc",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HYVJFPDN",
+      "BodyOrdinal": 0,
+      "Designator": "R15",
+      "OccurrenceName": "BRIDGE-7075146b417b30f9",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:UDPJUIDW",
+      "BodyOrdinal": 0,
+      "Designator": "R16",
+      "OccurrenceName": "BRIDGE-23f51eaaf7184281",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JGHFOCVA",
+      "BodyOrdinal": 0,
+      "Designator": "R17",
+      "OccurrenceName": "BRIDGE-05c5fd261462cb98",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HMYMTYOS",
+      "BodyOrdinal": 0,
+      "Designator": "R18",
+      "OccurrenceName": "BRIDGE-c11867e7c3dcaeb6",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SYBPRHOW",
+      "BodyOrdinal": 0,
+      "Designator": "R19",
+      "OccurrenceName": "BRIDGE-cf0301e4d532fcca",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JKGSDDIP",
+      "BodyOrdinal": 0,
+      "Designator": "R2",
+      "OccurrenceName": "BRIDGE-4961d4342c20ceb5",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JDFOITAQ",
+      "BodyOrdinal": 0,
+      "Designator": "R20",
+      "OccurrenceName": "BRIDGE-df12212d72513a0b",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:XMFAOXBV",
+      "BodyOrdinal": 0,
+      "Designator": "R21",
+      "OccurrenceName": "BRIDGE-446e5d1adc823d6c",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:FOEOECDB",
+      "BodyOrdinal": 0,
+      "Designator": "R22",
+      "OccurrenceName": "BRIDGE-aa9a6e24862b08fa",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SHUXRFXR",
+      "BodyOrdinal": 0,
+      "Designator": "R23",
+      "OccurrenceName": "BRIDGE-825149d535a64750",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:VDKDFGAQ",
+      "BodyOrdinal": 0,
+      "Designator": "R24",
+      "OccurrenceName": "BRIDGE-7fd95fb0a7a41b73",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:YPIMABWM",
+      "BodyOrdinal": 0,
+      "Designator": "R25",
+      "OccurrenceName": "BRIDGE-f74c2d65d404c40f",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JTETQPJD",
+      "BodyOrdinal": 0,
+      "Designator": "R26",
+      "OccurrenceName": "BRIDGE-dcadf6eecaea5f3c",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:OAHJYWUE",
+      "BodyOrdinal": 0,
+      "Designator": "R27",
+      "OccurrenceName": "BRIDGE-f06dc89c21672110",
+      "NativePartFileName": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JNOMUFBK",
+      "BodyOrdinal": 0,
+      "Designator": "R28",
+      "OccurrenceName": "BRIDGE-79a9e9ba6f362e11",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HPOQJLKI",
+      "BodyOrdinal": 0,
+      "Designator": "R29",
+      "OccurrenceName": "BRIDGE-e3e8b34c849d96de",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:BJTCTFFJ",
+      "BodyOrdinal": 0,
+      "Designator": "R3",
+      "OccurrenceName": "BRIDGE-f64e01c6967a0b61",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:KAXINJYF",
+      "BodyOrdinal": 0,
+      "Designator": "R30",
+      "OccurrenceName": "BRIDGE-14281aa2017c6667",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CIFAFUVE",
+      "BodyOrdinal": 0,
+      "Designator": "R31",
+      "OccurrenceName": "BRIDGE-52a8c896cae13885",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:GOQXGGLI",
+      "BodyOrdinal": 0,
+      "Designator": "R32",
+      "OccurrenceName": "BRIDGE-27076d7bce9f6253",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QMSIQXJQ",
+      "BodyOrdinal": 0,
+      "Designator": "R33",
+      "OccurrenceName": "BRIDGE-7afab3aff4c11fe3",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QFHOKBEM",
+      "BodyOrdinal": 0,
+      "Designator": "R34",
+      "OccurrenceName": "BRIDGE-ea8467d8a30ab223",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:GUCWPYYR",
+      "BodyOrdinal": 0,
+      "Designator": "R35",
+      "OccurrenceName": "BRIDGE-ce7ceb81ce50460c",
+      "NativePartFileName": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JHHTJMYM",
+      "BodyOrdinal": 0,
+      "Designator": "R36",
+      "OccurrenceName": "BRIDGE-81f734aad1e425e7",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JBGOYFHB",
+      "BodyOrdinal": 0,
+      "Designator": "R37",
+      "OccurrenceName": "BRIDGE-1ff9d576d6e8c791",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:TBYTHIIU",
+      "BodyOrdinal": 0,
+      "Designator": "R38",
+      "OccurrenceName": "BRIDGE-c6069a2b845a572e",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SBVUSKGT",
+      "BodyOrdinal": 0,
+      "Designator": "R39",
+      "OccurrenceName": "BRIDGE-94011b3579b9403b",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SMBYYCLK",
+      "BodyOrdinal": 0,
+      "Designator": "R4",
+      "OccurrenceName": "BRIDGE-d0539630743114cf",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:BWRUUAQU",
+      "BodyOrdinal": 0,
+      "Designator": "R40",
+      "OccurrenceName": "BRIDGE-b8b450dc65ff11c2",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:PJSQLQBE",
+      "BodyOrdinal": 0,
+      "Designator": "R41",
+      "OccurrenceName": "BRIDGE-c7310e677f6fe519",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CETEUAVG",
+      "BodyOrdinal": 0,
+      "Designator": "R42",
+      "OccurrenceName": "BRIDGE-96e0264e18c5f648",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:TKEBPVOU",
+      "BodyOrdinal": 0,
+      "Designator": "R43",
+      "OccurrenceName": "BRIDGE-cc25cc276f12228e",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:OVDOTPWB",
+      "BodyOrdinal": 0,
+      "Designator": "R44",
+      "OccurrenceName": "BRIDGE-f33253172248b592",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:WOTWTOKE",
+      "BodyOrdinal": 0,
+      "Designator": "R45",
+      "OccurrenceName": "BRIDGE-38930763b7d97c6e",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:PAWIWXQL",
+      "BodyOrdinal": 0,
+      "Designator": "R46",
+      "OccurrenceName": "BRIDGE-a956cdfe60e3a134",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ISEKAXYB",
+      "BodyOrdinal": 0,
+      "Designator": "R47",
+      "OccurrenceName": "BRIDGE-4ac4749ce39e99f5",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:LBRAXJVM",
+      "BodyOrdinal": 0,
+      "Designator": "R48",
+      "OccurrenceName": "BRIDGE-2c8be4ed6dfaacbc",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:UHQTCQWW",
+      "BodyOrdinal": 0,
+      "Designator": "R49",
+      "OccurrenceName": "BRIDGE-7a8f9ba868eeb6b1",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HTEGXVQL",
+      "BodyOrdinal": 0,
+      "Designator": "R5",
+      "OccurrenceName": "BRIDGE-c143178208d3addf",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:LDESCJFJ",
+      "BodyOrdinal": 0,
+      "Designator": "R50",
+      "OccurrenceName": "BRIDGE-ccb3f531d16d3d97",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SHRXMCKH",
+      "BodyOrdinal": 0,
+      "Designator": "R51",
+      "OccurrenceName": "BRIDGE-51dcad968f788498",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:JRGABDXC",
+      "BodyOrdinal": 0,
+      "Designator": "R52",
+      "OccurrenceName": "BRIDGE-23dab4cc7053ad1a",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:LGNSDMJH",
+      "BodyOrdinal": 0,
+      "Designator": "R53",
+      "OccurrenceName": "BRIDGE-bfbfdacf6078cdeb",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:LIGNWANI",
+      "BodyOrdinal": 0,
+      "Designator": "R6",
+      "OccurrenceName": "BRIDGE-658d5552c4a8196b",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DPTDCSJV",
+      "BodyOrdinal": 0,
+      "Designator": "R7",
+      "OccurrenceName": "BRIDGE-9b2cbfaf80c45f39",
+      "NativePartFileName": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SBSLLENV",
+      "BodyOrdinal": 0,
+      "Designator": "R8",
+      "OccurrenceName": "BRIDGE-6e7f009bfd62021d",
+      "NativePartFileName": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CIIOQWHV",
+      "BodyOrdinal": 0,
+      "Designator": "R9",
+      "OccurrenceName": "BRIDGE-775460e64c109fd4",
+      "NativePartFileName": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:SEHXEQAG",
+      "BodyOrdinal": 0,
+      "Designator": "T1",
+      "OccurrenceName": "BRIDGE-4059ed63d02e0399",
+      "NativePartFileName": "sub-T1-38e3d25f57bd.SLDASM",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:AJUTETLU",
+      "BodyOrdinal": 0,
+      "Designator": "T2",
+      "OccurrenceName": "BRIDGE-1d64b303abfe8da5",
+      "NativePartFileName": "sub-T2.SLDASM",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:KYMDOEEH",
+      "BodyOrdinal": 0,
+      "Designator": "U1",
+      "OccurrenceName": "BRIDGE-561be299193ebce6",
+      "NativePartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QSDVIWOB",
+      "BodyOrdinal": 0,
+      "Designator": "U10",
+      "OccurrenceName": "BRIDGE-84d98e5876dedfeb",
+      "NativePartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:CNUPMQBS",
+      "BodyOrdinal": 0,
+      "Designator": "U11",
+      "OccurrenceName": "BRIDGE-77406b4699372526",
+      "NativePartFileName": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:GJNGADML",
+      "BodyOrdinal": 0,
+      "Designator": "U12",
+      "OccurrenceName": "BRIDGE-7ffdfc83795516b9",
+      "NativePartFileName": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:ASHNWTKT",
+      "BodyOrdinal": 0,
+      "Designator": "U2",
+      "OccurrenceName": "BRIDGE-e16f4c0353637ca8",
+      "NativePartFileName": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:GYPNLMRO",
+      "BodyOrdinal": 0,
+      "Designator": "U3",
+      "OccurrenceName": "BRIDGE-13983a8d88c1e705",
+      "NativePartFileName": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:HBFSESKN",
+      "BodyOrdinal": 0,
+      "Designator": "U4",
+      "OccurrenceName": "BRIDGE-27643ed08d475cac",
+      "NativePartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:FXSGJJOY",
+      "BodyOrdinal": 0,
+      "Designator": "U5",
+      "OccurrenceName": "BRIDGE-77263e5dc54d27d9",
+      "NativePartFileName": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:OXASLYPY",
+      "BodyOrdinal": 0,
+      "Designator": "U6",
+      "OccurrenceName": "BRIDGE-1e722f26bab08598",
+      "NativePartFileName": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:DFEUBMSC",
+      "BodyOrdinal": 0,
+      "Designator": "U7",
+      "OccurrenceName": "BRIDGE-7e700adea9204ecb",
+      "NativePartFileName": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QDPNRVTV",
+      "BodyOrdinal": 0,
+      "Designator": "U8",
+      "OccurrenceName": "BRIDGE-52daa80f8c1ddbd2",
+      "NativePartFileName": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:UHDSVXSB",
+      "BodyOrdinal": 0,
+      "Designator": "U9",
+      "OccurrenceName": "BRIDGE-483870c61b93a6b8",
+      "NativePartFileName": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:NGWHJOUV",
+      "BodyOrdinal": 0,
+      "Designator": "UA1",
+      "OccurrenceName": "BRIDGE-756c04180f7c61dc",
+      "NativePartFileName": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    },
+    {
+      "ComponentId": "altium:component:QDFXPNTV",
+      "BodyOrdinal": 0,
+      "Designator": "UA2",
+      "OccurrenceName": "BRIDGE-5c90dd0266c058ae",
+      "NativePartFileName": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt",
+      "AppliedTransform": {},
+      "Status": 0
+    }
+  ],
+  "counts": {
+    "logical": 130,
+    "part": 122,
+    "subassembly": 5,
+    "geometryless": 3,
+    "identities": 131,
+    "board": 1
+  },
+  "boardFixed": true,
+  "tempReferences": [],
+  "missingReferences": []
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "ecad-mcad-bridge/br151-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "productionChanges": false,
+  "newProductionFiles": [
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/UniversalPlacementContracts.cs",
+      "purpose": "Request, solution, status, tolerance and residual contracts for the universal builder."
+    },
+    {
+      "path": "src/EcadMcadBridge.Core/Placement/UniversalSeatingPlacementTransformBuilder.cs",
+      "purpose": "Solves the board-local transform from the extractor result and the actual placed transform."
+    }
+  ],
+  "newTestFiles": [
+    "tests/EcadMcadBridge.Core.Tests/Seating/UniversalSeatingPlacementTransformBuilderTests.cs"
+  ],
+  "newHarnessFiles": [
+    "tools/EcadMcadBridge.SeatingShadow/EcadMcadBridge.SeatingShadow.csproj",
+    "tools/EcadMcadBridge.SeatingShadow/Program.cs"
+  ],
+  "newEvidenceFiles": [
+    ".agent/calibrations/BRIDGE-000151/preflight.json",
+    ".agent/calibrations/BRIDGE-000151/builder-contract.md",
+    ".agent/calibrations/BRIDGE-000151/transform-conventions.md",
+    ".agent/calibrations/BRIDGE-000151/shadow-validation.json",
+    ".agent/calibrations/BRIDGE-000151/residual-distribution.json",
+    ".agent/calibrations/BRIDGE-000151/bottom-transform-evidence.json",
+    ".agent/calibrations/BRIDGE-000151/diagnostics.json",
+    ".agent/calibrations/BRIDGE-000151/open-questions.json",
+    ".agent/calibrations/BRIDGE-000151/regression-summary.json",
+    ".agent/calibrations/BRIDGE-000151/test-summary.json",
+    ".agent/calibrations/BRIDGE-000151/code-changes.json",
+    ".agent/reports/BRIDGE-000151-report.md"
+  ],
+  "unchanged": [
+    "src/EcadMcadBridge.Core/Placement/PlacementTransformBuilder.cs",
+    "src/EcadMcadBridge.Core/Placement/BottomTransformContract.cs",
+    "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksPlacementRequestBuilder.cs",
+    ".agent/calibrations/BRIDGE-000146/operator-placement-final.json",
+    ".agent/calibrations/BRIDGE-000146/placement-requests.json",
+    "BRIDGE-000146 Assembly and sidecar",
+    "identity schema",
+    "representation plan",
+    "Bottom production state",
+    "PcbDoc and persistent BridgeCache"
+  ],
+  "noSolidWorksComInCore": true,
+  "noAltiumSdkInCore": true,
+  "noRepeatSync": true,
+  "noReplaceReference": true,
+  "noNewProductionAssembly": true
+}

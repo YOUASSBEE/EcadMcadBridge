@@ -1,0 +1,32 @@
+{
+  "schema": "ecad-mcad-bridge/br135-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000135",
+  "solidWorksPid": 33356,
+  "responding": true,
+  "revision": "34.3.2",
+  "secondInstanceStarted": false,
+  "pcbPart": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\solid-fifteen-holes.SLDPRT",
+    "sha256": "3ade78d5301c30ec375a96627a6ad523ca54ca46e85b798ffd22f6e5e06e1441",
+    "matchesBr134": true
+  },
+  "pcbStep": {
+    "source": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000134\\solid-fifteen-holes.step",
+    "sha256": "f67fa09972f5de86f7041530e7e883f01952f41be4a3560ae0dd5ad2788c8c59"
+  },
+  "pcbGeometry": {
+    "solids": 1,
+    "cylinders": 19,
+    "bboxMm": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ],
+    "revision": "34.3.2"
+  },
+  "assemblyDirectory": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135"
+}

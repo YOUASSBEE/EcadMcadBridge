@@ -1,0 +1,87 @@
+{
+  "schema": "ecad-mcad-bridge/tht-lead-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000123",
+  "components": [
+    {
+      "designator": "T1",
+      "stepBodies": 10,
+      "contactBodies": 5,
+      "contactAssemblyZmm": {
+        "min": 1.070639,
+        "max": 5.587958
+      },
+      "housingBottomZmm": 0.807001,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Contact bodies end above the housing bottom; no lead length below the mounting plane."
+    },
+    {
+      "designator": "P1",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "KF128 housing spans below the contact bodies; contacts are above the housing bottom."
+    },
+    {
+      "designator": "P2",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Same footprint as P1."
+    },
+    {
+      "designator": "P3",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Same footprint as P1."
+    },
+    {
+      "designator": "P4",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Same footprint as P1."
+    },
+    {
+      "designator": "P5",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Same footprint as P1."
+    }
+  ],
+  "result": "ProvenanceIncomplete",
+  "reason": "The STEP representations contain contact bodies but not through-hole leads crossing the housing mounting plane."
+}

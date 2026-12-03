@@ -1,0 +1,60 @@
+{
+  "schema": "ecad-mcad-bridge/br147-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "altium3d": [
+    {
+      "view": "top",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\altium-3d-top.png",
+      "note": "flat render; 130 parts, board 70x50 mm"
+    },
+    {
+      "view": "bottom",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\altium-3d-bottom.png",
+      "note": "flat render; bottom side"
+    }
+  ],
+  "solidworks": [
+    {
+      "view": "isometric",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-view-isometric.png"
+    },
+    {
+      "view": "top",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-view-top.png"
+    },
+    {
+      "view": "bottom",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-view-bottom.png"
+    },
+    {
+      "view": "side",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-view-side.png"
+    },
+    {
+      "view": "T1 close-up",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-T1.png"
+    },
+    {
+      "view": "P1-P5 close-up",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-P1-P5.png"
+    },
+    {
+      "view": "J1/J2/L2/T2 close-ups",
+      "paths": [
+        "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-J1.png",
+        "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-J2.png",
+        "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-L2.png",
+        "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-T2.png"
+      ]
+    },
+    {
+      "view": "edge/connectors",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-edges-connectors.png"
+    },
+    {
+      "view": "P1-T1 contact",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000147\\solidworks-close-P1-T1-contact.png"
+    }
+  ]
+}

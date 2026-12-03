@@ -1,0 +1,23 @@
+{
+  "schema": "ecad-mcad-bridge/br141-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "A true SOLIDWORKS section view was not produced: the documented interop surface exposes section properties but not a section-view creation method; the side view and the 10-solid Z/body table substitute."
+    },
+    {
+      "id": "L2",
+      "detail": "The package T1 STEP is an assembly-style STEP with 6 solids; the Altium placed component body has 10 solids. The placed 10-solid model is the authoritative MCAD component body and is complete."
+    },
+    {
+      "id": "L3",
+      "detail": "Pin-to-pad residuals are ~0.015-0.021 mm because the pad origin and pin center are different points; this is not a placement offset."
+    },
+    {
+      "id": "L4",
+      "detail": "No placement/build change was made; BRIDGE-140 contract unchanged."
+    }
+  ]
+}

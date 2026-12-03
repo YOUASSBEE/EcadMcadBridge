@@ -1,0 +1,31 @@
+{
+  "schema": "ecad-mcad-bridge/br146-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "Production Repeat Sync cleanup could not identify external BridgeCache documents as Bridge-owned; 32 documents remained open and SW-SYNC-CLEANUP-STATUS was raised."
+    },
+    {
+      "id": "L2",
+      "detail": "A second preloaded-session verification hit RPC_E_DISCONNECTED (0x80010108); all COM calls were stopped. The session was later readable after the operator saved the assembly."
+    },
+    {
+      "id": "L3",
+      "detail": "Production placement plan still carries the old target Z; operator-placement-final.json must be applied as an override before Repeat Sync/rebuild."
+    },
+    {
+      "id": "L4",
+      "detail": "12 occurrences differ from the 119 pre-121 reference; 6 are the final operator contact placement (P1-P5/T1), the rest are current formula corrections."
+    },
+    {
+      "id": "L5",
+      "detail": "J1/J2/L2/T2 are rebuilt persistent assets from BRIDGE-000145, not byte-identical to the lost 119 nested documents (D-042)."
+    },
+    {
+      "id": "L6",
+      "detail": "The 3 geometryless occurrences use the existing 119 empty parts copied byte-identical to BridgeCache; they contain no solid bodies."
+    }
+  ]
+}

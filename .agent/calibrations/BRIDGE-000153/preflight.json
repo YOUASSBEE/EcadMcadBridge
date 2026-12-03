@@ -1,0 +1,63 @@
+{
+  "schema": "ecad-mcad-bridge/br153-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "capturedAt": "2026-12-03T23:38:00+03:00",
+  "status": "failed-open-document-conflict",
+  "environment": {
+    "solidWorksProcess": { "name": "SLDWORKS", "pid": 33352, "responding": true, "startedAt": "2026-12-03T23:16:19" },
+    "solidWorksVersion": "34.3.2",
+    "solidWorksBuild": "sw2026_SP03/d260702.008",
+    "altiumProcess": { "name": "X2", "pid": 30536, "responding": true },
+    "altiumDesigner": "26.12.2.9",
+    "secondSolidWorksInstanceStarted": false,
+    "secondAltiumInstanceStarted": false,
+    "processesTerminated": false
+  },
+  "artifacts": {
+    "pcbDoc": {
+      "path": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+      "sha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+      "exists": true
+    },
+    "package": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+      "modelsJson": true,
+      "stepAssets": 30,
+      "boardStep": 1
+    },
+    "assembly146": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+      "sha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407"
+    },
+    "sidecar146": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.bridge-sync.json",
+      "sha256": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
+    },
+    "template": {
+      "path": "C:\\ProgramData\\SOLIDWORKS\\SOLIDWORKS 2026\\templates\\gost-assy.asmdot",
+      "exists": true
+    },
+    "targetOutput": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153",
+      "existedBefore": false,
+      "safeNewPath": true
+    }
+  },
+  "openDocuments": {
+    "baselineCount": 52,
+    "unsavedDocuments": 9,
+    "activeDocument": "<unsaved part>",
+    "conflict": "An unsaved user document was open. The import lifecycle could not identify one post-baseline document and reported cleanup failure. Preflight should have stopped before the first build attempt; this is recorded as a process failure."
+  },
+  "checks": {
+    "solidWorksAvailable": true,
+    "targetPcbDocAvailable": true,
+    "stepAssetsAvailable": true,
+    "assembly146Integrity": true,
+    "sidecar146Integrity": true,
+    "safeOutputPath": true,
+    "openDocumentConflict": true
+  },
+  "decision": "Preflight detected an open-document conflict (9 unsaved documents). The task requires stopping before automatic recovery when preflight is not clean. The first build attempt had already started before this was fully classified; see build-attempt.json."
+}

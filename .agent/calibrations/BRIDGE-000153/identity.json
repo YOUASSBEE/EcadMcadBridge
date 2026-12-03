@@ -1,0 +1,44 @@
+{
+  "schema": "ecad-mcad-bridge/br153-identity",
+  "schemaVersion": "1.1.0",
+  "task": "BRIDGE-000153",
+  "status": "written",
+  "sidecar": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
+    "sha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
+    "entities": 109,
+    "identities": 110,
+    "confirmedSyncId": "2345fa9304ab4aeaaa7bda39ef621abd"
+  },
+  "identityPolicy": {
+    "oldGetIDsReused": false,
+    "newGetIDsReadAfterAddComponents3": true,
+    "newGetIDsPersisted": true,
+    "occurrenceNamesUsedAsIdentity": false,
+    "oldSidecarModified": false,
+    "replaceReferenceUsed": false
+  },
+  "getIds": {
+    "count": 110,
+    "min": 27,
+    "max": 137,
+    "unique": 110,
+    "note": "The numeric values coincide with the BRIDGE-000146 IDs because SOLIDWORKS allocates per-document IDs sequentially for the same component order. The new IDs were read from the new occurrences after AddComponents3; no old sidecar identity was copied. New BridgeOccurrenceId values are distinct (only BRIDGE-BOARD is shared by design)."
+  },
+  "occurrenceIds": {
+    "newCount": 110,
+    "distinctFrom146Count": 109,
+    "sharedWith146": ["BRIDGE-BOARD"]
+  },
+  "verification": {
+    "getComponentById": "110/110",
+    "reopened": true,
+    "transformsVerified": true
+  },
+  "counts": {
+    "board": 1,
+    "top": 109,
+    "bottomNotPlaced": 18,
+    "geometrylessNotPlaced": 3
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "ecad-mcad-bridge/br148-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "altium3d": [
+    {
+      "view": "top",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\altium-3d-top.png"
+    },
+    {
+      "view": "bottom",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\altium-3d-bottom.png"
+    }
+  ],
+  "solidworks": [
+    {
+      "designator": "L1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-L1.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-L1.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "U1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U1.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U1.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "U4",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U4.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U4.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "U6",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U6.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U6.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "U10",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U10.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-U10.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "UA1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-UA1.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-UA1.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "UA2",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-UA2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-UA2.bmp",
+      "view": "side"
+    },
+    {
+      "designator": "L2",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-L2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-L2.bmp",
+      "view": "isometric"
+    },
+    {
+      "designator": "T2",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-T2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-T2.bmp",
+      "view": "isometric"
+    },
+    {
+      "designator": "C3",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-C3.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-C3.bmp",
+      "view": "isometric"
+    },
+    {
+      "designator": "C4",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-C4.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-C4.bmp",
+      "view": "isometric"
+    },
+    {
+      "designator": "C5",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-C5.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000148\\close-C5.bmp",
+      "view": "isometric"
+    }
+  ],
+  "note": "The 0.0254 mm gap is below screenshot resolution; gap-analysis.json carries the exact measurement. Altium angled/raytraced 3D is unavailable without the optional path tracer; top/bottom flat renders and SOLIDWORKS side/isometric views are provided."
+}

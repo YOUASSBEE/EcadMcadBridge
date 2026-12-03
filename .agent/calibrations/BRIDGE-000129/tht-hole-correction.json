@@ -1,0 +1,42 @@
+{
+  "schema": "ecad-mcad-bridge/tht-hole-correction",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000129",
+  "status": "Rejected",
+  "firstAttempt": {
+    "board": "BRIDGE-000128/tht-perforated-board.SLDPRT",
+    "maxCenterResidualMm": 0.300002,
+    "affected": [
+      "P2",
+      "P4"
+    ],
+    "residualMm": 0.300002
+  },
+  "secondAttempt": {
+    "board": "BRIDGE-000129/tht-perforated-board.SLDPRT",
+    "method": "Sketch coordinate = 2*requested - actual from first attempt",
+    "result": "Rejected: P2/P4 actual centers moved to 30.3/34.0 and 22.69/26.4, not requested 29.9/33.71 and 22.29/26.1; some cylindrical faces have r=0.707105.",
+    "actualP2": [
+      {
+        "y": 30.299998,
+        "r": 0.707105
+      },
+      {
+        "y": 34.010003,
+        "r": 0.699998
+      }
+    ],
+    "actualP4": [
+      {
+        "y": 22.689998,
+        "r": 0.707105
+      },
+      {
+        "y": 26.400003,
+        "r": 0.699998
+      }
+    ]
+  },
+  "conclusion": "The 0.3 mm residual is not a pure drill-center offset and cannot be corrected by translating the sketch. It is consistent with a partial cylindrical face intersecting a board cutout and/or a non-global sketch coordinate system.",
+  "notUsed": "BRIDGE-000129 board is not used in any assembly."
+}

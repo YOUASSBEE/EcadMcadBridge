@@ -1,0 +1,170 @@
+{
+  "schema": "ecad-mcad-bridge/br148-gap-analysis",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "boardTopMm": 0.80700118,
+  "rows": [
+    {
+      "designator": "L1",
+      "footprint": "SMD_L13.5-W12.6-H6.2",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 0.2126996,
+      "localMinZMm": -0.2,
+      "transformZMm": 1.0324007800000001,
+      "bodyBottomZMm": 0.832401,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.0254,
+      "formulaStandoffPlusDzPlusLocalMin": 0.0254,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    },
+    {
+      "designator": "U1",
+      "footprint": "SOT-23-5",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 0.5626989,
+      "localMinZMm": -0.55,
+      "transformZMm": 1.38240008,
+      "bodyBottomZMm": 0.8324,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.025399,
+      "formulaStandoffPlusDzPlusLocalMin": 0.025399,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    },
+    {
+      "designator": "U4",
+      "footprint": "SOT-23-5",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 0.5626989,
+      "localMinZMm": -0.55,
+      "transformZMm": 1.38240008,
+      "bodyBottomZMm": 0.8324,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.025399,
+      "formulaStandoffPlusDzPlusLocalMin": 0.025399,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    },
+    {
+      "designator": "U6",
+      "footprint": "SOT-23-5",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 0.5626989,
+      "localMinZMm": -0.55,
+      "transformZMm": 1.38240008,
+      "bodyBottomZMm": 0.8324,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.025399,
+      "formulaStandoffPlusDzPlusLocalMin": 0.025399,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    },
+    {
+      "designator": "U10",
+      "footprint": "SOT-23-5",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 0.5626989,
+      "localMinZMm": -0.55,
+      "transformZMm": 1.38240008,
+      "bodyBottomZMm": 0.8324,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.025399,
+      "formulaStandoffPlusDzPlusLocalMin": 0.025399,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    },
+    {
+      "designator": "UA1",
+      "footprint": "SOP-4_4.4x2.6mm_P1.27mm",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 1.10769908,
+      "localMinZMm": -1.095,
+      "transformZMm": 1.92740026,
+      "bodyBottomZMm": 0.8324,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.025399,
+      "formulaStandoffPlusDzPlusLocalMin": 0.025399,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    },
+    {
+      "designator": "UA2",
+      "footprint": "SOP-4_4.4x2.6mm_P1.27mm",
+      "standoffHeightMm": 0.0127,
+      "dzMm": 1.10769908,
+      "localMinZMm": -1.095,
+      "transformZMm": 1.92740026,
+      "bodyBottomZMm": 0.8324,
+      "boardTopMm": 0.80700118,
+      "gapMm": 0.025399,
+      "formulaStandoffPlusDzPlusLocalMin": 0.025399,
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "decision": "ConfirmedPhysicalGap",
+      "provenance": "AltiumProvided standoffHeight + sdkState.dz; AltiumModelDerived localMin from the placed STEP; no rounding and no compensation.",
+      "evidence": [
+        "models.json standoffHeight/dz",
+        "BRIDGE-000146 operator-arrangement bbox and transform",
+        "BRIDGE-000147 seating audit nearest horizontal face",
+        "Altium 3D top/bottom and SOLIDWORKS close-up screenshots"
+      ],
+      "note": "The 0.0254 mm is exactly standoffHeight + dz + localMin; it is an Altium-defined physical gap for this model/state, not an extraction error. No transform change is made."
+    }
+  ],
+  "summary": "7/7 ConfirmedPhysicalGap; gap 0.0254 mm is derived from Altium standoffHeight + sdkState.dz + localMin."
+}

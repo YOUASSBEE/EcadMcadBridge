@@ -1,0 +1,53 @@
+{
+  "schema": "ecad-mcad-bridge/br147-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "base": {
+    "task": "BRIDGE-000146",
+    "head": "8a40267",
+    "pr": 107
+  },
+  "branch": "agent/BRIDGE-000147-universal-seating-contract",
+  "openPrs": "95-107 open, not merged",
+  "environment": {
+    "altium": "26.12.2.9",
+    "solidWorks": "2026 SP3.2",
+    "edaServer": "0.8.2",
+    "altiumScript": "2026.11.25.1"
+  },
+  "documents": {
+    "pcbDoc": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "pcbDocSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "pcbRevision": "current Dev_board"
+  },
+  "source119": {
+    "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc"
+  },
+  "source146": {
+    "assemblySha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecarSha256": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
+  },
+  "counts": {
+    "components": 130,
+    "top": 112,
+    "bottom": 18,
+    "footprints": 27,
+    "uniqueStepAssets": 30,
+    "basic3dModels": 2,
+    "geometryless": 3
+  },
+  "targets": {
+    "P1-P5": {
+      "seatingOffsetMm": 0.05,
+      "finalZmm": 0.75700118,
+      "contactPlaneMm": 0.80700118
+    },
+    "T1": {
+      "seatingOffsetMm": 1.4,
+      "finalZmm": -0.59299882,
+      "contactPlaneMm": 0.80700118
+    }
+  },
+  "noProductionChanges": true,
+  "repeatSyncRun": false
+}

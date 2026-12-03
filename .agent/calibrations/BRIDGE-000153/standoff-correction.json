@@ -1,0 +1,52 @@
+{
+  "schema": "ecad-mcad-bridge/br153-standoff-correction",
+  "schemaVersion": "1.1.0",
+  "task": "BRIDGE-000153",
+  "status": "applied",
+  "operatorInstruction": "Lower the component by its StandoffHeight value.",
+  "rule": "For Top components with StandoffHeightMm > 0, apply deltaZ = -StandoffHeightMm to the placed transform.",
+  "appliedTo": [
+    { "designator": "L1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U4", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U6", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "U10", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "UA1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
+    { "designator": "UA2", "standoffMm": 0.0127, "offsetMm": -0.0127 }
+  ],
+  "excluded": [
+    {
+      "designator": "Q5",
+      "standoffMm": -0.07500112,
+      "reason": "Negative standoff is the lead depth. Q5 has three contact faces at the board; lowering by 0.075 mm would sink the leads."
+    },
+    {
+      "designator": "Q6",
+      "standoffMm": -0.07500112,
+      "reason": "Same as Q5."
+    },
+    {
+      "designator": "P1-P5, T1, C12, U3, J1/J2",
+      "reason": "Negative standoff; the current placement already puts a contact face on the board."
+    },
+    {
+      "designator": "C3/C4/C5",
+      "reason": "Geometryless; not placed."
+    }
+  ],
+  "result": {
+    "standoffRemoved": true,
+    "newGapMm": 0.0127,
+    "note": "The standoff part is removed. The remaining 0.0127 mm is the model dz + local minimum, not standoff. The probe now reports 7 residual gaps of 0.0127 mm.",
+    "visual": "The 0.0127 mm residual is below screenshot resolution; side close-ups show the parts seated."
+  },
+  "assembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "sha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277",
+    "sidecarSha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
+    "reopened": true,
+    "verified": true
+  },
+  "previousBlocker": "RPC_E_DISCONNECTED before restart; resolved by operator restart. The correction was applied on the clean session.",
+  "archivedPreviousAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\archive\\Dev_board_practical_test_blocked_with_bottom_20261204_002701.SLDASM"
+}

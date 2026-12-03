@@ -1,0 +1,53 @@
+{
+  "schema": "ecad-mcad-bridge/br153-defects",
+  "schemaVersion": "1.1.0",
+  "task": "BRIDGE-000153",
+  "status": "partial-top-verified",
+  "visualInspection": {
+    "performed": true,
+    "screenshots": 18,
+    "summary": "Top-only assembly matches the BRIDGE-000146 reference layout. No component is visibly sunk into the board. Connectors P1-P5 and T1 sit on the board with their leads/pins toward it. L1/U1/UA1 show no sinking; their 0.0254 mm gap is below screenshot resolution. The bottom view shows no Bottom components because Bottom placement was not activated.",
+    "checks": [
+      { "id": "V-01", "check": "components not sunk into the board", "result": "pass-by-visual", "note": "Isometric/top/side views show bodies above the top surface." },
+      { "id": "V-02", "check": "no floating above a confirmed gap", "result": "pass-by-visual-and-numeric", "note": "The seven standoff components were lowered by 0.0127 mm; the residual 0.0127 mm is dz + localMin and is below visual resolution. P1-P5/T1 use the confirmed operator-arrangement Z and are seated; THT pins continue below the board. Q5/Q6 rest on their leads." },
+      { "id": "V-03", "check": "P1-P5 seated", "result": "pass-by-visual", "note": "Side close-up shows the connector body on the board with leads into the board." },
+      { "id": "V-04", "check": "T1 seated", "result": "pass-by-visual", "note": "Side close-up shows the T1 body on the board with pins toward the board." },
+      { "id": "V-05", "check": "board holes vs STEP leads", "result": "pass-by-visual", "note": "No obvious lead/hole mismatch in the top and side views; exact lead-to-pad residuals remain from BRIDGE-000147/000151." },
+      { "id": "V-06", "check": "orientation and side match Altium", "result": "pass-by-visual", "note": "Top layout matches the BRIDGE-000146 reference; Bottom is not placed." },
+      { "id": "V-07", "check": "unexpected offsets or collisions", "result": "none-observed", "note": "No collision is visible in the captured views." }
+    ]
+  },
+  "defects": [
+    {
+      "id": "D-153-06",
+      "severity": "pending",
+      "category": "bottom",
+      "finding": "18 Bottom components are intentionally not placed. The actual Altium Bottom transform / FlippedOnLayer semantics remain unconfirmed (OQ-01).",
+      "impact": "The assembly is Top-only; Bottom acceptance is pending. This is a task constraint, not a visual defect."
+    },
+    {
+      "id": "D-153-07",
+      "severity": "info",
+      "category": "geometryless",
+      "finding": "C3/C4/C5 are not placed because they have no 3D body (D-043).",
+      "impact": "No synthetic geometry was created."
+    },
+    {
+      "id": "D-153-08",
+      "severity": "info",
+      "category": "history",
+      "finding": "The earlier attempt placed 18 Bottom components with an unconfirmed transform and was archived.",
+      "impact": "The archived artifact is not used as acceptance."
+    }
+  ],
+  "previousBlockersResolved": [
+    "SOLIDWORKS was restarted; RPC recovered.",
+    "Unsaved documents were closed by the operator; the clean session had 0 open documents.",
+    "Top-only filtering avoided the Bottom constraint violation.",
+    "The harness was fixed to read the saved file with FileShare.ReadWrite."
+  ],
+  "notAssessed": [
+    "Bottom seating and orientation (pending OQ-01).",
+    "Sub-micron gap visibility (numeric evidence only)."
+  ]
+}

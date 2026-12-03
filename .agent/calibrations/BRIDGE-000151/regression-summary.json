@@ -1,0 +1,138 @@
+{
+  "schema": "ecad-mcad-bridge/br151-regression-summary",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "counts": {
+    "total": 130,
+    "validated": 109,
+    "operatorConfirmationRequired": 18,
+    "unknown": 0,
+    "blocked": 0,
+    "geometryless": 3
+  },
+  "controls": [
+    {
+      "designator": "P1",
+      "found": true,
+      "oldZ": 0.7570011800000004,
+      "newZ": 0.7570011800000004,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "P2",
+      "found": true,
+      "oldZ": 0.7570011800000004,
+      "newZ": 0.7570011800000004,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "P3",
+      "found": true,
+      "oldZ": 0.7570011800000004,
+      "newZ": 0.7570011800000004,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "P4",
+      "found": true,
+      "oldZ": 0.7570011800000004,
+      "newZ": 0.7570011800000004,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "P5",
+      "found": true,
+      "oldZ": 0.7570011800000004,
+      "newZ": 0.7570011800000004,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "T1",
+      "found": true,
+      "oldZ": -0.5929988200000065,
+      "newZ": -0.5929988200000064,
+      "zResidualMm": 1.1102230246251565E-16,
+      "seatingResidualMm": 1.1102230246251565E-16,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "J1",
+      "found": true,
+      "oldZ": 0.80800194,
+      "newZ": 0.80800194,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "J2",
+      "found": true,
+      "oldZ": 0.80800194,
+      "newZ": 0.80800194,
+      "zResidualMm": 0,
+      "seatingResidualMm": 0,
+      "builderStatus": "Validated"
+    }
+  ],
+  "physicalGaps": [
+    {
+      "designator": "L1",
+      "gapMm": 0.02539960000000019,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "U1",
+      "gapMm": 0.025398900000000002,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "U4",
+      "gapMm": 0.025398900000000002,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "U6",
+      "gapMm": 0.025398900000000002,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "U10",
+      "gapMm": 0.025398900000000002,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "UA1",
+      "gapMm": 0.02539908000000002,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    },
+    {
+      "designator": "UA2",
+      "gapMm": 0.02539908000000002,
+      "gapResidualMm": 0,
+      "gapPreserved": true,
+      "builderStatus": "Validated"
+    }
+  ]
+}

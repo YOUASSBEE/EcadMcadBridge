@@ -1,0 +1,71 @@
+{
+  "schema": "ecad-mcad-bridge/br153-assembly-result",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "status": "partial",
+  "reason": "Top-only assembly created, saved, reopened, verified and visually inspected. Bottom remains pending confirmation; Geometryless components are not placed.",
+  "assembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "sizeBytes": 2027402,
+    "sha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277",
+    "lastWriteTime": "2026-12-04T00:38:21",
+    "saved": true,
+    "reopened": true,
+    "verified": true
+  },
+  "sidecar": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
+    "sizeBytes": 113247,
+    "sha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
+    "entities": 109,
+    "identities": 110,
+    "syncId": "2345fa9304ab4aeaaa7bda39ef621abd"
+  },
+  "composition": {
+    "board": 1,
+    "topVerified": 109,
+    "bottomNotPlaced": 18,
+    "geometrylessNotPlaced": 3,
+    "logicalTotal": 130,
+    "occurrences": 110,
+    "nestedSubassemblyChildren": 21
+  },
+  "standoffCorrection": {
+    "appliedTo": 7,
+    "designators": ["L1", "U1", "U4", "U6", "U10", "UA1", "UA2"],
+    "offsetMm": -0.0127,
+    "newResidualGapMm": 0.0127,
+    "note": "Standoff removed; the remaining dz + localMin part is 0.0127 mm."
+  },
+  "p1p5Correction": {
+    "appliedTo": ["P1", "P2", "P3", "P4", "P5", "T1"],
+    "source": "BRIDGE-000146/operator-arrangement.json",
+    "values": {
+      "P1-P5Zmm": 0.75700118,
+      "T1Zmm": -0.59299882
+    },
+    "note": "The previous build used the pre-operator build-log (P1-P5 Z 4.757, T1 Z 0.807). They are now at the confirmed transforms and visually seated; the probe reports the THT pins below the board, which is expected."
+  },
+  "verification": {
+    "getComponentById": "110/110",
+    "reopenedTranslationMaxMm": 3.552713678800501e-15,
+    "reopenedRotationMax": 0,
+    "missingReferences": 0,
+    "tempReferences": 0,
+    "saveErrors": 0,
+    "saveWarnings": 0,
+    "openErrors": 0,
+    "openWarnings": 0
+  },
+  "screenshots": {
+    "directory": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\screenshots",
+    "count": 20,
+    "fullViews": ["isometric", "top", "bottom", "side"],
+    "closeUps": ["close-P1-P5", "close-T1", "close-J1", "close-J2", "close-gap-L1", "close-gap-U1", "close-gap-UA1", "close-Q5-Q6"],
+    "sideCloseUps": ["side-close-P1-P5", "side-close-T1", "side-close-J1", "side-close-J2", "side-close-gap-L1", "side-close-gap-U1", "side-close-gap-UA1", "side-close-Q5-Q6"]
+  },
+  "archivedInvalidArtifact": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\archive\\Dev_board_practical_test_blocked_with_bottom_20261203_235509.SLDASM",
+    "reason": "Previous attempt placed 18 Bottom components with an unconfirmed transform; archived, not used."
+  }
+}
