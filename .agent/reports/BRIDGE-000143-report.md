@@ -8,8 +8,8 @@ created: 2026-12-04T14:00:00+03:00
 updated: 2026-12-04T14:00:00+03:00
 base: source
 branch: agent/BRIDGE-000143-transform-rpc-isolation
-commit: PENDING
-pr:
+commit: 3e2fbf4
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/104
 related: [BRIDGE-000142, BRIDGE-000141, BRIDGE-000140, BRIDGE-000139, BRIDGE-000136, BRIDGE-000119]
 ---
 
@@ -136,5 +136,6 @@ AssemblyDoc.AddComponents3([pcb, cacheP1], [boardT, newP1T])
 ## 8. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000143-transform-rpc-isolation`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `3e2fbf4`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/104 (base `source`).
+- Ветка стоит поверх BRIDGE-000142 (PR #103); merge не выполнялся.
