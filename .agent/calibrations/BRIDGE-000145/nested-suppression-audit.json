@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "designator": "J1",
+      "assembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step.SLDASM",
+      "components": [
+        {
+          "name": "57168034_2.step-1",
+          "suppressed": true,
+          "suppression": 0,
+          "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx21836\\IC~~\\57168034_2.step.SLDPRT",
+          "docLoaded": false,
+          "exists": false
+        }
+      ]
+    },
+    {
+      "designator": "J2",
+      "assembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step.SLDASM",
+      "components": [
+        {
+          "name": "338272_2.step-1",
+          "suppressed": true,
+          "suppression": 0,
+          "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx21836\\IC~~\\338272_2.step.SLDPRT",
+          "docLoaded": false,
+          "exists": false
+        }
+      ]
+    },
+    {
+      "designator": "L2",
+      "assembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step.SLDASM",
+      "components": [
+        {
+          "name": "Open CASCADE STEP translator 7.9 11.1_2.step-1",
+          "suppressed": true,
+          "suppression": 0,
+          "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx21836\\IC~~\\Open CASCADE STEP translator 7.9 11.1_2.step.SLDASM",
+          "docLoaded": false,
+          "exists": false
+        }
+      ]
+    },
+    {
+      "designator": "T2",
+      "assembly": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx27204\\IC~~\\ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step.SLDASM",
+      "components": [
+        {
+          "name": "Open CASCADE STEP translator 7.9 12.1_2.step-1",
+          "suppressed": true,
+          "suppression": 0,
+          "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx21836\\IC~~\\Open CASCADE STEP translator 7.9 12.1_2.step.SLDASM",
+          "docLoaded": false,
+          "exists": false
+        }
+      ]
+    }
+  ]
+}

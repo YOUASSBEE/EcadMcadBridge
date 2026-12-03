@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br143-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "files": [],
+  "summary": "No production code or original acceptance artifact changed. Fixtures are Bridge-owned test copies."
+}

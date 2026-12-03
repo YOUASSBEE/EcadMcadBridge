@@ -1,0 +1,123 @@
+{
+  "freshRoot": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-49dfebcf485b4f68a9dcb24691cfde8e",
+  "results": [
+    {
+      "designator": "J1",
+      "partPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338.sldprt",
+      "partSha": "dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338",
+      "folder": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b",
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\native-J1.SLDASM",
+      "wrapperPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\sub-J1.SLDASM",
+      "wrapperSha": "d8d29ad29e3c0f10e4062adba034c23205a4f9ff03cfc51ac8500ef36dadc7d8",
+      "expectedNested": 2,
+      "verify": {
+        "unresolved": 0,
+        "components": 2,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        },
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\native-J1.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338.sldprt"
+        ],
+        "tempRefs": 0,
+        "cacheRefs": 2
+      }
+    },
+    {
+      "designator": "J2",
+      "partPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6.sldprt",
+      "partSha": "5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6",
+      "folder": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a",
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\native-J2.SLDASM",
+      "wrapperPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\sub-J2.SLDASM",
+      "wrapperSha": "9ad05aaaae97c04d2b531c3d74fee55b8fd8d29a40e96ec3a3b87da2e8784cf5",
+      "expectedNested": 2,
+      "verify": {
+        "unresolved": 0,
+        "components": 2,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        },
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\native-J2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6.sldprt"
+        ],
+        "tempRefs": 0,
+        "cacheRefs": 2
+      }
+    },
+    {
+      "designator": "L2",
+      "partPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86.sldprt",
+      "partSha": "cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86",
+      "folder": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2",
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\native-L2.SLDASM",
+      "wrapperPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\sub-L2.SLDASM",
+      "wrapperSha": "75706f005429ba295a753eb824eb217c673b9efd704df486f9129631803f11c0",
+      "expectedNested": 3,
+      "verify": {
+        "unresolved": 0,
+        "components": 3,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.500002,
+          "minZ": 0,
+          "maxX": 1.500002,
+          "maxY": 1.500002,
+          "maxZ": 1.4
+        },
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\native-L2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\inner-L2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86.sldprt"
+        ],
+        "tempRefs": 0,
+        "cacheRefs": 3
+      }
+    },
+    {
+      "designator": "T2",
+      "partPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649.sldprt",
+      "partSha": "b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649",
+      "folder": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026",
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\native-T2.SLDASM",
+      "wrapperPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\sub-T2.SLDASM",
+      "wrapperSha": "6e946143efaaae9004473fb7bfa73073046a40adf51b9a17cc0d966b32a2a35d",
+      "expectedNested": 3,
+      "verify": {
+        "unresolved": 0,
+        "components": 3,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -4.318,
+          "minY": -4.191,
+          "minZ": 0,
+          "maxX": 4.318,
+          "maxY": 4.191,
+          "maxZ": 4.06
+        },
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\native-T2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\inner-T2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649.sldprt"
+        ],
+        "tempRefs": 0,
+        "cacheRefs": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "ecad-mcad-bridge/persistence-parameter-correction",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000134",
+  "hypothesis": "The second parameter of CreateFeatureFromBody3 is MakeRefSurface, not MakeSolid.",
+  "documentation": "https://help.solidworks.com/2026/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IPartDoc~CreateFeatureFromBody3.html",
+  "observed": [
+    {
+      "call": "CreateFeatureFromBody3(apiBody, true, 0)",
+      "task": "BRIDGE-000133",
+      "feature": "Поверхность-Импортированный1",
+      "solidBodies": 0,
+      "surfaceBodies": 1
+    },
+    {
+      "call": "CreateFeatureFromBody3(apiBody, false, 0)",
+      "task": "BRIDGE-000134",
+      "feature": "Импортированный1",
+      "isBase2": true,
+      "solidBodies": 1,
+      "surfaceBodies": 0
+    }
+  ],
+  "conclusion": "Confirmed. false (MakeRefSurface disabled) creates a solid imported feature."
+}

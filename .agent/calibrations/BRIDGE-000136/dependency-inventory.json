@@ -1,0 +1,611 @@
+{
+  "schema": "ecad-mcad-bridge/br136-dependency-inventory",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000136",
+  "assembly135": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\tht-pcb-assembly.SLDASM",
+  "topLevel": [
+    {
+      "designator": "PCB",
+      "type": "Part",
+      "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000134\\solid-fifteen-holes.SLDPRT",
+      "bodies": 1,
+      "cylinders": 19,
+      "tempDependent": false
+    },
+    {
+      "designator": "T1",
+      "type": "Subassembly",
+      "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T1.SLDASM",
+      "nestedComponents": 11,
+      "tempDependent": true,
+      "tempReason": "nested children under Temp\\swx33356\\IC~~"
+    },
+    {
+      "designator": "P1-P5",
+      "type": "Part",
+      "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "bodies": 17,
+      "occurrences": 5,
+      "tempDependent": true
+    }
+  ],
+  "t1Tree": {
+    "root": "sub-T1.SLDASM",
+    "nestedAssembly": "fc7665a8...step.SLDASM",
+    "nestedComponents": 10,
+    "uniquePartFiles": 6,
+    "tempDependency": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~",
+    "allChildren": [
+      {
+        "file": "ER14.5-3-7.step.SLDPRT",
+        "instances": 2
+      },
+      {
+        "file": "Prim_4L_top_1.step.SLDPRT",
+        "instances": 1
+      },
+      {
+        "file": "Prim_4L_bot_1.step.SLDPRT",
+        "instances": 1
+      },
+      {
+        "file": "Sec_6L_1.step.SLDPRT",
+        "instances": 1
+      },
+      {
+        "file": "Output pin trans sec.step.SLDPRT",
+        "instances": 2
+      },
+      {
+        "file": "Output pin trans prim_1.step.SLDPRT",
+        "instances": 3
+      }
+    ]
+  },
+  "sourceInventoryProbe": {
+    "components": [
+      {
+        "name": "solid-fifteen-holes-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\solid-fifteen-holes.SLDPRT",
+        "id": 27,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.00080700118,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "id": 28,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          1,
+          6.123233995736766e-17,
+          0,
+          0,
+          0,
+          1,
+          0.0039000074399999996,
+          0.02959999922,
+          0.0047570009,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-2",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "id": 29,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          6.123233995736766e-17,
+          0,
+          0,
+          0,
+          1,
+          0.06610000749999999,
+          0.03371000116,
+          0.0047570009,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-3",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "id": 30,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          1,
+          6.123233995736766e-17,
+          0,
+          0,
+          0,
+          1,
+          0.0039000074399999996,
+          0.0219899992,
+          0.0047570009,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-5",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "id": 32,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          1,
+          6.123233995736766e-17,
+          0,
+          0,
+          0,
+          1,
+          0.0039000074399999996,
+          0.014389999160000002,
+          0.0047570009,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-4",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "id": 31,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          6.123233995736766e-17,
+          0,
+          0,
+          0,
+          1,
+          0.06610000749999999,
+          0.026100001140000002,
+          0.0047570009,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T1.SLDASM",
+        "id": 33,
+        "suppressed": false,
+        "isSubAssembly": true,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.03358548019999999,
+          0.0425442634,
+          0.0008070011799999998,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step.SLDASM",
+        "id": 27,
+        "suppressed": false,
+        "isSubAssembly": true,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.03358548019999999,
+          0.0425442634,
+          0.0008070011799999998,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/ER14.5-3-7.step-2",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\ER14.5-3-7.step.SLDPRT",
+        "id": 31,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          -6.123233995736766e-17,
+          -3.749399456654644e-33,
+          -1,
+          1,
+          6.123233995736766e-17,
+          -6.123233995736766e-17,
+          0.03358548019999999,
+          0.0425442634,
+          0.00670700118,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Output pin trans sec.step-2",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans sec.step.SLDPRT",
+        "id": 33,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.04177548019999999,
+          0.0469742634,
+          0.004770639419999999,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Output pin trans prim_1.step-2",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "id": 35,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.023860480199999992,
+          0.0425462634,
+          0.005587958080000001,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Sec_6L_1.step-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Sec_6L_1.step.SLDPRT",
+        "id": 29,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          1,
+          6.123233995736766e-17,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          -1,
+          0,
+          -6.123233995736766e-17,
+          -3.749399456654644e-33,
+          -1,
+          -0.0654745198,
+          0.12128426340000001,
+          0.0030243198400000063,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/ER14.5-3-7.step-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\ER14.5-3-7.step.SLDPRT",
+        "id": 27,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.03358548019999999,
+          0.0425442634,
+          0.0008070011799999998,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Prim_4L_top_1.step-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Prim_4L_top_1.step.SLDPRT",
+        "id": 30,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -0.06445851980000002,
+          -0.0615957366,
+          0.005087958080000006,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Prim_4L_bot_1.step-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Prim_4L_bot_1.step.SLDPRT",
+        "id": 28,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -0.06445851980000002,
+          -0.0615957366,
+          0.0030243198400000063,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Output pin trans sec.step-1",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans sec.step.SLDPRT",
+        "id": 32,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.04177548019999999,
+          0.0380842634,
+          0.004770639419999999,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Output pin trans prim_1.step-3",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "id": 34,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.023860480199999992,
+          0.0380992634,
+          0.005587958080000001,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "sub-T1-1/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step-1/Output pin trans prim_1.step-4",
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "id": 36,
+        "suppressed": false,
+        "isSubAssembly": false,
+        "transform": [
+          6.123233995736766e-17,
+          3.749399456654644e-33,
+          1,
+          -6.123233995736766e-17,
+          1,
+          0,
+          -1,
+          -6.123233995736766e-17,
+          6.123233995736766e-17,
+          0.023860480199999992,
+          0.0469942634,
+          0.005587958080000001,
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "uniqueFiles": [
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\solid-fifteen-holes.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 19,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 17,
+        "surfaces": 0,
+        "cylinders": 20,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T1.SLDASM",
+        "open": true,
+        "isAssembly": true,
+        "solids": 11,
+        "surfaces": 0,
+        "cylinders": 0,
+        "nestedComponents": 11
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\ER14.5-3-7.step.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 10,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step.SLDASM",
+        "open": true,
+        "isAssembly": true,
+        "solids": 10,
+        "surfaces": 0,
+        "cylinders": 0,
+        "nestedComponents": 10
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 4,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Output pin trans sec.step.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 4,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Prim_4L_bot_1.step.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 8,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Prim_4L_top_1.step.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 8,
+        "nestedComponents": 0
+      },
+      {
+        "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx33356\\IC~~\\Sec_6L_1.step.SLDPRT",
+        "open": true,
+        "isAssembly": false,
+        "solids": 1,
+        "surfaces": 0,
+        "cylinders": 6,
+        "nestedComponents": 0
+      }
+    ]
+  }
+}

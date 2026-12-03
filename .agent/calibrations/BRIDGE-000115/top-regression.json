@@ -1,0 +1,118 @@
+{
+    "schema":  "ecad-mcad-bridge/top-regression",
+    "schemaVersion":  "1.0.0",
+    "toleranceMm":  0.001,
+    "packageId":  "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+    "board":  {
+                  "ThicknessMm":  1.61400236,
+                  "OriginX":  25.4,
+                  "OriginY":  25.4,
+                  "TopSurfaceZ":  0.80700118,
+                  "BottomSurfaceZ":  -0.80700118
+              },
+    "method":  "Body-centre contract with Rside=I; independent Altium Top body boxes",
+    "items":  [
+                  {
+                      "footprint":  "CAP 0402_1005",
+                      "designator":  "C25",
+                      "status":  "top-regression",
+                      "maxResidualMm":  3.7999999946691787E-06,
+                      "reopenMaxResidualMm":  3.7999999946691787E-06,
+                      "saved":  true,
+                      "reopened":  true,
+                      "topClear":  true,
+                      "expectedBox":  {
+                                          "MinX":  36.499916840000004,
+                                          "MinY":  32.9879198,
+                                          "MinZ":  0.80700118,
+                                          "MaxX":  37.49991737999999,
+                                          "MaxY":  33.51192434,
+                                          "MaxZ":  1.33100064
+                                      },
+                      "actualBox":  {
+                                        "MinX":  36.499918660000006,
+                                        "MinY":  32.987920540000005,
+                                        "MinZ":  0.8070006799999999,
+                                        "MaxX":  37.499918660000006,
+                                        "MaxY":  33.511920540000006,
+                                        "MaxZ":  1.33100068
+                                    },
+                      "reopenedBox":  {
+                                          "MinX":  36.499918660000006,
+                                          "MinY":  32.987920540000005,
+                                          "MinZ":  0.8070006799999999,
+                                          "MaxX":  37.499918660000006,
+                                          "MaxY":  33.511920540000006,
+                                          "MaxZ":  1.33100068
+                                      }
+                  },
+                  {
+                      "footprint":  "RES 0402_1005",
+                      "designator":  "R25",
+                      "status":  "top-regression",
+                      "maxResidualMm":  1.2800000028789782E-06,
+                      "reopenMaxResidualMm":  1.2800000028789782E-06,
+                      "saved":  true,
+                      "reopened":  true,
+                      "topClear":  true,
+                      "expectedBox":  {
+                                          "MinX":  13.4999222,
+                                          "MinY":  17.9999513,
+                                          "MinZ":  0.80700118,
+                                          "MaxX":  14.499920199999998,
+                                          "MaxY":  18.499950299999995,
+                                          "MaxZ":  1.15700048
+                                      },
+                      "actualBox":  {
+                                        "MinX":  13.49992148,
+                                        "MinY":  17.99995106,
+                                        "MinZ":  0.8070006799999999,
+                                        "MaxX":  14.499921480000001,
+                                        "MaxY":  18.49995106,
+                                        "MaxZ":  1.15700068
+                                    },
+                      "reopenedBox":  {
+                                          "MinX":  13.49992148,
+                                          "MinY":  17.99995106,
+                                          "MinZ":  0.8070006799999999,
+                                          "MaxX":  14.499921480000001,
+                                          "MaxY":  18.49995106,
+                                          "MaxZ":  1.15700068
+                                      }
+                  },
+                  {
+                      "footprint":  "SOD323",
+                      "designator":  "D8",
+                      "status":  "top-regression",
+                      "maxResidualMm":  5.1199999973050581E-06,
+                      "reopenMaxResidualMm":  5.1199999973050581E-06,
+                      "saved":  true,
+                      "reopened":  true,
+                      "topClear":  true,
+                      "expectedBox":  {
+                                          "MinX":  27.1499965,
+                                          "MinY":  23.125765279999996,
+                                          "MinZ":  0.80700118,
+                                          "MaxX":  29.649999119999997,
+                                          "MaxY":  24.37576532,
+                                          "MaxZ":  1.9070015200000001
+                                      },
+                      "actualBox":  {
+                                        "MinX":  27.150001619999998,
+                                        "MinY":  23.125765299999994,
+                                        "MinZ":  0.8070011800000002,
+                                        "MaxX":  29.65000162,
+                                        "MaxY":  24.375765299999994,
+                                        "MaxZ":  1.9070011800000004
+                                    },
+                      "reopenedBox":  {
+                                          "MinX":  27.150001619999998,
+                                          "MinY":  23.125765299999994,
+                                          "MinZ":  0.8070011800000002,
+                                          "MaxX":  29.65000162,
+                                          "MaxY":  24.375765299999994,
+                                          "MaxZ":  1.9070011800000004
+                                      }
+                  }
+              ]
+}

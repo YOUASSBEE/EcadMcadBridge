@@ -1,0 +1,14 @@
+{
+  "schema": "ecad-mcad-bridge/br139-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "pid": 31372,
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\tht-pcb-assembly-test.SLDASM",
+  "assemblySha256Before": "e4f82940bee32fe9ac6427b7872cec379713b4c4662859c60c5aa3d7cb08f9b8",
+  "assemblySha256After": "8bd56401c9f8942a5e454467e1d46f81583e4304178d1f34c56edfb9c1845485",
+  "allBefore": 7,
+  "allAfter": 7,
+  "transformsStable": true,
+  "anyTempReference": false,
+  "note": "Save/Reopen of the BRIDGE-000139 test copy; the 7 top-level transforms and component IDs are stable."
+}

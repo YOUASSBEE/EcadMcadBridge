@@ -1,0 +1,18 @@
+{
+  "schema": "ecad-mcad-bridge/br138-post-noop-preview",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000138",
+  "pid": 31372,
+  "inventoryVerified": true,
+  "canApply": true,
+  "summary": {
+    "Preserve": 130,
+    "Reactivate": 0,
+    "ReplaceGeometry": 0,
+    "Add": 0,
+    "MarkStale": 0,
+    "Conflict": 0,
+    "UnresolvedIdentity": 0
+  },
+  "blockingReasons": []
+}
