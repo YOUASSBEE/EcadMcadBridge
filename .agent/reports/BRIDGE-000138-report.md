@@ -8,8 +8,8 @@ created: 2026-12-04T08:00:00+03:00
 updated: 2026-12-04T08:00:00+03:00
 base: source
 branch: agent/BRIDGE-000138-full-identity-sync
-commit: PENDING
-pr:
+commit: 872520e
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/99
 related: [BRIDGE-000137, BRIDGE-000119, BRIDGE-000121, BRIDGE-000128]
 ---
 
@@ -192,5 +192,6 @@ Assembly не пересохранялась.
 ## 11. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000138-full-identity-sync`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `872520e`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/99 (base `source`).
+- Ветка стоит поверх BRIDGE-000137 (PR #98); merge не выполнялся.
