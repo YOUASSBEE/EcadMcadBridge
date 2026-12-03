@@ -1,0 +1,43 @@
+{
+  "schema": "ecad-mcad-bridge/native-pcb-reconstruction",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000131",
+  "status": "Blocked",
+  "originalBoardStep": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ca3b23f2-7d3a-4a00-8252-9618124c7e89\\assets\\board\\8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc.step",
+    "sha256": "8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc"
+  },
+  "expected": {
+    "outline": "70 x 50 mm rectangle",
+    "thicknessMm": 1.61400236,
+    "cornerHoles": 4,
+    "thtHoles": 15,
+    "bbox": [0, 0, -1.61400236, 70, 50, 0]
+  },
+  "attempts": [
+    {
+      "plane": "Сверху",
+      "rectangle": "0,0..70,50",
+      "observedBbox": [0, 0, -50, 70, 1.614002, 0],
+      "observedCylinders": 0,
+      "cut": null,
+      "result": "Wrong orientation: thickness along Y, Y range -50..0."
+    },
+    {
+      "plane": "Спереди",
+      "rectangle": "0,0..70,-50",
+      "observedBbox": [0, 0, 0, 70, 1.614002, 50],
+      "observedCylinders": 0,
+      "cut": null,
+      "result": "Wrong orientation: thickness along Y, Z range 0..50; cut null."
+    }
+  ],
+  "diagnosticArtifacts": {
+    "part": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000131\\native-tht-pcb.SLDPRT",
+    "partSha256": "946b98e09169910e07f57b77622cde4e38b6a6ef3072929035a8015e3c51cd6b",
+    "step": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000131\\native-tht-pcb.step",
+    "stepSha256": "eb171aadad7722c47b84341ec1ec384304d8988464aaa37cc2b36acc206c351f",
+    "usedByAssembly": false
+  },
+  "conclusion": "The native reconstruction produced the wrong plane orientation and FeatureCut4 returned null. No valid 15-hole PCB was created."
+}
