@@ -9,7 +9,7 @@
     "summary": "Top-only assembly matches the BRIDGE-000146 reference layout. No component is visibly sunk into the board. Connectors P1-P5 and T1 sit on the board with their leads/pins toward it. L1/U1/UA1 show no sinking; their 0.0254 mm gap is below screenshot resolution. The bottom view shows no Bottom components because Bottom placement was not activated.",
     "checks": [
       { "id": "V-01", "check": "components not sunk into the board", "result": "pass-by-visual", "note": "Isometric/top/side views show bodies above the top surface." },
-      { "id": "V-02", "check": "no floating above a confirmed gap", "result": "pass-by-visual-and-numeric", "note": "The seven 0.0254 mm gaps are below visual resolution; BRIDGE-000151 preserves them numerically." },
+      { "id": "V-02", "check": "no floating above a confirmed gap", "result": "pass-by-visual-and-numeric", "note": "The seven standoff components were lowered by 0.0127 mm; the residual 0.0127 mm is dz + localMin and is below visual resolution. Q5/Q6 rest on their leads." },
       { "id": "V-03", "check": "P1-P5 seated", "result": "pass-by-visual", "note": "Side close-up shows the connector body on the board with leads into the board." },
       { "id": "V-04", "check": "T1 seated", "result": "pass-by-visual", "note": "Side close-up shows the T1 body on the board with pins toward the board." },
       { "id": "V-05", "check": "board holes vs STEP leads", "result": "pass-by-visual", "note": "No obvious lead/hole mismatch in the top and side views; exact lead-to-pad residuals remain from BRIDGE-000147/000151." },

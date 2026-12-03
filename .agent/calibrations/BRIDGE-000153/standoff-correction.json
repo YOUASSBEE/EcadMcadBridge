@@ -1,11 +1,11 @@
 {
   "schema": "ecad-mcad-bridge/br153-standoff-correction",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000153",
-  "status": "prepared-blocked-rpc",
+  "status": "applied",
   "operatorInstruction": "Lower the component by its StandoffHeight value.",
   "rule": "For Top components with StandoffHeightMm > 0, apply deltaZ = -StandoffHeightMm to the placed transform.",
-  "appliesTo": [
+  "appliedTo": [
     { "designator": "L1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
     { "designator": "U1", "standoffMm": 0.0127, "offsetMm": -0.0127 },
     { "designator": "U4", "standoffMm": 0.0127, "offsetMm": -0.0127 },
@@ -34,11 +34,19 @@
       "reason": "Geometryless; not placed."
     }
   ],
-  "expectedResult": "The seven components move down 0.0127 mm. Their gap reduces from about 0.0254 mm to about 0.0127 mm; the dz + localMin part of the gap remains.",
-  "blocker": "The rebuild attempt hit COMException 0x80010108 RPC_E_DISCONNECTED. All COM calls were stopped. The existing assembly was not modified.",
-  "assemblyUnchanged": {
-    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
-    "sha256": "7f56964182b08328cadf8d0ff9963e7ee9fc6c845197f7d7382219fc82f2b343"
+  "result": {
+    "standoffRemoved": true,
+    "newGapMm": 0.0127,
+    "note": "The standoff part is removed. The remaining 0.0127 mm is the model dz + local minimum, not standoff. The probe now reports 7 residual gaps of 0.0127 mm.",
+    "visual": "The 0.0127 mm residual is below screenshot resolution; side close-ups show the parts seated."
   },
-  "nextStep": "Restart SOLIDWORKS, then rerun the Top-only build harness with the standoff offset; save/reopen/verify, rewrite the sidecar, and recapture screenshots/probe."
+  "assembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "sha256": "6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d",
+    "sidecarSha256": "2e169d3fbb863e1025b50eb7d7a05525fc6477b11e6741c36f690c87c22097d3",
+    "reopened": true,
+    "verified": true
+  },
+  "previousBlocker": "RPC_E_DISCONNECTED before restart; resolved by operator restart. The correction was applied on the clean session.",
+  "archivedPreviousAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\archive\\Dev_board_practical_test_blocked_with_bottom_20261204_002701.SLDASM"
 }

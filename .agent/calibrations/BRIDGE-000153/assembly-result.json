@@ -6,9 +6,9 @@
   "reason": "Top-only assembly created, saved, reopened, verified and visually inspected. Bottom remains pending confirmation; Geometryless components are not placed.",
   "assembly": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
-    "sizeBytes": 2031431,
-    "sha256": "7f56964182b08328cadf8d0ff9963e7ee9fc6c845197f7d7382219fc82f2b343",
-    "lastWriteTime": "2026-12-03T23:55:36",
+    "sizeBytes": 2031369,
+    "sha256": "6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d",
+    "lastWriteTime": "2026-12-04T00:27:29",
     "saved": true,
     "reopened": true,
     "verified": true
@@ -16,10 +16,10 @@
   "sidecar": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
     "sizeBytes": 113305,
-    "sha256": "f4f700e062b67e628a404825c0abc339e64db12ec7b656eab3aac6aa443349e1",
+    "sha256": "2e169d3fbb863e1025b50eb7d7a05525fc6477b11e6741c36f690c87c22097d3",
     "entities": 109,
     "identities": 110,
-    "syncId": "a1b377510eb447af9aa7427b0f82caa4"
+    "syncId": "623fcac750984ef7b878187e06375d5b"
   },
   "composition": {
     "board": 1,
@@ -29,6 +29,13 @@
     "logicalTotal": 130,
     "occurrences": 110,
     "nestedSubassemblyChildren": 21
+  },
+  "standoffCorrection": {
+    "appliedTo": 7,
+    "designators": ["L1", "U1", "U4", "U6", "U10", "UA1", "UA2"],
+    "offsetMm": -0.0127,
+    "newResidualGapMm": 0.0127,
+    "note": "Standoff removed; the remaining dz + localMin part is 0.0127 mm."
   },
   "verification": {
     "getComponentById": "110/110",

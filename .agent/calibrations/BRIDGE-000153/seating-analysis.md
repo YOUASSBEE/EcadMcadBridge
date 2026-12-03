@@ -32,16 +32,16 @@ not the bounding-box minimum and not the body underside.
 | Status | Count |
 |---|---:|
 | contact (a downward face is on the board) | 102 |
-| confirmed physical gap 0.0254 mm | 7 |
-| floating (no contact face) | 0 |
+| residual gap 0.0127 mm after standoff correction | 7 |
+| floating without explanation | 0 |
 | sunk | 0 |
 | unknown | 0 |
 
-### 3.1 Seven confirmed gaps
+### 3.1 Seven standoff components
 
-`L1, U1, U4, U6, U10, UA1, UA2` — the **lowest** downward face is `0.0254 mm` above the board.
-There is no lower face. This is the BRIDGE-000148 physical gap. It is below visual resolution
-but is real in the model and preserved by the placement contract.
+`L1, U1, U4, U6, U10, UA1, UA2` — the initial probe found the lowest downward face at
+`0.0254 mm`. The operator instructed lowering by `StandoffHeight` (`0.0127 mm`); after the
+correction the residual is `0.0127 mm` (`dz + localMin`), below screenshot resolution.
 
 ### 3.2 Q5 / Q6
 
@@ -75,8 +75,18 @@ The seating surface is the **lowest cluster of downward-facing contact faces**:
 
 A decision is required before changing the assembly.
 
-## 6. Operator decision (2026-12-04)
+## 6. Standoff correction (2026-12-04)
 
-The operator chose to **preserve the confirmed 0.0254 mm gap**. No transform was changed and the
-assembly remains as verified. The seven components are intentionally 25.4 µm above the board;
-Q5/Q6 remain seated on their leads with the body 0.175 mm above, as the STEP geometry requires.
+The operator instructed: lower the component by its `StandoffHeight`.
+
+Applied to the seven components with **positive** standoff:
+
+`L1, U1, U4, U6, U10, UA1, UA2` → `Δz = −0.0127 mm`.
+
+Q5/Q6 were **not** lowered: their standoff is `−0.075 mm`, which is the lead depth; their three
+leads are already on the board, and lowering the body would sink the leads.
+
+Result: the seven gaps are now `0.0127 mm` instead of `0.0254 mm`. The standoff part is removed;
+the remaining `0.0127 mm` is the model `dz + localMin` part, not standoff. It is below screenshot
+resolution; side close-ups show the parts seated. If the operator wants zero residual, the next
+correction is the remaining `0.0127 mm`.
