@@ -8,8 +8,8 @@ created: 2026-12-04T04:20:00+03:00
 updated: 2026-12-04T04:20:00+03:00
 base: source
 branch: agent/BRIDGE-000135-tht-components
-commit: PENDING
-pr:
+commit: 21ce8ef
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/96
 related: [BRIDGE-000134, BRIDGE-000133, BRIDGE-000128, BRIDGE-000121, BRIDGE-000119]
 ---
 
@@ -182,8 +182,9 @@ Evidence: `.agent/calibrations/BRIDGE-000135/limitations.json`.
 ## 12. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000135-tht-components`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `21ce8ef`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/96 (base `source`).
+- Ветка стоит поверх BRIDGE-000133/000134 (PR #95); merge не выполнялся.
 
 ## 13. История
 
