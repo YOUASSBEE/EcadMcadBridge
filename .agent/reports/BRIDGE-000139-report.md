@@ -8,8 +8,8 @@ created: 2026-12-04T09:30:00+03:00
 updated: 2026-12-04T09:30:00+03:00
 base: source
 branch: agent/BRIDGE-000139-standoff-extraction
-commit: PENDING
-pr:
+commit: c34572a
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/100
 related: [BRIDGE-000138, BRIDGE-000137, BRIDGE-000121, BRIDGE-000119, BRIDGE-000128]
 ---
 
@@ -187,5 +187,6 @@ Standoff-формула в `PlacementTransformBuilder` **не менялась**
 ## 10. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000139-standoff-extraction`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `c34572a`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/100 (base `source`).
+- Ветка стоит поверх BRIDGE-000138 (PR #99); merge не выполнялся.
