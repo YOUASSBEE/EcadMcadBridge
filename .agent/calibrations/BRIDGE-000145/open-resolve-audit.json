@@ -1,0 +1,702 @@
+{
+  "schema": "ecad-mcad-bridge/br145-open-resolve",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "cacheParts": {
+    "opened": 21,
+    "failed": 0,
+    "parts": [
+      {
+        "file": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1,
+          "minY": 0,
+          "minZ": -0.637,
+          "maxX": 1,
+          "maxY": 1.274,
+          "maxZ": 0.637
+        },
+        "dimensionsMm": [
+          2,
+          1.274,
+          1.274
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 14,
+        "bboxMm": {
+          "minX": -1,
+          "minY": -1.05,
+          "minZ": -0.075,
+          "maxX": 1,
+          "maxY": 1.05,
+          "maxZ": 1.101
+        },
+        "dimensionsMm": [
+          2,
+          2.1,
+          1.176
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 4,
+        "bboxMm": {
+          "minX": -1.25,
+          "minY": 0,
+          "minZ": -0.625,
+          "maxX": 1.25,
+          "maxY": 1.1,
+          "maxZ": 0.625
+        },
+        "dimensionsMm": [
+          2.5,
+          1.1,
+          1.25
+        ],
+        "occurrences": 9
+      },
+      {
+        "file": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -0.5,
+          "minY": 0,
+          "minZ": -0.262,
+          "maxX": 0.5,
+          "maxY": 0.524,
+          "maxZ": 0.262
+        },
+        "dimensionsMm": [
+          1,
+          0.524,
+          0.524
+        ],
+        "occurrences": 26
+      },
+      {
+        "file": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 2,
+        "bboxMm": {
+          "minX": -0.5,
+          "minY": 0,
+          "minZ": 0,
+          "maxX": 0.5,
+          "maxY": 0.35,
+          "maxZ": 0.5
+        },
+        "dimensionsMm": [
+          1,
+          0.35,
+          0.5
+        ],
+        "occurrences": 49
+      },
+      {
+        "file": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 3,
+        "bboxMm": {
+          "minX": -6.75,
+          "minY": -6.3,
+          "minZ": -0.2,
+          "maxX": 6.75,
+          "maxY": 6.3,
+          "maxZ": 6
+        },
+        "dimensionsMm": [
+          13.5,
+          12.6,
+          6.2
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -2.9975,
+          "minY": -2.4525,
+          "minZ": 0,
+          "maxX": 2.9975,
+          "maxY": 2.4525,
+          "maxZ": 1.85
+        },
+        "dimensionsMm": [
+          5.995,
+          4.905,
+          1.85
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -2,
+          "minY": -1.99,
+          "minZ": 0,
+          "maxX": 2,
+          "maxY": 1.99,
+          "maxZ": 0.92
+        },
+        "dimensionsMm": [
+          4,
+          3.98,
+          0.92
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -1.5,
+          "minZ": 0,
+          "maxX": 1.5,
+          "maxY": 1.5,
+          "maxZ": 1.3
+        },
+        "dimensionsMm": [
+          3,
+          3,
+          1.3
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 2,
+        "bboxMm": {
+          "minX": -1.6,
+          "minY": 0,
+          "minZ": 0,
+          "maxX": 1.6,
+          "maxY": 0.6,
+          "maxZ": 1.6
+        },
+        "dimensionsMm": [
+          3.2,
+          0.6,
+          1.6
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 7,
+        "bboxMm": {
+          "minX": -1.65,
+          "minY": 0,
+          "minZ": -1.65,
+          "maxX": 1.65,
+          "maxY": 0.8,
+          "maxZ": 1.65
+        },
+        "dimensionsMm": [
+          3.3,
+          0.8,
+          3.3
+        ],
+        "occurrences": 4
+      },
+      {
+        "file": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1,
+          "minY": -1.05,
+          "minZ": 0,
+          "maxX": 1,
+          "maxY": 1.05,
+          "maxZ": 0.95
+        },
+        "dimensionsMm": [
+          2,
+          2.1,
+          0.95
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.5,
+          "minY": -0.55,
+          "minZ": -1.25,
+          "maxX": 1.5,
+          "maxY": 0.55,
+          "maxZ": 1.25
+        },
+        "dimensionsMm": [
+          3,
+          1.1,
+          2.5
+        ],
+        "occurrences": 4
+      },
+      {
+        "file": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 2,
+        "bboxMm": {
+          "minX": -0.8,
+          "minY": 0,
+          "minZ": 0,
+          "maxX": 0.8,
+          "maxY": 0.45,
+          "maxZ": 0.8
+        },
+        "dimensionsMm": [
+          1.6,
+          0.45,
+          0.8
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -0.8,
+          "minY": 0,
+          "minZ": -0.412,
+          "maxX": 0.8,
+          "maxY": 0.824,
+          "maxZ": 0.412
+        },
+        "dimensionsMm": [
+          1.6,
+          0.824,
+          0.824
+        ],
+        "occurrences": 3
+      },
+      {
+        "file": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.6,
+          "minY": 0,
+          "minZ": -0.8,
+          "maxX": 1.6,
+          "maxY": 1.8,
+          "maxZ": 0.8
+        },
+        "dimensionsMm": [
+          3.2,
+          1.8,
+          1.6
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -3.5,
+          "minY": -1.095,
+          "minZ": -1.3,
+          "maxX": 3.5,
+          "maxY": 1,
+          "maxZ": 1.3
+        },
+        "dimensionsMm": [
+          7,
+          2.095,
+          2.6
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.599301,
+          "minY": -1.251333,
+          "minZ": 0,
+          "maxX": 1.601128,
+          "maxY": 1.249506,
+          "maxZ": 0.64
+        },
+        "dimensionsMm": [
+          3.200428,
+          2.500839,
+          0.64
+        ],
+        "occurrences": 1
+      },
+      {
+        "file": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1,
+          "minY": -0.99,
+          "minZ": 0,
+          "maxX": 1,
+          "maxY": 0.99,
+          "maxZ": 0.92
+        },
+        "dimensionsMm": [
+          2,
+          1.98,
+          0.92
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 1,
+        "bboxMm": {
+          "minX": -1.6,
+          "minY": 0,
+          "minZ": -1.25,
+          "maxX": 1.6,
+          "maxY": 2.5,
+          "maxZ": 1.25
+        },
+        "dimensionsMm": [
+          3.2,
+          2.5,
+          2.5
+        ],
+        "occurrences": 2
+      },
+      {
+        "file": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d.sldprt",
+        "status": "ok",
+        "openErrors": 0,
+        "solidBodies": 22,
+        "bboxMm": {
+          "minX": -2,
+          "minY": -2,
+          "minZ": -0.005,
+          "maxX": 2,
+          "maxY": 2,
+          "maxZ": 0.9
+        },
+        "dimensionsMm": [
+          4,
+          4,
+          0.905
+        ],
+        "occurrences": 1
+      }
+    ]
+  },
+  "cachePartDependencies": {
+    "tempReferences": 0,
+    "packageStepReferences": 21,
+    "details": [
+      {
+        "file": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "065b8626b8f660b66abc068f35c542b3daede84f82517e0985cc0c3045f0e138",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\065b8626b8f660b66abc068f35c542b3daede84f82517e0985cc0c3045f0e138.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "3a43c30f85df84a46f7a811d70f537f4954705952036b0e4529a19de2e15a1f2",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\3a43c30f85df84a46f7a811d70f537f4954705952036b0e4529a19de2e15a1f2.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "4672964215aa4510e5189d958d9ad3e5259af86a4b80262051b78f0663c358ef",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\4672964215aa4510e5189d958d9ad3e5259af86a4b80262051b78f0663c358ef.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "601e604cd09001410799c60bc8d92966407cbe5a5105e6a62156709706198407",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\601e604cd09001410799c60bc8d92966407cbe5a5105e6a62156709706198407.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "7262be9766fb932b854050ab3b39b9cd0c70c465ce1c6ac8fc69044dfe3e0f5d",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\7262be9766fb932b854050ab3b39b9cd0c70c465ce1c6ac8fc69044dfe3e0f5d.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592.step",
+            "self": false
+          }
+        ]
+      },
+      {
+        "file": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d.sldprt",
+        "externalDependencyCount": 1,
+        "dependencies": [
+          {
+            "name": "f268b1e82b8745131ba38ce292eb1a0a2030e7a878ac3f0129347012e2f22854",
+            "resolved": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets\\3d\\f268b1e82b8745131ba38ce292eb1a0a2030e7a878ac3f0129347012e2f22854.step",
+            "self": false
+          }
+        ]
+      }
+    ]
+  },
+  "cacheSubassemblies": {
+    "present": 0,
+    "reason": "not created because their nested documents are missing"
+  },
+  "source119Assembly": {
+    "dependencies": 36,
+    "missing": [
+      {
+        "name": "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step",
+        "resolved": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step.SLDASM",
+        "exists": false
+      },
+      {
+        "name": "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step",
+        "resolved": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step.SLDASM",
+        "exists": false
+      },
+      {
+        "name": "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step",
+        "resolved": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step.SLDASM",
+        "exists": false
+      },
+      {
+        "name": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+        "resolved": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step.SLDASM",
+        "exists": false
+      },
+      {
+        "name": "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step",
+        "resolved": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step.SLDASM",
+        "exists": false
+      }
+    ]
+  }
+}

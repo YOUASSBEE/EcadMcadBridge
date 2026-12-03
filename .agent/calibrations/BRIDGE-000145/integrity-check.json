@@ -1,0 +1,30 @@
+{
+  "schema": "ecad-mcad-bridge/br145-integrity",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "occurrences": 130,
+  "identityMapEntries": 131,
+  "statusCounts": {
+    "migrated": 117,
+    "geometryless_no_asset": 3,
+    "blocked_missing_nested": 4,
+    "target_already_cached": 6
+  },
+  "assetStatusCounts": {
+    "migrated": 21,
+    "target_already_cached": 2,
+    "geometryless_no_asset": 3,
+    "blocked_missing_nested": 4
+  },
+  "cacheTempReferences": 0,
+  "sourceTempFilesChanged": [],
+  "pcbdoc": {
+    "path": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "sha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "unchanged": true
+  },
+  "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+  "sidecarSha256": "405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504",
+  "issues": [],
+  "passed": true
+}

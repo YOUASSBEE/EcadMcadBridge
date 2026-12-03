@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br145-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "The exact 119 nested SLDASM documents under Temp\\swx13464\\IC~~ are missing. J1, J2, L2 and T2 cannot be migrated without either recovering those files or authorising an equivalent-generation substitution/rebuild."
+    },
+    {
+      "id": "L2",
+      "detail": "The 119 acceptance folder was found only in the Recycle Bin; recovered copies are staged under Acceptance\\BRIDGE-000145\\recovered-119. The originals were not restored or modified."
+    },
+    {
+      "id": "L3",
+      "detail": "The task text says 123 non-target occurrences; the recovered sidecar has 130 entities plus a separate board identity, giving 124 non-target sidecar occurrences. The difference is the board, which is the 131st identity and a target."
+    },
+    {
+      "id": "L4",
+      "detail": "No full 130-occurrence assembly, production Sync, Repeat Sync, or Bottom placement was performed."
+    },
+    {
+      "id": "L5",
+      "detail": "Cache parts retain package STEP provenance links under EcadMcadBridge\\Packages; these are not Temp references."
+    }
+  ]
+}

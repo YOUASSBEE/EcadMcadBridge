@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br145-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "screenshots": [],
+  "note": "No subassembly screenshot possible: the exact nested documents are missing. Part open/geometry verification is recorded in JSON."
+}
