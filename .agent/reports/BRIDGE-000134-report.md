@@ -8,7 +8,7 @@ created: 2026-12-04T03:10:00+03:00
 updated: 2026-12-04T03:10:00+03:00
 base: source
 branch: agent/BRIDGE-000133-api-body-persistence
-commit: PENDING
+commit: 0fe8530
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/95
 related: [BRIDGE-000133, BRIDGE-000132, BRIDGE-000131, BRIDGE-000129, BRIDGE-000128]
 ---
@@ -192,7 +192,8 @@ solid body блокеров нет.
 - Продолжение PR #95:
   https://github.com/YOUASSBEE/EcadMcadBridge/pull/95
 - Ветка: `agent/BRIDGE-000133-api-body-persistence`.
-- Commit: будет указан после push.
+- Implementation commit: `0fe8530`.
+- HEAD после report-коммита: будет указан ниже при необходимости; PR остаётся #95.
 
 ## 14. История
 
