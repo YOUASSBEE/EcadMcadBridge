@@ -1,0 +1,103 @@
+{
+  "schema": "ecad-mcad-bridge/br147-altium-api-research",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "documentedSources": [
+    {
+      "source": "EDA MCP pcb_get_components",
+      "provided": [
+        "designator",
+        "comment",
+        "x",
+        "y",
+        "rotation",
+        "layer",
+        "footprint",
+        "body_count",
+        "step_body_count",
+        "bbox",
+        "height_mm",
+        "model_height_mm"
+      ],
+      "note": "130 components returned from the active Dev_board.PcbDoc."
+    },
+    {
+      "source": "EDA MCP pcb_get_component_pads",
+      "provided": [
+        "pad name",
+        "x",
+        "y",
+        "hole_size",
+        "top/bottom pad size",
+        "layer",
+        "net",
+        "rotation"
+      ],
+      "note": "Used for THT P1-P5 and T1; holes from Altium Pad API."
+    },
+    {
+      "source": "Altium SDK IPCB_ComponentBody",
+      "provided": [
+        "GetStandoffHeight",
+        "GetOverallHeight",
+        "GetBodyProjection",
+        "GetModel",
+        "GetState_Component",
+        "GetState_InComponent"
+      ],
+      "evidence": "SDK ledger C-104, C-110, C-114"
+    },
+    {
+      "source": "Altium SDK IPCB_Model",
+      "provided": [
+        "GetState(rx,ry,rz,dz)",
+        "GetOrigin",
+        "GetState_ModelType",
+        "GetEmbed",
+        "GetDataSize",
+        "ExportToStep",
+        "GetState_ModelHash via component"
+      ],
+      "evidence": "SDK ledger C-110, C-115, C-116, C-122"
+    },
+    {
+      "source": "Altium SDK IPCB_Component",
+      "provided": [
+        "GetState_Rotation",
+        "GetState_Layer",
+        "GetState_FlippedOnLayer",
+        "GetState_Pattern",
+        "GetState_ModelHash",
+        "GroupIterator for component bodies"
+      ],
+      "evidence": "SDK ledger C-31..C-37, C-111, C-116"
+    },
+    {
+      "source": "Altium SDK IPCB_Board",
+      "provided": [
+        "GetState_XOrigin/YOrigin",
+        "Board3DModelExporter for board-only STEP"
+      ],
+      "evidence": "SDK ledger C-119, C-121"
+    },
+    {
+      "source": "Altium placed model export",
+      "provided": [
+        "placed STEP body in the component frame",
+        "per-body asset and SHA",
+        "model state already applied"
+      ],
+      "evidence": "BRIDGE-000140 transform contract; package models.json assetPath + exportedPlacedStep; SDK ledger C-106/C-122"
+    }
+  ],
+  "notProvided": [
+    "No documented SDK call returns a ready-made seating surface or face-level B-Rep plane for the placed component model.",
+    "StandoffHeight and OverallHeight are metadata describing body extents; they are not the actual contact plane for all components. P1-P5/T1 are counterexamples: |StandoffHeight| placement put the body bottom on the board, while the Altium-contact plane is a local seating face at +0.05 mm / +1.4 mm.",
+    "IPCB_Model.GetDataHash(\"SHA256\") is not supported; use GetState_ModelHash (C-118).",
+    "Placed-body GetState rotZ already includes the component rotation; do not add component rotation twice (ledger note C-110/C-115).",
+    "Basic 3D models (T2/L2) have no STEP body; a face-level seating surface cannot be derived from a STEP asset.",
+    "Geometryless occurrences C3/C4/C5 have no 3D body."
+  ],
+  "derivation": "Seating geometry is AltiumModelDerived: take the placed model geometry in the component frame, transform it with the actual component transform, and select planar faces whose plane lies on the board surface and whose normal opposes the board normal. The placement Z is then solved from that plane, not from StandoffHeight, bbox, STEP origin, or designator constants.",
+  "altium3dScreenshots": "Top and bottom flat renders were produced by pcb_render_3d. An angled/raytraced iso render requires the optional eda-agent[render3d] path tracer, which is not installed; the SOLIDWORKS isometric/close-up screenshots provide the 3D visual evidence."
+}

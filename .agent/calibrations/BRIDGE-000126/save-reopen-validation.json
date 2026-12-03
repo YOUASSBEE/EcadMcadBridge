@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/save-reopen-validation",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000126",
+  "status": "NotPerformed",
+  "reason": "No THT assembly was created because physical mapping is blocked."
+}

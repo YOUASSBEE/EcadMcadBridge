@@ -1,0 +1,211 @@
+{
+  "schema": "ecad-mcad-bridge/tht-pcb-placement-transforms",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000135",
+  "layout": "MathTransform.ArrayData: 0-8 rotation, 9-11 translation in metres, 12 scale, 13-15 zero",
+  "transforms": [
+    {
+      "designator": "PCB",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\solid-fifteen-holes.SLDPRT",
+      "solidWorksComponentId": 27,
+      "arrayData16": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.00080700118,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        0,
+        0,
+        0.807001
+      ],
+      "transformMatches128": true
+    },
+    {
+      "designator": "P1",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "solidWorksComponentId": 28,
+      "arrayData16": [
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17,
+        0,
+        0,
+        0,
+        1,
+        0.0039000074399999996,
+        0.02959999922,
+        0.0047570009,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        3.900007,
+        29.599999,
+        4.757001
+      ],
+      "transformMatches128": true
+    },
+    {
+      "designator": "P2",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "solidWorksComponentId": 29,
+      "arrayData16": [
+        6.123233995736766e-17,
+        1,
+        0,
+        -1,
+        6.123233995736766e-17,
+        0,
+        0,
+        0,
+        1,
+        0.06610000749999999,
+        0.03371000116,
+        0.0047570009,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        66.100007,
+        33.710001,
+        4.757001
+      ],
+      "transformMatches128": true
+    },
+    {
+      "designator": "P3",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "solidWorksComponentId": 30,
+      "arrayData16": [
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17,
+        0,
+        0,
+        0,
+        1,
+        0.0039000074399999996,
+        0.0219899992,
+        0.0047570009,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        3.900007,
+        21.989999,
+        4.757001
+      ],
+      "transformMatches128": true
+    },
+    {
+      "designator": "P4",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "solidWorksComponentId": 31,
+      "arrayData16": [
+        6.123233995736766e-17,
+        1,
+        0,
+        -1,
+        6.123233995736766e-17,
+        0,
+        0,
+        0,
+        1,
+        0.06610000749999999,
+        0.026100001140000002,
+        0.0047570009,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        66.100007,
+        26.100001,
+        4.757001
+      ],
+      "transformMatches128": true
+    },
+    {
+      "designator": "P5",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "solidWorksComponentId": 32,
+      "arrayData16": [
+        6.123233995736766e-17,
+        -1,
+        0,
+        1,
+        6.123233995736766e-17,
+        0,
+        0,
+        0,
+        1,
+        0.0039000074399999996,
+        0.014389999160000002,
+        0.0047570009,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        3.900007,
+        14.389999,
+        4.757001
+      ],
+      "transformMatches128": true
+    },
+    {
+      "designator": "T1",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T1.SLDASM",
+      "solidWorksComponentId": 33,
+      "arrayData16": [
+        6.123233995736766e-17,
+        -1,
+        0,
+        6.123233995736766e-17,
+        3.749399456654644e-33,
+        1,
+        -1,
+        -6.123233995736766e-17,
+        6.123233995736766e-17,
+        0.03358548019999999,
+        0.0425442634,
+        0.0008070011799999998,
+        1,
+        0,
+        0,
+        0
+      ],
+      "translationMm": [
+        33.58548,
+        42.544263,
+        0.807001
+      ],
+      "transformMatches128": true
+    }
+  ]
+}

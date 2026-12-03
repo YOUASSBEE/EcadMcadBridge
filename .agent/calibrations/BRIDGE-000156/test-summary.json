@@ -1,0 +1,46 @@
+{
+  "schema": "ecad-mcad-bridge/br156-test-summary",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000156",
+  "build": {
+    "command": "dotnet build -c Release",
+    "status": "passed",
+    "warnings": 0,
+    "errors": 0
+  },
+  "tests": {
+    "command": "dotnet test -c Release --no-build",
+    "passed": 1145,
+    "failed": 0,
+    "skipped": 0,
+    "total": 1145,
+    "core": 364,
+    "altium": 332,
+    "solidWorks": 449
+  },
+  "newTests": [
+    "BridgePanelPresenterTests.Import_WhenCliMissing_ShowsBlockedBeforeCom",
+    "BridgePanelPresenterTests.Import_WhenBoardReadFails_ShowsFailureAndStopsFurtherCom",
+    "BridgePanelPresenterTests.Import_Success_ShowsCompletedAndKeepsCorrelation",
+    "BridgePanelPresenterTests.Import_WhenPreviewIsBlocked_ShowsFailure",
+    "BridgePanelPresenterTests.Import_WhileBusy_DoesNotStartSecondImport",
+    "BridgePanelPresenterTests.Import_WhenCancelled_ShowsCancelled",
+    "BridgePanelPresenterTests.Import_WhenBackendThrows_ShowsFailureAndKeepsTheException",
+    "AltiumOutlineDegenerateTests.ToCoreSegments_DropsZeroLengthLineButKeepsTheClosedLoop",
+    "AltiumOutlineDegenerateTests.ToCoreSegments_DoesNotDropAZeroLengthArc"
+  ],
+  "coverageMap": {
+    "click invokes command": "panel Click handler + UIA reproduction; presenter command tests",
+    "binding and handler": "UIA InvokePattern invoked the button; EXCHANGE_IMPORT_START in bridge.log",
+    "unavailable source": "Import_WhenCliMissing_ShowsBlockedBeforeCom + ui-blocked.png",
+    "preflight error visible": "Import_WhenCliMissing_ShowsBlockedBeforeCom; Import_WhenPreviewIsBlocked_ShowsFailure",
+    "import service error visible": "Import_WhenPreviewIsBlocked_ShowsFailure; Import_WhenBackendThrows_ShowsFailureAndKeepsTheException",
+    "successful import shows Completed": "Import_Success_ShowsCompletedAndKeepsCorrelation",
+    "exception not lost": "Import_WhenBackendThrows_ShowsFailureAndKeepsTheException; ReportOperationError",
+    "UI does not hang": "async presenter tests; RunExclusiveAsync does not block the UI thread",
+    "repeat click does not run parallel import": "Import_WhileBusy_DoesNotStartSecondImport",
+    "button/state restored after error": "Import_WhenBoardReadFails...; ImportStatus.Failed with IsBusy=false",
+    "correlation id preserved": "Import_Success_ShowsCompletedAndKeepsCorrelation (CorrelationId=DiagnosticId)",
+    "COM/RPC failure stops further calls": "Import_WhenBoardReadFails_ShowsFailureAndStopsFurtherCom"
+  }
+}

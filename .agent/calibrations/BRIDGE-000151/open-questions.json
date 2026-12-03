@@ -1,0 +1,51 @@
+{
+  "schema": "ecad-mcad-bridge/br151-open-questions",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "items": [
+    {
+      "id": "OQ-151-01",
+      "question": "What is the actual Altium Bottom transform, including FlippedOnLayer, mirroring and handedness?",
+      "status": "open",
+      "blocks": "Bottom activation; all 18 Bottom rows remain OperatorConfirmationRequired.",
+      "evidenceNeeded": "Controlled Bottom fixture at 0/90/180/-90, compared with the placed model and the exported STEP; prove whether the transform is a rotation, a reflection, or a layer-specific composition.",
+      "observed": "The 18 BRIDGE-000146 Bottom transforms have determinant +1 and reproduce the placed transforms with the formula, but this does not prove the Altium FlippedOnLayer semantics."
+    },
+    {
+      "id": "OQ-151-02",
+      "question": "Can the extractor receive real planar faces for all 130 STEP bodies without reconstructing them from the BRIDGE-000147 board audit?",
+      "status": "open",
+      "blocks": "A truly independent face provider for Stage B/C.",
+      "evidenceNeeded": "Face extraction from the exact exported STEP with a plane-fit residual budget.",
+      "observed": "This shadow validation reconstructs local faces by inverting the BRIDGE-000146 placed transform from the BRIDGE-000147 board-frame audit. The builder math is validated; the face provider is still separate."
+    },
+    {
+      "id": "OQ-151-03",
+      "question": "Why does C12 show a 1.18e-6 mm Z residual when every other Top row is at double precision?",
+      "status": "explained",
+      "blocks": "Nothing; it is documented as an input rounding artifact.",
+      "observed": "The BRIDGE-000147 face audit stores C12's board Z as 0.807 (three decimals) instead of 0.80700118. The residual is exactly that difference and is below the 1e-5 mm source tolerance."
+    },
+    {
+      "id": "OQ-151-04",
+      "question": "Is `surfaceBottom − gap` alone sufficient to prove a Bottom transform?",
+      "status": "answered-no",
+      "blocks": "Bottom activation.",
+      "observed": "No. The formula reproduces the existing placement, but it cannot distinguish an actual Altium flip from a legacy convention. OQ-151-01 is required."
+    },
+    {
+      "id": "OQ-151-05",
+      "question": "Does the Dev board exercise multi-body or multi-model components in shadow mode?",
+      "status": "answered-no",
+      "blocks": "Nothing for this board; synthetic fixtures cover the behavior.",
+      "observed": "Every one of the 130 BRIDGE-000147 components has bodyCount 1. The builder and extractor multi-body/multi-model behavior is covered by the BRIDGE-000150/000151 unit fixtures."
+    },
+    {
+      "id": "OQ-151-06",
+      "question": "What is the activation gate for Top production placement?",
+      "status": "open",
+      "blocks": "Stage C production activation.",
+      "observed": "The Top shadow validation matches the confirmed transforms and gaps, but activation needs an explicit operator decision, a feature flag, a copy-of-assembly apply, Save/Reopen and Repeat Sync NoOp. None of these are part of BRIDGE-000151."
+    }
+  ]
+}

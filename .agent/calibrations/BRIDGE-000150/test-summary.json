@@ -1,0 +1,53 @@
+{
+  "schema": "ecad-mcad-bridge/br150-test-summary",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000150",
+  "build": { "configuration": "Release", "warnings": 0, "errors": 0 },
+  "tests": {
+    "core": 330,
+    "altium": 323,
+    "solidWorks": 449,
+    "total": 1102,
+    "failed": 0,
+    "skipped": 0
+  },
+  "baseline": {
+    "core": 284,
+    "altium": 321,
+    "solidWorks": 449,
+    "total": 1054
+  },
+  "newTests": {
+    "coreSeating": 46,
+    "altiumSeating": 2,
+    "files": [
+      "tests/EcadMcadBridge.Core.Tests/Seating/ComponentSeatingExtractorTests.cs",
+      "tests/EcadMcadBridge.Core.Tests/Seating/SeatingFixtureCatalog.cs",
+      "tests/EcadMcadBridge.Altium.Tests/SeatingExtractionAltiumIntegrationTests.cs"
+    ]
+  },
+  "covered": [
+    "P1-P5, T1, J1/J2, L2/T2, U9, C1, C10, U3, C34",
+    "seven ConfirmedPhysicalGap components with provenance",
+    "C3/C4/C5 Geometryless identity without bodies",
+    "geometry-unavailable with and without a scoped operator plane",
+    "multi-body agreement and disagreement",
+    "multi-model same plane",
+    "ambiguous surfaces (SEAT-002)",
+    "non-planar face (SEAT-015)",
+    "invalid asset hash (SEAT-007)",
+    "non-rigid transform (SEAT-004)",
+    "invalid board (SEAT-003)",
+    "unknown units (SEAT-006)",
+    "unknown coordinate system (SEAT-005)",
+    "side/projection mismatch (SEAT-014)",
+    "unexplained gap (SEAT-009)",
+    "missing provenance (SEAT-008)",
+    "surface identity stability across body ordinal",
+    "deterministic repeated extraction",
+    "local frame and surface coordinate preservation"
+  ],
+  "notCovered": [
+    "Real STEP face extraction for all 130 components: Stage B requires a face provider and the real package geometry; this task uses deterministic fixtures from the confirmed audits."
+  ]
+}

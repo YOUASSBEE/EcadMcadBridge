@@ -1,0 +1,85 @@
+{
+  "schema": "ecad-mcad-bridge/br156-diagnostic-events",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000156",
+  "logger": "BridgeLogger (timestamp level code message)",
+  "fields": [
+    "timestamp",
+    "level (INFO/WARN/ERROR)",
+    "code (IMPORT-UI-00N)",
+    "correlationId",
+    "stage",
+    "result",
+    "diagnosticId (= correlationId of this run)",
+    "detail (optional)",
+    "exception (type and message only, no stack trace, no secrets)"
+  ],
+  "events": [
+    {
+      "code": "IMPORT-UI-001",
+      "meaning": "пользователь нажал Import",
+      "logger": "BridgePanel.OnImportToSolidWorks",
+      "stage": "clicked",
+      "result": "button pressed"
+    },
+    {
+      "code": "IMPORT-UI-002",
+      "meaning": "команда принята или отклонена из-за busy",
+      "logger": "BridgePanelPresenter.ImportToSolidWorksAsync",
+      "stage": "accepted",
+      "result": "accepted | rejected-busy"
+    },
+    {
+      "code": "IMPORT-UI-003",
+      "meaning": "preflight начат",
+      "logger": "BridgePanelPresenter.ImportCoreAsync",
+      "stage": "preflight",
+      "result": "started"
+    },
+    {
+      "code": "IMPORT-UI-004",
+      "meaning": "preflight завершён",
+      "logger": "BridgePanelPresenter.ImportCoreAsync",
+      "stage": "preflight",
+      "result": "passed | blocked"
+    },
+    {
+      "code": "IMPORT-UI-005",
+      "meaning": "импорт запущен (чтение платы/экспорт)",
+      "logger": "BridgePanelPresenter.ImportCoreAsync",
+      "stage": "importing",
+      "result": "started"
+    },
+    {
+      "code": "IMPORT-UI-006",
+      "meaning": "операция завершена успешно (apply Verified/NoOp)",
+      "logger": "BridgePanelPresenter.ImportCoreAsync",
+      "stage": "completed",
+      "result": "success"
+    },
+    {
+      "code": "IMPORT-UI-007",
+      "meaning": "операция завершилась ошибкой",
+      "logger": "BridgePanelPresenter.Fail",
+      "stage": "failed",
+      "result": "error",
+      "extra": "exception type + message"
+    },
+    {
+      "code": "IMPORT-UI-008",
+      "meaning": "операция отменена",
+      "logger": "BridgePanelPresenter.RunExclusiveAsync / ImportCoreAsync",
+      "stage": "cancelled",
+      "result": "cancelled | user-cancelled"
+    },
+    {
+      "code": "IMPORT-UI-009",
+      "meaning": "терминальный результат передан интерфейсу",
+      "logger": "BridgePanelPresenter.SetImportStatus / Fail",
+      "stage": "completed | failed | cancelled | blocked",
+      "result": "state name"
+    }
+  ],
+  "correlationRule": "Один Guid.NewGuid().ToString(\"N\") на нажатие; передаётся из панели в presenter и входит во все девять событий и в Diagnostic ID, показанный пользователю.",
+  "security": "Пароли, токены и секреты не логируются. Для исключений пишутся только тип и message."
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "ecad-mcad-bridge/br133-session-state",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000133",
+  "solidWorksPid": 13464,
+  "startedAt": "2026-12-03T11:30:48",
+  "responding": true,
+  "lastRpc": {
+    "task": "BRIDGE-000132",
+    "stage": "IBody2.CreateBaseFeature",
+    "hresult": "0x80010105"
+  },
+  "cleanSession": false,
+  "comCallsInTask": 0,
+  "reason": "The only SOLIDWORKS process is the same session in which BRIDGE-000132 raised RPC_E_SERVERFAULT. No further COM calls were made per the safety rule."
+}

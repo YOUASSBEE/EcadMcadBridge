@@ -1,0 +1,10 @@
+{
+  "schema": "ecad-mcad-bridge/br143-safe-method",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000143",
+  "method": "Build the cache component with AddComponents3 and the corrected transform; do not ReplaceReference the 119 occurrence.",
+  "evidence": "Fixture C: AddComponents3([PCB, cacheP1], [boardT, newP1T]); Transform2 matched before Save and after Reopen; X/Y/Z residual 0.",
+  "transformSetter": "IComponent2.Transform2 setter is safe on a resolved component (fixture A set it before replacement and read it back).",
+  "recommendationFor142": "Rebuild the 7 cache components in a new assembly via AddComponents3 (the 136 pattern) or add them to a new assembly; do not ReplaceReference on the full 119 assembly. Verify the other six independently; one P1 success is not proof for all seven.",
+  "notProven": "Only P1 was tested. The other six need their own fixture/readback before 142 is retried."
+}

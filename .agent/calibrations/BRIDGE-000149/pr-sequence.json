@@ -1,0 +1,93 @@
+{
+  "schema": "ecad-mcad-bridge/br149-pr-sequence",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "rules": [
+    "Every PR is based on source and does not modify PR #107/#108/#109.",
+    "No PR merges another without an explicit operator decision.",
+    "No production activation before the Shadow Validation report is accepted.",
+    "Each PR has its own report and evidence."
+  ],
+  "sequence": [
+    {
+      "order": 1,
+      "task": "BRIDGE-000150",
+      "branch": "agent/BRIDGE-000150-seating-extractor-core",
+      "title": "Seating extractor core",
+      "scope": "ComponentSeatingExtractor, SeatingContracts, unit tests. Not wired.",
+      "dependsOn": ["BRIDGE-000149"],
+      "productionEffect": "none",
+      "gate": "unit tests green; contracts match extractor-contract.json"
+    },
+    {
+      "order": 2,
+      "task": "BRIDGE-000151",
+      "branch": "agent/BRIDGE-000151-universal-placement-builder",
+      "title": "Universal placement transform builder",
+      "scope": "UniversalSeatingPlacementTransformBuilder, PlacementSolution, Br149ShadowComparison, tests.",
+      "dependsOn": [1],
+      "productionEffect": "none",
+      "gate": "controls P1-P5/T1/J1/J2 reproduce 146 within 1e-9; gap 0.0254 preserved"
+    },
+    {
+      "order": 3,
+      "task": "BRIDGE-000152",
+      "branch": "agent/BRIDGE-000152-shadow-validation-130",
+      "title": "Shadow validation on 130 components",
+      "scope": "Read-only harness, shadow report, residual classification, fixtures.",
+      "dependsOn": [2],
+      "productionEffect": "none",
+      "gate": "130/130 classified; zero unexplained mismatch"
+    },
+    {
+      "order": 4,
+      "task": "BRIDGE-000153",
+      "branch": "agent/BRIDGE-000153-geometry-availability",
+      "title": "Geometry availability and Geometryless integration",
+      "scope": "ComponentModels/PackageRepresentationManifest fields, D-043 wiring, diagnostics, tests.",
+      "dependsOn": [1],
+      "productionEffect": "none",
+      "gate": "C3/C4/C5 identity preserved with zero body; old packages read Unknown"
+    },
+    {
+      "order": 5,
+      "task": "BRIDGE-000154",
+      "branch": "agent/BRIDGE-000154-top-activation-flag",
+      "title": "Top activation behind a flag",
+      "scope": "Preview/Sync switch, activation gate, rollback test, sidecar provenance.",
+      "dependsOn": [3, 4],
+      "productionEffect": "Top only, opt-in",
+      "gate": "dev board copy passes Preview/apply/Save/Reopen/Repeat Sync NoOp"
+    },
+    {
+      "order": 6,
+      "task": "BRIDGE-000155",
+      "branch": "agent/BRIDGE-000155-bottom-contract-research",
+      "title": "Bottom transform research",
+      "scope": "SDK/runtime proof of the actual Altium bottom transform; no activation.",
+      "dependsOn": [2],
+      "productionEffect": "none",
+      "gate": "OQ-01/OQ-02/OQ-03 resolved with evidence"
+    },
+    {
+      "order": 7,
+      "task": "BRIDGE-000156",
+      "branch": "agent/BRIDGE-000156-bottom-activation",
+      "title": "Bottom activation",
+      "scope": "Bottom through the same builder; separate ADR and operator approval.",
+      "dependsOn": [5, 6],
+      "productionEffect": "Bottom, opt-in",
+      "gate": "18/18 Bottom validated; THT alignment; Save/Reopen; Repeat Sync NoOp"
+    },
+    {
+      "order": 8,
+      "task": "BRIDGE-000157",
+      "branch": "agent/BRIDGE-000157-legacy-removal",
+      "title": "Legacy placement removal",
+      "scope": "Remove old Z path, BottomTransformContract, Top calibration; docs cleanup.",
+      "dependsOn": [5],
+      "productionEffect": "cleanup",
+      "gate": "no Preview/Sync path reaches legacy; full regression green"
+    }
+  ]
+}

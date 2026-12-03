@@ -1,0 +1,26 @@
+{
+  "schema": "ecad-mcad-bridge/br153-p1p5-correction",
+  "schemaVersion": "1.1.0",
+  "task": "BRIDGE-000153",
+  "status": "applied",
+  "operatorInstruction": "Lower P1-P5 by their StandoffHeight.",
+  "rootCause": "The Top-only build used BRIDGE-000146/build-log.json ExpectedTransform, which is the pre-operator build. P1-P5 were at Z=4.7570009 and T1 at Z=0.80700118. The confirmed BRIDGE-000146 operator-arrangement has P1-P5 at Z=0.75700118 and T1 at Z=-0.59299882.",
+  "previous": {
+    "P1-P5": { "zMm": 4.7570009, "standoffMm": -3.94999972 },
+    "T1": { "zMm": 0.80700118, "standoffMm": -1.38729974 }
+  },
+  "applied": {
+    "source": "BRIDGE-000146/operator-arrangement.json",
+    "P1-P5": { "zMm": 0.75700118 },
+    "T1": { "zMm": -0.59299882 }
+  },
+  "note": "Using the confirmed operator-arrangement is more exact than a blind standoff subtraction. For P1-P5 it moves them down 4.0 mm (standoff 3.95 + local seating offset 0.05); a blind 3.95 subtraction would leave a 0.05 mm gap. The seven positive-standoff components keep the separate -0.0127 mm correction.",
+  "visual": "The P1-P5 and T1 close-ups show the connector bodies on the board with THT pins through the board. The probe reports the pin tips below the board, which is expected for THT.",
+  "assembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "sha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277",
+    "sidecarSha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
+    "reopened": true,
+    "verified": true
+  }
+}

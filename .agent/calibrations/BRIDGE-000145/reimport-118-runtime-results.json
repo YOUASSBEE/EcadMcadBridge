@@ -1,0 +1,207 @@
+{
+  "Status": "running",
+  "Assemblies": [
+    {
+      "Designator": "T1",
+      "StepSha": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+      "Status": "ParentAddFailed",
+      "LoadErrors": 0,
+      "ElapsedMs": 7201,
+      "NestedBefore": 11,
+      "NestedAfter": 0,
+      "Bbox": null,
+      "SingleTopLevel": false,
+      "TransformVerified": false,
+      "GetId": 0,
+      "TopLevelCount": 0,
+      "ResidualMm": 0,
+      "Error": "AddComponent4 null"
+    },
+    {
+      "Designator": "T2",
+      "StepSha": "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b",
+      "Status": "ParentAddFailed",
+      "LoadErrors": 0,
+      "ElapsedMs": 5385,
+      "NestedBefore": 3,
+      "NestedAfter": 0,
+      "Bbox": null,
+      "SingleTopLevel": false,
+      "TransformVerified": false,
+      "GetId": 0,
+      "TopLevelCount": 0,
+      "ResidualMm": 0,
+      "Error": "AddComponent4 null"
+    },
+    {
+      "Designator": "L2",
+      "StepSha": "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d",
+      "Status": "ParentAddFailed",
+      "LoadErrors": 0,
+      "ElapsedMs": 4871,
+      "NestedBefore": 3,
+      "NestedAfter": 0,
+      "Bbox": null,
+      "SingleTopLevel": false,
+      "TransformVerified": false,
+      "GetId": 0,
+      "TopLevelCount": 0,
+      "ResidualMm": 0,
+      "Error": "AddComponent4 null"
+    },
+    {
+      "Designator": "J1",
+      "StepSha": "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b",
+      "Status": "ParentAddFailed",
+      "LoadErrors": 0,
+      "ElapsedMs": 7027,
+      "NestedBefore": 2,
+      "NestedAfter": 0,
+      "Bbox": null,
+      "SingleTopLevel": false,
+      "TransformVerified": false,
+      "GetId": 0,
+      "TopLevelCount": 0,
+      "ResidualMm": 0,
+      "Error": "AddComponent4 null"
+    },
+    {
+      "Designator": "J2",
+      "StepSha": "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b",
+      "Status": "ParentAddFailed",
+      "LoadErrors": 0,
+      "ElapsedMs": 7429,
+      "NestedBefore": 2,
+      "NestedAfter": 0,
+      "Bbox": null,
+      "SingleTopLevel": false,
+      "TransformVerified": false,
+      "GetId": 0,
+      "TopLevelCount": 0,
+      "ResidualMm": 0,
+      "Error": "AddComponent4 null"
+    }
+  ],
+  "Geometryless": [
+    {
+      "Scope": "C3/C4/C5",
+      "Designators": [
+        "C3",
+        "C4",
+        "C5"
+      ],
+      "Entries": [
+        {
+          "Designator": "C3",
+          "ComponentId": "altium:component:CKQBALJU",
+          "added": false,
+          "reason": "AddComponent4 null"
+        },
+        {
+          "Designator": "C4",
+          "ComponentId": "altium:component:RWTWBEER",
+          "added": false,
+          "reason": "AddComponent4 null"
+        },
+        {
+          "Designator": "C5",
+          "ComponentId": "altium:component:LDQTTLHD",
+          "added": false,
+          "reason": "AddComponent4 null"
+        }
+      ],
+      "Saved": true,
+      "Reopened": true,
+      "ReopenedCount": 0,
+      "GetIds": [],
+      "Error": null
+    }
+  ],
+  "Flattens": [
+    {
+      "Designator": "T1",
+      "StepSha": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+      "Status": "Produced",
+      "SaveResult": 0,
+      "SourceType": 2,
+      "SolidBodies": 10,
+      "Error": null,
+      "Bbox": {
+        "MinX": -7.25,
+        "MinY": 0,
+        "MinZ": -9.590000000000002,
+        "MaxX": 7.25,
+        "MaxY": 5.8999999999999995,
+        "MaxZ": 11.044000000000013
+      }
+    },
+    {
+      "Designator": "T2",
+      "StepSha": "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b",
+      "Status": "Produced",
+      "SaveResult": 0,
+      "SourceType": 2,
+      "SolidBodies": 1,
+      "Error": null,
+      "Bbox": {
+        "MinX": -4.318,
+        "MinY": -4.191000000000001,
+        "MinZ": 0,
+        "MaxX": 4.318,
+        "MaxY": 4.191000000000001,
+        "MaxZ": 4.0599995
+      }
+    },
+    {
+      "Designator": "L2",
+      "StepSha": "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d",
+      "Status": "Produced",
+      "SaveResult": 0,
+      "SourceType": 2,
+      "SolidBodies": 1,
+      "Error": null,
+      "Bbox": {
+        "MinX": -1.49999954,
+        "MinY": -1.50000208,
+        "MinZ": 0,
+        "MaxX": 1.50000208,
+        "MaxY": 1.50000208,
+        "MaxZ": 1.39999974
+      }
+    },
+    {
+      "Designator": "J1",
+      "StepSha": "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b",
+      "Status": "Produced",
+      "SaveResult": 0,
+      "SourceType": 2,
+      "SolidBodies": 1,
+      "Error": null,
+      "Bbox": {
+        "MinX": -1.5,
+        "MinY": -1.55,
+        "MinZ": -0.001,
+        "MaxX": 1.5,
+        "MaxY": 1.55,
+        "MaxZ": 1.25
+      }
+    },
+    {
+      "Designator": "J2",
+      "StepSha": "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b",
+      "Status": "Produced",
+      "SaveResult": 0,
+      "SourceType": 2,
+      "SolidBodies": 1,
+      "Error": null,
+      "Bbox": {
+        "MinX": -1.5,
+        "MinY": -1.55,
+        "MinZ": -0.001,
+        "MaxX": 1.5,
+        "MaxY": 1.55,
+        "MaxZ": 1.25
+      }
+    }
+  ]
+}

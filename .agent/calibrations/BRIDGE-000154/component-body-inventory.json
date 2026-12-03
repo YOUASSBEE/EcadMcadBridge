@@ -1,0 +1,1052 @@
+{
+  "schema": "ecad-mcad-bridge/br154-component-body-inventory",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000154",
+  "source": "BRIDGE-000147/seating-audit.json",
+  "summary": {
+    "total": 130,
+    "geometryless": 3
+  },
+  "rows": [
+    {
+      "designator": "C1",
+      "componentId": "altium:component:UOOQEMYR",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C10",
+      "componentId": "altium:component:FCRKMJUU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C11",
+      "componentId": "altium:component:UKPFKMXF",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C12",
+      "componentId": "altium:component:XTMAFVRV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/065b8626b8f660b66abc068f35c542b3daede84f82517e0985cc0c3045f0e138.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C13",
+      "componentId": "altium:component:SFPCFTXK",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C14",
+      "componentId": "altium:component:DINQSMLT",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C15",
+      "componentId": "altium:component:ELGUYTVW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C16",
+      "componentId": "altium:component:CORLRLQK",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C17",
+      "componentId": "altium:component:HBCMFMNX",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C18",
+      "componentId": "altium:component:AEMDYIBJ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C19",
+      "componentId": "altium:component:OSQDYDVU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C2",
+      "componentId": "altium:component:HOKYDWLG",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C20",
+      "componentId": "altium:component:TSNIRJGY",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C21",
+      "componentId": "altium:component:BBUNBJTI",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C22",
+      "componentId": "altium:component:RXKKLDSU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C23",
+      "componentId": "altium:component:XIAEUYVJ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C24",
+      "componentId": "altium:component:HAUPOTFL",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C25",
+      "componentId": "altium:component:IKPQYLNG",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C26",
+      "componentId": "altium:component:ESVPJHFU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C27",
+      "componentId": "altium:component:CVTQGEML",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C28",
+      "componentId": "altium:component:DNVKBPNU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C29",
+      "componentId": "altium:component:RKOWLKUD",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C3",
+      "componentId": "altium:component:CKQBALJU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/bc3de14d8a3d9b1400238e288c5dbbeee7040d29d589c142a5fc745650581d1e.step",
+      "geometryless": true
+    },
+    {
+      "designator": "C30",
+      "componentId": "altium:component:VVWCDDQD",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C31",
+      "componentId": "altium:component:QKEDUXYG",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C32",
+      "componentId": "altium:component:WMGLQCXM",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C33",
+      "componentId": "altium:component:YYYWXCMO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C34",
+      "componentId": "altium:component:IEHSNVJO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C35",
+      "componentId": "altium:component:KUUSBQGN",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C36",
+      "componentId": "altium:component:SVOLUPTW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C37",
+      "componentId": "altium:component:SQMHHCOO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C4",
+      "componentId": "altium:component:RWTWBEER",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/1fe0daeb4fe157e9a87ae713c299c39201330c0c73bd8f86c06a0f0940c0a49c.step",
+      "geometryless": true
+    },
+    {
+      "designator": "C5",
+      "componentId": "altium:component:LDQTTLHD",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/56ba669298b290de236c63eadaca61dcb95bbfd246b47383d8c4d0a01de261b3.step",
+      "geometryless": true
+    },
+    {
+      "designator": "C6",
+      "componentId": "altium:component:XDHAOCVR",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C7",
+      "componentId": "altium:component:NIUMCYGV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C8",
+      "componentId": "altium:component:KSAVBNMN",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "C9",
+      "componentId": "altium:component:ABIQVBJS",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D1",
+      "componentId": "altium:component:UOFLTWHJ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D2",
+      "componentId": "altium:component:MGESLAHX",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D3",
+      "componentId": "altium:component:WGYJHJOF",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D4",
+      "componentId": "altium:component:WUNPQLDP",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D5",
+      "componentId": "altium:component:GJOUXQJK",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D6",
+      "componentId": "altium:component:TJEBOMHM",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D7",
+      "componentId": "altium:component:JVCFXLTY",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D8",
+      "componentId": "altium:component:SOKNTAMC",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "D9",
+      "componentId": "altium:component:DFSPFOXI",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "geometryless": false
+    },
+    {
+      "designator": "J1",
+      "componentId": "altium:component:DSEOESKO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "J2",
+      "componentId": "altium:component:IFWRXQHR",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "L1",
+      "componentId": "altium:component:BCEEDHTH",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167.step",
+      "geometryless": false
+    },
+    {
+      "designator": "L2",
+      "componentId": "altium:component:ETAQXOJF",
+      "bodyCount": 1,
+      "stepBodyCount": 0,
+      "modelAsset": "assets/3d/42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step",
+      "geometryless": false
+    },
+    {
+      "designator": "P1",
+      "componentId": "altium:component:ONSBUKYD",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "geometryless": false
+    },
+    {
+      "designator": "P2",
+      "componentId": "altium:component:AWBUJNMD",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "geometryless": false
+    },
+    {
+      "designator": "P3",
+      "componentId": "altium:component:POUJSYOF",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "geometryless": false
+    },
+    {
+      "designator": "P4",
+      "componentId": "altium:component:CUMNEHBW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "geometryless": false
+    },
+    {
+      "designator": "P5",
+      "componentId": "altium:component:IHSIWDUT",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "geometryless": false
+    },
+    {
+      "designator": "Q1",
+      "componentId": "altium:component:CXDDVJCO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "geometryless": false
+    },
+    {
+      "designator": "Q2",
+      "componentId": "altium:component:KSIJIDWQ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "geometryless": false
+    },
+    {
+      "designator": "Q3",
+      "componentId": "altium:component:JBSUKBIQ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "geometryless": false
+    },
+    {
+      "designator": "Q4",
+      "componentId": "altium:component:CIHQPSLW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+      "geometryless": false
+    },
+    {
+      "designator": "Q5",
+      "componentId": "altium:component:IMKYGVMW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3.step",
+      "geometryless": false
+    },
+    {
+      "designator": "Q6",
+      "componentId": "altium:component:BLTVICNI",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R1",
+      "componentId": "altium:component:XDNRDAHR",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R10",
+      "componentId": "altium:component:OWBWTPDN",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R11",
+      "componentId": "altium:component:QRAIGMDO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R12",
+      "componentId": "altium:component:CNFIEANJ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R13",
+      "componentId": "altium:component:DAMLHKRT",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R14",
+      "componentId": "altium:component:CCFAKGLF",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R15",
+      "componentId": "altium:component:HYVJFPDN",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R16",
+      "componentId": "altium:component:UDPJUIDW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R17",
+      "componentId": "altium:component:JGHFOCVA",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R18",
+      "componentId": "altium:component:HMYMTYOS",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R19",
+      "componentId": "altium:component:SYBPRHOW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R2",
+      "componentId": "altium:component:JKGSDDIP",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R20",
+      "componentId": "altium:component:JDFOITAQ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R21",
+      "componentId": "altium:component:XMFAOXBV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R22",
+      "componentId": "altium:component:FOEOECDB",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R23",
+      "componentId": "altium:component:SHUXRFXR",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R24",
+      "componentId": "altium:component:VDKDFGAQ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R25",
+      "componentId": "altium:component:YPIMABWM",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R26",
+      "componentId": "altium:component:JTETQPJD",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R27",
+      "componentId": "altium:component:OAHJYWUE",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R28",
+      "componentId": "altium:component:JNOMUFBK",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R29",
+      "componentId": "altium:component:HPOQJLKI",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R3",
+      "componentId": "altium:component:BJTCTFFJ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R30",
+      "componentId": "altium:component:KAXINJYF",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R31",
+      "componentId": "altium:component:CIFAFUVE",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R32",
+      "componentId": "altium:component:GOQXGGLI",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R33",
+      "componentId": "altium:component:QMSIQXJQ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R34",
+      "componentId": "altium:component:QFHOKBEM",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R35",
+      "componentId": "altium:component:GUCWPYYR",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R36",
+      "componentId": "altium:component:JHHTJMYM",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R37",
+      "componentId": "altium:component:JBGOYFHB",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R38",
+      "componentId": "altium:component:TBYTHIIU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R39",
+      "componentId": "altium:component:SBVUSKGT",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R4",
+      "componentId": "altium:component:SMBYYCLK",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R40",
+      "componentId": "altium:component:BWRUUAQU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R41",
+      "componentId": "altium:component:PJSQLQBE",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R42",
+      "componentId": "altium:component:CETEUAVG",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R43",
+      "componentId": "altium:component:TKEBPVOU",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R44",
+      "componentId": "altium:component:OVDOTPWB",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R45",
+      "componentId": "altium:component:WOTWTOKE",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R46",
+      "componentId": "altium:component:PAWIWXQL",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R47",
+      "componentId": "altium:component:ISEKAXYB",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R48",
+      "componentId": "altium:component:LBRAXJVM",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R49",
+      "componentId": "altium:component:UHQTCQWW",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R5",
+      "componentId": "altium:component:HTEGXVQL",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R50",
+      "componentId": "altium:component:LDESCJFJ",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R51",
+      "componentId": "altium:component:SHRXMCKH",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R52",
+      "componentId": "altium:component:JRGABDXC",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R53",
+      "componentId": "altium:component:LGNSDMJH",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R6",
+      "componentId": "altium:component:LIGNWANI",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R7",
+      "componentId": "altium:component:DPTDCSJV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R8",
+      "componentId": "altium:component:SBSLLENV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098.step",
+      "geometryless": false
+    },
+    {
+      "designator": "R9",
+      "componentId": "altium:component:CIIOQWHV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "geometryless": false
+    },
+    {
+      "designator": "T1",
+      "componentId": "altium:component:SEHXEQAG",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+      "geometryless": false
+    },
+    {
+      "designator": "T2",
+      "componentId": "altium:component:AJUTETLU",
+      "bodyCount": 1,
+      "stepBodyCount": 0,
+      "modelAsset": "assets/3d/ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U1",
+      "componentId": "altium:component:KYMDOEEH",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U10",
+      "componentId": "altium:component:QSDVIWOB",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U11",
+      "componentId": "altium:component:CNUPMQBS",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U12",
+      "componentId": "altium:component:GJNGADML",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U2",
+      "componentId": "altium:component:ASHNWTKT",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/4672964215aa4510e5189d958d9ad3e5259af86a4b80262051b78f0663c358ef.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U3",
+      "componentId": "altium:component:GYPNLMRO",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/f268b1e82b8745131ba38ce292eb1a0a2030e7a878ac3f0129347012e2f22854.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U4",
+      "componentId": "altium:component:HBFSESKN",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U5",
+      "componentId": "altium:component:FXSGJJOY",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/601e604cd09001410799c60bc8d92966407cbe5a5105e6a62156709706198407.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U6",
+      "componentId": "altium:component:OXASLYPY",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U7",
+      "componentId": "altium:component:DFEUBMSC",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/7262be9766fb932b854050ab3b39b9cd0c70c465ce1c6ac8fc69044dfe3e0f5d.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U8",
+      "componentId": "altium:component:QDPNRVTV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/3a43c30f85df84a46f7a811d70f537f4954705952036b0e4529a19de2e15a1f2.step",
+      "geometryless": false
+    },
+    {
+      "designator": "U9",
+      "componentId": "altium:component:UHDSVXSB",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22.step",
+      "geometryless": false
+    },
+    {
+      "designator": "UA1",
+      "componentId": "altium:component:NGWHJOUV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853.step",
+      "geometryless": false
+    },
+    {
+      "designator": "UA2",
+      "componentId": "altium:component:QDFXPNTV",
+      "bodyCount": 1,
+      "stepBodyCount": 1,
+      "modelAsset": "assets/3d/cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853.step",
+      "geometryless": false
+    }
+  ]
+}

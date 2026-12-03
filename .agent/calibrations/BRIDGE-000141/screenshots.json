@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br141-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "screenshots": [
+    {
+      "view": "altium-t1-3d",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-window-t1.png"
+    },
+    {
+      "view": "altium-p1-p5-3d",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-window-p1-p5.png"
+    },
+    {
+      "view": "solidworks-t1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-t1.png"
+    },
+    {
+      "view": "solidworks-side",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-side.png"
+    },
+    {
+      "view": "solidworks-bottom-136",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000136\\asm-bottom.png"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "ecad-mcad-bridge/br151-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000151",
+  "capturedAt": "2026-12-03",
+  "purpose": "Read-only preflight for the universal seating transform builder and Stage B shadow validation. No merge, no production placement change, no Repeat Sync.",
+  "integration": {
+    "baseBranch": "agent/BRIDGE-000150-seating-extractor-core",
+    "baseHead": "97cf03b",
+    "sourceHead": "0549a80",
+    "newBranch": "agent/BRIDGE-000151-universal-seating-transform-builder",
+    "pr108": { "state": "open", "head": "76d45f9", "merged": false },
+    "pr109": { "state": "open", "head": "38a4444", "merged": false },
+    "pr110": { "state": "open", "head": "d34e491", "merged": false },
+    "pr111": { "state": "open", "head": "97cf03b", "merged": false }
+  },
+  "contracts": [
+    ".agent/calibrations/BRIDGE-000149/extractor-contract.json",
+    ".agent/calibrations/BRIDGE-000149/placement-contract.json",
+    ".agent/calibrations/BRIDGE-000149/coordinate-transform-contract.md",
+    ".agent/calibrations/BRIDGE-000150/fixtures.json",
+    ".agent/calibrations/BRIDGE-000150/surface-identity.md"
+  ],
+  "hashes": {
+    "pcbDoc": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "assembly146": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecar146": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10",
+    "operatorPlacementFinal": "6ee034698965e57d1d8108fb110aa0a60bf46e83235ee364c238ecf6e05a6ad9",
+    "representationPlan": "193edde68642fa44073abeadabe9df42641934793ade2880bb89259f1be3392a"
+  },
+  "baselineTests": {
+    "core": 330,
+    "altium": 323,
+    "solidWorks": 449,
+    "total": 1102
+  },
+  "environment": {
+    "altiumProcess": { "name": "X2", "pid": 30536, "responding": true },
+    "altiumDesigner": "26.12.2.9",
+    "solidWorks": "2026 SP3.2",
+    "dotnetSdk": "10",
+    "comCallsMade": false,
+    "note": "The shadow harness is Core-only. No Altium/SOLIDWORKS COM call was made; the Altium session was inspected with a process query only."
+  },
+  "inventory": {
+    "components": 130,
+    "top": 112,
+    "bottom": 18,
+    "geometryAvailable": 127,
+    "geometryless": 3,
+    "identities": 131,
+    "bodyCounts": { "1": 130 }
+  },
+  "constraintsAcknowledged": [
+    "Do not change PlacementTransformBuilder or the production placement formula.",
+    "Do not change the representation plan, operator-placement-final.json, identity schema, Assembly or sidecar.",
+    "Do not activate Bottom or run Repeat Sync.",
+    "Do not merge PR #107-#111.",
+    "Stop COM calls immediately on RPC loss; do not kill processes."
+  ]
+}

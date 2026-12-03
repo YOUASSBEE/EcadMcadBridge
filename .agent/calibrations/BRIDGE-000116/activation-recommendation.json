@@ -1,0 +1,21 @@
+{
+  "schema": "ecad-mcad-bridge/bottom-activation-recommendation",
+  "schemaVersion": "1.0.0",
+  "status": "not-recommended-blocked",
+  "activationPerformed": false,
+  "globalD024Acceptance": "unchanged",
+  "productionDefault": "disabled",
+  "scope": {
+    "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+    "components": 130,
+    "bottomComponents": 18,
+    "preflightRequests": 130
+  },
+  "blockingEvidence": [
+    "Full SOLIDWORKS assembly attempt stopped at exact STEP import with RPC_E_SERVERFAULT; no assembly, Save/Reopen or repeat Sync result exists.",
+    "Eight components have STEP assets with no solid body bounding box and AddComponent4 returned null: T1, T2, C3, C4, C5, L2, J1, J2.",
+    "Three footprints have DbLib source paths rather than PcbLib files, so a complete PcbLib SHA chain is not available: SMD_L13.5-W12.6-H6.2, DFN-8_3x3, CAP 1210_3225 - 2.5MM.",
+    "Runtime package provenance currently matches ComponentId/footprint/STEP SHA/body ordinal; package-level PcbLib SHA is a sidecar/catalog check, not yet a package manifest field."
+  ],
+  "recommendation": "Do not activate production Bottom placement. Complete a controlled retry of the full assembly after resolving the 8 non-solid assets, three DbLib provenance gaps, and transient SOLIDWORKS RPC failure. Then rerun Save/Reopen identity and repeat Sync NoOp acceptance."
+}

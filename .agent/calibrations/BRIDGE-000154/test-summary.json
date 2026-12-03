@@ -1,0 +1,46 @@
+{
+  "schema": "ecad-mcad-bridge/br154-test-summary",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000154",
+  "build": { "configuration": "Release", "warnings": 0, "errors": 0 },
+  "tests": {
+    "core": 364,
+    "altium": 323,
+    "solidWorks": 449,
+    "total": 1136,
+    "failed": 0,
+    "skipped": 0
+  },
+  "standoffAudit": {
+    "components": 130,
+    "positive": 10,
+    "negative": 12,
+    "zero": 108,
+    "geometryless": 3
+  },
+  "placement": {
+    "contract": "Top: boardTop + StandoffHeight; Bottom: boardBottom - StandoffHeight; p_reference=(0,0,0)",
+    "verified": 127,
+    "bottomExperimental": 18,
+    "geometryless": 3,
+    "deltaVs146Match": 108,
+    "deltaVs146Moved": 22
+  },
+  "pcb": {
+    "editablePart": true,
+    "outlineFeatures": 1,
+    "holes": 19,
+    "bodyCount": 1,
+    "featureTreeScreenshot": true
+  },
+  "saveReopen": {
+    "placed": 128,
+    "verified": 128,
+    "getComponentById": "128/128"
+  },
+  "notes": [
+    "Repo code was not changed in BRIDGE-000154; build/tests are the existing green baseline.",
+    "The new assembly and editable PCB part are outside Git (D-016).",
+    "Bottom is an experimental group; production Bottom is disabled."
+  ]
+}

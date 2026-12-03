@@ -1,0 +1,38 @@
+{
+  "schema": "ecad-mcad-bridge/br141-t1-body-map",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "rows": [
+    {
+      "altiumBody": "T1 ComponentBody 0 (MDM15-1V05M)",
+      "stepBodies": "10 solids (placed STEP)",
+      "solidworksBodies": "10 sub-T1 parts",
+      "status": "complete"
+    },
+    {
+      "altiumBody": "T1 body 0",
+      "stepBodies": "5 pins (13 faces, 1.8x1.8x3.7)",
+      "solidworksBodies": "Output pin trans prim/sec x5",
+      "status": "5 pins match 5 T1 THT pads within 0.021 mm"
+    },
+    {
+      "altiumBody": "T1 body 0",
+      "stepBodies": "2 core/bobbin halves (21 faces, 6.8x14.5x3.7)",
+      "solidworksBodies": "Prim_4L_top / Prim_4L_bot / Sec_6L group",
+      "status": "present"
+    },
+    {
+      "altiumBody": "T1 body 0",
+      "stepBodies": "3 terminal/lead-frame plates (12/14/14 faces)",
+      "solidworksBodies": "ER14.5 x2 + remaining core part",
+      "status": "present, within -1.387..4.513"
+    },
+    {
+      "altiumBody": "T1 body 0",
+      "stepBodies": "construction CARTESIAN_POINT at Z -17.736",
+      "solidworksBodies": "not a body",
+      "status": "non-MCAD construction point; correctly absent"
+    }
+  ],
+  "decision": "A. Geometry complete for the physical solids; the -17.736 point is C. Non-MCAD construction geometry."
+}

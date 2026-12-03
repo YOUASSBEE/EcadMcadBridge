@@ -1,0 +1,83 @@
+{
+  "schema": "ecad-mcad-bridge/br144-test-files",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "files": {
+    "fixture-P1": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P1.SLDASM",
+      "sha256": "da3c3589ea3f0cbfca5e6c055dbb826c6639b2d518fb185b8b2547709517e974"
+    },
+    "fixture-P1-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P1.png",
+      "sha256": "fc366e1ea3f27a095a2a924af9e4eb29bd2c50fb19e80c7ba9171fd8fa421180"
+    },
+    "fixture-P2": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P2.SLDASM",
+      "sha256": "721f28a2c208b6a6d2fa97ae45393783eb8b3187fcf972bea36d524dedcd6e88"
+    },
+    "fixture-P2-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P2.png",
+      "sha256": "91e165d5d760047a0e8c04a47974164a6ba450097ce0a3580c147130104576b8"
+    },
+    "fixture-P3": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P3.SLDASM",
+      "sha256": "031dcc314a6f71276e59c405978d8d785982542d16e42a5e5677b74b22ed8563"
+    },
+    "fixture-P3-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P3.png",
+      "sha256": "2f360ae6e4b1bfe748acc08254eae890e9d2bf4c38d2761d27a8a8828e9cd169"
+    },
+    "fixture-P4": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P4.SLDASM",
+      "sha256": "ccbb5057d52ed82ceea33ac37e458bdfae2302601eea681e00745f9a4ff2224a"
+    },
+    "fixture-P4-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P4.png",
+      "sha256": "55e72f37ef05ce4a4866d3c73bc895464c988c90da1886e566b3ad1752644cb1"
+    },
+    "fixture-P5": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P5.SLDASM",
+      "sha256": "c4a0741400cc5817bebb72b956262166d740ce8687baf01e6f72c1b30ce64cba"
+    },
+    "fixture-P5-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P5.png",
+      "sha256": "a6c532a8e8c9962b8601a6320334c563e087bea3d86ea892e6140e32a0fd5b22"
+    },
+    "fixture-T1": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-T1.SLDASM",
+      "sha256": "60debbe6982b0b61b0db9a4aceaff80e8bedb08022faf613572445c2021f96f4"
+    },
+    "fixture-T1-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-T1.png",
+      "sha256": "afd7b2f9c797d19c206efa2b3c07160e4fc47d4c1bd371cb3e0439741a39731e"
+    },
+    "fixture-PCB": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-PCB.SLDASM",
+      "sha256": "8aa3c82d27205a4b9b5cbb85599bbb517f7bbb7efc5d13751e6ad9a29ed65e62"
+    },
+    "fixture-PCB-png": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-PCB.png",
+      "sha256": "4ac905ee9259f293ed0f3bde24e6130328f257d3441cb1ea395dbcecdb09fb70"
+    },
+    "seven-isometric": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-isometric.bmp",
+      "sha256": "7a0eba97ebc3750f60abca58e826fc088084e708d3501b4084d58b9b7034e765"
+    },
+    "seven-top": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-top.bmp",
+      "sha256": "7c2fe22db5a39bedc9db2218dc219d1479e6219c477ca9770a0389b83c8088af"
+    },
+    "seven-bottom": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-bottom.bmp",
+      "sha256": "23b667bfcdda996e1cc31f5e482a7822919fa83854b1e40aad4085a496c54be0"
+    },
+    "seven-side": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-side.bmp",
+      "sha256": "61d5bdf9ce3b9eb88a2fb42e2fac10f9e68302c286fd963376bc6acbd22d7ed9"
+    },
+    "seven-assembly": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-component-assembly.SLDASM",
+      "sha256": "d239180540d901e7364aa486bccc716599bed1e2a8519577d53b9111b6f39392"
+    }
+  }
+}
