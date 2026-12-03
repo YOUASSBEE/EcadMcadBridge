@@ -8,8 +8,8 @@ created: 2026-12-03T10:55:00+03:00
 updated: 2026-12-03T10:55:00+03:00
 base: source
 branch: agent/BRIDGE-000114-bottom-contract-correction
-commit: PENDING
-pr:
+commit: 043ed2a
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/77
 related: [BRIDGE-000113, BRIDGE-000112, BRIDGE-000024]
 ---
 
@@ -262,8 +262,10 @@ applied to a production assembly. Original PCB SHA unchanged.
 
 ## 11. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: will be added in a follow-up commit.
+- Implementation/report commit: `043ed2a`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/77 (base `source`).
+- Стек: PR #77 стоит поверх BRIDGE-000113 (#76) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 12. History
 
