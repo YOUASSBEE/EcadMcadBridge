@@ -1,0 +1,32 @@
+{
+  "schema": "ecad-mcad-bridge/br135-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000135",
+  "limitations": [
+    {
+      "id": "L1",
+      "area": "drill center",
+      "detail": "Altium SDK exposes Pad origin only; independent drill center is not confirmed."
+    },
+    {
+      "id": "L2",
+      "area": "P2/P4",
+      "detail": "P2/P4 are placed at their Pad-origin coordinates with no correction; independent drill center remains unconfirmed. No 0.3 mm or mirror correction was applied."
+    },
+    {
+      "id": "L3",
+      "area": "lead geometry",
+      "detail": "Visual placement does not prove physical lead passage through the holes. Component STEP models do not provide verified lead geometry below the housing."
+    },
+    {
+      "id": "L4",
+      "area": "external references",
+      "detail": "T1 and P1-P5 reference the exact native models used by the verified BRIDGE-000128 assembly, located under Temp import/runtime folders. Identity is preserved, but the references are external absolute paths."
+    },
+    {
+      "id": "L5",
+      "area": "scope",
+      "detail": "No Bottom placement, no production activation, no Assembly acceptance claim beyond visual placement."
+    }
+  ]
+}

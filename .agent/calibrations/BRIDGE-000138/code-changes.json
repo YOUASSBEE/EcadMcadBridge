@@ -1,0 +1,11 @@
+{
+  "schema": "ecad-mcad-bridge/br138-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000138",
+  "files": [
+    "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeOccurrenceIdentity.cs",
+    "src/EcadMcadBridge.SolidWorks/Assemblies/SolidWorksAssemblySyncService.cs",
+    "tests/EcadMcadBridge.SolidWorks.Tests/SolidWorksAssemblySyncServiceTests.cs"
+  ],
+  "summary": "Added BridgeOccurrenceIdentityResolver and switched the sync service board lookup and persisted-state verification to GetID, with name fallback only for legacy sidecars without identities."
+}
