@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "2.0.0",
+  "calibrationId": "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+  "footprint": "SOD323",
+  "footprintSourceUniqueId": "355ABB39",
+  "footprintIdentityKind": "pcblib-package-specific-hash",
+  "libraryDocumentSha256": "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+  "stepAssetSha256": "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+  "bodyIdentityKind": "step-asset-sha256",
+  "bodyOrdinal": 0,
+  "modelRotation": [
+    1,
+    0,
+    0,
+    0,
+    6.123233995736766E-17,
+    -1,
+    0,
+    1,
+    6.123233995736766E-17
+  ],
+  "sourceEulerDeg": [
+    90,
+    0,
+    0
+  ],
+  "eulerOrder": "Rz*Ry*Rx",
+  "bodyCenterModelMm": [
+    0,
+    0.55,
+    0
+  ],
+  "bodyCenterLocalMm": [
+    0,
+    0,
+    0.55
+  ],
+  "footprintOriginBoardMm": [
+    45.37577666,
+    39.87129186
+  ],
+  "modelOriginBoardMm": [
+    45.37577666,
+    39.87129186
+  ],
+  "topTransform": null,
+  "bottomTransform": [
+    -1,
+    -2.2496396739927864E-32,
+    1.2246467991473532E-16,
+    45.37577666000001,
+    -1.2246467991473532E-16,
+    1.8369701987210297E-16,
+    -1,
+    39.87129185999999,
+    0,
+    -1,
+    -1.8369701987210297E-16,
+    -0.8070011800000001,
+    0,
+    0,
+    0,
+    1
+  ],
+  "thicknessMm": 1.61400236,
+  "topSurfaceZMm": 0.80700118,
+  "bottomSurfaceZMm": -0.80700118,
+  "landmarkCount": 8,
+  "maxLandmarkResidualMm": 3.429E-07,
+  "reopenMaxLandmarkResidualMm": 3.4E-07,
+  "saveReopen": true,
+  "fixtureId": "bridge-115-SOD323",
+  "adVersion": "26.12.2.9",
+  "measuredAtUtc": "2026-12-03T07:50:09Z",
+  "methodVersion": "bridge-115/1.0.0",
+  "preserves": "BRIDGE-000112/SOD323.json",
+  "corrects": null,
+  "supersedes": null,
+  "status": "qualified"
+}

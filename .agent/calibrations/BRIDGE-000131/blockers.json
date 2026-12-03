@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/br131-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000131",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "detail": "Standard plane orientation in the part template is not the expected global XY plane; extrusion thickness landed on Y."
+    },
+    {
+      "id": "B2",
+      "detail": "FeatureCut4 returned null after 19 circles; no holes created."
+    },
+    {
+      "id": "B3",
+      "detail": "No valid 15-hole PCB, so no Assembly."
+    },
+    {
+      "id": "B4",
+      "detail": "SDK still exposes Pad origin, not an independent drill center."
+    }
+  ]
+}

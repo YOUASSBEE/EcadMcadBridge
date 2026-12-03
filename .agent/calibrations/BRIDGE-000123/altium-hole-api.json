@@ -1,0 +1,18 @@
+{
+  "schema": "ecad-mcad-bridge/altium-hole-api",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000123",
+  "sdk": "Altium Designer SDK 4.0.1 / Altium.SDK.Interfaces.dll",
+  "documentedMembersConfirmed": [
+    "PCB.IPCB_Pad.GetState_HoleSize() : Int32",
+    "PCB.IPCB_Pad.GetState_HoleWidth() : Int32",
+    "PCB.IPCB_Pad.GetState_HoleRotation() : Double",
+    "PCB.IPCB_Pad.GetState_Plated() : Boolean",
+    "PCB.IPCB_Pad.GetState_Name() : String",
+    "PCB.IPCB_Pad.GetState_XLocation() : Int32",
+    "PCB.IPCB_Pad.GetState_YLocation() : Int32"
+  ],
+  "existingAdapterReference": "src/EcadMcadBridge.Altium/Adapter/AltiumBoardSnapshotAdapter.cs",
+  "implementedContract": "Core Pad.Hole with Diameter, SlotWidth, RotationDeg, Plated; snapshot JSON round-trip.",
+  "notImplementedRuntimeReason": "The current exchange package was produced before hole export; no Altium polling loop was available to regenerate it."
+}
