@@ -1256,10 +1256,21 @@ public sealed class SolidWorksAssemblySyncService
             return false;
         }
 
+        var hasIdentityMap = expected.Identities.Count > 0;
+        var byId = new Dictionary<int, SolidWorksAssemblyComponentSnapshot>();
         var byName = new Dictionary<string, SolidWorksAssemblyComponentSnapshot>(StringComparer.Ordinal);
         foreach (var component in actual)
         {
-            if (!byName.TryAdd(component.OccurrenceName, component))
+            if (component.SolidWorksComponentId > 0 && !byId.TryAdd(component.SolidWorksComponentId, component))
+            {
+                diagnostics.Add(Error(
+                    "SW-SYNC-142",
+                    component.OccurrenceName,
+                    "Duplicated SOLIDWORKS component ID in the reopened assembly."));
+                return false;
+            }
+
+            if (!byName.TryAdd(component.OccurrenceName, component) && !hasIdentityMap)
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-142",
@@ -1272,7 +1283,11 @@ public sealed class SolidWorksAssemblySyncService
         var verified = true;
         foreach (var entity in expected.Entities)
         {
-            if (!byName.TryGetValue(entity.OccurrenceName, out var component)
+            var component = BridgeOccurrenceIdentityResolver.FindActual(
+                actual,
+                BridgeOccurrenceIdentityResolver.ForEntity(expected, entity),
+                hasIdentityMap ? null : entity.OccurrenceName);
+            if (component is null
                 || !string.Equals(
                     component.NativePartFileName,
                     entity.NativePartFileName,
@@ -1281,7 +1296,7 @@ public sealed class SolidWorksAssemblySyncService
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-142",
-                    entity.OccurrenceName,
+                    entity.Designator,
                     "The reopened occurrence does not match the expected part or transform."));
                 verified = false;
             }
@@ -1289,7 +1304,12 @@ public sealed class SolidWorksAssemblySyncService
 
         if (expected.Board is not null)
         {
-            if (!byName.TryGetValue(expected.Board.OccurrenceName, out var boardComponent)
+            var boardIdentity = BridgeOccurrenceIdentityResolver.Board(expected);
+            var boardComponent = BridgeOccurrenceIdentityResolver.FindActual(
+                actual,
+                boardIdentity,
+                boardIdentity is null ? expected.Board.OccurrenceName : null);
+            if (boardComponent is null
                 || !string.Equals(
                     boardComponent.NativePartFileName,
                     expected.Board.NativePartFileName,
@@ -1378,8 +1398,10 @@ public sealed class SolidWorksAssemblySyncService
             return true;
         }
 
-        var component = actual.FirstOrDefault(item =>
-            string.Equals(item.OccurrenceName, state.Board.OccurrenceName, StringComparison.Ordinal));
+        var component = BridgeOccurrenceIdentityResolver.FindActual(
+            actual,
+            BridgeOccurrenceIdentityResolver.Board(state),
+            state.Board.OccurrenceName);
         if (component is null)
         {
             diagnostics.Add(Error("SW-SYNC-115", state.Board.OccurrenceName, "The board occurrence is missing."));

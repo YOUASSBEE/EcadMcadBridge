@@ -19,6 +19,41 @@ public sealed record BridgeOccurrenceIdentityReconciliation(
     IReadOnlyList<int> DuplicateComponentIds);
 
 /// <summary>
+/// Resolves a live occurrence through the durable GetID identity map. Occurrence names are used
+/// only as a legacy fallback when the side-car has no identity map.
+/// </summary>
+public static class BridgeOccurrenceIdentityResolver
+{
+    public static BridgeOccurrenceIdentity? Board(BridgeAssemblyState state) =>
+        state.Identities.FirstOrDefault(item =>
+            string.Equals(item.BridgeComponentId, "board", StringComparison.Ordinal));
+
+    public static BridgeOccurrenceIdentity? ForEntity(
+        BridgeAssemblyState state,
+        BridgeAssemblyEntity entity) =>
+        state.Identities.FirstOrDefault(item =>
+            string.Equals(item.BridgeComponentId, entity.ComponentId, StringComparison.Ordinal)
+            && item.BodyOrdinal == entity.BodyOrdinal);
+
+    public static SolidWorksAssemblyComponentSnapshot? FindActual(
+        IReadOnlyList<SolidWorksAssemblyComponentSnapshot> actual,
+        BridgeOccurrenceIdentity? identity,
+        string? fallbackOccurrenceName)
+    {
+        if (identity is not null && identity.SolidWorksComponentId > 0)
+        {
+            return actual.FirstOrDefault(item =>
+                item.SolidWorksComponentId == identity.SolidWorksComponentId);
+        }
+
+        if (string.IsNullOrEmpty(fallbackOccurrenceName))
+            return null;
+        return actual.FirstOrDefault(item =>
+            string.Equals(item.OccurrenceName, fallbackOccurrenceName, StringComparison.Ordinal));
+    }
+}
+
+/// <summary>
 /// Identity catalog persisted in the assembly side-car (schema 1.0.0). It validates and reconciles
 /// the durable GetID mapping that replaced occurrence names as the ownership key.
 /// </summary>

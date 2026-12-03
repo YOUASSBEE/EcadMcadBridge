@@ -248,6 +248,65 @@ public sealed class SolidWorksAssemblySyncServiceTests
     }
 
     [Fact]
+    public void VerifyPersistedState_UsesGetIdWhenOccurrenceNameDiffers()
+    {
+        var entity = new BridgeAssemblyEntity(
+            "component-1", 0, "R1", "BRIDGE-old", "asset-a.SLDPRT", StoredTransform,
+            BridgeAssemblyEntityStatus.Active);
+        var board = new BridgeAssemblyBoardEntity("BRIDGE-BOARD", "board.SLDPRT", StoredTransform);
+        var state = new BridgeAssemblyState(
+            BridgeAssemblyState.SchemaName,
+            BridgeAssemblyState.SchemaVersionValue,
+            "bridge.SLDASM",
+            new[] { entity },
+            board)
+        {
+            Identities = new[]
+            {
+                new BridgeOccurrenceIdentity(27, "BRIDGE-old", "component-1", 0, "sync-1", "asset-a.SLDPRT"),
+                new BridgeOccurrenceIdentity(30, "BRIDGE-BOARD", "board", 0, "sync-1", "board.SLDPRT"),
+            },
+        };
+        var actual = new[]
+        {
+            new SolidWorksAssemblyComponentSnapshot("file-component-1", "asset-a.SLDPRT", StoredTransform, false, false, 27),
+            new SolidWorksAssemblyComponentSnapshot("file-board-1", "board.SLDPRT", StoredTransform, true, false, 30),
+        };
+        var diagnostics = new List<SolidWorksDiagnostic>();
+
+        Assert.True(SolidWorksAssemblySyncService.VerifyPersistedState(state, actual, null, diagnostics));
+        Assert.Empty(diagnostics);
+    }
+
+    [Fact]
+    public void VerifyPersistedState_MissingGetIdDoesNotFallBackToName()
+    {
+        var entity = new BridgeAssemblyEntity(
+            "component-1", 0, "R1", "BRIDGE-old", "asset-a.SLDPRT", StoredTransform,
+            BridgeAssemblyEntityStatus.Active);
+        var state = new BridgeAssemblyState(
+            BridgeAssemblyState.SchemaName,
+            BridgeAssemblyState.SchemaVersionValue,
+            "bridge.SLDASM",
+            new[] { entity },
+            null)
+        {
+            Identities = new[]
+            {
+                new BridgeOccurrenceIdentity(27, "BRIDGE-old", "component-1", 0, "sync-1", "asset-a.SLDPRT"),
+            },
+        };
+        var actual = new[]
+        {
+            new SolidWorksAssemblyComponentSnapshot("BRIDGE-old", "asset-a.SLDPRT", StoredTransform, false, false, 28),
+        };
+        var diagnostics = new List<SolidWorksDiagnostic>();
+
+        Assert.False(SolidWorksAssemblySyncService.VerifyPersistedState(state, actual, null, diagnostics));
+        Assert.Contains(diagnostics, item => item.Code == "SW-SYNC-142");
+    }
+
+    [Fact]
     public void ReactivateDecision_MarksTheEntityActiveAgain()
     {
         var stale = new BridgeAssemblyEntity(
