@@ -8,8 +8,8 @@ created: 2026-12-03T19:30:00+03:00
 updated: 2026-12-03T19:30:00+03:00
 base: source
 branch: agent/BRIDGE-000125-tht-lead-identity
-commit: PENDING
-pr:
+commit: 782e9f9
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/88
 related: [BRIDGE-000124, BRIDGE-000123, BRIDGE-000122]
 ---
 
@@ -146,8 +146,9 @@ WJ124 datasheet не дал пригодного механического че
 
 ## 11. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `782e9f9`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/88 (base `source`).
+- Ветка стоит поверх BRIDGE-000124 (#87); merge не выполнялся.
 
 ## 12. История
 
