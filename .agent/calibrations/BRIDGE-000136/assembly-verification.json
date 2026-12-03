@@ -199,6 +199,17 @@
   "comparisonWith135": "7/7 top-level transforms identical to BRIDGE-000135.",
   "saveReopen": {
     "firstReopen": "7 top-level, 18 total, no Temp, all exist, all in BridgeCache, 0 suppressed.",
-    "postBoardFixReopen": "NOT COMPLETED: SOLIDWORKS terminated during CloseDoc after the board-fix/sidecar step (see incident.json)."
-  }
+    "postBoardFixReopen": {
+      "status": "passed",
+      "pid": 31372,
+      "topLevel": 7,
+      "allComponents": 18,
+      "anyTempReference": false,
+      "allPathsExist": true,
+      "allPathsInBridgeCache": true,
+      "boardFixed": true,
+      "sidecarUnchanged": true
+    }
+  },
+  "assemblySha256AfterPostReopen": "e4f82940bee32fe9ac6427b7872cec379713b4c4662859c60c5aa3d7cb08f9b8"
 }

@@ -134,7 +134,16 @@ Evidence: `.agent/calibrations/BRIDGE-000136/assembly-verification.json`.
 | Все пути в BridgeCache | да |
 | Suppressed | 0 |
 | Transforms vs 135 | 7/7 |
-| Post-board-fix Reopen | **не выполнен** (см. инцидент) |
+| Post-board-fix Reopen | **passed** |
+
+Post-board-fix Reopen выполнен в свежей сессии SOLIDWORKS (PID 31372):
+
+- 7 top-level / 18 total;
+- 0 Temp-ссылок;
+- все пути существуют и лежат в BridgeCache;
+- PCB `IsFixed=true`;
+- Sidecar SHA не изменился;
+- Assembly SHA остался `e4f82940…08f9b8`.
 
 ## 6. Repeat Sync
 
@@ -176,9 +185,13 @@ Evidence: `.agent/calibrations/BRIDGE-000136/incident.json`.
 - автоматический restart не выполнялся;
 - процессы не завершались намеренно, пользовательские документы не закрывались.
 
-Из-за этого post-board-fix reopen и live-проверка после записи sidecar
-не выполнены. Для их завершения нужна свежая сессия SOLIDWORKS,
-запущенная оператором.
+Из-за этого post-board-fix reopen в исходной сессии был невозможен.
+
+Восстановление: появилась свежая сессия SOLIDWORKS (PID 31372). В ней
+открыта только Bridge-owned `tht-pcb-assembly.SLDASM` (read-only) и
+закрыта после проверки. Результат: 7 top-level / 18 total, 0 Temp,
+все пути в BridgeCache, PCB fixed, Sidecar и Assembly SHA не изменились.
+Пользовательские документы не затрагивались.
 
 ## 8. Скриншоты
 
@@ -232,8 +245,9 @@ Evidence: `.agent/calibrations/BRIDGE-000136/incident.json`.
 | ID | Блокер | Что нужно |
 |---|---|---|
 | B1 | V-27 occurrence naming | Детерминированные durable `BRIDGE-`-имена или иной ownership-key, который сохраняется после Reopen; без этого Repeat Sync не может быть NoOp. |
-| B2 | SOLIDWORKS process lost | Оператор запускает свежую сессию; затем выполнить post-sidecar Reopen и live-проверку. |
-| B3 | P2/P4 drill center | Независимый drill center не подтверждён; смещения не применялись. |
+| B2 | P2/P4 drill center | Независимый drill center не подтверждён; смещения не применялись. |
+
+Post-board-fix Reopen выполнен в свежей сессии и больше не является блокером.
 
 ## 13. Commit SHA и PR
 
