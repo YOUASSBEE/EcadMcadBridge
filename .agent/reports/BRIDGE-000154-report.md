@@ -8,8 +8,8 @@ created: 2026-12-04T01:10:00+03:00
 updated: 2026-12-04T01:10:00+03:00
 base: source
 branch: agent/BRIDGE-000154-standoffheight-editable-pcb
-commit: PENDING
-pr:
+commit: 329ee8f
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/114
 related: [BRIDGE-000153, BRIDGE-000152, BRIDGE-000151, BRIDGE-000150, BRIDGE-000146]
 ---
 
@@ -189,8 +189,9 @@ P1–P5/T1 стоят на новых Z по контракту; их полож
 ## 10. Git
 
 - Ветка: `agent/BRIDGE-000154-standoffheight-editable-pcb`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge.
+- Implementation commit: `329ee8f`.
+- PR #114: https://github.com/YOUASSBEE/EcadMcadBridge/pull/114 (base `source`, open, не merged).
+- PR #107–#113 остаются открытыми.
 
 ## 11. История
 
