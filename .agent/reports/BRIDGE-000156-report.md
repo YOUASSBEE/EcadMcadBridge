@@ -5,11 +5,11 @@ status: partial
 from: local-agent
 to: operator
 created: 2026-12-04T02:45:00+03:00
-updated: 2026-12-04T02:45:00+03:00
+updated: 2026-12-04T03:00:00+03:00
 base: source
 branch: agent/BRIDGE-000156-import-ui-recovery
-commit: pending
-pr: pending
+commit: 3c7e76f
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/116
 related: [BRIDGE-000155, BRIDGE-000154, BRIDGE-000153]
 ---
 
@@ -212,12 +212,14 @@ degenerate zero-length сегментов, из-за которой пакет �
 
 - Ветка: `agent/BRIDGE-000156-import-ui-recovery`.
 - База: `source`.
+- Implementation commit: `3c7e76f`.
+- PR #116: https://github.com/YOUASSBEE/EcadMcadBridge/pull/116
+  (base `source`, open, не merged).
 - **Зависимость:** Import UI находится только в незамерженной ветке
   BRIDGE-000154 (`#114`); в `source` (0549a80) каталога `UI/` и Import-кнопки
   нет. Ветка 156 создана от 154 UI-линии, поэтому PR в `source` содержит
   также коммиты 154 до merge #114. #107–#115 не изменяются, merge не
   выполняется. После merge #114 PR можно перебазировать/retarget.
-- Commit/PR URL — в front matter после коммита.
 
 ## 10. Evidence
 
