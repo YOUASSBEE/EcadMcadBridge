@@ -213,6 +213,16 @@ public static class BoardSnapshotJson
         WriteNullableString(writer, "padStackId", pad.PadStackId);
         WritePoint(writer, "position", pad.Position);
         WriteNullableDouble(writer, "rotationDeg", pad.RotationDeg);
+        if (pad.Hole is not null)
+        {
+            writer.WritePropertyName("hole");
+            writer.WriteStartObject();
+            WriteLengthPair(writer, "diameter", pad.Hole.Diameter);
+            WriteLengthPair(writer, "slotWidth", pad.Hole.SlotWidth);
+            WriteNullableDouble(writer, "rotationDeg", pad.Hole.RotationDeg);
+            WriteNullableBool(writer, "plated", pad.Hole.Plated);
+            writer.WriteEndObject();
+        }
     }
 
     private static void WriteNetFields(Utf8JsonWriter writer, Net net)
@@ -567,6 +577,21 @@ public static class BoardSnapshotJson
             PadStackId = ReadString(element, "padStackId"),
             Position = ReadPoint(ChildObject(element, "position")),
             RotationDeg = ReadDouble(element, "rotationDeg"),
+            Hole = ReadPadHole(element),
+        };
+    }
+
+    private static PadHole? ReadPadHole(JsonElement element)
+    {
+        var hole = ChildObject(element, "hole");
+        if (hole.ValueKind == JsonValueKind.Undefined)
+            return null;
+        return new PadHole
+        {
+            Diameter = ReadLengthPair(hole, "diameterIu", "diameterMm"),
+            SlotWidth = ReadLengthPair(hole, "slotWidthIu", "slotWidthMm"),
+            RotationDeg = ReadDouble(hole, "rotationDeg"),
+            Plated = ReadBool(hole, "plated"),
         };
     }
 

@@ -1,0 +1,8 @@
+{
+  "schema": "ecad-mcad-bridge/pad-lead-hole-mapping",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000125",
+  "status": "Blocked",
+  "mapping": [],
+  "reason": "No proven Physical Lead identity for T1 or P1-P5; pad-to-lead mapping cannot be constructed without nearest-neighbour guessing."
+}
