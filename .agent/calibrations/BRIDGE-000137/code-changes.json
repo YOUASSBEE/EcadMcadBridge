@@ -1,0 +1,12 @@
+{
+  "schema": "ecad-mcad-bridge/br137-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000137",
+  "files": [
+    "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncHistory.cs",
+    "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncDiagnosticsService.cs",
+    "tests/EcadMcadBridge.SolidWorks.Tests/BridgeSyncDiagnosticsTests.cs",
+    "tests/EcadMcadBridge.SolidWorks.Tests/BridgeSyncHistoryOperationsTests.cs"
+  ],
+  "summary": "Identity is now GetID-based; Name2 is display-only. Existing fail-closed checks remain."
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "ecad-mcad-bridge/compatibility-results",
+  "schemaVersion": "1.0.0",
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "checks": [
+    {
+      "task": "BRIDGE-000106",
+      "area": "cache architecture",
+      "result": "unchanged",
+      "evidence": "The same package was read and the same 130 component models resolved; no cache key, asset path or package fingerprint changed."
+    },
+    {
+      "task": "BRIDGE-000107",
+      "area": "AddComponents3",
+      "result": "unchanged",
+      "evidence": "Production placement still uses the existing AddComponents3 path. Representation probes used AddComponent4 explicitly and did not alter production placement."
+    },
+    {
+      "task": "BRIDGE-000108",
+      "area": "IdentityOnly",
+      "result": "unchanged",
+      "evidence": "Native artifacts and logical occurrences carry ComponentId/Designator. Nested SLDASM children were not registered as additional Altium components."
+    },
+    {
+      "task": "BRIDGE-000109",
+      "area": "GetID / GetComponentByID",
+      "result": "compatible",
+      "evidence": "Top-level subassembly GetID and each Geometryless occurrence GetID were recovered after Save/Close/Reopen. Nested children keep their own SOLIDWORKS identity only."
+    },
+    {
+      "task": "BRIDGE-000115",
+      "area": "schema 2.0 placement",
+      "result": "unchanged",
+      "evidence": "The 18 Bottom-eligible records still load through FootprintCalibrationCatalog; no record was edited and global Bottom placement stayed disabled."
+    },
+    {
+      "task": "BRIDGE-000116",
+      "area": "height inventory",
+      "result": "unchanged",
+      "evidence": "All 130 height entries are preserved in the representation manifest as heightStatus; no height was recomputed or replaced."
+    }
+  ],
+  "partWorkflow": {
+    "components": 122,
+    "result": "unchanged",
+    "evidence": "All 122 Part entries are the same STEP assets used by the BRIDGE-000117 individual import; no part representation was converted to another kind."
+  },
+  "subassemblyWorkflow": {
+    "components": 5,
+    "topLevelOccurrenceSingle": true,
+    "nestedChildrenNotAdditionalAltiumComponents": true,
+    "evidence": "T1/T2/L2/J1/J2 each have exactly one top-level occurrence after Reopen; nested component counts are 11/3/3/2/2 as recorded, while the parent assembly has one component per designator."
+  },
+  "geometrylessWorkflow": {
+    "components": 3,
+    "solidValidationClaimed": false,
+    "evidence": "C3/C4/C5 have 0 solid and 0 surface bodies, no bounding box and an explicit GeometryAbsent status. The diagnostics keep logical occurrence and geometric body separate."
+  },
+  "provenanceSeparation": {
+    "footprintProvenance": "PcbLib path + SHA-256, proven for all three DbLib footprints",
+    "databaseRecordProvenance": "Complete for 5 components, Incomplete for C1/C2, NotApplicable elsewhere",
+    "stepProvenance": "original STEP SHA-256 kept unchanged; native artifact SHA-256 stored separately"
+  },
+  "tests": {
+    "core": 279,
+    "altium": 321,
+    "solidworks": 439,
+    "total": 1039
+  },
+  "restrictions": {
+    "fullAssemblyImport": false,
+    "globalBottomPlacement": false,
+    "d024AcceptanceChanged": false,
+    "sourcePcbChanged": false,
+    "userAssembliesModified": false,
+    "binariesCommitted": false
+  }
+}

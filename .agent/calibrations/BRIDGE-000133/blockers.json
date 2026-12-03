@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/br133-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000133",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "detail": "CreateFeatureFromBody3/2 created a surface-imported feature with 0 solid bodies; Save/Reopen persisted 0 bodies."
+    },
+    {
+      "id": "B2",
+      "detail": "CreateFeatureFromBody4 not exposed by the compile-time interop surface used here; CreateBaseFeature caused RPC in 132."
+    },
+    {
+      "id": "B3",
+      "detail": "No valid persistence, so scaling to 15 holes was not performed."
+    },
+    {
+      "id": "B4",
+      "detail": "No RPC occurred in this fixture; session remained usable."
+    }
+  ]
+}
