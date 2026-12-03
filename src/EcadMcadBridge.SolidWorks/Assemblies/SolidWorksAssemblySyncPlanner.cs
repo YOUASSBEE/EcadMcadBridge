@@ -112,6 +112,11 @@ public static class SolidWorksAssemblySyncPlanner
                 diagnostics.Add(Error("SW-SYNC-003", key, "Duplicate component/body ordinal in the package."));
         }
 
+        var hasIdentityMap = state.Identities.Count > 0;
+        var identityByKey = state.Identities
+            .GroupBy(item => BuildKey(item.BridgeComponentId, item.BodyOrdinal), StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+
         var byStateKey = new Dictionary<string, BridgeAssemblyEntity>(StringComparer.Ordinal);
         var byStateOccurrence = new Dictionary<string, BridgeAssemblyEntity>(StringComparer.Ordinal);
         foreach (var entity in state.Entities)
@@ -119,12 +124,22 @@ public static class SolidWorksAssemblySyncPlanner
             var key = BuildKey(entity.ComponentId, entity.BodyOrdinal);
             if (!byStateKey.TryAdd(key, entity))
                 diagnostics.Add(Error("SW-SYNC-004", key, "Duplicate component/body ordinal in the bridge state."));
-            if (!byStateOccurrence.TryAdd(entity.OccurrenceName, entity))
+            if (!byStateOccurrence.TryAdd(entity.OccurrenceName, entity) && !hasIdentityMap)
                 diagnostics.Add(Error("SW-SYNC-005", entity.OccurrenceName, "Duplicate occurrence name in the bridge state."));
-            if (!string.Equals(
-                    entity.OccurrenceName,
-                    BuildOccurrenceName(entity.ComponentId, entity.BodyOrdinal),
-                    StringComparison.Ordinal))
+            if (hasIdentityMap)
+            {
+                if (!identityByKey.TryGetValue(key, out var identity) || identity.SolidWorksComponentId <= 0)
+                {
+                    diagnostics.Add(Error(
+                        "SW-SYNC-017",
+                        entity.OccurrenceName,
+                        "The bridge state has no persistent identity mapping for this occurrence."));
+                }
+            }
+            else if (!string.Equals(
+                         entity.OccurrenceName,
+                         BuildOccurrenceName(entity.ComponentId, entity.BodyOrdinal),
+                         StringComparison.Ordinal))
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-017",
@@ -140,10 +155,13 @@ public static class SolidWorksAssemblySyncPlanner
                 "The bridge state reuses the board occurrence name for a component."));
 
         var byActualName = new Dictionary<string, SolidWorksAssemblyComponentSnapshot>(StringComparer.Ordinal);
+        var actualById = new Dictionary<int, SolidWorksAssemblyComponentSnapshot>();
         foreach (var component in actual)
         {
-            if (!byActualName.TryAdd(component.OccurrenceName, component))
+            if (!byActualName.TryAdd(component.OccurrenceName, component) && !hasIdentityMap)
                 diagnostics.Add(Error("SW-SYNC-006", component.OccurrenceName, "Duplicate occurrence name in the assembly."));
+            if (component.SolidWorksComponentId > 0)
+                actualById.TryAdd(component.SolidWorksComponentId, component);
         }
 
         if (diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
@@ -152,7 +170,19 @@ public static class SolidWorksAssemblySyncPlanner
         var confirmed = new Dictionary<string, SolidWorksAssemblyComponentSnapshot>(StringComparer.Ordinal);
         foreach (var entity in state.Entities)
         {
-            if (!byActualName.TryGetValue(entity.OccurrenceName, out var component))
+            var key = BuildKey(entity.ComponentId, entity.BodyOrdinal);
+            SolidWorksAssemblyComponentSnapshot? component = null;
+            if (hasIdentityMap)
+            {
+                if (identityByKey.TryGetValue(key, out var identity) && identity.SolidWorksComponentId > 0)
+                    actualById.TryGetValue(identity.SolidWorksComponentId, out component);
+            }
+            else
+            {
+                byActualName.TryGetValue(entity.OccurrenceName, out component);
+            }
+
+            if (component is null)
             {
                 diagnostics.Add(Error(
                     "SW-SYNC-007",
@@ -190,10 +220,19 @@ public static class SolidWorksAssemblySyncPlanner
             StringComparer.Ordinal);
         if (state.Board is not null)
             knownOccurrences.Add(state.Board.OccurrenceName);
+        var recordedIds = new HashSet<int>(state.Identities.Select(item => item.SolidWorksComponentId));
         foreach (var component in actual)
         {
-            if (knownOccurrences.Contains(component.OccurrenceName))
+            if (hasIdentityMap)
+            {
+                if (component.SolidWorksComponentId > 0 && recordedIds.Contains(component.SolidWorksComponentId))
+                    continue;
+            }
+            else if (knownOccurrences.Contains(component.OccurrenceName))
+            {
                 continue;
+            }
+
             diagnostics.Add(Error(
                 "SW-SYNC-149",
                 component.OccurrenceName,
