@@ -5,11 +5,11 @@ status: ready_for_review
 from: local-agent
 to: operator
 created: 2026-12-04T02:20:00+03:00
-updated: 2026-12-04T02:20:00+03:00
+updated: 2026-12-04T02:28:00+03:00
 base: source
 branch: agent/BRIDGE-000155-updated-pcb-models-appearance
-commit: pending
-pr: pending
+commit: c978656
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/115
 related: [BRIDGE-000154, BRIDGE-000153, BRIDGE-000146]
 ---
 
@@ -206,8 +206,9 @@ Evidence: `placement-report.json`, `save-reopen-report.json`,
 
 - Ветка: `agent/BRIDGE-000155-updated-pcb-models-appearance`.
 - База: `source`.
-- PR: будет создан отдельным PR, без merge; HEAD и URL — в front matter
-  после коммита.
+- PR #115: https://github.com/YOUASSBEE/EcadMcadBridge/pull/115
+  (base `source`, open, не merged). Implementation commit `c978656`;
+  отчёт обновлён отдельным коммитом.
 - Старые PR #107–#114 не мержатся и не изменяются.
 
 ## 11. История
