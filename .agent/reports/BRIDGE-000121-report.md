@@ -8,8 +8,8 @@ created: 2026-12-03T15:35:00+03:00
 updated: 2026-12-03T15:35:00+03:00
 base: source
 branch: agent/BRIDGE-000121-tht-mounting-plane
-commit: PENDING
-pr:
+commit: 0323788
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/84
 related: [BRIDGE-000120, BRIDGE-000119, BRIDGE-000118]
 ---
 
@@ -199,8 +199,10 @@ Evidence: `.agent/calibrations/BRIDGE-000121/provenance.json`.
 
 ## 11. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `0323788`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/84 (base `source`).
+- Ветка стоит поверх BRIDGE-000120 (#83) и предыдущих незамерженных
+  task-веток; merge не выполнялся.
 
 ## 12. История
 
