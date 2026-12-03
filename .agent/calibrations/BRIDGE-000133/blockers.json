@@ -1,0 +1,21 @@
+{
+  "schema": "ecad-mcad-bridge/br133-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000133",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "detail": "No clean SOLIDWORKS session: PID 13464 is the session that raised RPC_E_SERVERFAULT in BRIDGE-000132."
+    },
+    {
+      "id": "B2",
+      "detail": "Runtime persistence fixture not executed; no COM calls made in 133."
+    },
+    {
+      "id": "B3",
+      "detail": "Operator must restart SOLIDWORKS manually; then CreateFeatureFromBody4 can be tested."
+    }
+  ],
+  "operatorAction": "Close/restart SOLIDWORKS manually, then rerun BRIDGE-000133 persistence fixture."
+}
