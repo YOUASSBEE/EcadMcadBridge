@@ -1,0 +1,11 @@
+{
+  "schema": "ecad-mcad-bridge/br139-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "files": [
+    "src/EcadMcadBridge.SolidWorks/Assemblies/SolidWorksAssemblySyncPlanner.cs",
+    "tests/EcadMcadBridge.Core.Tests/PlacementTransformTests.cs"
+  ],
+  "summary": "Standoff source/contract was already correct; added a regression test for the |StandoffHeight|+Dz rule. Extended the sync planner to GetID identity so the test copy Repeat Sync can reach NoOp with file-based occurrence names.",
+  "noArbitraryOffsets": true
+}

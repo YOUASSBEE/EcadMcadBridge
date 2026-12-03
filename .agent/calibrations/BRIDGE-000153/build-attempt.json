@@ -1,0 +1,77 @@
+{
+  "schema": "ecad-mcad-bridge/br153-build-attempt",
+  "schemaVersion": "1.1.0",
+  "task": "BRIDGE-000153",
+  "status": "partial",
+  "reason": "Top-only assembly created, saved, reopened, verified and visually inspected. Bottom remains pending confirmation.",
+  "finalAssembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "sizeBytes": 2031431,
+    "sha256": "7f56964182b08328cadf8d0ff9963e7ee9fc6c845197f7d7382219fc82f2b343",
+    "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
+    "sidecarSha256": "f4f700e062b67e628a404825c0abc339e64db12ec7b656eab3aac6aa443349e1",
+    "reopened": true,
+    "verified": true,
+    "screenshots": 18
+  },
+  "attempts": [
+    {
+      "order": 1,
+      "method": "existing tools/EcadMcadBridge.SolidWorks.Smoke --placed-assembly",
+      "result": "failed",
+      "cause": "Partial import (9 of 29 assets) and cleanup failure caused by an unsaved user document; 0 occurrences.",
+      "artifact": "Acceptance\\BRIDGE-000153\\build\\smoke-result.json"
+    },
+    {
+      "order": 2,
+      "method": "dedicated AddComponents3 harness, all non-geometryless components",
+      "result": "saved-but-invalid",
+      "observed": { "placed": 128, "bottomIncluded": 18 },
+      "cause": "The harness did not filter Bottom; the artifact violated the task's Bottom constraint. It was archived."
+    },
+    {
+      "order": 3,
+      "method": "reopen/verify retry",
+      "result": "blocked",
+      "cause": "COMException 0x80010108 RPC_E_DISCONNECTED. COM calls stopped."
+    },
+    {
+      "order": 4,
+      "method": "after operator restart: Top-only AddComponents3 harness",
+      "result": "passed",
+      "observed": {
+        "requestedTop": 109,
+        "placed": 110,
+        "board": 1,
+        "bottomNotPlaced": 18,
+        "geometrylessNotPlaced": 3,
+        "batchCalls": 28,
+        "reopened": true,
+        "getComponentById": "110/110",
+        "maxTranslationResidualMm": 3.552713678800501e-15,
+        "sidecarEntities": 109,
+        "sidecarIdentities": 110,
+        "screenshots": 18
+      }
+    }
+  ],
+  "bottom": {
+    "productionEnabled": false,
+    "placedAutomatically": false,
+    "designators": ["C34", "C35", "C36", "C37", "D9", "R43", "R44", "R45", "R46", "R47", "R48", "R49", "R50", "R51", "R52", "R53", "U11", "U12"],
+    "status": "pending-confirmation",
+    "reason": "OQ-01: actual Altium Bottom transform / FlippedOnLayer semantics unconfirmed."
+  },
+  "geometryless": {
+    "designators": ["C3", "C4", "C5"],
+    "placedAutomatically": false,
+    "status": "Geometryless",
+    "reason": "D-043: no 3D body, no synthetic geometry."
+  },
+  "archivedInvalidArtifact": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\archive\\Dev_board_practical_test_blocked_with_bottom_20261203_235509.SLDASM",
+  "unchangedArtifacts": {
+    "pcbDoc": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "assembly146": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecar146": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
+  }
+}

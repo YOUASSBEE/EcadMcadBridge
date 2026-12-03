@@ -30,7 +30,7 @@ internal static class AltiumModelMetadataMapper
     };
 
     public static double? MapRotation(double rotation) =>
-        double.IsFinite(rotation) ? rotation : null;
+        double.IsFinite(rotation) ? AngleNormalizer.NormalizeDegrees(rotation) : null;
 
     public static ComponentBodyProjection MapBodyProjection(PCB.TBoardSide side) => side switch
     {

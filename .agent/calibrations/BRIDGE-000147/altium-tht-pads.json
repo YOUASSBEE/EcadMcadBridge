@@ -1,0 +1,15 @@
+{
+  "schema": "ecad-mcad-bridge/br147-altium-tht-pads",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "source": "EDA MCP pcb_get_component_pads on Dev_board.PcbDoc, Altium 26.12.2.9",
+  "units": "mm",
+  "components": [
+    {"designator":"P1","pad_count":2,"pads":[{"name":"1","x":29.3,"y":58.809999,"hole_size":1.399997,"layer":"MultiLayer","net":"Vin"},{"name":"2","x":29.3,"y":54.999999,"hole_size":1.399997,"layer":"MultiLayer","net":"Vin"}]},
+    {"designator":"P2","pad_count":2,"pads":[{"name":"1","x":91.5,"y":55.300001,"hole_size":1.399997,"layer":"MultiLayer","net":"VOUT"},{"name":"2","x":91.5,"y":59.110001,"hole_size":1.399997,"layer":"MultiLayer","net":"VOUT"}]},
+    {"designator":"P3","pad_count":2,"pads":[{"name":"1","x":29.3,"y":51.199999,"hole_size":1.399997,"layer":"MultiLayer","net":"PGND"},{"name":"2","x":29.3,"y":47.389999,"hole_size":1.399997,"layer":"MultiLayer","net":"PGND"}]},
+    {"designator":"P4","pad_count":2,"pads":[{"name":"1","x":91.5,"y":47.690001,"hole_size":1.399997,"layer":"MultiLayer","net":"GND"},{"name":"2","x":91.5,"y":51.500001,"hole_size":1.399997,"layer":"MultiLayer","net":"GND"}]},
+    {"designator":"P5","pad_count":2,"pads":[{"name":"1","x":29.3,"y":43.599999,"hole_size":1.399997,"layer":"MultiLayer","net":"NetP5_1"},{"name":"2","x":29.3,"y":39.789999,"hole_size":1.399997,"layer":"MultiLayer","net":"PGND"}]},
+    {"designator":"T1","pad_count":5,"pads":[{"name":"5","x":67.175471,"y":63.504265,"hole_size":1.5,"layer":"MultiLayer","net":"NetD9_1"},{"name":"4","x":67.175471,"y":72.394265,"hole_size":1.5,"layer":"MultiLayer","net":"NetC35_1"},{"name":"1","x":49.254473,"y":72.409263,"hole_size":1.2,"layer":"MultiLayer","net":"Vin"},{"name":"3","x":49.254473,"y":63.514265,"hole_size":1.2,"layer":"MultiLayer","net":"NetC6_2"},{"name":"2","x":49.254473,"y":67.961764,"hole_size":1.2,"layer":"MultiLayer","net":""}]}
+  ]
+}

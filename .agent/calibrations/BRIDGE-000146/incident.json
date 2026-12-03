@@ -1,0 +1,17 @@
+{
+  "schema": "ecad-mcad-bridge/br146-incident",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "firstFailure": "production Repeat Sync cleanup",
+  "firstFailureDetail": "Sync returned NoOp (130 Preserve, 0 updated/added, SHA unchanged), but cleanup left 32 BridgeCache documents open and reported SW-SYNC-CLEANUP-STATUS (17 post-baseline documents not identified as Bridge-owned).",
+  "secondFailure": {
+    "api": "IModelDoc2.GetPathName",
+    "hresult": "0x80010108",
+    "name": "RPC_E_DISCONNECTED",
+    "stage": "preloaded repeat-sync attempt, before Preview/Sync",
+    "session": "SLDWORKS PID 21836, Responding=True",
+    "action": "all COM calls stopped; no Save, Close, retry or cleanup through the failed connection"
+  },
+  "impact": "Clean Repeat Sync not complete; visual audit and screenshots are now complete after the operator saved the contact placement. Production placement plan still needs the operator overrides.",
+  "next": "Apply operator-placement-final.json to the representation plan, then run Repeat Sync in a clean session with BridgeCache ownership/preload policy; close only Bridge-owned documents."
+}

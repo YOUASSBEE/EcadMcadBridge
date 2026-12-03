@@ -1,0 +1,32 @@
+{
+  "schema": "ecad-mcad-bridge/board-topology-inventory",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000131",
+  "source": "original board STEP + Altium outline",
+  "outline": "70 x 50 mm rectangle",
+  "thicknessMm": 1.61400236,
+  "cornerHoles": [
+    {
+      "x": 3,
+      "y": 3,
+      "r": 1.6
+    },
+    {
+      "x": 67,
+      "y": 3,
+      "r": 1.6
+    },
+    {
+      "x": 3,
+      "y": 47,
+      "r": 1.6
+    },
+    {
+      "x": 67,
+      "y": 47,
+      "r": 1.6
+    }
+  ],
+  "internalCutouts": 0,
+  "note": "Altium outline contours: 1 outer rectangle + 4 circular holes; no internal cutout."
+}

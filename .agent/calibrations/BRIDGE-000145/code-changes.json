@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br145-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "files": [],
+  "summary": "No production code or original acceptance artifact changed. Added 21 byte-identical non-target Part copies, 4 fresh flat Part copies and 4 rebuilt persistent subassembly folders under BridgeCache; added BRIDGE-000145 evidence and fixtures only."
+}

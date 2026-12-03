@@ -1,0 +1,35 @@
+{
+  "schema": "ecad-mcad-bridge/br145-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "base": {
+    "task": "BRIDGE-000144",
+    "head": "baa7feb",
+    "pr": 105
+  },
+  "openPrs": "95-105 open, not merged",
+  "solidWorks": {
+    "pid": 21836,
+    "startedAt": "2026-12-03T20:00:09",
+    "responding": true,
+    "openDocumentsAtStart": 0
+  },
+  "source119Acceptance": {
+    "state": "operator restored the canonical BRIDGE-000119 folder from the Recycle Bin",
+    "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
+    "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+    "sidecarSha256": "405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504",
+    "nestedStillMissing": false,
+    "resolution": "operator approved a new import from package ce9bf18d-c9ad-46a8-9a22-2f024623fdf6; four subassembly containers rebuilt from imported flat geometry"
+  },
+  "targets": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "T1",
+    "PCB"
+  ],
+  "note": "No ReplaceReference, SetTransformAndSolve3, Save of the 119 assembly, PcbDoc edit, or Bottom placement activation."
+}

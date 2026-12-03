@@ -1,0 +1,1337 @@
+{
+    "schema":  "ecad-mcad-bridge/package-provenance",
+    "schemaVersion":  "1.0.0",
+    "packageId":  "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+    "sourceDocumentSha256":  "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "footprintLibrarySha":  {
+                                "SMD3x3(1212)":  "149a5c45fd25dcf2560de837007b38bc906d6ddfb19ede998282ae814a24b8be",
+                                "QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias":  "653e76fa7454c18c66554ebf9c7633382bc9640f5883eec8e9108d922fbbefe0",
+                                "SOIC-8_3.9x4.9mm_P1.27mm":  "7b82e3c5cdf08381b30468f416891940eb1ebe8ecb9510184b3448623c8aa1c8",
+                                "CAP 0402_1005":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                                "MDM15-1V05M":  "3b3ab26484603b6a028ad2b8e83648ec1edcacb1e8ef70512acf3447d669e3c4",
+                                "DFN-8_3x3":  null,
+                                "SOP-4_4.4x2.6mm_P1.27mm":  "6e96f6587ac68934a9dd20d8fa2c9afd29c973dc901964f9288dcd2b2f870330",
+                                "SMD_4P-L3.2-W2.5":  "70622602ec972856b50acf5dc4d99271c3283afd7e9a89eef467211d58d2faee",
+                                "RES 0603_1608":  "426650a913cf48b36244a1eef7137ab23e9e6eec24a7659323afa536c3b12214",
+                                "CONN-TH_2P-P3.81":  "9988a89fe346dfbc0c42092d49ac966b2214cbc58304c013c6472357596f8804",
+                                "SOT-23-6":  "8c984b85d10d6003983ecdcaef5c2f92329ee2abd5c4d510fb37b5510e54bc8c",
+                                "RES 0402_1005":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                                "CASE-A-7343-19":  "f261e62ecdd532a39a1f2d6e4bd90f34fcd426ecf969ef8062e788f30bb7bc72",
+                                "SOT-23-5":  "d76cb4684b719422ac71737b64818c160e9bd1df9308a46f55edf0187e92a7ca",
+                                "RES 1206_3216":  "a774d0cd14ef3d5f2f919db4654f1951af8c6543babf8357a75390660a43dae0",
+                                "CAP 1210_3225 - 2.5MM":  null,
+                                "CAP 0603_1608":  "288dffca35f24a7b7e68f56cd943e5dd603c8048aee7e59f10cab1ed618102d8",
+                                "SOD323":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                                "SOT-353_SC-70-5":  "cf717ad574f2aea7df75e452953f77a08a391216bdbd81c6617ad8f68fdebb0b",
+                                "PA0173NL":  "d3bee3cc535111f61ef97c3b380f1ff9acb7368e674764b75ddf36861ea3ba4e",
+                                "U.FL-R-SMT-1":  "536506519f74f8219958669b23360dd7d36bd4a9f58e16d5a4073333b8ff2b73",
+                                "SMD_L13.5-W12.6-H6.2":  null,
+                                "SOT-323-3(SC-70)":  "71812efa3b6ce745f261ab26639940cc71beb39fd341ac67a5faf65b662af120",
+                                "DFN-8-1EP_4x4mm_P0.8mm_EP2x3mm":  "eac8d872c2a31e6a9b07fc7e6d64707ff22759eade9b0ca4c305a969464fdb31",
+                                "CAP 0805_2012":  "255338fb799ab712722ff22f09c7b85785795a713cb2ff94de7a07a88ed784cf",
+                                "CAP 1206_3216 - 1.8MM":  "1ccc9215ef2dd1b007fbb37d6b1320ba02d1a60e8c381684edd7fc1934113789",
+                                "WDFN-8(2x2)":  "dbc5edb00d4cf2f8bb6a2c287e007d54cdb2c88371e189cc5f01d313f42346cd"
+                            },
+    "components":  [
+                       {
+                           "designator":  "C9",
+                           "componentId":  "altium:component:ABIQVBJS",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C18",
+                           "componentId":  "altium:component:AEMDYIBJ",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "T2",
+                           "componentId":  "altium:component:AJUTETLU",
+                           "side":  "top",
+                           "footprint":  "PA0173NL",
+                           "stepSha":  "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b",
+                           "pcblibSha":  "d3bee3cc535111f61ef97c3b380f1ff9acb7368e674764b75ddf36861ea3ba4e",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U2",
+                           "componentId":  "altium:component:ASHNWTKT",
+                           "side":  "top",
+                           "footprint":  "DFN-8-1EP_4x4mm_P0.8mm_EP2x3mm",
+                           "stepSha":  "4672964215aa4510e5189d958d9ad3e5259af86a4b80262051b78f0663c358ef",
+                           "pcblibSha":  "eac8d872c2a31e6a9b07fc7e6d64707ff22759eade9b0ca4c305a969464fdb31",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "P2",
+                           "componentId":  "altium:component:AWBUJNMD",
+                           "side":  "top",
+                           "footprint":  "CONN-TH_2P-P3.81",
+                           "stepSha":  "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+                           "pcblibSha":  "9988a89fe346dfbc0c42092d49ac966b2214cbc58304c013c6472357596f8804",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C21",
+                           "componentId":  "altium:component:BBUNBJTI",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "L1",
+                           "componentId":  "altium:component:BCEEDHTH",
+                           "side":  "top",
+                           "footprint":  "SMD_L13.5-W12.6-H6.2",
+                           "stepSha":  "2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "R3",
+                           "componentId":  "altium:component:BJTCTFFJ",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "Q6",
+                           "componentId":  "altium:component:BLTVICNI",
+                           "side":  "top",
+                           "footprint":  "SOT-323-3(SC-70)",
+                           "stepSha":  "0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3",
+                           "pcblibSha":  "71812efa3b6ce745f261ab26639940cc71beb39fd341ac67a5faf65b662af120",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R40",
+                           "componentId":  "altium:component:BWRUUAQU",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R14",
+                           "componentId":  "altium:component:CCFAKGLF",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R42",
+                           "componentId":  "altium:component:CETEUAVG",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R31",
+                           "componentId":  "altium:component:CIFAFUVE",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "Q4",
+                           "componentId":  "altium:component:CIHQPSLW",
+                           "side":  "top",
+                           "footprint":  "DFN-8_3x3",
+                           "stepSha":  "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "R9",
+                           "componentId":  "altium:component:CIIOQWHV",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C3",
+                           "componentId":  "altium:component:CKQBALJU",
+                           "side":  "top",
+                           "footprint":  "CASE-A-7343-19",
+                           "stepSha":  "bc3de14d8a3d9b1400238e288c5dbbeee7040d29d589c142a5fc745650581d1e",
+                           "pcblibSha":  "f261e62ecdd532a39a1f2d6e4bd90f34fcd426ecf969ef8062e788f30bb7bc72",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R12",
+                           "componentId":  "altium:component:CNFIEANJ",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U11",
+                           "componentId":  "altium:component:CNUPMQBS",
+                           "side":  "bottom",
+                           "footprint":  "WDFN-8(2x2)",
+                           "stepSha":  "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+                           "pcblibSha":  "dbc5edb00d4cf2f8bb6a2c287e007d54cdb2c88371e189cc5f01d313f42346cd",
+                           "calibrationId":  "e1c4eb72341b0f9d791a7d7fd4a133531bfeebf0cf54566f1e7baaad239d0656",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C16",
+                           "componentId":  "altium:component:CORLRLQK",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "P4",
+                           "componentId":  "altium:component:CUMNEHBW",
+                           "side":  "top",
+                           "footprint":  "CONN-TH_2P-P3.81",
+                           "stepSha":  "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+                           "pcblibSha":  "9988a89fe346dfbc0c42092d49ac966b2214cbc58304c013c6472357596f8804",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C27",
+                           "componentId":  "altium:component:CVTQGEML",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "Q1",
+                           "componentId":  "altium:component:CXDDVJCO",
+                           "side":  "top",
+                           "footprint":  "DFN-8_3x3",
+                           "stepSha":  "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "R13",
+                           "componentId":  "altium:component:DAMLHKRT",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U7",
+                           "componentId":  "altium:component:DFEUBMSC",
+                           "side":  "top",
+                           "footprint":  "SOT-353_SC-70-5",
+                           "stepSha":  "7262be9766fb932b854050ab3b39b9cd0c70c465ce1c6ac8fc69044dfe3e0f5d",
+                           "pcblibSha":  "cf717ad574f2aea7df75e452953f77a08a391216bdbd81c6617ad8f68fdebb0b",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D9",
+                           "componentId":  "altium:component:DFSPFOXI",
+                           "side":  "bottom",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C14",
+                           "componentId":  "altium:component:DINQSMLT",
+                           "side":  "top",
+                           "footprint":  "CAP 0603_1608",
+                           "stepSha":  "9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a",
+                           "pcblibSha":  "288dffca35f24a7b7e68f56cd943e5dd603c8048aee7e59f10cab1ed618102d8",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C28",
+                           "componentId":  "altium:component:DNVKBPNU",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R7",
+                           "componentId":  "altium:component:DPTDCSJV",
+                           "side":  "top",
+                           "footprint":  "RES 1206_3216",
+                           "stepSha":  "6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098",
+                           "pcblibSha":  "a774d0cd14ef3d5f2f919db4654f1951af8c6543babf8357a75390660a43dae0",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "J1",
+                           "componentId":  "altium:component:DSEOESKO",
+                           "side":  "top",
+                           "footprint":  "U.FL-R-SMT-1",
+                           "stepSha":  "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b",
+                           "pcblibSha":  "536506519f74f8219958669b23360dd7d36bd4a9f58e16d5a4073333b8ff2b73",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C15",
+                           "componentId":  "altium:component:ELGUYTVW",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C26",
+                           "componentId":  "altium:component:ESVPJHFU",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "L2",
+                           "componentId":  "altium:component:ETAQXOJF",
+                           "side":  "top",
+                           "footprint":  "SMD3x3(1212)",
+                           "stepSha":  "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d",
+                           "pcblibSha":  "149a5c45fd25dcf2560de837007b38bc906d6ddfb19ede998282ae814a24b8be",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C10",
+                           "componentId":  "altium:component:FCRKMJUU",
+                           "side":  "top",
+                           "footprint":  "CAP 0603_1608",
+                           "stepSha":  "9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a",
+                           "pcblibSha":  "288dffca35f24a7b7e68f56cd943e5dd603c8048aee7e59f10cab1ed618102d8",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R22",
+                           "componentId":  "altium:component:FOEOECDB",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U5",
+                           "componentId":  "altium:component:FXSGJJOY",
+                           "side":  "top",
+                           "footprint":  "SOT-23-6",
+                           "stepSha":  "601e604cd09001410799c60bc8d92966407cbe5a5105e6a62156709706198407",
+                           "pcblibSha":  "8c984b85d10d6003983ecdcaef5c2f92329ee2abd5c4d510fb37b5510e54bc8c",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U12",
+                           "componentId":  "altium:component:GJNGADML",
+                           "side":  "bottom",
+                           "footprint":  "WDFN-8(2x2)",
+                           "stepSha":  "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+                           "pcblibSha":  "dbc5edb00d4cf2f8bb6a2c287e007d54cdb2c88371e189cc5f01d313f42346cd",
+                           "calibrationId":  "e1c4eb72341b0f9d791a7d7fd4a133531bfeebf0cf54566f1e7baaad239d0656",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D5",
+                           "componentId":  "altium:component:GJOUXQJK",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R32",
+                           "componentId":  "altium:component:GOQXGGLI",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R35",
+                           "componentId":  "altium:component:GUCWPYYR",
+                           "side":  "top",
+                           "footprint":  "RES 0603_1608",
+                           "stepSha":  "84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40",
+                           "pcblibSha":  "426650a913cf48b36244a1eef7137ab23e9e6eec24a7659323afa536c3b12214",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U3",
+                           "componentId":  "altium:component:GYPNLMRO",
+                           "side":  "top",
+                           "footprint":  "QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm_ThermalVias",
+                           "stepSha":  "f268b1e82b8745131ba38ce292eb1a0a2030e7a878ac3f0129347012e2f22854",
+                           "pcblibSha":  "653e76fa7454c18c66554ebf9c7633382bc9640f5883eec8e9108d922fbbefe0",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C24",
+                           "componentId":  "altium:component:HAUPOTFL",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C17",
+                           "componentId":  "altium:component:HBCMFMNX",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U4",
+                           "componentId":  "altium:component:HBFSESKN",
+                           "side":  "top",
+                           "footprint":  "SOT-23-5",
+                           "stepSha":  "7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b",
+                           "pcblibSha":  "d76cb4684b719422ac71737b64818c160e9bd1df9308a46f55edf0187e92a7ca",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R18",
+                           "componentId":  "altium:component:HMYMTYOS",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C2",
+                           "componentId":  "altium:component:HOKYDWLG",
+                           "side":  "top",
+                           "footprint":  "CAP 1210_3225 - 2.5MM",
+                           "stepSha":  "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "R29",
+                           "componentId":  "altium:component:HPOQJLKI",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R5",
+                           "componentId":  "altium:component:HTEGXVQL",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R15",
+                           "componentId":  "altium:component:HYVJFPDN",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C34",
+                           "componentId":  "altium:component:IEHSNVJO",
+                           "side":  "bottom",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "J2",
+                           "componentId":  "altium:component:IFWRXQHR",
+                           "side":  "top",
+                           "footprint":  "U.FL-R-SMT-1",
+                           "stepSha":  "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b",
+                           "pcblibSha":  "536506519f74f8219958669b23360dd7d36bd4a9f58e16d5a4073333b8ff2b73",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "P5",
+                           "componentId":  "altium:component:IHSIWDUT",
+                           "side":  "top",
+                           "footprint":  "CONN-TH_2P-P3.81",
+                           "stepSha":  "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+                           "pcblibSha":  "9988a89fe346dfbc0c42092d49ac966b2214cbc58304c013c6472357596f8804",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C25",
+                           "componentId":  "altium:component:IKPQYLNG",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "Q5",
+                           "componentId":  "altium:component:IMKYGVMW",
+                           "side":  "top",
+                           "footprint":  "SOT-323-3(SC-70)",
+                           "stepSha":  "0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3",
+                           "pcblibSha":  "71812efa3b6ce745f261ab26639940cc71beb39fd341ac67a5faf65b662af120",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R47",
+                           "componentId":  "altium:component:ISEKAXYB",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R37",
+                           "componentId":  "altium:component:JBGOYFHB",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "Q3",
+                           "componentId":  "altium:component:JBSUKBIQ",
+                           "side":  "top",
+                           "footprint":  "DFN-8_3x3",
+                           "stepSha":  "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "R20",
+                           "componentId":  "altium:component:JDFOITAQ",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R17",
+                           "componentId":  "altium:component:JGHFOCVA",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R36",
+                           "componentId":  "altium:component:JHHTJMYM",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R2",
+                           "componentId":  "altium:component:JKGSDDIP",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R28",
+                           "componentId":  "altium:component:JNOMUFBK",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R52",
+                           "componentId":  "altium:component:JRGABDXC",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R26",
+                           "componentId":  "altium:component:JTETQPJD",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D7",
+                           "componentId":  "altium:component:JVCFXLTY",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R30",
+                           "componentId":  "altium:component:KAXINJYF",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C8",
+                           "componentId":  "altium:component:KSAVBNMN",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "Q2",
+                           "componentId":  "altium:component:KSIJIDWQ",
+                           "side":  "top",
+                           "footprint":  "DFN-8_3x3",
+                           "stepSha":  "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "C35",
+                           "componentId":  "altium:component:KUUSBQGN",
+                           "side":  "bottom",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U1",
+                           "componentId":  "altium:component:KYMDOEEH",
+                           "side":  "top",
+                           "footprint":  "SOT-23-5",
+                           "stepSha":  "7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b",
+                           "pcblibSha":  "d76cb4684b719422ac71737b64818c160e9bd1df9308a46f55edf0187e92a7ca",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R48",
+                           "componentId":  "altium:component:LBRAXJVM",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R50",
+                           "componentId":  "altium:component:LDESCJFJ",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C5",
+                           "componentId":  "altium:component:LDQTTLHD",
+                           "side":  "top",
+                           "footprint":  "CASE-A-7343-19",
+                           "stepSha":  "56ba669298b290de236c63eadaca61dcb95bbfd246b47383d8c4d0a01de261b3",
+                           "pcblibSha":  "f261e62ecdd532a39a1f2d6e4bd90f34fcd426ecf969ef8062e788f30bb7bc72",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R53",
+                           "componentId":  "altium:component:LGNSDMJH",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R6",
+                           "componentId":  "altium:component:LIGNWANI",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D2",
+                           "componentId":  "altium:component:MGESLAHX",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "UA1",
+                           "componentId":  "altium:component:NGWHJOUV",
+                           "side":  "top",
+                           "footprint":  "SOP-4_4.4x2.6mm_P1.27mm",
+                           "stepSha":  "cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853",
+                           "pcblibSha":  "6e96f6587ac68934a9dd20d8fa2c9afd29c973dc901964f9288dcd2b2f870330",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C7",
+                           "componentId":  "altium:component:NIUMCYGV",
+                           "side":  "top",
+                           "footprint":  "CAP 0603_1608",
+                           "stepSha":  "9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a",
+                           "pcblibSha":  "288dffca35f24a7b7e68f56cd943e5dd603c8048aee7e59f10cab1ed618102d8",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R27",
+                           "componentId":  "altium:component:OAHJYWUE",
+                           "side":  "top",
+                           "footprint":  "RES 0603_1608",
+                           "stepSha":  "84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40",
+                           "pcblibSha":  "426650a913cf48b36244a1eef7137ab23e9e6eec24a7659323afa536c3b12214",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "P1",
+                           "componentId":  "altium:component:ONSBUKYD",
+                           "side":  "top",
+                           "footprint":  "CONN-TH_2P-P3.81",
+                           "stepSha":  "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+                           "pcblibSha":  "9988a89fe346dfbc0c42092d49ac966b2214cbc58304c013c6472357596f8804",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C19",
+                           "componentId":  "altium:component:OSQDYDVU",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R44",
+                           "componentId":  "altium:component:OVDOTPWB",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R10",
+                           "componentId":  "altium:component:OWBWTPDN",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U6",
+                           "componentId":  "altium:component:OXASLYPY",
+                           "side":  "top",
+                           "footprint":  "SOT-23-5",
+                           "stepSha":  "7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b",
+                           "pcblibSha":  "d76cb4684b719422ac71737b64818c160e9bd1df9308a46f55edf0187e92a7ca",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R46",
+                           "componentId":  "altium:component:PAWIWXQL",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R41",
+                           "componentId":  "altium:component:PJSQLQBE",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "P3",
+                           "componentId":  "altium:component:POUJSYOF",
+                           "side":  "top",
+                           "footprint":  "CONN-TH_2P-P3.81",
+                           "stepSha":  "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+                           "pcblibSha":  "9988a89fe346dfbc0c42092d49ac966b2214cbc58304c013c6472357596f8804",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "UA2",
+                           "componentId":  "altium:component:QDFXPNTV",
+                           "side":  "top",
+                           "footprint":  "SOP-4_4.4x2.6mm_P1.27mm",
+                           "stepSha":  "cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853",
+                           "pcblibSha":  "6e96f6587ac68934a9dd20d8fa2c9afd29c973dc901964f9288dcd2b2f870330",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U8",
+                           "componentId":  "altium:component:QDPNRVTV",
+                           "side":  "top",
+                           "footprint":  "SOIC-8_3.9x4.9mm_P1.27mm",
+                           "stepSha":  "3a43c30f85df84a46f7a811d70f537f4954705952036b0e4529a19de2e15a1f2",
+                           "pcblibSha":  "7b82e3c5cdf08381b30468f416891940eb1ebe8ecb9510184b3448623c8aa1c8",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R34",
+                           "componentId":  "altium:component:QFHOKBEM",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C31",
+                           "componentId":  "altium:component:QKEDUXYG",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R33",
+                           "componentId":  "altium:component:QMSIQXJQ",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R11",
+                           "componentId":  "altium:component:QRAIGMDO",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U10",
+                           "componentId":  "altium:component:QSDVIWOB",
+                           "side":  "top",
+                           "footprint":  "SOT-23-5",
+                           "stepSha":  "7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b",
+                           "pcblibSha":  "d76cb4684b719422ac71737b64818c160e9bd1df9308a46f55edf0187e92a7ca",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C29",
+                           "componentId":  "altium:component:RKOWLKUD",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C4",
+                           "componentId":  "altium:component:RWTWBEER",
+                           "side":  "top",
+                           "footprint":  "CASE-A-7343-19",
+                           "stepSha":  "1fe0daeb4fe157e9a87ae713c299c39201330c0c73bd8f86c06a0f0940c0a49c",
+                           "pcblibSha":  "f261e62ecdd532a39a1f2d6e4bd90f34fcd426ecf969ef8062e788f30bb7bc72",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C22",
+                           "componentId":  "altium:component:RXKKLDSU",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R8",
+                           "componentId":  "altium:component:SBSLLENV",
+                           "side":  "top",
+                           "footprint":  "RES 1206_3216",
+                           "stepSha":  "6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098",
+                           "pcblibSha":  "a774d0cd14ef3d5f2f919db4654f1951af8c6543babf8357a75390660a43dae0",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R39",
+                           "componentId":  "altium:component:SBVUSKGT",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "T1",
+                           "componentId":  "altium:component:SEHXEQAG",
+                           "side":  "top",
+                           "footprint":  "MDM15-1V05M",
+                           "stepSha":  "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+                           "pcblibSha":  "3b3ab26484603b6a028ad2b8e83648ec1edcacb1e8ef70512acf3447d669e3c4",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C13",
+                           "componentId":  "altium:component:SFPCFTXK",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R51",
+                           "componentId":  "altium:component:SHRXMCKH",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R23",
+                           "componentId":  "altium:component:SHUXRFXR",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R4",
+                           "componentId":  "altium:component:SMBYYCLK",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D8",
+                           "componentId":  "altium:component:SOKNTAMC",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C37",
+                           "componentId":  "altium:component:SQMHHCOO",
+                           "side":  "bottom",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C36",
+                           "componentId":  "altium:component:SVOLUPTW",
+                           "side":  "bottom",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R19",
+                           "componentId":  "altium:component:SYBPRHOW",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R38",
+                           "componentId":  "altium:component:TBYTHIIU",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D6",
+                           "componentId":  "altium:component:TJEBOMHM",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R43",
+                           "componentId":  "altium:component:TKEBPVOU",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C20",
+                           "componentId":  "altium:component:TSNIRJGY",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R16",
+                           "componentId":  "altium:component:UDPJUIDW",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "U9",
+                           "componentId":  "altium:component:UHDSVXSB",
+                           "side":  "top",
+                           "footprint":  "SMD_4P-L3.2-W2.5",
+                           "stepSha":  "d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22",
+                           "pcblibSha":  "70622602ec972856b50acf5dc4d99271c3283afd7e9a89eef467211d58d2faee",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R49",
+                           "componentId":  "altium:component:UHQTCQWW",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C11",
+                           "componentId":  "altium:component:UKPFKMXF",
+                           "side":  "top",
+                           "footprint":  "CAP 1206_3216 - 1.8MM",
+                           "stepSha":  "b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713",
+                           "pcblibSha":  "1ccc9215ef2dd1b007fbb37d6b1320ba02d1a60e8c381684edd7fc1934113789",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D1",
+                           "componentId":  "altium:component:UOFLTWHJ",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C1",
+                           "componentId":  "altium:component:UOOQEMYR",
+                           "side":  "top",
+                           "footprint":  "CAP 1210_3225 - 2.5MM",
+                           "stepSha":  "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+                           "pcblibSha":  null,
+                           "calibrationId":  null,
+                           "provenance":  "partial-DbLib-path"
+                       },
+                       {
+                           "designator":  "R24",
+                           "componentId":  "altium:component:VDKDFGAQ",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C30",
+                           "componentId":  "altium:component:VVWCDDQD",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D3",
+                           "componentId":  "altium:component:WGYJHJOF",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C32",
+                           "componentId":  "altium:component:WMGLQCXM",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R45",
+                           "componentId":  "altium:component:WOTWTOKE",
+                           "side":  "bottom",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "D4",
+                           "componentId":  "altium:component:WUNPQLDP",
+                           "side":  "top",
+                           "footprint":  "SOD323",
+                           "stepSha":  "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+                           "pcblibSha":  "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+                           "calibrationId":  "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C6",
+                           "componentId":  "altium:component:XDHAOCVR",
+                           "side":  "top",
+                           "footprint":  "CAP 1206_3216 - 1.8MM",
+                           "stepSha":  "b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713",
+                           "pcblibSha":  "1ccc9215ef2dd1b007fbb37d6b1320ba02d1a60e8c381684edd7fc1934113789",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R1",
+                           "componentId":  "altium:component:XDNRDAHR",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C23",
+                           "componentId":  "altium:component:XIAEUYVJ",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R21",
+                           "componentId":  "altium:component:XMFAOXBV",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C12",
+                           "componentId":  "altium:component:XTMAFVRV",
+                           "side":  "top",
+                           "footprint":  "CAP 0805_2012",
+                           "stepSha":  "065b8626b8f660b66abc068f35c542b3daede84f82517e0985cc0c3045f0e138",
+                           "pcblibSha":  "255338fb799ab712722ff22f09c7b85785795a713cb2ff94de7a07a88ed784cf",
+                           "calibrationId":  null,
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "R25",
+                           "componentId":  "altium:component:YPIMABWM",
+                           "side":  "top",
+                           "footprint":  "RES 0402_1005",
+                           "stepSha":  "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+                           "pcblibSha":  "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+                           "calibrationId":  "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+                           "provenance":  "complete"
+                       },
+                       {
+                           "designator":  "C33",
+                           "componentId":  "altium:component:YYYWXCMO",
+                           "side":  "top",
+                           "footprint":  "CAP 0402_1005",
+                           "stepSha":  "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+                           "pcblibSha":  "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+                           "calibrationId":  "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+                           "provenance":  "complete"
+                       }
+                   ]
+}
