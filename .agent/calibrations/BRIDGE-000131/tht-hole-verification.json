@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/tht-hole-verification",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000131",
+  "status": "NotPerformed",
+  "reason": "Native board cut failed; no 15-hole PCB exists."
+}

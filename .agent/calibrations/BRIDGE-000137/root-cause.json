@@ -1,0 +1,46 @@
+{
+  "schema": "ecad-mcad-bridge/br137-root-cause",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000137",
+  "summary": "EMB-DIAG-007/008 were produced because occurrence display names were used as identity.",
+  "locations": [
+    {
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncHistory.cs",
+      "method": "BridgeSyncChangeDetector.Collect",
+      "before": "An entity whose OccurrenceName != BuildOccurrenceName(ComponentId, BodyOrdinal) was reported as IdentityUnresolved.",
+      "after": "Name is not checked; missing ComponentId is the only in-memory identity failure."
+    },
+    {
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncHistory.cs",
+      "method": "BridgeSyncChangeDetector.Detect",
+      "before": "A changed OccurrenceName between before/after inventories was reported as IdentityUnresolved; OccurrenceName was part of the Preserved condition.",
+      "after": "Only designator, native part and transform are compared. Name changes are ignored."
+    },
+    {
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncHistory.cs",
+      "method": "BridgeSyncChangeDetector.EquivalentBoard",
+      "before": "Board equality required the same OccurrenceName.",
+      "after": "Board equality uses part + transform only."
+    },
+    {
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncDiagnosticsService.cs",
+      "method": "BuildComponents",
+      "before": "Ownership and actual lookup used OccurrenceName==BuildOccurrenceName and actualByName.",
+      "after": "Ownership comes from the GetID identity map; actual lookup is by GetID first (name only for legacy sidecars without identities)."
+    },
+    {
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncDiagnosticsService.cs",
+      "method": "AddActualInventoryFindings",
+      "before": "Entities were matched to live components by OccurrenceName; duplicate names were blockers.",
+      "after": "Entities match by GetID; duplicate display names are warnings; name mismatch is a warning."
+    },
+    {
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncDiagnosticsService.cs",
+      "method": "AddIdentityFindings",
+      "before": "Only GetID reconciliation was done; the identity catalog Validate() was not called.",
+      "after": "Validate() runs (duplicate GetID/BridgeOccurrenceId/missing fields), plus per-entity and board identity presence checks."
+    }
+  ],
+  "emb_diag_007": "Current recorded inventory differed from the confirmed inventory because Collect() rejected non-BRIDGE names and therefore emitted IdentityUnresolved/Removed/Added.",
+  "emb_diag_008": "The recorded inventory itself was rejected as IdentityUnresolved because occurrence names were file-based (ec63...-1, sub-T1-...-1)."
+}

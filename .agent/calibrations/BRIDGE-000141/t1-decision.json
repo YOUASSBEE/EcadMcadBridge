@@ -1,0 +1,16 @@
+{
+  "schema": "ecad-mcad-bridge/br141-decision",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "decision": "A",
+  "decisionText": "Geometry complete",
+  "secondary": "C for the Z=-17.736 point",
+  "evidence": [
+    "Placed T1 STEP imported into SOLIDWORKS: 10 solid bodies, Z -1.3873..4.5127 mm.",
+    "The -17.736 value appears only in a CARTESIAN_POINT, not in any MANIFOLD_SOLID_BREP; SOLIDWORKS import confirms no solid below -1.3873.",
+    "5 pin solids match the 5 T1 THT pads (1.2/1.5 mm holes) within 0.021 mm.",
+    "2 core/bobbin halves and 3 terminal plates are within the component StandoffHeight..OverallHeight.",
+    "The SOLIDWORKS sub-T1 has 10 parts; the board Z union 0.807..6.707 = -1.3873..4.5127 + 1.3873 + 0.80700118."
+  ],
+  "placementContractChanged": false
+}

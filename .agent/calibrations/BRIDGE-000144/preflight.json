@@ -1,0 +1,65 @@
+{
+  "schema": "ecad-mcad-bridge/br144-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "base": "BRIDGE-000143, HEAD 6f5dfe2",
+  "branch": "agent/BRIDGE-000143-transform-rpc-isolation",
+  "solidWorks": {
+    "pid": 21836,
+    "startedAt": "2026-12-03T20:00:09",
+    "responding": true,
+    "openDocuments": 0
+  },
+  "cacheAssets": {
+    "PCB": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt",
+      "sha256": "3ade78d5301c30ec375a96627a6ad523ca54ca46e85b798ffd22f6e5e06e1441"
+    },
+    "P1-P5": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "sha256": "cf718f0e6b186eab526cecf054a635d5129460ba2c8efe77629476e1dd90a815"
+    },
+    "T1": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM",
+      "sha256": "38e3d25f57bdbb0aac2ff0d529af439b0d8c82e3528d7d058a292d3cae6baba4"
+    }
+  },
+  "targets": [
+    {
+      "designator": "PCB",
+      "bridgeComponentId": "board",
+      "zMm": 0.80700118
+    },
+    {
+      "designator": "P1",
+      "bridgeComponentId": "altium:component:ONSBUKYD",
+      "zMm": 4.7570009
+    },
+    {
+      "designator": "P2",
+      "bridgeComponentId": "altium:component:AWBUJNMD",
+      "zMm": 4.7570009
+    },
+    {
+      "designator": "P3",
+      "bridgeComponentId": "altium:component:POUJSYOF",
+      "zMm": 4.7570009
+    },
+    {
+      "designator": "P4",
+      "bridgeComponentId": "altium:component:CUMNEHBW",
+      "zMm": 4.7570009
+    },
+    {
+      "designator": "P5",
+      "bridgeComponentId": "altium:component:IHSIWDUT",
+      "zMm": 4.7570009
+    },
+    {
+      "designator": "T1",
+      "bridgeComponentId": "altium:component:SEHXEQAG",
+      "zMm": 0.80700118
+    }
+  ],
+  "note": "Expected transforms are the BRIDGE-136/140 bridge 4x4 matrices converted with SolidWorksTransformConverter.TryToArrayData. No ReplaceReference, no SetTransformAndSolve3."
+}

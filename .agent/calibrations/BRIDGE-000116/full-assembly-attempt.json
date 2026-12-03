@@ -1,0 +1,30 @@
+{
+  "schema": "ecad-mcad-bridge/full-assembly-attempt",
+  "schemaVersion": "1.0.0",
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "sourceDocumentSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+  "preflight": {
+    "componentCount": 130,
+    "requestCount": 130,
+    "planValid": true,
+    "errors": 0
+  },
+  "assemblyAttempt": {
+    "stage": "import-exact-step-assets",
+    "status": "blocked",
+    "error": "System.Runtime.InteropServices.COMException (0x80010105 RPC_E_SERVERFAULT) at ISldWorks.LoadFile4",
+    "comCallsStoppedImmediately": true,
+    "solidWorksProcessTerminated": false,
+    "secondAltiumInstanceStarted": false,
+    "userDocumentsClosed": false,
+    "assemblySaved": false,
+    "reopenPerformed": false,
+    "repeatSyncPerformed": false
+  },
+  "knownBlockers": {
+    "noSolidBodyComponents": 8,
+    "noSolidBodyDesignators": ["T1", "T2", "C3", "C4", "C5", "L2", "J1", "J2"],
+    "provenancePartialFootprints": ["SMD_L13.5-W12.6-H6.2", "DFN-8_3x3", "CAP 1210_3225 - 2.5MM"]
+  },
+  "conclusion": "Full 130-component assembly acceptance is blocked. The preflight is complete and 130/130 requests are valid, but SOLIDWORKS lost the RPC connection while importing the exact assets. Per the task, all COM calls were stopped immediately; the process was not terminated. A later controlled retry is required."
+}

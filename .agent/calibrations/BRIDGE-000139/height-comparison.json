@@ -1,0 +1,141 @@
+{
+  "schema": "ecad-mcad-bridge/br139-height-comparison",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "boardTopMm": 0.807001,
+  "components": [
+    {
+      "designator": "T1",
+      "componentHeightMm": null,
+      "standoffHeightMm": -1.38729974,
+      "overallHeightMm": 4.51270116,
+      "modelStateDzMm": -1.38729974,
+      "modelStateRotX": 90,
+      "modelStateRotY": 0,
+      "modelStateRotZ": -90,
+      "bodyProjection": "top",
+      "stepHousingLocalMinZ": -3.4,
+      "stepHousingLocalMaxZ": 3.4,
+      "placementOriginZMm": 0.80700118,
+      "assemblyHousingMinZMm": 0.807001,
+      "assemblyHousingMaxZMm": 3.757001,
+      "housingBottomRelativeToPcbTopMm": 0,
+      "formulaCheck": {
+        "boardTopMm": 0.807001,
+        "absStandoffPlusDzMm": 0.0,
+        "originMinusBoardTopMm": 1.8e-07
+      }
+    },
+    {
+      "designator": "P1",
+      "componentHeightMm": null,
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "modelStateDzMm": 0,
+      "modelStateRotX": 0,
+      "modelStateRotY": 0,
+      "modelStateRotZ": 270,
+      "bodyProjection": "top",
+      "stepHousingLocalMinZ": -3.95,
+      "stepHousingLocalMaxZ": 8.55,
+      "placementOriginZMm": 4.7570009,
+      "assemblyHousingMinZMm": 0.807001,
+      "assemblyHousingMaxZMm": 13.307001,
+      "housingBottomRelativeToPcbTopMm": 0,
+      "formulaCheck": {
+        "boardTopMm": 0.807001,
+        "absStandoffPlusDzMm": 3.94999972,
+        "originMinusBoardTopMm": 3.9499999
+      }
+    },
+    {
+      "designator": "P2",
+      "componentHeightMm": null,
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "modelStateDzMm": 0,
+      "modelStateRotX": 0,
+      "modelStateRotY": 0,
+      "modelStateRotZ": 90,
+      "bodyProjection": "top",
+      "stepHousingLocalMinZ": -3.95,
+      "stepHousingLocalMaxZ": 8.55,
+      "placementOriginZMm": 4.7570009,
+      "assemblyHousingMinZMm": 0.807001,
+      "assemblyHousingMaxZMm": 13.307001,
+      "housingBottomRelativeToPcbTopMm": 0,
+      "formulaCheck": {
+        "boardTopMm": 0.807001,
+        "absStandoffPlusDzMm": 3.94999972,
+        "originMinusBoardTopMm": 3.9499999
+      }
+    },
+    {
+      "designator": "P3",
+      "componentHeightMm": null,
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "modelStateDzMm": 0,
+      "modelStateRotX": 0,
+      "modelStateRotY": 0,
+      "modelStateRotZ": 270,
+      "bodyProjection": "top",
+      "stepHousingLocalMinZ": -3.95,
+      "stepHousingLocalMaxZ": 8.55,
+      "placementOriginZMm": 4.7570009,
+      "assemblyHousingMinZMm": 0.807001,
+      "assemblyHousingMaxZMm": 13.307001,
+      "housingBottomRelativeToPcbTopMm": 0,
+      "formulaCheck": {
+        "boardTopMm": 0.807001,
+        "absStandoffPlusDzMm": 3.94999972,
+        "originMinusBoardTopMm": 3.9499999
+      }
+    },
+    {
+      "designator": "P4",
+      "componentHeightMm": null,
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "modelStateDzMm": 0,
+      "modelStateRotX": 0,
+      "modelStateRotY": 0,
+      "modelStateRotZ": 90,
+      "bodyProjection": "top",
+      "stepHousingLocalMinZ": -3.95,
+      "stepHousingLocalMaxZ": 8.55,
+      "placementOriginZMm": 4.7570009,
+      "assemblyHousingMinZMm": 0.807001,
+      "assemblyHousingMaxZMm": 13.307001,
+      "housingBottomRelativeToPcbTopMm": 0,
+      "formulaCheck": {
+        "boardTopMm": 0.807001,
+        "absStandoffPlusDzMm": 3.94999972,
+        "originMinusBoardTopMm": 3.9499999
+      }
+    },
+    {
+      "designator": "P5",
+      "componentHeightMm": null,
+      "standoffHeightMm": -3.9499997199999997,
+      "overallHeightMm": 8.55000068,
+      "modelStateDzMm": 0,
+      "modelStateRotX": 0,
+      "modelStateRotY": 0,
+      "modelStateRotZ": 270,
+      "bodyProjection": "top",
+      "stepHousingLocalMinZ": -3.95,
+      "stepHousingLocalMaxZ": 8.55,
+      "placementOriginZMm": 4.7570009,
+      "assemblyHousingMinZMm": 0.807001,
+      "assemblyHousingMaxZMm": 13.307001,
+      "housingBottomRelativeToPcbTopMm": 0,
+      "formulaCheck": {
+        "boardTopMm": 0.807001,
+        "absStandoffPlusDzMm": 3.94999972,
+        "originMinusBoardTopMm": 3.9499999
+      }
+    }
+  ],
+  "note": "Component.Height is null in the package for all six; it is not used. All values are mm."
+}

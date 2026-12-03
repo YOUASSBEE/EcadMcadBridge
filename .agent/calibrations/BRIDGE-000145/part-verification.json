@@ -1,0 +1,427 @@
+{
+  "schema": "ecad-mcad-bridge/br145-part-verification",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000145",
+  "parts": [
+    {
+      "file": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1,
+        "minY": 0,
+        "minZ": -0.637,
+        "maxX": 1,
+        "maxY": 1.274,
+        "maxZ": 0.637
+      },
+      "dimensionsMm": [
+        2,
+        1.274,
+        1.274
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 14,
+      "bboxMm": {
+        "minX": -1,
+        "minY": -1.05,
+        "minZ": -0.075,
+        "maxX": 1,
+        "maxY": 1.05,
+        "maxZ": 1.101
+      },
+      "dimensionsMm": [
+        2,
+        2.1,
+        1.176
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 4,
+      "bboxMm": {
+        "minX": -1.25,
+        "minY": -0,
+        "minZ": -0.625,
+        "maxX": 1.25,
+        "maxY": 1.1,
+        "maxZ": 0.625
+      },
+      "dimensionsMm": [
+        2.5,
+        1.1,
+        1.25
+      ],
+      "occurrences": 9
+    },
+    {
+      "file": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -0.5,
+        "minY": 0,
+        "minZ": -0.262,
+        "maxX": 0.5,
+        "maxY": 0.524,
+        "maxZ": 0.262
+      },
+      "dimensionsMm": [
+        1,
+        0.524,
+        0.524
+      ],
+      "occurrences": 26
+    },
+    {
+      "file": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 2,
+      "bboxMm": {
+        "minX": -0.5,
+        "minY": -0,
+        "minZ": -0,
+        "maxX": 0.5,
+        "maxY": 0.35,
+        "maxZ": 0.5
+      },
+      "dimensionsMm": [
+        1,
+        0.35,
+        0.5
+      ],
+      "occurrences": 49
+    },
+    {
+      "file": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 3,
+      "bboxMm": {
+        "minX": -6.75,
+        "minY": -6.3,
+        "minZ": -0.2,
+        "maxX": 6.75,
+        "maxY": 6.3,
+        "maxZ": 6
+      },
+      "dimensionsMm": [
+        13.5,
+        12.6,
+        6.2
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -2.9975,
+        "minY": -2.4525,
+        "minZ": -0,
+        "maxX": 2.9975,
+        "maxY": 2.4525,
+        "maxZ": 1.85
+      },
+      "dimensionsMm": [
+        5.995,
+        4.905,
+        1.85
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -2,
+        "minY": -1.99,
+        "minZ": 0,
+        "maxX": 2,
+        "maxY": 1.99,
+        "maxZ": 0.92
+      },
+      "dimensionsMm": [
+        4,
+        3.98,
+        0.92
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1.5,
+        "minY": -1.5,
+        "minZ": -0,
+        "maxX": 1.5,
+        "maxY": 1.5,
+        "maxZ": 1.3
+      },
+      "dimensionsMm": [
+        3,
+        3,
+        1.3
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 2,
+      "bboxMm": {
+        "minX": -1.6,
+        "minY": -0,
+        "minZ": 0,
+        "maxX": 1.6,
+        "maxY": 0.6,
+        "maxZ": 1.6
+      },
+      "dimensionsMm": [
+        3.2,
+        0.6,
+        1.6
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 7,
+      "bboxMm": {
+        "minX": -1.65,
+        "minY": 0,
+        "minZ": -1.65,
+        "maxX": 1.65,
+        "maxY": 0.8,
+        "maxZ": 1.65
+      },
+      "dimensionsMm": [
+        3.3,
+        0.8,
+        3.3
+      ],
+      "occurrences": 4
+    },
+    {
+      "file": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1,
+        "minY": -1.05,
+        "minZ": -0,
+        "maxX": 1,
+        "maxY": 1.05,
+        "maxZ": 0.95
+      },
+      "dimensionsMm": [
+        2,
+        2.1,
+        0.95
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1.5,
+        "minY": -0.55,
+        "minZ": -1.25,
+        "maxX": 1.5,
+        "maxY": 0.55,
+        "maxZ": 1.25
+      },
+      "dimensionsMm": [
+        3,
+        1.1,
+        2.5
+      ],
+      "occurrences": 4
+    },
+    {
+      "file": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 2,
+      "bboxMm": {
+        "minX": -0.8,
+        "minY": -0,
+        "minZ": 0,
+        "maxX": 0.8,
+        "maxY": 0.45,
+        "maxZ": 0.8
+      },
+      "dimensionsMm": [
+        1.6,
+        0.45,
+        0.8
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -0.8,
+        "minY": 0,
+        "minZ": -0.412,
+        "maxX": 0.8,
+        "maxY": 0.824,
+        "maxZ": 0.412
+      },
+      "dimensionsMm": [
+        1.6,
+        0.824,
+        0.824
+      ],
+      "occurrences": 3
+    },
+    {
+      "file": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1.6,
+        "minY": 0,
+        "minZ": -0.8,
+        "maxX": 1.6,
+        "maxY": 1.8,
+        "maxZ": 0.8
+      },
+      "dimensionsMm": [
+        3.2,
+        1.8,
+        1.6
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -3.5,
+        "minY": -1.095,
+        "minZ": -1.3,
+        "maxX": 3.5,
+        "maxY": 1,
+        "maxZ": 1.3
+      },
+      "dimensionsMm": [
+        7,
+        2.095,
+        2.6
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1.599301,
+        "minY": -1.251333,
+        "minZ": 0,
+        "maxX": 1.601128,
+        "maxY": 1.249506,
+        "maxZ": 0.64
+      },
+      "dimensionsMm": [
+        3.200428,
+        2.500839,
+        0.64
+      ],
+      "occurrences": 1
+    },
+    {
+      "file": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1,
+        "minY": -0.99,
+        "minZ": 0,
+        "maxX": 1,
+        "maxY": 0.99,
+        "maxZ": 0.92
+      },
+      "dimensionsMm": [
+        2,
+        1.98,
+        0.92
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 1,
+      "bboxMm": {
+        "minX": -1.6,
+        "minY": 0,
+        "minZ": -1.25,
+        "maxX": 1.6,
+        "maxY": 2.5,
+        "maxZ": 1.25
+      },
+      "dimensionsMm": [
+        3.2,
+        2.5,
+        2.5
+      ],
+      "occurrences": 2
+    },
+    {
+      "file": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d.sldprt",
+      "status": "ok",
+      "openErrors": 0,
+      "solidBodies": 22,
+      "bboxMm": {
+        "minX": -2,
+        "minY": -2,
+        "minZ": -0.005,
+        "maxX": 2,
+        "maxY": 2,
+        "maxZ": 0.9
+      },
+      "dimensionsMm": [
+        4,
+        4,
+        0.905
+      ],
+      "occurrences": 1
+    }
+  ]
+}

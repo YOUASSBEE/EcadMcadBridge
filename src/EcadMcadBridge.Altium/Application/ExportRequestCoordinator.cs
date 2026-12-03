@@ -25,7 +25,7 @@ internal sealed record ExportInvocationResult(
     string? Message = null,
     bool Partial = false,
     IReadOnlyList<string>? SecondaryErrors = null,
-    TopOnlyFilterResult? Selection = null);
+    TwoSidedFilterResult? Selection = null);
 
 internal sealed record ExportRequestResult(
     string RequestId,
@@ -37,7 +37,7 @@ internal sealed record ExportRequestResult(
     string? Message = null,
     bool Partial = false,
     IReadOnlyList<string>? SecondaryErrors = null,
-    TopOnlyFilterResult? Selection = null);
+    TwoSidedFilterResult? Selection = null);
 
 /// <summary>
 /// Request-scoped at-most-once dispatch. The request and its invocation are reserved before the

@@ -1,0 +1,40 @@
+{
+  "schema": "ecad-mcad-bridge/physical-reference-components",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000122",
+  "components": [
+    {
+      "designator": "T1",
+      "componentId": "altium:component:SEHXEQAG",
+      "kind": "Subassembly",
+      "side": "top",
+      "transformZmm": 0.8070011799999999,
+      "bboxMinZmm": 0.807001,
+      "bboxMaxZmm": 6.707001,
+      "lowestGeometryClearanceMm": -0.0,
+      "physicalInterpretation": "THT housing mounted on PCB top; lead geometry above housing bottom"
+    },
+    {
+      "designator": "P1",
+      "componentId": "altium:component:ONSBUKYD",
+      "kind": "Part",
+      "side": "top",
+      "transformZmm": 4.7570008999999995,
+      "bboxMinZmm": 0.807001,
+      "bboxMaxZmm": 13.307001,
+      "lowestGeometryClearanceMm": -0.0,
+      "physicalInterpretation": "THT housing mounted on PCB top; lead geometry above housing bottom"
+    },
+    {
+      "designator": "R1",
+      "componentId": "altium:component:XDNRDAHR",
+      "kind": "Part",
+      "side": "top",
+      "transformZmm": 0.80700118,
+      "bboxMinZmm": 0.807001,
+      "bboxMaxZmm": 1.157001,
+      "lowestGeometryClearanceMm": -0.0,
+      "physicalInterpretation": "SMD body/pads on PCB top; no separate lead void"
+    }
+  ]
+}

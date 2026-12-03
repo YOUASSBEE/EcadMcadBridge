@@ -1,0 +1,161 @@
+{
+  "schema": "ecad-mcad-bridge/br144-fixtures",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "fixtures": {
+    "P1": {
+      "designator": "P1",
+      "bridgeComponentId": "altium:component:ONSBUKYD",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "assetSha256": "cf718f0e6b186eab526cecf054a635d5129460ba2c8efe77629476e1dd90a815",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P1.png"
+    },
+    "P2": {
+      "designator": "P2",
+      "bridgeComponentId": "altium:component:AWBUJNMD",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "assetSha256": "cf718f0e6b186eab526cecf054a635d5129460ba2c8efe77629476e1dd90a815",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P2.png"
+    },
+    "P3": {
+      "designator": "P3",
+      "bridgeComponentId": "altium:component:POUJSYOF",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "assetSha256": "cf718f0e6b186eab526cecf054a635d5129460ba2c8efe77629476e1dd90a815",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P3.png"
+    },
+    "P4": {
+      "designator": "P4",
+      "bridgeComponentId": "altium:component:CUMNEHBW",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "assetSha256": "cf718f0e6b186eab526cecf054a635d5129460ba2c8efe77629476e1dd90a815",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P4.png"
+    },
+    "P5": {
+      "designator": "P5",
+      "bridgeComponentId": "altium:component:IHSIWDUT",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "assetSha256": "cf718f0e6b186eab526cecf054a635d5129460ba2c8efe77629476e1dd90a815",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-P5.png"
+    },
+    "T1": {
+      "designator": "T1",
+      "bridgeComponentId": "altium:component:SEHXEQAG",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM",
+      "assetSha256": "38e3d25f57bdbb0aac2ff0d529af439b0d8c82e3528d7d058a292d3cae6baba4",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-T1.png"
+    },
+    "PCB": {
+      "designator": "PCB",
+      "bridgeComponentId": "board",
+      "assetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt",
+      "assetSha256": "3ade78d5301c30ec375a96627a6ad523ca54ca46e85b798ffd22f6e5e06e1441",
+      "addComponents3Count": 1,
+      "resolved": true,
+      "matchesBeforeSave": true,
+      "matchesAfterReopen": true,
+      "residualMm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "resolvedAfterReopen": true,
+      "pathAfterReopen": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt",
+      "saveReopen": {
+        "saved": true,
+        "reopened": true
+      },
+      "screenshot": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\fixture-PCB.png"
+    }
+  }
+}
