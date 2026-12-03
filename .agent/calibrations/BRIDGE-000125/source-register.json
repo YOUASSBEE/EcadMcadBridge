@@ -1,0 +1,38 @@
+{
+  "schema": "ecad-mcad-bridge/tht-source-register",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000125",
+  "sources": [
+    {
+      "id": "pulse-pa0173nl",
+      "title": "Pulse Electronics SMT Gate Drive Transformers SPM2007",
+      "url": "https://www.datasheets.com/pulse/pa0173nl/datasheet.pdf",
+      "localPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\PA0173NL.pdf",
+      "sha256": "484dba7f634dd656dd2d3ebde05d7fea176e9d8a099df45873f81921057e0ddf",
+      "bytes": 1094696,
+      "retrievedAt": "2026-12-03",
+      "confirmedParameters": [
+        "PA0173NL is SMT",
+        "package 11.8 x 8.8 x 4.0 mm",
+        "5 terminals"
+      ],
+      "relevance": "Disproves the task identity: an SMT transformer cannot be the 5-pin THT T1 on Dev_board."
+    },
+    {
+      "id": "kangnex-wj124",
+      "title": "KANGNEX WJ124-3.81-02P-14-00A",
+      "url": "https://www.lcsc.com/datasheet/C69811.pdf",
+      "localPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\WJ124-3.81-02P.pdf",
+      "sha256": "a28739123b312acce76d836d7d6f68428baaef0c1c50c7a790af9764ec6fb648",
+      "bytes": 10057,
+      "retrievedAt": "2026-12-03",
+      "confirmedParameters": [
+        "2-pin",
+        "3.81 mm pitch",
+        "through-hole"
+      ],
+      "relevance": "Board part is WJ124, not KF128. Downloaded file is an HTML wrapper, not a parsed mechanical drawing.",
+      "limitation": "Lead length and cross-section not extracted."
+    }
+  ]
+}
