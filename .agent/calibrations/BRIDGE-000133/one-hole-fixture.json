@@ -1,0 +1,40 @@
+{
+  "schema": "ecad-mcad-bridge/body-persistence-fixture",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000133",
+  "source": {
+    "boardPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\native\\board-8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc.SLDPRT",
+    "cylindersBefore": 4,
+    "bboxBefore": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ]
+  },
+  "testHole": {
+    "pad": "T1/5",
+    "xmm": 41.775471,
+    "ymm": 38.104265,
+    "radiusMm": 0.75
+  },
+  "apiBody": {
+    "copy2": true,
+    "cutError": 0,
+    "cylindersAfterCut": 5
+  },
+  "persistence": {
+    "method": "IPartDoc.CreateFeatureFromBody3(apiBody,true,0)",
+    "featureName": "Поверхность-Импортированный1",
+    "solidBodies": 0,
+    "saved": true,
+    "reopened": true,
+    "reopenedSolidBodies": 0,
+    "reopenedCylinders": 0
+  },
+  "partSha256": "db5b8234df276e5c42b9d35d3d9e7c9a7127babbc3d02a8a391347f740c6aed9",
+  "stepSha256": "7086eae48841dfa72114e400869c82263ef5c87368e7d03b4bcca4765eddfafd",
+  "result": "Feature created but contains 0 solid bodies; Save/Reopen returns 0 bodies. Persistence failed."
+}

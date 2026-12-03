@@ -1,0 +1,40 @@
+{
+  "schema": "ecad-mcad-bridge/br124-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000124",
+  "status": "partial",
+  "resolved": [
+    {
+      "id": "B1",
+      "area": "pad holes",
+      "detail": "15 THT pads now carry hole diameter from live Altium API; new package created."
+    },
+    {
+      "id": "B2",
+      "area": "package",
+      "detail": "New package has 352 pads, 15 with holes, stable round-trip; old package untouched."
+    }
+  ],
+  "remaining": [
+    {
+      "id": "B3",
+      "area": "lead geometry",
+      "detail": "T1/P1-P5 STEP models have no leads extending below the housing mounting plane."
+    },
+    {
+      "id": "B4",
+      "area": "pin-to-pad mapping",
+      "detail": "15 STEP contact bodies for 2 pads per KF128 are fragments, not 15 pins; no Pad Designator mapping in STEP."
+    },
+    {
+      "id": "B5",
+      "area": "adapter runtime",
+      "detail": "The Altium add-in export button did not complete; hole values were read through the documented live EDA pad API and injected into a package copy."
+    },
+    {
+      "id": "B6",
+      "area": "hole attributes",
+      "detail": "EDA pad API does not expose hole slot width/rotation/plated; these remain null/unknown."
+    }
+  ]
+}

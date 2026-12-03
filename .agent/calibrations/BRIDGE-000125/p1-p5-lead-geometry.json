@@ -1,0 +1,97 @@
+{
+  "schema": "ecad-mcad-bridge/p1-p5-lead-geometry",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000125",
+  "components": [
+    {
+      "designator": "P1",
+      "boardPart": "WJ124-3.81-02P-14-00A",
+      "taskPart": "KF128",
+      "boardPads": 2,
+      "holeDiametersMm": [
+        1.3999972,
+        1.3999972
+      ],
+      "physicalLeadCount": 2,
+      "stepContactFragments": 15,
+      "leadCoordinates": null,
+      "leadProfile": null,
+      "leadBelowMountingPlaneMm": null,
+      "padDesignatorMapping": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Board part WJ124-3.81-02P-14-00A differs from the KF128 STEP product. 15 fragments cannot be mapped to 2 pads without a documented lead drawing."
+    },
+    {
+      "designator": "P2",
+      "boardPart": "WJ124-3.81-02P-14-00A",
+      "taskPart": "KF128",
+      "boardPads": 2,
+      "holeDiametersMm": [
+        1.3999972,
+        1.3999972
+      ],
+      "physicalLeadCount": 2,
+      "stepContactFragments": 15,
+      "leadCoordinates": null,
+      "leadProfile": null,
+      "leadBelowMountingPlaneMm": null,
+      "padDesignatorMapping": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Board part WJ124-3.81-02P-14-00A differs from the KF128 STEP product. 15 fragments cannot be mapped to 2 pads without a documented lead drawing."
+    },
+    {
+      "designator": "P3",
+      "boardPart": "WJ124-3.81-02P-14-00A",
+      "taskPart": "KF128",
+      "boardPads": 2,
+      "holeDiametersMm": [
+        1.3999972,
+        1.3999972
+      ],
+      "physicalLeadCount": 2,
+      "stepContactFragments": 15,
+      "leadCoordinates": null,
+      "leadProfile": null,
+      "leadBelowMountingPlaneMm": null,
+      "padDesignatorMapping": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Board part WJ124-3.81-02P-14-00A differs from the KF128 STEP product. 15 fragments cannot be mapped to 2 pads without a documented lead drawing."
+    },
+    {
+      "designator": "P4",
+      "boardPart": "WJ124-3.81-02P-14-00A",
+      "taskPart": "KF128",
+      "boardPads": 2,
+      "holeDiametersMm": [
+        1.3999972,
+        1.3999972
+      ],
+      "physicalLeadCount": 2,
+      "stepContactFragments": 15,
+      "leadCoordinates": null,
+      "leadProfile": null,
+      "leadBelowMountingPlaneMm": null,
+      "padDesignatorMapping": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Board part WJ124-3.81-02P-14-00A differs from the KF128 STEP product. 15 fragments cannot be mapped to 2 pads without a documented lead drawing."
+    },
+    {
+      "designator": "P5",
+      "boardPart": "WJ124-3.81-02P-14-00A",
+      "taskPart": "KF128",
+      "boardPads": 2,
+      "holeDiametersMm": [
+        1.3999972,
+        1.3999972
+      ],
+      "physicalLeadCount": 2,
+      "stepContactFragments": 15,
+      "leadCoordinates": null,
+      "leadProfile": null,
+      "leadBelowMountingPlaneMm": null,
+      "padDesignatorMapping": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Board part WJ124-3.81-02P-14-00A differs from the KF128 STEP product. 15 fragments cannot be mapped to 2 pads without a documented lead drawing."
+    }
+  ]
+}

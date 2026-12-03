@@ -1,0 +1,26 @@
+{
+  "schema": "ecad-mcad-bridge/board-geometry-comparison",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000131",
+  "status": "Failed",
+  "expectedBbox": [
+    0,
+    0,
+    -1.61400236,
+    70,
+    50,
+    0
+  ],
+  "observedBbox": [
+    0,
+    0,
+    0,
+    70,
+    1.614002,
+    50
+  ],
+  "outlineMatch": false,
+  "thicknessMatch": false,
+  "cutResult": "null",
+  "cylinderCount": 0
+}
