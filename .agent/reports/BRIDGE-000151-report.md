@@ -8,8 +8,8 @@ created: 2026-12-03T00:00:00+03:00
 updated: 2026-12-03T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000151-universal-seating-transform-builder
-commit: PENDING
-pr:
+commit: 04705d6
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/112
 related: [BRIDGE-000150, BRIDGE-000149, BRIDGE-000148, BRIDGE-000147, BRIDGE-000146]
 ---
 
@@ -302,9 +302,10 @@ Evidence: `open-questions.json`.
 ## 13. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000151-universal-seating-transform-builder`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge; #107–#111 остаются
-  открытыми.
+- Implementation commit: `04705d6`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/112 (base `source`).
+- Ветка стоит поверх BRIDGE-000150; merge не выполнялся, #107–#111
+  остаются открытыми.
 
 ## 14. История изменений
 
