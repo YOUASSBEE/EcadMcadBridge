@@ -1,0 +1,13 @@
+{
+  "schema": "ecad-mcad-bridge/br146-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "assemblyShaBefore": "892529d2a8d41b78116a5860a63cfb2308820a1d0221142a2f8f43722d555757",
+  "assemblyShaAfter": "892529d2a8d41b78116a5860a63cfb2308820a1d0221142a2f8f43722d555757",
+  "unchanged": true,
+  "reopened": true,
+  "identities": 131,
+  "boardFixed": true,
+  "tempReferences": [],
+  "missingReferences": []
+}

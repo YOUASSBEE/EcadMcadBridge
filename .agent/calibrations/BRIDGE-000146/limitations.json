@@ -1,0 +1,31 @@
+{
+  "schema": "ecad-mcad-bridge/br146-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "Production Repeat Sync returned NoOp but cleanup could not identify external BridgeCache documents as Bridge-owned; 32 documents remained open and SW-SYNC-CLEANUP-STATUS was raised."
+    },
+    {
+      "id": "L2",
+      "detail": "A second preloaded-session verification hit RPC_E_DISCONNECTED (0x80010108); all COM calls were stopped per the task stop rule. A fresh SOLIDWORKS session is required."
+    },
+    {
+      "id": "L3",
+      "detail": "Required screenshots/visual geometry audit (isometric/top/bottom/side and close-ups) were not captured after the RPC failure."
+    },
+    {
+      "id": "L4",
+      "detail": "The assembly uses the current confirmed placement formulas; 12 occurrences differ from the 119 pre-121 signed reference, as recorded in transform-policy.json. No placement formula was changed."
+    },
+    {
+      "id": "L5",
+      "detail": "J1/J2/L2/T2 are rebuilt persistent assets from BRIDGE-000145, not byte-identical to the lost 119 nested documents (D-042)."
+    },
+    {
+      "id": "L6",
+      "detail": "The 3 geometryless occurrences use the existing 119 empty parts copied byte-identical to BridgeCache; they contain no solid bodies."
+    }
+  ]
+}

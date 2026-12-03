@@ -1,0 +1,21 @@
+{
+  "schema": "ecad-mcad-bridge/br146-geometry",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "counts": {
+    "logical": 130,
+    "part": 122,
+    "subassembly": 5,
+    "geometryless": 3,
+    "identities": 131,
+    "board": 1
+  },
+  "bodyCountMismatches": [],
+  "maxTransformTranslationMm": 0,
+  "maxTransformRotation": 0,
+  "tempReferences": [],
+  "missingReferences": [],
+  "boardFixed": true,
+  "visualAudit": "not completed: all COM calls were stopped after RPC_E_DISCONNECTED; a fresh SOLIDWORKS session is required for screenshots/top/bottom/side/close-ups.",
+  "screenshots": []
+}

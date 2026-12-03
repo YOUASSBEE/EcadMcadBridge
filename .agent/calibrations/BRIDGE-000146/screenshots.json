@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br146-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "screenshots": [],
+  "note": "Not captured: RPC_E_DISCONNECTED (0x80010108) stopped all COM calls. Required views remain pending in a fresh session."
+}

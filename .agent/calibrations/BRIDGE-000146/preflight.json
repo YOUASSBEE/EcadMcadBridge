@@ -1,0 +1,78 @@
+{
+  "schema": "ecad-mcad-bridge/br146-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "base": {
+    "task": "BRIDGE-000145",
+    "head": "1593d80",
+    "pr": 106
+  },
+  "branch": "agent/BRIDGE-000146-full-devboard-reconstruction",
+  "openPrs": "95-106 open, not merged",
+  "solidWorks": {
+    "pid": 21836,
+    "startedAt": "2026-12-03T20:00:09"
+  },
+  "source119": {
+    "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+    "sidecarSha256": "405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504"
+  },
+  "counts": {
+    "logical": 130,
+    "part": 122,
+    "subassembly": 5,
+    "geometryless": 3,
+    "board": 1,
+    "identities": 131
+  },
+  "targets": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "T1",
+    "PCB"
+  ],
+  "nonTargetParts": 21,
+  "rebuiltSubassemblies": [
+    "J1",
+    "J2",
+    "L2",
+    "T2"
+  ],
+  "uniqueCacheAssets": 31,
+  "geometrylessPlaceholder": {
+    "policy": "The existing 119 empty parts were copied byte-identical to BridgeCache; they contain no solid bodies and are logical placeholders only."
+  },
+  "tempReferences": 0,
+  "issues": [],
+  "passed": false,
+  "assembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+    "sha256": "892529d2a8d41b78116a5860a63cfb2308820a1d0221142a2f8f43722d555757",
+    "sidecarSha256": "e45044e5c06cb4df2dc8fdcd51f769e44f374d37e94fced8c94aa961c9db594e"
+  },
+  "transformPolicy": {
+    "deltaFrom119Count": 12,
+    "note": "current confirmed formulas; see transform-policy.json"
+  },
+  "geometry": {
+    "maxTransformTranslationMm": 0,
+    "maxTransformRotation": 0,
+    "bodyCountMismatches": [],
+    "tempReferences": 0,
+    "missingReferences": 0
+  },
+  "repeatSync": {
+    "previewNoOp": 130,
+    "preserve": 130,
+    "updated": 0,
+    "added": 0,
+    "skipped": 130,
+    "conflicts": 0,
+    "cleanupStatusFailure": true
+  },
+  "rpcIncident": "RPC_E_DISCONNECTED (0x80010108) on the preloaded repeat-sync attempt; COM stopped.",
+  "status": "blocked"
+}

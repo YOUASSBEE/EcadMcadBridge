@@ -1,0 +1,202 @@
+{
+  "schema": "ecad-mcad-bridge/br146-transform-policy",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "source": "SolidWorksPlacementRequestBuilder.Build(package ce9bf18d, catalog, includeBottom=true)",
+  "note": "The 119 sidecar is the pre-121 signed reference. BRIDGE-000146 uses the current confirmed placement formulas; no formula was changed in this task.",
+  "deltaCount": 12,
+  "deltas": [
+    {
+      "designator": "C12",
+      "side": "Top",
+      "newTranslationMm": [
+        18.11204658,
+        2.37466378,
+        1.44400016
+      ],
+      "old119TranslationMm": [
+        18.11204658,
+        2.37466378,
+        1.40999972
+      ],
+      "maxComponentDeltaMm": 0.03400044,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "J1",
+      "side": "Top",
+      "newTranslationMm": [
+        66.08494784,
+        38.50232838,
+        0.80800194
+      ],
+      "old119TranslationMm": [
+        66.08494784,
+        38.50232838,
+        0.80600042
+      ],
+      "maxComponentDeltaMm": 0.00200152,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "J2",
+      "side": "Top",
+      "newTranslationMm": [
+        12.30000842,
+        32.40000124,
+        0.80800194
+      ],
+      "old119TranslationMm": [
+        12.30000842,
+        32.40000124,
+        0.80600042
+      ],
+      "maxComponentDeltaMm": 0.00200152,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "P1",
+      "side": "Top",
+      "newTranslationMm": [
+        3.90000744,
+        29.59999922,
+        4.7570009
+      ],
+      "old119TranslationMm": [
+        3.90000744,
+        29.59999922,
+        -3.14299854
+      ],
+      "maxComponentDeltaMm": 7.89999944,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "P2",
+      "side": "Top",
+      "newTranslationMm": [
+        66.1000075,
+        33.71000116,
+        4.7570009
+      ],
+      "old119TranslationMm": [
+        66.1000075,
+        33.71000116,
+        -3.14299854
+      ],
+      "maxComponentDeltaMm": 7.89999944,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "P3",
+      "side": "Top",
+      "newTranslationMm": [
+        3.90000744,
+        21.9899992,
+        4.7570009
+      ],
+      "old119TranslationMm": [
+        3.90000744,
+        21.9899992,
+        -3.14299854
+      ],
+      "maxComponentDeltaMm": 7.89999944,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "P4",
+      "side": "Top",
+      "newTranslationMm": [
+        66.1000075,
+        26.10000114,
+        4.7570009
+      ],
+      "old119TranslationMm": [
+        66.1000075,
+        26.10000114,
+        -3.14299854
+      ],
+      "maxComponentDeltaMm": 7.89999944,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "P5",
+      "side": "Top",
+      "newTranslationMm": [
+        3.90000744,
+        14.38999916,
+        4.7570009
+      ],
+      "old119TranslationMm": [
+        3.90000744,
+        14.38999916,
+        -3.14299854
+      ],
+      "maxComponentDeltaMm": 7.89999944,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "Q5",
+      "side": "Top",
+      "newTranslationMm": [
+        14.75461362,
+        21.74999968,
+        0.8820023
+      ],
+      "old119TranslationMm": [
+        14.75461362,
+        21.74999968,
+        0.73200006
+      ],
+      "maxComponentDeltaMm": 0.15000224,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "Q6",
+      "side": "Top",
+      "newTranslationMm": [
+        12.25637884,
+        21.76599914,
+        0.8820023
+      ],
+      "old119TranslationMm": [
+        12.25637884,
+        21.76599914,
+        0.73200006
+      ],
+      "maxComponentDeltaMm": 0.15000224,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "T1",
+      "side": "Top",
+      "newTranslationMm": [
+        33.5854802,
+        42.5442634,
+        0.80700118
+      ],
+      "old119TranslationMm": [
+        33.5854802,
+        42.5442634,
+        -1.9675983
+      ],
+      "maxComponentDeltaMm": 2.77459948,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    },
+    {
+      "designator": "U3",
+      "side": "Top",
+      "newTranslationMm": [
+        17.25001122,
+        26.25000592,
+        0.81200244
+      ],
+      "old119TranslationMm": [
+        17.25001122,
+        26.25000592,
+        0.80199992
+      ],
+      "maxComponentDeltaMm": 0.01000252,
+      "reason": "current confirmed placement formula (BRIDGE-000136/139/140); not a BRIDGE-000146 change"
+    }
+  ]
+}

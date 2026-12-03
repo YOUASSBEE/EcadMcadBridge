@@ -1907,3 +1907,43 @@ Fail-closed проверки не ослаблены.
 - Будущая production-задача должна решить, как обрабатывать фиксированный
   `Rx=90°` и отсутствие SDK body ID; текущий builder обязан и далее отклонять
   Bottom.
+
+---
+
+## D-042 — Fresh import and reconstruction of J1/J2/L2/T2 native subassemblies
+
+**Статус:** Accepted (operator instruction, BRIDGE-000145/000146).
+
+**Контекст.** Полная 119 Assembly ссылалась на пять native subassembly
+(`J1`, `J2`, `L2`, `T1`, `T2`), чьи nested `.SLDASM` лежали в
+`Temp\swx13464\IC~~`. Эти документы были утеряны безвозвратно: их не было
+ни в Temp, ни в Recycle Bin, ни в backup-каталогах. `T1` уже пересоздан в
+BRIDGE-000136; для `J1/J2/L2/T2` точный перенос стал невозможен.
+
+**Решение.** Оператор разрешил новый импорт из подтверждённого Exchange
+Package `ce9bf18d-c9ad-46a8-9a22-2f024623fdf6`.
+
+1. BRIDGE-000145 выполнил свежий импорт; для `J1/J2/L2/T2` взята
+   импортированная `flat-*.SLDPRT` (1 solid body).
+2. Native-контейнеры пересобраны с identity-трансформом: `J1/J2` — два
+   уровня, `L2/T2` — три, что совпадает с `nestedChildren` BRIDGE-000119.
+3. Проверено: body count, локальный bbox и placed bbox после
+   `appliedTransform` 119; residual ≤ 5×10⁻⁷ мм. Все зависимости
+   указывают в `BridgeCache`, Temp-ссылок нет.
+4. Пересобранные assets **не byte-identical** утраченным 119-документам.
+   Их provenance записан в BRIDGE-000145 manifest как `migrated_rebuilt`.
+5. BRIDGE-000146 использует эти persistent assets; повторная
+   реконструкция геометрии не выполняется.
+
+**Следствия.**
+
+- Для аудита `J1/J2/L2/T2` использовать SHA/provenance BRIDGE-000145, а не
+  SHA 119: исходные nested-документы утрачены.
+- `representationKind`, `nestedChildren`, body count и placed bbox
+  сохранены; identity contract (`BridgeOccurrenceId`/`BridgeComponentId`)
+  не менялся.
+- Исходные PcbDoc, BRIDGE-119/136/139/144 acceptance artifacts не
+  изменяются.
+- Полная сборка BRIDGE-000146 остаётся заблокированной не из-за этого
+  решения, а из-за production Sync cleanup и RPC-инцидента; см. отчёт
+  BRIDGE-000146.
