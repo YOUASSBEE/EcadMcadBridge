@@ -1,0 +1,44 @@
+{
+  "schema": "ecad-mcad-bridge/br125-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000125",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "T1 identity",
+      "detail": "Task says PA0173NL, but the board T1 is MDM15-1V05M. PA0173NL is an SMT transformer."
+    },
+    {
+      "id": "B2",
+      "area": "T1 source",
+      "detail": "No official mechanical drawing or STEP for MDM15-1V05M was found; STEP contacts do not extend below housing."
+    },
+    {
+      "id": "B3",
+      "area": "P1-P5 identity",
+      "detail": "Board part is WJ124-3.81-02P-14-00A, while STEP is a generic KF128 model."
+    },
+    {
+      "id": "B4",
+      "area": "P1-P5 leads",
+      "detail": "15 STEP contact fragments cannot be mapped to 2 pads without an official WJ124 lead drawing."
+    },
+    {
+      "id": "B5",
+      "area": "mapping",
+      "detail": "No Pad Designator in STEP and no proven lead coordinates; nearest-neighbour mapping is prohibited."
+    },
+    {
+      "id": "B6",
+      "area": "CAD",
+      "detail": "No derived STEP or THT Assembly created because lead geometry is unconfirmed."
+    }
+  ],
+  "notDone": [
+    "No invented lead length",
+    "No individual Z offset",
+    "No fake contacts",
+    "No mapping by proximity"
+  ]
+}

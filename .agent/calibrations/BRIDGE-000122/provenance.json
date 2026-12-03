@@ -1,0 +1,17 @@
+{
+  "schema": "ecad-mcad-bridge/physical-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000122",
+  "confirmed": [
+    "All 130 occurrences have a measured bbox relative to the PCB surfaces.",
+    "T1, P1-P5 body mounting planes measured from solid bodies at 121.",
+    "L1 multi-body support measured: body 0.2254 mm above PCB, lowest lead/pad body 0.0254 mm above PCB.",
+    "All top components have lowest geometry within 0.0254 mm of PCB top.",
+    "All bottom components have highest geometry at or below PCB bottom."
+  ],
+  "provenanceIncomplete": [
+    "Pad/drill hole geometry is absent from the package snapshot.",
+    "T1/P1-P5 STEP lead bodies do not extend below the housing bottom, so lead-through-hole alignment is not proven."
+  ],
+  "disposition": "Body-to-PCB mounting plane is confirmed. Lead-to-hole alignment remains ProvenanceIncomplete."
+}
