@@ -8,8 +8,8 @@ created: 2026-12-03T22:40:00+03:00
 updated: 2026-12-03T22:40:00+03:00
 base: source
 branch: agent/BRIDGE-000129-drill-center-accuracy
-commit: PENDING
-pr:
+commit: 3001a78
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/91
 related: [BRIDGE-000128, BRIDGE-000126, BRIDGE-000124]
 ---
 
@@ -127,8 +127,9 @@ Assembly/sidecar SHA стабильны. Инцидент зафиксирова
 
 ## 10. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `3001a78`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/91 (base `source`).
+- Ветка стоит поверх BRIDGE-000128 (#90); merge не выполнялся.
 
 ## 11. История
 
