@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/tht-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000121",
+  "confirmed": [
+    "STEP body local geometry and assembly transforms measured from SOLIDWORKS bodies.",
+    "StandoffHeight and ModelState.Dz read from the package component model catalog.",
+    "Mounting plane local Z for each component measured from the lowest structural body.",
+    "PCB top surface from BoardSnapshot.Properties.Thickness."
+  ],
+  "incomplete": [
+    "Pad/hole geometry: the package snapshot does not contain drill/hole fields.",
+    "Lead-to-hole alignment: STEP contact bodies do not extend below the housing bottom."
+  ],
+  "provenanceIncompleteDesignators": [
+    "T1",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "noFabricatedLeadLength": true
+}
