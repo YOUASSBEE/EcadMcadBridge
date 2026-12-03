@@ -1,0 +1,18 @@
+{
+  "schema": "ecad-mcad-bridge/br138-plan-source",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000138",
+  "packagePlan": {
+    "requests": 112,
+    "top": 112,
+    "bottom": 0,
+    "matchedSidecar": 95,
+    "mismatches": 17,
+    "reason": "The package-derived plan has 112 requests (no Bottom calibration catalog) and 17 mismatches: BRIDGE-000121 standoff corrections, geometryless empty parts, and subassembly native names. Applying it would change placement/geometry, which is forbidden."
+  },
+  "confirmedPlan": {
+    "requests": 130,
+    "source": "BRIDGE-000119 sidecar entities (ComponentId, BodyOrdinal, NativePartFileName, AppliedTransform)",
+    "note": "The production Preview and Sync services are used unchanged; only the placement plan source is the confirmed state, so Repeat Sync re-applies exactly the saved transforms."
+  }
+}

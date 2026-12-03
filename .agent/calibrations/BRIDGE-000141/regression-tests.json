@@ -1,0 +1,12 @@
+{
+  "schema": "ecad-mcad-bridge/br141-regression-tests",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "newTests": [],
+  "results": {
+    "core": "283/283",
+    "altium": "321/321",
+    "solidworks": "449/449",
+    "total": "1053/1053"
+  }
+}

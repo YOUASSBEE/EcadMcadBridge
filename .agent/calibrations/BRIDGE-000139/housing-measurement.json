@@ -1,0 +1,1383 @@
+{
+  "schema": "ecad-mcad-bridge/br139-housing-measurement",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000136\\tht-pcb-assembly.SLDASM",
+  "boardTopMm": 0.807001,
+  "components": [
+    {
+      "designator": "P1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "componentId": 28,
+      "isSubassembly": false,
+      "bodyCount": 17,
+      "housing": {
+        "localBoxMm": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "localVolume": 398.651,
+        "assemblyMinZ": 0.807001,
+        "assemblyMaxZ": 13.307001,
+        "bottomRelativeToBoardTopMm": 0
+      },
+      "bodies": [
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.73254,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.980912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": -0.9,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": 0.9,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": -2.404741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": 1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": -6.214741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": -1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.093479,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.240631,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.160664,
+            "minZ": 6.358313,
+            "maxX": 1.906,
+            "maxY": 0.067745,
+            "maxZ": 6.673671
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.115314,
+          "assemblyMaxZ": 11.430672
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.350507,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.598879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": -0.169944,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.510838,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.674912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -1.96767,
+            "minZ": 5.735293,
+            "maxX": 1.906,
+            "maxY": -0.58386,
+            "maxZ": 6.750376
+          },
+          "localVolume": 0.001,
+          "assemblyMinZ": 10.492294,
+          "assemblyMaxZ": 11.507377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.13337,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.041699,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.260516,
+            "minZ": 5.77688,
+            "maxX": 1.906,
+            "maxY": 0.469663,
+            "maxZ": 6.097385
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.533881,
+          "assemblyMaxZ": 10.854386
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": -0.173141,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.128805,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.292879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.71,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": -2.91,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.997834,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 1.27233,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.615801,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.890297,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        }
+      ]
+    },
+    {
+      "designator": "P4",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "componentId": 31,
+      "isSubassembly": false,
+      "bodyCount": 17,
+      "housing": {
+        "localBoxMm": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "localVolume": 398.651,
+        "assemblyMinZ": 0.807001,
+        "assemblyMaxZ": 13.307001,
+        "bottomRelativeToBoardTopMm": 0
+      },
+      "bodies": [
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.73254,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.980912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": -0.9,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": 0.9,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": -2.404741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": 1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": -6.214741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": -1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.093479,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.240631,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.160664,
+            "minZ": 6.358313,
+            "maxX": 1.906,
+            "maxY": 0.067745,
+            "maxZ": 6.673671
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.115314,
+          "assemblyMaxZ": 11.430672
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.350507,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.598879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": -0.169944,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.510838,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.674912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -1.96767,
+            "minZ": 5.735293,
+            "maxX": 1.906,
+            "maxY": -0.58386,
+            "maxZ": 6.750376
+          },
+          "localVolume": 0.001,
+          "assemblyMinZ": 10.492294,
+          "assemblyMaxZ": 11.507377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.13337,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.041699,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.260516,
+            "minZ": 5.77688,
+            "maxX": 1.906,
+            "maxY": 0.469663,
+            "maxZ": 6.097385
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.533881,
+          "assemblyMaxZ": 10.854386
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": -0.173141,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.128805,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.292879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.71,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": -2.91,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.997834,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 1.27233,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.615801,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.890297,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        }
+      ]
+    },
+    {
+      "designator": "P2",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "componentId": 29,
+      "isSubassembly": false,
+      "bodyCount": 17,
+      "housing": {
+        "localBoxMm": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "localVolume": 398.651,
+        "assemblyMinZ": 0.807001,
+        "assemblyMaxZ": 13.307001,
+        "bottomRelativeToBoardTopMm": 0
+      },
+      "bodies": [
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.73254,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.980912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": -0.9,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": 0.9,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": -2.404741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": 1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": -6.214741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": -1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.093479,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.240631,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.160664,
+            "minZ": 6.358313,
+            "maxX": 1.906,
+            "maxY": 0.067745,
+            "maxZ": 6.673671
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.115314,
+          "assemblyMaxZ": 11.430672
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.350507,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.598879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": -0.169944,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.510838,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.674912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -1.96767,
+            "minZ": 5.735293,
+            "maxX": 1.906,
+            "maxY": -0.58386,
+            "maxZ": 6.750376
+          },
+          "localVolume": 0.001,
+          "assemblyMinZ": 10.492294,
+          "assemblyMaxZ": 11.507377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.13337,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.041699,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.260516,
+            "minZ": 5.77688,
+            "maxX": 1.906,
+            "maxY": 0.469663,
+            "maxZ": 6.097385
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.533881,
+          "assemblyMaxZ": 10.854386
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": -0.173141,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.128805,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.292879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.71,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": -2.91,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.997834,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 1.27233,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.615801,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.890297,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        }
+      ]
+    },
+    {
+      "designator": "P3",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "componentId": 30,
+      "isSubassembly": false,
+      "bodyCount": 17,
+      "housing": {
+        "localBoxMm": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "localVolume": 398.651,
+        "assemblyMinZ": 0.807001,
+        "assemblyMaxZ": 13.307001,
+        "bottomRelativeToBoardTopMm": 0
+      },
+      "bodies": [
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.73254,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.980912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": -0.9,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": 0.9,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": -2.404741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": 1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": -6.214741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": -1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.093479,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.240631,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.160664,
+            "minZ": 6.358313,
+            "maxX": 1.906,
+            "maxY": 0.067745,
+            "maxZ": 6.673671
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.115314,
+          "assemblyMaxZ": 11.430672
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.350507,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.598879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": -0.169944,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.510838,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.674912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -1.96767,
+            "minZ": 5.735293,
+            "maxX": 1.906,
+            "maxY": -0.58386,
+            "maxZ": 6.750376
+          },
+          "localVolume": 0.001,
+          "assemblyMinZ": 10.492294,
+          "assemblyMaxZ": 11.507377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.13337,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.041699,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.260516,
+            "minZ": 5.77688,
+            "maxX": 1.906,
+            "maxY": 0.469663,
+            "maxZ": 6.097385
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.533881,
+          "assemblyMaxZ": 10.854386
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": -0.173141,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.128805,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.292879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.71,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": -2.91,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.997834,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 1.27233,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.615801,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.890297,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        }
+      ]
+    },
+    {
+      "designator": "T1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM",
+      "componentId": 33,
+      "isSubassembly": true,
+      "bodyCount": 10,
+      "housing": {
+        "localBoxMm": {
+          "minX": -7.25,
+          "minY": 0,
+          "minZ": -3.4,
+          "maxX": 7.25,
+          "maxY": 2.95,
+          "maxZ": 3.4
+        },
+        "localVolume": 290.87,
+        "assemblyMinZ": 0.807001,
+        "assemblyMaxZ": 3.757001,
+        "bottomRelativeToBoardTopMm": 0
+      },
+      "bodies": [
+        {
+          "localBoxMm": {
+            "minX": 92.9,
+            "minY": 72.9,
+            "minZ": -1.24632,
+            "maxX": 108.65,
+            "maxY": 84.6,
+            "maxZ": 0
+          },
+          "localVolume": 229.666,
+          "assemblyMinZ": 3.02432,
+          "assemblyMaxZ": 4.270639
+        },
+        {
+          "localBoxMm": {
+            "minX": 87,
+            "minY": 98.29,
+            "minZ": -0.817319,
+            "maxX": 104.204,
+            "maxY": 109.99,
+            "maxZ": 0
+          },
+          "localVolume": 164.515,
+          "assemblyMinZ": 4.270639,
+          "assemblyMaxZ": 5.087958
+        },
+        {
+          "localBoxMm": {
+            "minX": -7.25,
+            "minY": 0,
+            "minZ": -3.4,
+            "maxX": 7.25,
+            "maxY": 2.95,
+            "maxZ": 3.4
+          },
+          "localVolume": 290.87,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 3.757001
+        },
+        {
+          "localBoxMm": {
+            "minX": 87,
+            "minY": 98.29,
+            "minZ": -0.817319,
+            "maxX": 104.204,
+            "maxY": 109.99,
+            "maxZ": 0
+          },
+          "localVolume": 164.515,
+          "assemblyMinZ": 2.207001,
+          "assemblyMaxZ": 3.02432
+        },
+        {
+          "localBoxMm": {
+            "minX": -3.7,
+            "minY": -0.9,
+            "minZ": -0.9,
+            "maxX": 0,
+            "maxY": 0.9,
+            "maxZ": 0.9
+          },
+          "localVolume": 11.988,
+          "assemblyMinZ": 1.070639,
+          "assemblyMaxZ": 4.770639
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.5,
+            "minY": -0.9,
+            "minZ": -0.9,
+            "maxX": 0,
+            "maxY": 0.9,
+            "maxZ": 0.9
+          },
+          "localVolume": 14.58,
+          "assemblyMinZ": 1.087958,
+          "assemblyMaxZ": 5.587958
+        },
+        {
+          "localBoxMm": {
+            "minX": -3.7,
+            "minY": -0.9,
+            "minZ": -0.9,
+            "maxX": 0,
+            "maxY": 0.9,
+            "maxZ": 0.9
+          },
+          "localVolume": 11.988,
+          "assemblyMinZ": 1.070639,
+          "assemblyMaxZ": 4.770639
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.5,
+            "minY": -0.9,
+            "minZ": -0.9,
+            "maxX": 0,
+            "maxY": 0.9,
+            "maxZ": 0.9
+          },
+          "localVolume": 14.58,
+          "assemblyMinZ": 1.087958,
+          "assemblyMaxZ": 5.587958
+        },
+        {
+          "localBoxMm": {
+            "minX": -7.25,
+            "minY": 0,
+            "minZ": -3.4,
+            "maxX": 7.25,
+            "maxY": 2.95,
+            "maxZ": 3.4
+          },
+          "localVolume": 290.87,
+          "assemblyMinZ": 3.757001,
+          "assemblyMaxZ": 6.707001
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.5,
+            "minY": -0.9,
+            "minZ": -0.9,
+            "maxX": 0,
+            "maxY": 0.9,
+            "maxZ": 0.9
+          },
+          "localVolume": 14.58,
+          "assemblyMinZ": 1.087958,
+          "assemblyMaxZ": 5.587958
+        }
+      ]
+    },
+    {
+      "designator": "P5",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "componentId": 32,
+      "isSubassembly": false,
+      "bodyCount": 17,
+      "housing": {
+        "localBoxMm": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "localVolume": 398.651,
+        "assemblyMinZ": 0.807001,
+        "assemblyMaxZ": 13.307001,
+        "bottomRelativeToBoardTopMm": 0
+      },
+      "bodies": [
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.73254,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.980912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": -0.9,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": 0.9,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": -2.404741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": 1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": -6.214741,
+            "minY": -3.9,
+            "minZ": -3.95,
+            "maxX": -1.905,
+            "maxY": 3.5,
+            "maxZ": 8.55
+          },
+          "localVolume": 398.651,
+          "assemblyMinZ": 0.807001,
+          "assemblyMaxZ": 13.307001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.093479,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.240631,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.160664,
+            "minZ": 6.358313,
+            "maxX": 1.906,
+            "maxY": 0.067745,
+            "maxZ": 6.673671
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.115314,
+          "assemblyMaxZ": 11.430672
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.350507,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.598879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": -0.169944,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.510838,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 0.674912,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -1.96767,
+            "minZ": 5.735293,
+            "maxX": 1.906,
+            "maxY": -0.58386,
+            "maxZ": 6.750376
+          },
+          "localVolume": 0.001,
+          "assemblyMinZ": 10.492294,
+          "assemblyMaxZ": 11.507377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.13337,
+            "minZ": 5.874357,
+            "maxX": 1.906,
+            "maxY": 0.041699,
+            "maxZ": 6.102376
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.631358,
+          "assemblyMaxZ": 10.859377
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.260516,
+            "minZ": 5.77688,
+            "maxX": 1.906,
+            "maxY": 0.469663,
+            "maxZ": 6.097385
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.533881,
+          "assemblyMaxZ": 10.854386
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": -0.334018,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": -0.173141,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.128805,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.292879,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        },
+        {
+          "localBoxMm": {
+            "minX": -4.71,
+            "minY": 2,
+            "minZ": 2.55,
+            "maxX": -2.91,
+            "maxY": 3.3,
+            "maxZ": 2.85
+          },
+          "localVolume": 0.702,
+          "assemblyMinZ": 7.307001,
+          "assemblyMaxZ": 7.607001
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.997834,
+            "minZ": 5.879504,
+            "maxX": 1.906,
+            "maxY": 1.27233,
+            "maxZ": 6.184569
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 10.636505,
+          "assemblyMaxZ": 10.94157
+        },
+        {
+          "localBoxMm": {
+            "minX": 1.905,
+            "minY": 0.615801,
+            "minZ": 6.363459,
+            "maxX": 1.906,
+            "maxY": 0.890297,
+            "maxZ": 6.668524
+          },
+          "localVolume": 0,
+          "assemblyMinZ": 11.12046,
+          "assemblyMaxZ": 11.425525
+        }
+      ]
+    }
+  ],
+  "note": "Measured from the persistent-asset copy with full component/subassembly transformation; housing selected by largest local volume."
+}

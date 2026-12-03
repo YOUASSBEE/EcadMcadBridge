@@ -1,0 +1,15 @@
+{
+  "schema": "ecad-mcad-bridge/tht-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000128",
+  "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000128\\tht-visual-assembly.SLDASM",
+  "assemblySha256": "b2f48469bf3800fc2345ca91245e292e3aa224256588633cedd303479fdd5836",
+  "saved": true,
+  "closed": true,
+  "reopened": true,
+  "verifiedOccurrences": 130,
+  "totalOccurrences": 130,
+  "allTransformsResidualZero": true,
+  "boardGetId": 159,
+  "boardFixed": true
+}

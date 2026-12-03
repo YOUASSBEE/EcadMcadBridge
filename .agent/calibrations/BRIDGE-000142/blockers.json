@@ -1,0 +1,28 @@
+{
+  "schema": "ecad-mcad-bridge/br142-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000142",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "CAD",
+      "detail": "IComponent2.SetTransformAndSolve3 returned RPC_E_SERVERFAULT (0x80010105) on the full 119-based copy. No 142 assembly was saved. Needs a fresh SOLIDWORKS session and a safer transform sequence (set transform before ReplaceReference, or use Transform2 after the new reference resolves, or rebuild the 7 in a new assembly)."
+    },
+    {
+      "id": "B2",
+      "area": "persistent assets",
+      "detail": "The 123 non-target occurrences still reference the 119 native import cache (Temp\\bridge-117-import / bridge-118-runtime); they are not BridgeCache persistent assets. A full persistent copy of all 130 assets was not made."
+    },
+    {
+      "id": "B3",
+      "area": "placement",
+      "detail": "The 119 transforms for P1-P5 and T1 are the pre-121 signed values (Z -3.14299854 / -1.9675983); the 136/140 corrected values (Z 4.7570009 / 0.80700118) could not be persisted into a new full assembly."
+    },
+    {
+      "id": "B4",
+      "area": "acceptance",
+      "detail": "No 130/131 identity audit, visual/geometric audit, Save/Reopen, Repeat Sync or screenshots were possible on a persisted 142 assembly."
+    }
+  ]
+}

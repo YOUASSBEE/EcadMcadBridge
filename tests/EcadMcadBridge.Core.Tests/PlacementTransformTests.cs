@@ -522,6 +522,37 @@ public sealed class PlacementTransformTests
     }
 
     [Fact]
+    public void Top_NegativeStandoffIsAppliedAsClearance()
+    {
+        var result = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            0,
+            side: ComponentSide.Top,
+            projection: BodyProjection.Top,
+            calibration: Calibration,
+            standoff: -3.95));
+
+        Assert.True(result.IsSupported);
+        Assert.Equal(3.95, result.Transform!.Value[2, 3], precision: 9);
+    }
+
+    [Fact]
+    public void Top_DuplicateNegativeStandoffAndDzKeepsModelOffset()
+    {
+        var result = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            0,
+            side: ComponentSide.Top,
+            projection: BodyProjection.Top,
+            state: new ModelStateInput(0, 0, 0, -1.38729974),
+            calibration: Calibration,
+            standoff: -1.38729974));
+
+        Assert.True(result.IsSupported);
+        Assert.Equal(0.0, result.Transform!.Value[2, 3], precision: 9);
+    }
+
+    [Fact]
     public void Projection_StandoffMovesBodyFromTheSelectedSurface()
     {
         var top = PlacementTransformBuilder.Build(CreateRequest(
@@ -636,6 +667,35 @@ public sealed class PlacementTransformTests
     // ---------------------------------------------------------------------
     // Helpers
     // ---------------------------------------------------------------------
+
+    [Fact]
+    public void TopStandoff_UsesSignedMagnitudeAndIndependentDz()
+    {
+        // BRIDGE-000139 measured source values (package models.json):
+        //   P1-P5: StandoffHeight = -3.94999972, Dz = 0
+        //   T1:    StandoffHeight = -1.38729974, Dz = -1.38729974
+        // The board top is 0.80700118 mm. The housing body's local min Z is then
+        //   P: -3.95,  T1: -3.4 (after the model rotation), and the measured
+        // assembly housing bottom is exactly 0.807001 for both.
+        var p = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(0, 0),
+            0,
+            topZ: 0.80700118,
+            standoff: -3.94999972,
+            calibration: Calibration));
+        Assert.True(p.IsSupported);
+        Assert.Equal(4.7570009, p.Transform!.Value[2, 3], 6);
+
+        var t1 = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(0, 0),
+            0,
+            state: new ModelStateInput(90, 0, -90, -1.38729974),
+            topZ: 0.80700118,
+            standoff: -1.38729974,
+            calibration: Calibration));
+        Assert.True(t1.IsSupported);
+        Assert.Equal(0.80700118, t1.Transform!.Value[2, 3], 6);
+    }
 
     private static PlacementTransformRequest CreateRequest(
         Vector2Mm position,

@@ -1,0 +1,60 @@
+{
+  "schema": "ecad-mcad-bridge/solid-body-persistence-fixture",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000134",
+  "source": {
+    "cylinders": 4,
+    "bboxMm": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ]
+  },
+  "testHole": {
+    "pad": "T1/5",
+    "xmm": 41.775471,
+    "ymm": 38.104265,
+    "radiusMm": 0.75
+  },
+  "cutError": 0,
+  "apiBodyCylinders": 5,
+  "persistence": {
+    "method": "IPartDoc.CreateFeatureFromBody3(apiBody, false, 0)",
+    "featureName": "Импортированный1",
+    "isBase2": true
+  },
+  "saved": {
+    "solids": 1,
+    "surfaces": 0,
+    "cylinders": 5,
+    "bboxMm": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ]
+  },
+  "reopened": {
+    "success": true,
+    "solids": 1,
+    "surfaces": 0,
+    "cylinders": 5,
+    "bboxMm": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ]
+  },
+  "result": "PASSED. One THT hole persisted as a solid body and survived Save/Reopen.",
+  "partSha256": "c69474b63cdfea0d1b4cffc2b2bc197d41640e99c5c0368498ed8675a54d81fa",
+  "stepSha256": "721949d44937dadb0d0309e33f9a76ba6c8918220c786a16f9d5d983e6ab4331",
+  "note": "Result JSON was not written because the harness read feature.Name after CloseDoc and hit RPC_E_DISCONNECTED; geometry checks had already completed and the files were saved."
+}

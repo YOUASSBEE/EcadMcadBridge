@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br139-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "The live Altium MCP script was not running. The read-only package models.json (documented SDK export of Dev_board.PcbDoc) is the authoritative source; the PcbDoc was not modified."
+    },
+    {
+      "id": "L2",
+      "detail": "The BRIDGE-000119 read-only reference still contains the pre-121 signed transforms and sinks; it is intentionally not modified."
+    },
+    {
+      "id": "L3",
+      "detail": "P2/P4 drill center remains unconfirmed; no offsets applied."
+    },
+    {
+      "id": "L4",
+      "detail": "Visual placement does not prove physical lead passage; STEP leads are not a mounting surface."
+    },
+    {
+      "id": "L5",
+      "detail": "Production Bottom placement remains disabled."
+    }
+  ]
+}

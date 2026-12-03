@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br140-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000140",
+  "files": [],
+  "summary": "No production builder change. The existing 136/139 placement already matches the Altium placed bodies for P1-P5 and the T1 housing/XY/Z-max; only measurements and screenshots were added."
+}
