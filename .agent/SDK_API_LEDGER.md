@@ -493,3 +493,9 @@ R1 дополнительно подтвердил enumerate/close-only-created 
 | S-023 | `Body2 IBody2.Copy2(bool)`; `Body IModeler.CreateBodyFromCyl(double[])`; `Body IBody2.Operations2(int, Body, out int)` with `SWBODYCUT` | SOLIDWORKS 2026 SP3.2 runtime; 15/15 cuts `error=0`, 19 cylinders, bbox unchanged | confirmed |
 | S-024 | `Feature IPartDoc.CreateFeatureFromBody3(object, bool MakeRefSurface, int)`; `bool IFeature.IsBase2()` | `false` for MakeRefSurface -> 1 solid body, `IsBase2=true`, Save/Reopen 1 solid + 19 cylinders; `true` -> 0 solid bodies | confirmed |
 | S-025 | `bool IModelDoc2.SaveBMP(string, int, int)`; `void IModelDoc2.ShowNamedView2(string, int)`; `void IModelDoc2.ViewZoomtofit2()` | three 1600x1000 BMP screenshots saved | confirmed |
+
+## BRIDGE-000135 - THT component visual assembly
+
+| ID | Signature | Evidence | Status |
+|---|---|---|---|
+| S-026 | `object IAssemblyDoc.AddComponents3(object Names, object Transforms, object CoordinateSystemNames)` with a `.SLDASM` sub-assembly; `bool IComponent2.Select4(bool, object, bool)`; `void IModelDoc2.ViewZoomToSelection()` | SOLIDWORKS 2026 SP3.2 runtime: 7 components (PCB + T1 sub-assembly + 5 connector occurrences) inserted in one call; 7/7 transforms matched; two Save/Reopen cycles kept IDs 27-33 and all transforms | confirmed for visual assembly |
