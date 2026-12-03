@@ -8,8 +8,8 @@ created: 2026-12-04T01:30:00+03:00
 updated: 2026-12-04T01:30:00+03:00
 base: source
 branch: agent/BRIDGE-000132-boolean-holes
-commit: PENDING
-pr:
+commit: c4e0194
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/94
 related: [BRIDGE-000131, BRIDGE-000130, BRIDGE-000129, BRIDGE-000128]
 ---
 
@@ -116,8 +116,9 @@ IBody2.CreateBaseFeature -> RPC_E_SERVERFAULT (0x80010105)
 
 ## 10. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `c4e0194`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/94 (base `source`).
+- Ветка стоит поверх BRIDGE-000131 (#93); merge не выполнялся.
 
 ## 11. История
 
