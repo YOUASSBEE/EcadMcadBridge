@@ -8,8 +8,8 @@ created: 2026-12-04T05:20:00+03:00
 updated: 2026-12-04T05:20:00+03:00
 base: source
 branch: agent/BRIDGE-000136-persistent-assets
-commit: PENDING
-pr:
+commit: cdb4440
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/97
 related: [BRIDGE-000135, BRIDGE-000134, BRIDGE-000128, BRIDGE-000121, BRIDGE-000119]
 ---
 
@@ -238,5 +238,6 @@ Evidence: `.agent/calibrations/BRIDGE-000136/incident.json`.
 ## 13. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000136-persistent-assets`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `cdb4440`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/97 (base `source`).
+- Ветка стоит поверх BRIDGE-000135 (PR #96); merge не выполнялся.
