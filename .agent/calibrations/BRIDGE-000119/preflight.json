@@ -1,0 +1,92 @@
+{
+  "schema": "ecad-mcad-bridge/full-assembly-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000119",
+  "generatedAtUtc": "2026-12-03T09:09:58Z",
+  "passed": true,
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "packageFingerprint": "aa72e541bbbc035adb54df64162f94e560493f03f486de31c65d2166891e0f3f",
+  "sourceDocumentSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+  "sourcePcbSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+  "checks": [
+    {
+      "name": "package",
+      "ok": true,
+      "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+      "sourceSha": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f"
+    },
+    {
+      "name": "source-pcb",
+      "ok": true,
+      "pcbSha": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+      "sourceSha": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f"
+    },
+    {
+      "name": "representation-manifest",
+      "ok": true,
+      "components": 130,
+      "uniqueComponentIds": 130,
+      "uniqueDesignators": 130,
+      "structural": true,
+      "artifacts": true,
+      "kinds": {
+        "Part": 122,
+        "Subassembly": 5,
+        "Geometryless": 3
+      }
+    },
+    {
+      "name": "placement-plan",
+      "ok": true,
+      "importPlanValid": true,
+      "importAssets": 30,
+      "importReferences": 130,
+      "requestCount": 130,
+      "supportedReferences": 130,
+      "unsupportedReferences": 0,
+      "top": 112,
+      "bottom": 18,
+      "placementErrors": 0,
+      "requestedDesignators": 0,
+      "missingDesignators": 0
+    },
+    {
+      "name": "native-artifacts",
+      "ok": true,
+      "missing": 0,
+      "stale": 0
+    },
+    {
+      "name": "target-ownership",
+      "ok": true,
+      "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
+      "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.bridge-sync.json"
+    },
+    {
+      "name": "solidworks",
+      "ok": true,
+      "revision": "34.3.2",
+      "connectionMessage": "",
+      "openDocumentCount": 0
+    },
+    {
+      "name": "resources",
+      "ok": true,
+      "solidWorksWorkingSetMb": 68.4,
+      "freeDiskGb": 52.66
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
+  "targetSidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.bridge-sync.json",
+  "openDocuments": [],
+  "expected": {
+    "part": 122,
+    "subassembly": 5,
+    "geometryless": 3,
+    "total": 130,
+    "top": 112,
+    "bottom": 18
+  }
+}

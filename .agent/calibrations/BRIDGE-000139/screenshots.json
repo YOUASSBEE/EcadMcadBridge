@@ -1,0 +1,36 @@
+{
+  "schema": "ecad-mcad-bridge/br139-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000139",
+  "size": [
+    1600,
+    1000
+  ],
+  "screenshots": [
+    {
+      "view": "view-isometric",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-isometric.bmp",
+      "bytes": 4800054
+    },
+    {
+      "view": "view-top",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-top.bmp",
+      "bytes": 4800054
+    },
+    {
+      "view": "view-side",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-side.bmp",
+      "bytes": 4800054
+    },
+    {
+      "view": "view-t1",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-t1.bmp",
+      "bytes": 4800054
+    },
+    {
+      "view": "view-p1-p5",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000139\\view-p1-p5.bmp",
+      "bytes": 4800054
+    }
+  ]
+}

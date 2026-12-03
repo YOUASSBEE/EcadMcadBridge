@@ -1,0 +1,91 @@
+{
+  "schema": "ecad-mcad-bridge/br142-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000142",
+  "head": "a15e418",
+  "branch": "agent/BRIDGE-000141-t1-geometry",
+  "integrationBase": "BRIDGE-000141 (PR #102), includes 138/139/140/141",
+  "openPrs": {
+    "95": "#95",
+    "96": "#96",
+    "97": "#97",
+    "98": "#98",
+    "99": "#99",
+    "100": "#100",
+    "101": "#101",
+    "102": "#102"
+  },
+  "solidWorks": {
+    "pid": 31372,
+    "responding": true
+  },
+  "source119": {
+    "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
+    "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+    "entities": 130,
+    "identities": 131,
+    "note": "130 logical + board; P1-P5 Z=-3.14299854, T1 Z=-1.9675983 (pre-121 signed transforms, sinking)"
+  },
+  "source136": {
+    "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000136\\tht-pcb-assembly.SLDASM",
+    "entities": 6,
+    "identities": 7,
+    "note": "persistent BridgeCache subset; P1-P5 Z=4.7570009, T1 Z=0.80700118"
+  },
+  "target142": {
+    "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000142\\Dev-board-142.SLDASM",
+    "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
+    "note": "byte-identical copy of 119; no save occurred"
+  },
+  "sevenTargets": [
+    {
+      "designator": "PCB",
+      "id119": 27,
+      "source119": "board-8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc.SLDPRT",
+      "target136": "solid-fifteen-holes-3ade78d5301c.sldprt",
+      "targetZ": 0.80700118
+    },
+    {
+      "designator": "P1",
+      "id119": 79,
+      "source119": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "target136": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "targetZ": 4.7570009
+    },
+    {
+      "designator": "P2",
+      "id119": 80,
+      "source119": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "target136": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "targetZ": 4.7570009
+    },
+    {
+      "designator": "P3",
+      "id119": 81,
+      "source119": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "target136": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "targetZ": 4.7570009
+    },
+    {
+      "designator": "P4",
+      "id119": 82,
+      "source119": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "target136": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "targetZ": 4.7570009
+    },
+    {
+      "designator": "P5",
+      "id119": 83,
+      "source119": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "target136": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "targetZ": 4.7570009
+    },
+    {
+      "designator": "T1",
+      "id119": 143,
+      "source119": "sub-T1.SLDASM",
+      "target136": "sub-T1-38e3d25f57bd.SLDASM",
+      "targetZ": 0.80700118
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "ecad-mcad-bridge/br135-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000135",
+  "size": [
+    1600,
+    1000
+  ],
+  "screenshots": [
+    {
+      "view": "asm-isometric",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-isometric.bmp",
+      "bmpBytes": 4800054,
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-isometric.png"
+    },
+    {
+      "view": "asm-top",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-top.bmp",
+      "bmpBytes": 4800054,
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-top.png"
+    },
+    {
+      "view": "asm-bottom",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-bottom.bmp",
+      "bmpBytes": 4800054,
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-bottom.png"
+    },
+    {
+      "view": "asm-side",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-side.bmp",
+      "bmpBytes": 4800054,
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-side.png"
+    },
+    {
+      "view": "asm-t1",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-t1.bmp",
+      "bmpBytes": 4800054,
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-t1.png"
+    },
+    {
+      "view": "asm-p1-p5",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-p1-p5.bmp",
+      "bmpBytes": 4800054,
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\asm-p1-p5.png"
+    }
+  ]
+}

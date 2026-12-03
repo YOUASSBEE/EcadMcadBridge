@@ -1,0 +1,47 @@
+{
+  "schema": "ecad-mcad-bridge/tht-pcb-assembly-composition",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000135",
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\tht-pcb-assembly.SLDASM",
+  "topLevelComponents": 7,
+  "components": [
+    {
+      "designator": "PCB",
+      "role": "perforated board (BRIDGE-000134)",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000135\\solid-fifteen-holes.SLDPRT"
+    },
+    {
+      "designator": "T1",
+      "role": "transformer",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T1.SLDASM"
+    },
+    {
+      "designator": "P1",
+      "role": "2-pin THT connector",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT"
+    },
+    {
+      "designator": "P2",
+      "role": "2-pin THT connector",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT"
+    },
+    {
+      "designator": "P3",
+      "role": "2-pin THT connector",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT"
+    },
+    {
+      "designator": "P4",
+      "role": "2-pin THT connector",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT"
+    },
+    {
+      "designator": "P5",
+      "role": "2-pin THT connector",
+      "model": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT"
+    }
+  ],
+  "modelSource": "Exact native part/sub-assembly paths referenced by the verified BRIDGE-000128 visual assembly; no substitute models.",
+  "transformSource": "Runtime MathTransform.ArrayData captured from BRIDGE-000128; reused unchanged. No empirical offsets.",
+  "pcbPlacement": "Board transform from BRIDGE-000128 (Tz = +0.80700118 mm) applied to the BRIDGE-000134 perforated part."
+}

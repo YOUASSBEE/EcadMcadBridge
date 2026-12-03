@@ -1,0 +1,119 @@
+{
+  "schema": "ecad-mcad-bridge/br144-seven-assembly",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000144",
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000144\\seven-component-assembly.SLDASM",
+  "assemblySha256": "d239180540d901e7364aa486bccc716599bed1e2a8519577d53b9111b6f39392",
+  "topLevelBefore": 7,
+  "topLevelAfterReopen": 7,
+  "before": [
+    {
+      "Designator": "PCB",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt"
+    },
+    {
+      "Designator": "P1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P5",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "T1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM"
+    }
+  ],
+  "after": [
+    {
+      "Designator": "PCB",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt"
+    },
+    {
+      "Designator": "P1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P5",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "P3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Designator": "T1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM",
+      "Resolved": true,
+      "Matches": true,
+      "ActualPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM"
+    }
+  ],
+  "transformsStable": true,
+  "anyTemp": false,
+  "screenshots": [
+    "seven-isometric.bmp",
+    "seven-top.bmp",
+    "seven-bottom.bmp",
+    "seven-side.bmp"
+  ]
+}

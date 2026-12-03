@@ -1,0 +1,13 @@
+{
+  "schema": "ecad-mcad-bridge/br133-runtime-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000133",
+  "solidWorksPid": 33356,
+  "previousPid": 13464,
+  "pidChanged": true,
+  "revision": "34.3.2",
+  "openDocuments": 0,
+  "comConnected": true,
+  "cleanSession": true,
+  "secondInstanceStarted": false
+}

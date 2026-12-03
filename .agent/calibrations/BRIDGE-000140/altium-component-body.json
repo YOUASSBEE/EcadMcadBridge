@@ -1,0 +1,151 @@
+{
+  "schema": "ecad-mcad-bridge/br140-altium-component-body",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000140",
+  "environment": {
+    "altiumVersion": "26.12.2.9",
+    "document": "Dev_board.working.PcbDoc",
+    "documentSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "originalDocument": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "originalSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "note": "The open Temp working copy is byte-identical to the original and modified=false. Altium was used read-only; no save."
+  },
+  "units": "obj_query PCB lengths are in mils; mm values are converted and cross-checked against the Descriptor text.",
+  "components": [
+    {
+      "designator": "P1",
+      "componentXmm": 29.314999,
+      "componentYmm": 56.919998,
+      "componentRotationDeg": 270,
+      "layer": "TopLayer",
+      "body": {
+        "identifier": "CONN-TH_2P_L7.4-W7.6-P3.81",
+        "xMils": 1000, "yMils": 2410.0291,
+        "boundsMils": { "left": 1000, "bottom": 2090.3149, "right": 1291.3386, "top": 2410.0291 },
+        "standoffHeightMil": -155.5118, "standoffHeightMm": -3.94999972,
+        "overallHeightMil": 336.6142, "overallHeightMm": 8.55000068,
+        "bodyPositionMm": { "x": 29.3, "y": 55.0 },
+        "descriptor": "3D STEP CONN-TH_2P_L7.4-W7.6-P3.81 (Top 3D Body)  Standoff=-3.95mm  Overall=8.55mm  (29.3mm, 55mm)"
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+        "modelOriginMm": { "x": 29.29999982, "y": 54.99999922, "z": null },
+        "modelState": { "rotXDeg": 0, "rotYDeg": 0, "rotZDeg": 270, "dzMm": 0 }
+      }
+    },
+    {
+      "designator": "P2",
+      "componentXmm": 91.485001, "componentYmm": 57.190002, "componentRotationDeg": 90, "layer": "TopLayer",
+      "body": {
+        "identifier": "CONN-TH_2P_L7.4-W7.6-P3.81",
+        "xMils": 3755.9055, "yMils": 2082.4906,
+        "boundsMils": { "left": 3464.5669, "bottom": 2082.4906, "right": 3755.9055, "top": 2402.2048 },
+        "standoffHeightMil": -155.5118, "standoffHeightMm": -3.94999972,
+        "overallHeightMil": 336.6142, "overallHeightMm": 8.55000068,
+        "bodyPositionMm": { "x": 91.5, "y": 59.11 }
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+        "modelOriginMm": { "x": 91.49999988, "y": 59.11000116, "z": null },
+        "modelState": { "rotXDeg": 0, "rotYDeg": 0, "rotZDeg": 90, "dzMm": 0 }
+      }
+    },
+    {
+      "designator": "P3",
+      "componentXmm": 29.314999, "componentYmm": 49.309998, "componentRotationDeg": 270, "layer": "TopLayer",
+      "body": {
+        "identifier": "CONN-TH_2P_L7.4-W7.6-P3.81",
+        "xMils": 1000, "yMils": 2110.4228,
+        "boundsMils": { "left": 1000, "bottom": 1790.7086, "right": 1291.3386, "top": 2110.4228 },
+        "standoffHeightMil": -155.5118, "standoffHeightMm": -3.94999972,
+        "overallHeightMil": 336.6142, "overallHeightMm": 8.55000068,
+        "bodyPositionMm": { "x": 29.3, "y": 47.39 }
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+        "modelOriginMm": { "x": 29.29999982, "y": 47.3899992, "z": null },
+        "modelState": { "rotXDeg": 0, "rotYDeg": 0, "rotZDeg": 270, "dzMm": 0 }
+      }
+    },
+    {
+      "designator": "P4",
+      "componentXmm": 91.485001, "componentYmm": 49.580002, "componentRotationDeg": 90, "layer": "TopLayer",
+      "body": {
+        "identifier": "CONN-TH_2P_L7.4-W7.6-P3.81",
+        "xMils": 3755.9055, "yMils": 1782.8843,
+        "boundsMils": { "left": 3464.5669, "bottom": 1782.8843, "right": 3755.9055, "top": 2102.5985 },
+        "standoffHeightMil": -155.5118, "standoffHeightMm": -3.94999972,
+        "overallHeightMil": 336.6142, "overallHeightMm": 8.55000068,
+        "bodyPositionMm": { "x": 91.5, "y": 51.5 }
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+        "modelOriginMm": { "x": 91.49999988, "y": 51.50000114, "z": null },
+        "modelState": { "rotXDeg": 0, "rotYDeg": 0, "rotZDeg": 90, "dzMm": 0 }
+      }
+    },
+    {
+      "designator": "P5",
+      "componentXmm": 29.314999, "componentYmm": 41.709998, "componentRotationDeg": 270, "layer": "TopLayer",
+      "body": {
+        "identifier": "CONN-TH_2P_L7.4-W7.6-P3.81",
+        "xMils": 1000, "yMils": 1811.2102,
+        "boundsMils": { "left": 1000, "bottom": 1491.496, "right": 1291.3386, "top": 1811.2102 },
+        "standoffHeightMil": -155.5118, "standoffHeightMm": -3.94999972,
+        "overallHeightMil": 336.6142, "overallHeightMm": 8.55000068,
+        "bodyPositionMm": { "x": 29.3, "y": 39.79 }
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+        "modelOriginMm": { "x": 29.29999982, "y": 39.78999916, "z": null },
+        "modelState": { "rotXDeg": 0, "rotYDeg": 0, "rotZDeg": 270, "dzMm": 0 }
+      }
+    },
+    {
+      "designator": "T1",
+      "componentXmm": 49.254473, "componentYmm": 72.409263, "componentRotationDeg": 0, "layer": "TopLayer",
+      "body": {
+        "identifier": "mdm15-1v05m_trans",
+        "xMils": 1887.4596, "yMils": 2960.4041,
+        "boundsMils": { "left": 1887.4596, "bottom": 2389.5379, "right": 2699.8218, "top": 2960.4041 },
+        "standoffHeightMil": -54.6181, "standoffHeightMm": -1.38729974,
+        "overallHeightMil": 177.6654, "overallHeightMm": 4.51270116,
+        "bodyPositionMm": { "x": 58.985, "y": 67.944 }
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+        "modelOriginMm": { "x": 58.98547258, "y": 67.9442634, "z": null },
+        "modelState": { "rotXDeg": 90, "rotYDeg": 0, "rotZDeg": -90, "dzMm": -1.38729974 }
+      }
+    },
+    {
+      "designator": "C32",
+      "componentXmm": 53.4, "componentYmm": 56.839998, "componentRotationDeg": 90, "layer": "TopLayer",
+      "body": {
+        "identifier": "0402 cap",
+        "xMils": 2112.6741, "yMils": 2218.1134,
+        "boundsMils": { "left": 2092.0441, "bottom": 2218.1134, "right": 2112.6742, "top": 2257.4835 },
+        "standoffHeightMil": 0, "standoffHeightMm": 0,
+        "overallHeightMil": 20.6299, "overallHeightMm": 0.52399946,
+        "bodyPositionMm": { "x": 53.4, "y": 56.84 }
+      },
+      "package": {
+        "bodyProjection": "top", "modelType": "generic", "assetFormat": "step-ap214",
+        "modelHash": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+        "modelOriginMm": { "x": 53.4, "y": 56.84, "z": null },
+        "modelState": { "rotXDeg": 90, "rotYDeg": 0, "rotZDeg": 90, "dzMm": 0 }
+      }
+    }
+  ],
+  "fieldsNotExposedByTheDocumentedQuery": [
+    "BodyProjection (live)", "SnapCount", "SnapPoints", "Model.Origin/Rotation (live)",
+    "ModelState RotX/RotY/RotZ/Dz (live)", "ModelType (live)", "Model hash (live)"
+  ],
+  "note": "BodyProjection, ModelOrigin, ModelState, ModelType and model hash are taken from the read-only package models.json produced by the documented SDK export. The live query exposes StandoffHeight, OverallHeight, bounds, Component, Identifier and Descriptor."
+}

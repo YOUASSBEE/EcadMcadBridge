@@ -1,0 +1,59 @@
+{
+  "schema": "ecad-mcad-bridge/br148-geometryless",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "rows": [
+    {
+      "designator": "C3",
+      "componentId": "altium:component:CKQBALJU",
+      "occurrenceId": "BRIDGE-16a7cbe80998143b",
+      "footprint": "CASE-A-7343-19",
+      "x": 84.999995,
+      "y": 53.699999,
+      "rotation": 270,
+      "side": "TopLayer",
+      "solidWorksBodyCount": 0,
+      "seatingStatus": "Geometryless",
+      "geometryStatus": "Geometryless",
+      "identityPreserved": true,
+      "componentBrowserVisible": true,
+      "fakeBodyCreated": false,
+      "syncPolicy": "Keep the logical occurrence; never create synthetic geometry; do not loop retrying a missing body."
+    },
+    {
+      "designator": "C4",
+      "componentId": "altium:component:RWTWBEER",
+      "occurrenceId": "BRIDGE-285900d91e6cddb2",
+      "footprint": "CASE-A-7343-19",
+      "x": 80.199718,
+      "y": 53.700058,
+      "rotation": 270,
+      "side": "TopLayer",
+      "solidWorksBodyCount": 0,
+      "seatingStatus": "Geometryless",
+      "geometryStatus": "Geometryless",
+      "identityPreserved": true,
+      "componentBrowserVisible": true,
+      "fakeBodyCreated": false,
+      "syncPolicy": "Keep the logical occurrence; never create synthetic geometry; do not loop retrying a missing body."
+    },
+    {
+      "designator": "C5",
+      "componentId": "altium:component:LDQTTLHD",
+      "occurrenceId": "BRIDGE-baac932a8dbf51f9",
+      "footprint": "CASE-A-7343-19",
+      "x": 75.39944,
+      "y": 53.700058,
+      "rotation": 270,
+      "side": "TopLayer",
+      "solidWorksBodyCount": 0,
+      "seatingStatus": "Geometryless",
+      "geometryStatus": "Geometryless",
+      "identityPreserved": true,
+      "componentBrowserVisible": true,
+      "fakeBodyCreated": false,
+      "syncPolicy": "Keep the logical occurrence; never create synthetic geometry; do not loop retrying a missing body."
+    }
+  ],
+  "policy": "Geometryless remains a first-class ECAD inventory occurrence with ComponentId, Designator, footprint, position, rotation and side; no 3D body, no bbox, no synthetic CAD file, and no repeated geometry creation."
+}

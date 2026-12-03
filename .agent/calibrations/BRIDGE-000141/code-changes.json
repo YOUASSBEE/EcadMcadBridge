@@ -1,0 +1,7 @@
+{
+  "schema": "ecad-mcad-bridge/br141-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000141",
+  "files": [],
+  "summary": "No production change. Geometry investigation only; PlacementTransformBuilder and all assemblies unchanged."
+}

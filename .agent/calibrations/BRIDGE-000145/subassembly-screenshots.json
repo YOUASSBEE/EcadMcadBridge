@@ -1,0 +1,26 @@
+[
+  {
+    "designator": "J1",
+    "status": "ok",
+    "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-J1.bmp",
+    "saved": true
+  },
+  {
+    "designator": "J2",
+    "status": "ok",
+    "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-J2.bmp",
+    "saved": true
+  },
+  {
+    "designator": "L2",
+    "status": "ok",
+    "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-L2.bmp",
+    "saved": true
+  },
+  {
+    "designator": "T2",
+    "status": "ok",
+    "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-T2.bmp",
+    "saved": true
+  }
+]

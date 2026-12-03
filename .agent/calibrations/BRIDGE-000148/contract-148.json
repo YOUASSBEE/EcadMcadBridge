@@ -1,0 +1,91 @@
+{
+  "schema": "ecad-mcad-bridge/br148-seating-contract-update",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "supersedes": "BRIDGE-000147 contract for status fields and ambiguity resolution only",
+  "mathContractChanged": false,
+  "status": "resolved",
+  "componentPlacementAddedFields": [
+    "geometryAvailability",
+    "seatingStatus",
+    "contactKind"
+  ],
+  "componentSeatingGeometryAddedFields": [
+    "contactKind",
+    "gapMm",
+    "gapProvenance",
+    "geometryAvailability",
+    "seatingStatus",
+    "geometryStatus"
+  ],
+  "contactKind": {
+    "PhysicalContact": "Seating face coincides with the board surface.",
+    "ConfirmedPhysicalGap": "A face is above the board surface by a measured Altium-defined gap; do not round or compensate.",
+    "MultipleSeatingSurfaces": "Multiple distinct seating faces/pads at the board surface.",
+    "NotApplicable": "Geometryless occurrence with no seating surface.",
+    "Unknown": "No usable geometry."
+  },
+  "geometryAvailability": {
+    "Available": "Exact Altium-exported geometry is available for SOLIDWORKS.",
+    "Geometryless": "No 3D body by ECAD policy; logical occurrence only.",
+    "Unavailable": "Seating validated but no transferable geometry."
+  },
+  "updatedStatusCounts": {
+    "validated": 2,
+    "validatedWithMultipleSeatingSurfaces": 116,
+    "confirmedPhysicalGap": 7,
+    "seatingAndGeometryValidated": 2,
+    "geometryless": 3,
+    "operatorConfirmationRequired": 0,
+    "unknown": 0,
+    "blocked": 0,
+    "total": 130
+  },
+  "resolvedGap": {
+    "designators": [
+      "L1",
+      "U1",
+      "U4",
+      "U6",
+      "U10",
+      "UA1",
+      "UA2"
+    ],
+    "gapMm": 0.0254,
+    "status": "ConfirmedPhysicalGap",
+    "formula": "standoffHeight + sdkState.dz + localMin",
+    "transformChanged": false
+  },
+  "resolvedBasic": {
+    "designators": [
+      "L2",
+      "T2"
+    ],
+    "status": "SeatingAndGeometryValidated",
+    "geometrySource": "AltiumExportedStepOfBasicBody",
+    "substitution": false
+  },
+  "resolvedGeometryless": {
+    "designators": [
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "status": "Geometryless",
+    "fakeBody": false,
+    "identityPreserved": true
+  },
+  "controlsUnchanged": {
+    "P1-P5": 0.75700118,
+    "T1": -0.59299882,
+    "J1/J2": "unchanged"
+  },
+  "bottom": {
+    "components": 18,
+    "status": "ValidatedWithMultipleSeatingSurfaces",
+    "productionDisabled": true
+  },
+  "policyDecision": "D-043",
+  "productionPlacementChanged": false,
+  "repeatSyncRun": false
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "ecad-mcad-bridge/br146-code-changes",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000146",
+  "files": [
+    ".agent/DECISIONS.md",
+    ".agent/calibrations/BRIDGE-000146/*",
+    ".agent/reports/BRIDGE-000146-report.md",
+    "Acceptance/BRIDGE-000146/screenshots"
+  ],
+  "summary": "No production code changed. Added D-042, the BRIDGE-000146 assembly/sidecar, 3 geometryless placeholder parts, operator contact-placement evidence and screenshots."
+}

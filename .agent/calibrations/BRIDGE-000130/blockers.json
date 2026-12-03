@@ -1,0 +1,28 @@
+{
+  "schema": "ecad-mcad-bridge/br130-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000130",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "cut construction",
+      "detail": "FeatureCut4 returned null after sketching 15 circles on the standard Top Plane in a part containing an inserted external board body."
+    },
+    {
+      "id": "B2",
+      "area": "original geometry preservation",
+      "detail": "A new simple board could be cut, but would lose the original board outline/cutouts; not acceptable."
+    },
+    {
+      "id": "B3",
+      "area": "assembly",
+      "detail": "No 130 assembly was created because hole verification did not pass."
+    },
+    {
+      "id": "B4",
+      "area": "drill center",
+      "detail": "SDK still exposes Pad origin, not an independent drill center."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema": "ecad-mcad-bridge/br149-dependency-map",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "legend": {
+    "keep": "No behavioural change required.",
+    "adapt": "Extend the existing component without changing its contract.",
+    "replace": "The component's placement decision is superseded; keep its I/O shell where possible.",
+    "new": "Does not exist yet."
+  },
+  "nodes": [
+    {
+      "id": "altium.snapshot",
+      "layer": "Altium",
+      "file": "src/EcadMcadBridge.Altium/Adapter/PcbSnapshotReader.cs",
+      "also": ["Adapter/AltiumBoardSnapshotAdapter.cs", "Adapter/AltiumOutlineReader.cs", "Adapter/AltiumTwoSidedSelectionReader.cs"],
+      "role": "Reads component position, rotation, side, footprint, pads, board outline.",
+      "produces": ["BoardSnapshot", "boardOrigin", "top/bottom outline"],
+      "status": "keep",
+      "migrationNote": "No placement decision here."
+    },
+    {
+      "id": "altium.modelReader",
+      "layer": "Altium",
+      "file": "src/EcadMcadBridge.Altium/Adapter/AltiumComponentModelReader.cs",
+      "also": ["Adapter/AltiumComponentModelRequestBuilder.cs", "Adapter/AltiumModelMetadataMapper.cs", "Adapter/AltiumModelStateClassifier.cs", "Adapter/AltiumModelClassification.cs"],
+      "role": "Per-body model metadata and STEP export.",
+      "produces": ["models.json body entries", "STEP assets", "model hash", "StandoffHeight", "OverallHeight", "ModelState", "BodyProjection"],
+      "status": "adapt",
+      "migrationNote": "Add a reproducible asset↔model binding and expose per-body local geometry/face data to the extractor. Do not change export semantics."
+    },
+    {
+      "id": "altium.exportWorkspace",
+      "layer": "Altium",
+      "file": "src/EcadMcadBridge.Altium/Adapter/AltiumModelExportWorkspace.cs",
+      "role": "Temporary export workspace and cleanup.",
+      "status": "keep"
+    },
+    {
+      "id": "core.models",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Model/ComponentModels.cs",
+      "also": ["Core/Packaging/ComponentModelsJson.cs", "Core/Packaging/ComponentModelsValidator.cs", "Core/Packaging/PackageRepresentationManifest.cs"],
+      "role": "Serialized component model catalog and representation manifest.",
+      "produces": ["ComponentModelCatalog", "ComponentBodyEntry", "representationKind", "geometryStatus"],
+      "status": "adapt",
+      "migrationNote": "Add independent geometryAvailability and seating provenance fields. Preserve backward compatibility (old packages without fields read as Unknown)."
+    },
+    {
+      "id": "core.board",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Model/BoardModel.cs",
+      "role": "Board model descriptor and substrate frame.",
+      "status": "keep"
+    },
+    {
+      "id": "core.placementLegacy",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Placement/PlacementTransformBuilder.cs",
+      "also": ["Core/Placement/PlacementContracts.cs", "Core/Placement/Matrix4x4D.cs"],
+      "role": "Current Top transform: Z = boardTop + |standoff| + dz.",
+      "produces": ["PlacementTransformResult"],
+      "status": "replace",
+      "migrationNote": "Frozen for BRIDGE-000149. Retained as legacy oracle during shadow stages; removed only in Stage E."
+    },
+    {
+      "id": "core.bottomLegacy",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Placement/BottomTransformContract.cs",
+      "also": ["Core/Placement/FootprintCalibrationRecord.cs", "Core/Placement/FootprintCalibrationRecordV2.cs", "Core/Placement/CalibrationLandmarkValidator.cs"],
+      "role": "Disabled Bottom path with RotX(180) and schema-2.0 calibration.",
+      "status": "replace",
+      "migrationNote": "Not evidence of the actual Altium bottom flip. Stage D only, after SDK/runtime research."
+    },
+    {
+      "id": "core.seatingExtractor",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Placement/ComponentSeatingExtractor.cs",
+      "role": "NEW: derive seating geometry from the placed model.",
+      "produces": ["ComponentSeatingGeometry", "seating surfaces", "gap", "provenance", "residual", "diagnostics"],
+      "status": "new"
+    },
+    {
+      "id": "core.universalBuilder",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Placement/UniversalSeatingPlacementTransformBuilder.cs",
+      "role": "NEW: solve the board-local transform from seating geometry, Altium placement and declared gap.",
+      "produces": ["PlacementSolution"],
+      "status": "new"
+    },
+    {
+      "id": "core.regressionOracle",
+      "layer": "Core",
+      "file": "src/EcadMcadBridge.Core/Placement/Br149ShadowComparison.cs",
+      "role": "NEW: compare legacy and universal results, classify residual and provenance.",
+      "produces": ["shadow report"],
+      "status": "new"
+    },
+    {
+      "id": "solidworks.placementRequest",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksPlacementRequestBuilder.cs",
+      "also": ["Placement/SolidWorksPlacementPlan.cs", "Placement/BoardOutlineBounds.cs"],
+      "role": "Builds Top requests and blocks Bottom.",
+      "produces": ["SolidWorksPlacementRequest"],
+      "status": "replace",
+      "migrationNote": "Replace placement decisions with extractor + universal builder. Keep designator selection and diagnostic plumbing."
+    },
+    {
+      "id": "solidworks.boardTransform",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Placement/BoardPlacementTransformBuilder.cs",
+      "role": "Aligns imported board frame: XY origin and top surface at thickness/2.",
+      "status": "keep"
+    },
+    {
+      "id": "solidworks.transformConverter",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Placement/SolidWorksTransformConverter.cs",
+      "role": "Core 4×4 (mm) ↔ SOLIDWORKS ArrayData (m).",
+      "status": "keep",
+      "migrationNote": "Still the single unit boundary; do not duplicate unit conversion."
+    },
+    {
+      "id": "solidworks.import",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Importing/SolidWorksImportPlan.cs",
+      "also": ["Importing/SolidWorksImportService.cs", "Importing/GeometryCache.cs", "Importing/TriangleMesh.cs", "Assemblies/StepGeometryPipeline.cs"],
+      "role": "STEP → SLDPRT import, geometry cache and mesh access.",
+      "status": "keep",
+      "migrationNote": "TriangleMesh/geometry cache can feed face extraction without a new importer."
+    },
+    {
+      "id": "solidworks.assemblyInsert",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeMultiComponentAssemblyService.cs",
+      "also": ["Assemblies/SolidWorksAssemblyService.cs", "Assemblies/BridgeStepPartImportService.cs"],
+      "role": "Insert parts with transforms (AddComponents3).",
+      "status": "keep"
+    },
+    {
+      "id": "solidworks.persistence",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeAssemblyState.cs",
+      "also": ["Assemblies/BridgeOccurrenceIdentity.cs", "Assemblies/BridgeSyncApplyService.cs", "Assemblies/BridgeInPlaceComponentUpdateService.cs"],
+      "role": "Sidecar entities, applied transforms, GetID identity map.",
+      "status": "adapt",
+      "migrationNote": "Add seating provenance/gap fields. Identity schema stays backward compatible."
+    },
+    {
+      "id": "solidworks.reopen",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/SolidWorksAssemblyRecoveryService.cs",
+      "also": ["Assemblies/BridgeSyncReconciliationService.cs", "Assemblies/BridgeSyncDiagnosticsService.cs", "Interop/SolidWorksDocumentTracker.cs"],
+      "role": "Reopen verification, GetComponentByID, ownership tracking.",
+      "status": "keep",
+      "migrationNote": "Ownership split for Bridge-owned vs user documents remains SW-SYNC-CLEANUP-STATUS."
+    },
+    {
+      "id": "solidworks.preview",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Assemblies/BridgeSyncPreviewService.cs",
+      "also": ["Assemblies/BridgeSyncPreviewFingerprints.cs", "Assemblies/BridgeSyncExecutionJournal.cs"],
+      "role": "Preview, fingerprints, execution journal.",
+      "status": "adapt",
+      "migrationNote": "Preview must show seating source, gap and fail-closed diagnostics per component."
+    },
+    {
+      "id": "solidworks.board",
+      "layer": "SolidWorks",
+      "file": "src/EcadMcadBridge.SolidWorks/Importing/SolidWorksBoardGeometryInspector.cs",
+      "role": "Measures imported board bounds and thickness.",
+      "status": "keep"
+    }
+  ],
+  "edges": [
+    { "from": "altium.snapshot", "to": "core.models", "data": "components, pads, outline" },
+    { "from": "altium.modelReader", "to": "core.models", "data": "bodies, model state, standoff, STEP" },
+    { "from": "core.models", "to": "solidworks.placementRequest", "data": "catalog + package" },
+    { "from": "altium.snapshot", "to": "solidworks.placementRequest", "data": "BoardSnapshot" },
+    { "from": "core.seatingExtractor", "to": "core.universalBuilder", "data": "ComponentSeatingGeometry" },
+    { "from": "solidworks.import", "to": "core.seatingExtractor", "data": "local triangles/faces, asset hash" },
+    { "from": "altium.modelReader", "to": "core.seatingExtractor", "data": "model state, transform, provenance" },
+    { "from": "core.universalBuilder", "to": "solidworks.placementRequest", "data": "PlacementSolution" },
+    { "from": "solidworks.placementRequest", "to": "solidworks.transformConverter", "data": "board-local 4x4" },
+    { "from": "solidworks.transformConverter", "to": "solidworks.assemblyInsert", "data": "ArrayData (m)" },
+    { "from": "solidworks.assemblyInsert", "to": "solidworks.persistence", "data": "occurrence, GetID, transform" },
+    { "from": "solidworks.persistence", "to": "solidworks.reopen", "data": "entities, identities" },
+    { "from": "core.placementLegacy", "to": "core.regressionOracle", "data": "legacy transform" },
+    { "from": "core.universalBuilder", "to": "core.regressionOracle", "data": "universal transform" }
+  ],
+  "circularDependencies": [],
+  "boundaries": {
+    "coreHasNoCadSdk": true,
+    "altiumAndSolidWorksDoNotReferenceEachOther": true,
+    "exchangePackageIsTheOnlyCrossBackendContract": true
+  },
+  "counts": {
+    "nodes": 19,
+    "keep": 9,
+    "adapt": 4,
+    "replace": 3,
+    "new": 3
+  }
+}
