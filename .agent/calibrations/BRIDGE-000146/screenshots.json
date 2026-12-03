@@ -2,6 +2,68 @@
   "schema": "ecad-mcad-bridge/br146-screenshots",
   "schemaVersion": "1.0.0",
   "task": "BRIDGE-000146",
-  "screenshots": [],
-  "note": "Not captured: RPC_E_DISCONNECTED (0x80010108) stopped all COM calls. Required views remain pending in a fresh session."
+  "assemblySha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+  "screenshots": [
+    {
+      "name": "view-isometric",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-isometric.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-isometric.bmp"
+    },
+    {
+      "name": "view-top",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-top.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-top.bmp"
+    },
+    {
+      "name": "view-bottom",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-bottom.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-bottom.bmp"
+    },
+    {
+      "name": "view-side",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-side.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\view-side.bmp"
+    },
+    {
+      "name": "close-T1",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-T1.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-T1.bmp"
+    },
+    {
+      "name": "close-P1-P5",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-P1-P5.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-P1-P5.bmp"
+    },
+    {
+      "name": "close-J1",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-J1.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-J1.bmp"
+    },
+    {
+      "name": "close-J2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-J2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-J2.bmp"
+    },
+    {
+      "name": "close-L2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-L2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-L2.bmp"
+    },
+    {
+      "name": "close-T2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-T2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-T2.bmp"
+    },
+    {
+      "name": "close-edges-connectors",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-edges-connectors.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-edges-connectors.bmp"
+    },
+    {
+      "name": "close-P1-T1-contact",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-P1-T1-contact.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\close-P1-T1-contact.bmp"
+    }
+  ],
+  "note": "Captured after the operator saved the contact-seating arrangement. P1-P5 and T1 close-ups show the seating planes on the board top; no explicit absolute Z offsets were added."
 }

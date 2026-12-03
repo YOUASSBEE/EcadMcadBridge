@@ -5,19 +5,19 @@
   "limitations": [
     {
       "id": "L1",
-      "detail": "Production Repeat Sync returned NoOp but cleanup could not identify external BridgeCache documents as Bridge-owned; 32 documents remained open and SW-SYNC-CLEANUP-STATUS was raised."
+      "detail": "Production Repeat Sync cleanup could not identify external BridgeCache documents as Bridge-owned; 32 documents remained open and SW-SYNC-CLEANUP-STATUS was raised."
     },
     {
       "id": "L2",
-      "detail": "A second preloaded-session verification hit RPC_E_DISCONNECTED (0x80010108); all COM calls were stopped per the task stop rule. A fresh SOLIDWORKS session is required."
+      "detail": "A second preloaded-session verification hit RPC_E_DISCONNECTED (0x80010108); all COM calls were stopped. The session was later readable after the operator saved the assembly."
     },
     {
       "id": "L3",
-      "detail": "Required screenshots/visual geometry audit (isometric/top/bottom/side and close-ups) were not captured after the RPC failure."
+      "detail": "Production placement plan still carries the old target Z; operator-placement-final.json must be applied as an override before Repeat Sync/rebuild."
     },
     {
       "id": "L4",
-      "detail": "The assembly uses the current confirmed placement formulas; 12 occurrences differ from the 119 pre-121 signed reference, as recorded in transform-policy.json. No placement formula was changed."
+      "detail": "12 occurrences differ from the 119 pre-121 reference; 6 are the final operator contact placement (P1-P5/T1), the rest are current formula corrections."
     },
     {
       "id": "L5",

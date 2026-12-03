@@ -12,6 +12,6 @@
     "session": "SLDWORKS PID 21836, Responding=True",
     "action": "all COM calls stopped; no Save, Close, retry or cleanup through the failed connection"
   },
-  "impact": "Clean Repeat Sync and visual geometry audit are not complete; assembly/sidecar remain saved and unchanged.",
-  "next": "Operator starts a fresh SOLIDWORKS session. Then: (1) capture required views; (2) run Repeat Sync with the assembly and references preloaded as baseline or with an approved BridgeCache ownership policy; (3) close only Bridge-owned documents."
+  "impact": "Clean Repeat Sync not complete; visual audit and screenshots are now complete after the operator saved the contact placement. Production placement plan still needs the operator overrides.",
+  "next": "Apply operator-placement-final.json to the representation plan, then run Repeat Sync in a clean session with BridgeCache ownership/preload policy; close only Bridge-owned documents."
 }

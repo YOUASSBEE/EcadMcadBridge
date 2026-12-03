@@ -9,5 +9,10 @@
   "identities": 131,
   "boardFixed": true,
   "tempReferences": [],
-  "missingReferences": []
+  "missingReferences": [],
+  "operatorSavedAssemblySha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+  "operatorSavedSidecarSha256": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10",
+  "operatorSaveFlagFalse": true,
+  "operatorSavedAt": "2026-12-03T21:16:23+03:00",
+  "note": "The operator saved the contact-seating arrangement after the original build. A fresh close/reopen was not performed after that save; SaveFlag was read as false. The sidecar was updated to the saved transforms."
 }

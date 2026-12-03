@@ -17,5 +17,91 @@
   "missingReferences": [],
   "boardFixed": true,
   "visualAudit": "not completed: all COM calls were stopped after RPC_E_DISCONNECTED; a fresh SOLIDWORKS session is required for screenshots/top/bottom/side/close-ups.",
-  "screenshots": []
+  "screenshots": [],
+  "operatorFinal": {
+    "assemblySha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "boardTopMm": 0.80700118,
+    "components": {
+      "T1": {
+        "zTranslationMm": -0.59299882,
+        "seatingOffsetMm": 1.4,
+        "seatingPlaneMm": 0.80700118,
+        "bboxMm": {
+          "minX": 22.54148,
+          "minY": 35.294263,
+          "minZ": -0.592999,
+          "maxX": 43.17548,
+          "maxY": 49.794263,
+          "maxZ": 5.307001
+        }
+      },
+      "P1": {
+        "zTranslationMm": 0.75700118,
+        "seatingOffsetMm": 0.05,
+        "seatingPlaneMm": 0.80700118,
+        "bboxMm": {
+          "minX": 7e-06,
+          "minY": 27.693999,
+          "minZ": -3.192999,
+          "maxX": 7.400007,
+          "maxY": 35.81474,
+          "maxZ": 9.307001
+        }
+      },
+      "P2": {
+        "zTranslationMm": 0.75700118,
+        "seatingOffsetMm": 0.05,
+        "seatingPlaneMm": 0.80700118,
+        "bboxMm": {
+          "minX": 62.600008,
+          "minY": 27.49526,
+          "minZ": -3.192999,
+          "maxX": 70.000008,
+          "maxY": 35.616001,
+          "maxZ": 9.307001
+        }
+      },
+      "P3": {
+        "zTranslationMm": 0.75700118,
+        "seatingOffsetMm": 0.05,
+        "seatingPlaneMm": 0.80700118,
+        "bboxMm": {
+          "minX": 7e-06,
+          "minY": 20.083999,
+          "minZ": -3.192999,
+          "maxX": 7.400007,
+          "maxY": 28.20474,
+          "maxZ": 9.307001
+        }
+      },
+      "P4": {
+        "zTranslationMm": 0.75700118,
+        "seatingOffsetMm": 0.05,
+        "seatingPlaneMm": 0.80700118,
+        "bboxMm": {
+          "minX": 62.600008,
+          "minY": 19.88526,
+          "minZ": -3.192999,
+          "maxX": 70.000008,
+          "maxY": 28.006001,
+          "maxZ": 9.307001
+        }
+      },
+      "P5": {
+        "zTranslationMm": 0.75700118,
+        "seatingOffsetMm": 0.05,
+        "seatingPlaneMm": 0.80700118,
+        "bboxMm": {
+          "minX": 7e-06,
+          "minY": 12.483999,
+          "minZ": -3.192999,
+          "maxX": 7.400007,
+          "maxY": 20.60474,
+          "maxZ": 9.307001
+        }
+      }
+    },
+    "note": "Final saved operator arrangement. P1-P5 X/Y match the Altium board-local box exactly; the first observed P1 X/Y nudge was not saved and is not part of the final state. The production placement plan still carries the old target Z and must use these overrides before any Repeat Sync.",
+    "visualAudit": "Screenshots captured for isometric/top/bottom/side, T1, P1-P5, J1/J2/L2/T2, edge connectors and P1-T1 contact. No floating target bodies observed; the connector bodies sit on the board top with pins through."
+  }
 }

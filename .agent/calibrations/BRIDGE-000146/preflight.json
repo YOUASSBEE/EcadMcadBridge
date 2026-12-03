@@ -50,8 +50,8 @@
   "passed": false,
   "assembly": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
-    "sha256": "892529d2a8d41b78116a5860a63cfb2308820a1d0221142a2f8f43722d555757",
-    "sidecarSha256": "e45044e5c06cb4df2dc8fdcd51f769e44f374d37e94fced8c94aa961c9db594e"
+    "sha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecarSha256": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
   },
   "transformPolicy": {
     "deltaFrom119Count": 12,
@@ -74,5 +74,13 @@
     "cleanupStatusFailure": true
   },
   "rpcIncident": "RPC_E_DISCONNECTED (0x80010108) on the preloaded repeat-sync attempt; COM stopped.",
-  "status": "blocked"
+  "status": "blocked",
+  "operatorPlacement": {
+    "saved": true,
+    "saveFlag": false,
+    "P1-P5": "Z 0.75700118 (seating 0.80700118)",
+    "T1": "Z -0.59299882 (seating 0.80700118)",
+    "xY": "unchanged; P1 matches Altium box",
+    "screenshots": 12
+  }
 }
