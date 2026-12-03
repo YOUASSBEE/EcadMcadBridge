@@ -8,8 +8,8 @@ created: 2026-12-03T20:30:00+03:00
 updated: 2026-12-03T20:30:00+03:00
 base: source
 branch: agent/BRIDGE-000126-pad-hole-step-alignment
-commit: PENDING
-pr:
+commit: a30f3df
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/89
 related: [BRIDGE-000125, BRIDGE-000124, BRIDGE-000123]
 ---
 
@@ -146,8 +146,9 @@ Evidence:
 
 ## 10. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `a30f3df`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/89 (base `source`).
+- Ветка стоит поверх BRIDGE-000125 (#88); merge не выполнялся.
 
 ## 11. История
 
