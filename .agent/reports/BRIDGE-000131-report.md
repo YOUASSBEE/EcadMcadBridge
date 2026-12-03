@@ -8,8 +8,8 @@ created: 2026-12-04T00:30:00+03:00
 updated: 2026-12-04T00:30:00+03:00
 base: source
 branch: agent/BRIDGE-000131-native-pcb-reconstruction
-commit: PENDING
-pr:
+commit: f035d15
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/93
 related: [BRIDGE-000130, BRIDGE-000129, BRIDGE-000128, BRIDGE-000126]
 ---
 
@@ -99,8 +99,9 @@ Evidence: `.agent/calibrations/BRIDGE-000131/native-pcb-reconstruction.json`.
 
 ## 9. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `f035d15`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/93 (base `source`).
+- Ветка стоит поверх BRIDGE-000130 (#92); merge не выполнялся.
 
 ## 10. История
 
