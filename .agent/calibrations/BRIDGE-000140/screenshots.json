@@ -1,0 +1,32 @@
+{
+  "schema": "ecad-mcad-bridge/br140-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000140",
+  "screenshots": [
+    {
+      "view": "3d-window-general",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-window-general.png",
+      "bytes": 269951
+    },
+    {
+      "view": "3d-window-left",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-window-left.png",
+      "bytes": 65226
+    },
+    {
+      "view": "3d-window-t1",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-window-t1.png",
+      "bytes": 170457
+    },
+    {
+      "view": "3d-window-p1-p5",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-window-p1-p5.png",
+      "bytes": 376038
+    },
+    {
+      "view": "3d-top",
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000140\\altium\\3d-top.png",
+      "bytes": 693195
+    }
+  ]
+}

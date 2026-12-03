@@ -1,0 +1,88 @@
+{
+  "schema": "ecad-mcad-bridge/calibration-qualification",
+  "schemaVersion": "1.0.0",
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "sourceDocumentSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+  "toleranceMm": 0.01,
+  "records": [
+    {
+      "footprint": "CAP 0402_1005",
+      "record": ".agent/calibrations/BRIDGE-000112/CAP-0402_1005.json",
+      "exactGeometryIdentity": true,
+      "pcblibIdentity": "package-specific-hash 64C491D3; SHA-256 76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+      "stepIdentity": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+      "footprintModelOrigin": "record d_top=(0.00008382,0.00007874), d_bottom_board=(0.00008382,0.00007874), e≈0",
+      "modelStateOrientation": "raw Rx=90, Rz=180; normalized Rz=0; library rotation [90,0,0]",
+      "bottomOffset": "d_bottom_local=(0.00008382,-0.00007874)",
+      "independentLandmarks": "8 extremal body-box corners; max residual 0.0001584884 mm",
+      "runtimeGeometry": "Bottom body MaxZ=-0.80700118, no PCB intersection",
+      "saveReopen": "saved=true, reopened=true, reopen max residual 0.0001584884 mm",
+      "stalenessDuplicates": "record validator and duplicate-key check pass",
+      "classification": "qualified",
+      "note": "Record-level D-024 evidence; global production activation remains disabled."
+    },
+    {
+      "footprint": "RES 0402_1005",
+      "record": ".agent/calibrations/BRIDGE-000112/RES-0402_1005.json",
+      "exactGeometryIdentity": true,
+      "pcblibIdentity": "package-specific-hash 34B7E33D; SHA-256 212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "stepIdentity": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "footprintModelOrigin": "record d_top=(-0.00008128,+0.24995124), d_bottom_board=(-0.00008128,+0.24995124), e≈0",
+      "modelStateOrientation": "raw Rx=90, Rz=0/360; normalized Rz=0; library rotation [90,0,0]",
+      "bottomOffset": "d_bottom_local=(-0.00008128,-0.24995124)",
+      "independentLandmarks": "8 extremal body-box corners; max residual 0.49990348 mm — FAIL",
+      "runtimeGeometry": "record transform places the body 0.5 mm off the Altium body-box center in board-local Y",
+      "saveReopen": "saved/reopened, but the 0.4999 mm error persists after reopen",
+      "stalenessDuplicates": "record validator and duplicate-key check pass; independent geometry validation fails",
+      "classification": "blocked",
+      "note": "The existing BRIDGE-000112 RES record is not accepted. The 0.5 mm error is caused by applying the D-024 Y flip to this model; the independently solved body-center transform matches Altium within ~1e-6 mm for R43/R44/R53 but needs a documented schema/transform extension."
+    },
+    {
+      "footprint": "SOD323",
+      "record": ".agent/calibrations/BRIDGE-000112/SOD323.json",
+      "exactGeometryIdentity": true,
+      "pcblibIdentity": "package-specific-hash 355ABB39; SHA-256 717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+      "stepIdentity": "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+      "footprintModelOrigin": "record d_top=(0,0), d_bottom_board=(0,0), e=0",
+      "modelStateOrientation": "raw Rx=90, Rz=180; normalized Rz=0; library rotation [90,0,0]",
+      "bottomOffset": "d_bottom_local=(0,0)",
+      "independentLandmarks": "8 extremal body-box corners; max residual 0.0000003429286 mm",
+      "runtimeGeometry": "Bottom body MaxZ=-0.80700118, no PCB intersection",
+      "saveReopen": "saved=true, reopened=true, reopen max residual 0.00000034 mm",
+      "stalenessDuplicates": "record validator and duplicate-key check pass",
+      "classification": "qualified",
+      "note": "Record-level D-024 evidence; global production activation remains disabled."
+    },
+    {
+      "footprint": "WDFN-8(2x2)",
+      "record": null,
+      "exactGeometryIdentity": true,
+      "pcblibIdentity": "package-specific-hash EC0F42F6; SHA-256 dbc5edb00d4cf2f8bb6a2c287e007d54cdb2c88371e189cc5f01d313f42346cd",
+      "stepIdentity": "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+      "footprintModelOrigin": "library body center (0,0); independent transform solved from Altium body box",
+      "modelStateOrientation": "raw Rx=0, Rz=180; normalized Rz=90; library rotation [0,0,90] — genuine model orientation",
+      "bottomOffset": "independent transform validated; no D-024 record",
+      "independentLandmarks": "8 extremal body-box corners; max residual 0.000000853 mm",
+      "runtimeGeometry": "Bottom body MaxZ=-0.80700118, no PCB intersection",
+      "saveReopen": "saved=true, reopened=true, reopen max residual 0.00000056 mm",
+      "stalenessDuplicates": "not applicable without a record",
+      "classification": "blocked",
+      "note": "No Top reference with exact model identity; normalized Rz=90 is a genuine library rotation and current D-024 cannot represent it without a documented extension. Geometry is independently reproducible, but the qualification is blocked."
+    }
+  ],
+  "rx90Analysis": {
+    "libraryRotations": {
+      "CAP 0402_1005": [90, 0, 0],
+      "RES 0402_1005": [90, 0, 0],
+      "SOD323": [90, 0, 0],
+      "WDFN-8(2x2)": [0, 0, 90]
+    },
+    "buildBottomRejection": "PlacementTransformBuilder.BuildBottom calls IsZeroState and rejects any normalized Rx/Ry/Rz/dz not within 1e-9; CAP/RES/SOD retain Rx=90, WDFN retains Rz=90.",
+    "validStepOrientation": true,
+    "safelyRepresentable": "The fixture transform Rx(180)*Rz(normalized)*Ry*Rx(state) reproduces Altium body boxes within the tolerance for all four footprints. The rejection is a contract/policy constraint, not a geometric impossibility.",
+    "productionDecision": "No production change in BRIDGE-000113. A documented transform/schema extension and a separate activation task are required.",
+    "productionBottomRemainsFailClosed": true
+  },
+  "overallStatus": "partial",
+  "summary": "2 qualified (CAP, SOD323), 2 blocked (RES, WDFN). Production Bottom remains disabled."
+}
