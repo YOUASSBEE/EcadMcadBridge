@@ -8,8 +8,8 @@ created: 2026-12-03T23:55:00+03:00
 updated: 2026-12-03T23:55:00+03:00
 base: source
 branch: agent/BRIDGE-000153-practical-assembly-build
-commit: PENDING
-pr:
+commit: 4ab6d7b
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/113
 related: [BRIDGE-000151, BRIDGE-000150, BRIDGE-000149, BRIDGE-000148, BRIDGE-000147, BRIDGE-000146]
 ---
 
@@ -196,9 +196,9 @@ Evidence: `.agent/calibrations/BRIDGE-000153/defects.json`.
 ## 11. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000153-practical-assembly-build`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge; #107–#112 остаются
-  открытыми.
+- Implementation commit: `4ab6d7b`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/113 (base `source`).
+- Merge не выполнялся; #107–#112 остаются открытыми.
 
 ## 12. История изменений
 
