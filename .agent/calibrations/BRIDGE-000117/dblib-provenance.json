@@ -1,0 +1,197 @@
+{
+  "schema": "ecad-mcad-bridge/dblib-provenance",
+  "schemaVersion": "1.0.0",
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "sourceDocumentSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+  "databasePath": "D:\\Git\\gortpowerlib\\gortpower.sqlite",
+  "databaseLink": "D:\\Git\\gortpowerlib\\gortpower_SA.DbLib",
+  "resolutionMethod": "DbLib SQLite tables -> Footprint Ref/Path -> exact .PcbLib file on disk -> SHA-256",
+  "footprints": [
+    {
+      "footprint": "SMD_L13.5-W12.6-H6.2",
+      "dblibTable": "Fixed Inductors",
+      "dblibDatabase": "D:\\Git\\gortpowerlib\\gortpower.sqlite",
+      "linkedFootprintRef": "SMD_L13.5-W12.6-H6.2",
+      "linkedFootprintPath": "SMD_L13.5-W12.6-H6.2.PcbLib",
+      "resolvedPcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\Fixed Inductors\\SMD_L13.5-W12.6-H6.2.PcbLib",
+      "pcbLibSha256": "453cae16c01b2dd98de93d9286e92e853260f01bce082338c5eab70aa85fb883",
+      "pcbLibSizeBytes": 1316352,
+      "dbRecords": [
+        {
+          "id": 21,
+          "MPN": "MDA1365-470M",
+          "Library Ref": "Inductor",
+          "Footprint Ref": "SMD_L13.5-W12.6-H6.2",
+          "Footprint Path": "SMD_L13.5-W12.6-H6.2.PcbLib",
+          "Library Path": "Inductor.SCHLIB"
+        }
+      ],
+      "components": [
+        {
+          "designator": "L1",
+          "componentId": "altium:component:BCEEDHTH",
+          "comment": "MDA1365-470M",
+          "stepSha256": "2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167",
+          "dbRecordId": 21,
+          "dbRecordMpn": "MDA1365-470M",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "footprint": "DFN-8_3x3",
+      "dblibTable": "Single FETs, MOSFETs",
+      "dblibDatabase": "D:\\Git\\gortpowerlib\\gortpower.sqlite",
+      "linkedFootprintRef": "DFN-8_3x3",
+      "linkedFootprintPath": "DFN-8_3x3.PcbLib",
+      "resolvedPcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\DFN\\DFN-8_3x3.PcbLib",
+      "pcbLibSha256": "36e0759a1e0ccf707b990374b78b6bfdd04e00c7f8c2fae59d75ddc986f36bd0",
+      "pcbLibSizeBytes": 1148928,
+      "dbRecords": [
+        {
+          "id": 17,
+          "MPN": "TPM1503PD8L",
+          "Library Ref": "P-mos_1S2S3S4G5D6D7D8D",
+          "Footprint Ref": "DFN-8_3x3",
+          "Footprint Path": "DFN-8_3x3.PcbLib",
+          "Library Path": "P-mos_1S2S3S4G5D6D7D8D.Schlib"
+        },
+        {
+          "id": 18,
+          "MPN": "LWN3016AD3",
+          "Library Ref": "N-mos_1S2S3S4G5D6D7D8D",
+          "Footprint Ref": "DFN-8_3x3",
+          "Footprint Path": "DFN-8_3x3.PcbLib",
+          "Library Path": "N-mos_1S2S3S4G5D6D7D8D.Schlib"
+        },
+        {
+          "id": 19,
+          "MPN": "ZH012T2G-L",
+          "Library Ref": "N-mos_1S2S3S4G5D6D7D8D",
+          "Footprint Ref": "DFN-8_3x3",
+          "Footprint Path": "DFN-8_3x3.PcbLib",
+          "Library Path": "N-mos_1S2S3S4G5D6D7D8D.Schlib"
+        },
+        {
+          "id": 23,
+          "MPN": "CMSC085N06",
+          "Library Ref": "N-mos_1S2S3S4G5D6D7D8D",
+          "Footprint Ref": "DFN-8_3x3",
+          "Footprint Path": "DFN-8_3x3.PcbLib",
+          "Library Path": "N-mos_1S2S3S4G5D6D7D8D.Schlib"
+        },
+        {
+          "id": 24,
+          "MPN": "AON7246E",
+          "Library Ref": "N-mos_1S2S3S4G5D6D7D8D",
+          "Footprint Ref": "DFN-8_3x3",
+          "Footprint Path": "DFN-8_3x3.PcbLib",
+          "Library Path": "N-mos_1S2S3S4G5D6D7D8D.Schlib"
+        }
+      ],
+      "components": [
+        {
+          "designator": "Q4",
+          "componentId": "altium:component:CIHQPSLW",
+          "comment": "ZH012T2G-L",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 19,
+          "dbRecordMpn": "ZH012T2G-L",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        },
+        {
+          "designator": "Q1",
+          "componentId": "altium:component:CXDDVJCO",
+          "comment": "LWN3016AD3",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 18,
+          "dbRecordMpn": "LWN3016AD3",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        },
+        {
+          "designator": "Q3",
+          "componentId": "altium:component:JBSUKBIQ",
+          "comment": "TPM1503PD8L",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 17,
+          "dbRecordMpn": "TPM1503PD8L",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        },
+        {
+          "designator": "Q2",
+          "componentId": "altium:component:KSIJIDWQ",
+          "comment": "LWN3016AD3",
+          "stepSha256": "6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1",
+          "dbRecordId": 18,
+          "dbRecordMpn": "LWN3016AD3",
+          "componentRecordMapping": "Complete",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "footprint": "CAP 1210_3225 - 2.5MM",
+      "dblibTable": "Ceramic Capacitors",
+      "dblibDatabase": "D:\\Git\\gortpowerlib\\gortpower.sqlite",
+      "linkedFootprintRef": "CAP 1210_3225 - 2.5MM",
+      "linkedFootprintPath": "CAP 1210_3225 - 2.5MM.PCBLIB",
+      "resolvedPcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\Capacitor - MLCC\\CAP 1210_3225 - 2.5MM.PCBLIB",
+      "pcbLibSha256": "5a975bb8cbceb1590925648da2fc44e8e789220f9754e088bd6a939aed7c32a5",
+      "pcbLibSizeBytes": 1082880,
+      "dbRecords": [
+        {
+          "id": 13,
+          "MPN": "GRM32ER71H106KA12L",
+          "Library Ref": "Capacitor",
+          "Footprint Ref": "CAP 1210_3225 - 2.5MM",
+          "Footprint Path": "CAP 1210_3225 - 2.5MM.PCBLIB",
+          "Library Path": "Capacitor.SchLib"
+        },
+        {
+          "id": 61,
+          "MPN": "FS32X106K101EGG",
+          "Library Ref": "Capacitor",
+          "Footprint Ref": "CAP 1210_3225 - 2.5MM",
+          "Footprint Path": "CAP 1210_3225 - 2.5MM.PCBLIB",
+          "Library Path": "Capacitor.SchLib"
+        }
+      ],
+      "components": [
+        {
+          "designator": "C2",
+          "componentId": "altium:component:HOKYDWLG",
+          "comment": "=VALUE",
+          "stepSha256": "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+          "dbRecordId": null,
+          "dbRecordMpn": null,
+          "componentRecordMapping": "ProvenanceIncomplete",
+          "reason": "Component Comment is not an MPN (e.g. =VALUE); footprint-level PcbLib path is proven, record-level key is not."
+        },
+        {
+          "designator": "C1",
+          "componentId": "altium:component:UOOQEMYR",
+          "comment": "=VALUE",
+          "stepSha256": "d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592",
+          "dbRecordId": null,
+          "dbRecordMpn": null,
+          "componentRecordMapping": "ProvenanceIncomplete",
+          "reason": "Component Comment is not an MPN (e.g. =VALUE); footprint-level PcbLib path is proven, record-level key is not."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "footprintsResolved": 3,
+    "pcbLibHashesResolved": 3,
+    "componentRecordMappingsComplete": 5,
+    "componentRecordMappingsIncomplete": 2,
+    "incompleteDesignators": [
+      "C2",
+      "C1"
+    ]
+  }
+}

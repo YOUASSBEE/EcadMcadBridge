@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/br137-regression-tests",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000137",
+  "newTests": [
+    "Diagnose_NameChangedAfterReopen_GetIdPreserved_IsRepeatAllowed",
+    "Diagnose_MissingGetId_IsBlocked",
+    "Diagnose_DuplicateGetId_IsBlocked",
+    "Diagnose_MissingBridgeOccurrenceId_IsBlocked",
+    "Diagnose_DuplicateBridgeOccurrenceId_IsBlocked",
+    "Diagnose_UnknownGetId_IsBlocked",
+    "Diagnose_GeometryMismatch_IsBlocked",
+    "Diagnose_CompositionMismatch_IsBlocked"
+  ],
+  "updatedTests": [
+    "Compare_TwoVersions_ShowsEveryCategoryAndBothSnapshots: name-only difference is no longer IdentityUnresolved."
+  ],
+  "results": {
+    "core": "282/282",
+    "altium": "321/321",
+    "solidworks": "447/447",
+    "total": "1050/1050"
+  }
+}

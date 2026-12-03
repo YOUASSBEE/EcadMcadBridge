@@ -1,0 +1,34 @@
+{
+  "schema": "ecad-mcad-bridge/global-coordinate-attempt",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000130",
+  "status": "Blocked",
+  "originalBoardStep": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ca3b23f2-7d3a-4a00-8252-9618124c7e89\\assets\\board\\8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc.step",
+    "sha256": "8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc"
+  },
+  "br128BoardHistorical": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000128\\tht-perforated-board.SLDPRT",
+    "sha256": "d92b392baa1eea4b5408f226025f1e3e478650328945d3e2d5b61cf778f21dee",
+    "note": "SHA changed during BRIDGE-000129; geometry restored to original 128 hole set."
+  },
+  "br130DiagnosticPart": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000130\\tht-perforated-board-global.SLDPRT",
+    "sha256": "a4c65140f2c72ee7311b30696f6d9b830bbc1af2c5d0ed3aac242010c8c17961"
+  },
+  "br130DiagnosticStep": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000130\\tht-perforated-board-global.step",
+    "sha256": "f9d853159d169159aeebc4441246f7d956e061dc17af0cf65296d3c67a08eb46"
+  },
+  "method": "New part + PartDoc.InsertPart2(original board, options=1) + standard Top Plane sketch + FeatureCut4 through all.",
+  "observed": {
+    "insertedFeature": "board-8fd153...",
+    "activeSketch": "SketchClass",
+    "circlesCreated": 15,
+    "cutFeature": "null",
+    "solidBodies": 1,
+    "cylinders": 4
+  },
+  "conclusion": "The inserted external body was not cut by FeatureCut4 on the standard Top Plane: cut returned null and only the four original corner holes remained. No valid perforated board was produced.",
+  "notUsed": "The diagnostic part/STEP is not used by any assembly."
+}

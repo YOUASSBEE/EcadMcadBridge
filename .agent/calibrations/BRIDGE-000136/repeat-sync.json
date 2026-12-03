@@ -1,0 +1,20 @@
+{
+  "schema": "ecad-mcad-bridge/br136-repeat-sync",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000136",
+  "mode": "offline-read-only BridgeSyncDiagnosticsService (no COM)",
+  "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000136\\tht-pcb-assembly.bridge-sync.json",
+  "sidecarSha256": "b8dd01678021ad1edd887ee488db2886db9aead34d10118a739729a063603374",
+  "status": 2,
+  "repeatSyncAllowed": false,
+  "actualAssemblyVerified": true,
+  "reason": "The current inventory differs from the confirmed inventory: IdentityUnresolved altium:component:ONSBUKYD\u001f0. The before inventory uses an occurrence name that is not proven Bridge-owned.",
+  "blockerCount": 36,
+  "blockerCodes": [
+    "EMB-DIAG-007",
+    "EMB-DIAG-008"
+  ],
+  "shaStable": true,
+  "repeatSyncNoOp": false,
+  "conclusion": "Repeat Sync NoOp is blocked by V-27: live occurrence names are file-based, not deterministic BRIDGE-  names, so the change detector reports IdentityUnresolved."
+}

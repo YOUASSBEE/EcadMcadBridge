@@ -1,0 +1,27 @@
+{
+  "schema": "ecad-mcad-bridge/br136-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000136",
+  "limitations": [
+    {
+      "id": "L1",
+      "area": "repeat sync",
+      "detail": "V-27 durable occurrence naming is unconfirmed. The assembly occurrences are file-based (ec63...-1, sub-T1-...-1); the sidecar/diagnostics require deterministic BRIDGE- names. Repeat Sync reports IdentityUnresolved."
+    },
+    {
+      "id": "L2",
+      "area": "P2/P4",
+      "detail": "Pad-origin placement only; independent drill center remains unconfirmed. No offsets applied."
+    },
+    {
+      "id": "L3",
+      "area": "lead geometry",
+      "detail": "Visual placement does not prove physical lead passage."
+    },
+    {
+      "id": "L4",
+      "area": "post-fix reopen",
+      "detail": "SOLIDWORKS terminated during CloseDoc after the board-fix/sidecar step; post-fix reopen requires a fresh operator-started session."
+    }
+  ]
+}

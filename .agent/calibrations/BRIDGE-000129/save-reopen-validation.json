@@ -1,0 +1,8 @@
+{
+  "schema": "ecad-mcad-bridge/br129-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000129",
+  "status": "NotPerformed",
+  "reason": "No updated 129 assembly exists.",
+  "br128Reference": "BRIDGE-000128/save-reopen-validation.json: 130/130 verified"
+}

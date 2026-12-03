@@ -1,0 +1,22 @@
+{
+  "schema": "ecad-mcad-bridge/package-hole-roundtrip",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000126",
+  "packageId": "ca3b23f2-7d3a-4a00-8252-9618124c7e89",
+  "packagePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ca3b23f2-7d3a-4a00-8252-9618124c7e89",
+  "packageManifestSha256": "f3bcbf5abfa42d15d6298cb838f154adf8d8536fda6f1aadb923718dd31dc7a3",
+  "snapshotSha256": "1b7ad6c9036fc1b79d57a7368e53552890ecf3f24784ba253d8c82079def2743",
+  "pads": 352,
+  "padsWithHole": 15,
+  "padsWithoutHole": 337,
+  "coordinatesPreserved": true,
+  "roundTripStable": true,
+  "fullAddInPathConfirmed": false,
+  "addInPathNote": "The production Add-in export button did not complete; hole values were obtained through the documented live EDA pad API and injected into a package copy.",
+  "missingThroughAddIn": [
+    "HoleWidth",
+    "HoleRotation",
+    "Plated",
+    "Pad Designator in Core Pad model"
+  ]
+}
