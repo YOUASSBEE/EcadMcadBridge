@@ -139,21 +139,8 @@ public static class BridgeSyncChangeDetector
             var key = SolidWorksAssemblySyncPlanner.BuildKey(item.ComponentId, item.BodyOrdinal);
             if (beforeByIdentity.TryGetValue(key, out var previous))
             {
-                if (!string.Equals(previous.OccurrenceName, item.OccurrenceName, StringComparison.Ordinal))
-                {
-                    changes.Add(new BridgeSyncChange(
-                        BridgeSyncChangeCategory.IdentityUnresolved,
-                        key,
-                        item.ComponentId,
-                        item.BodyOrdinal,
-                        "The confirmed occurrence name changed for the same package key.",
-                        previous,
-                        item,
-                        null,
-                        null));
-                    continue;
-                }
-
+                // OccurrenceName is a display value. Identity is ComponentId + BodyOrdinal,
+                // backed by the side-car GetID mapping; a renamed occurrence is not a change.
                 if (!string.Equals(previous.Designator, item.Designator, StringComparison.Ordinal))
                 {
                     changes.Add(new BridgeSyncChange(
@@ -201,8 +188,7 @@ public static class BridgeSyncChangeDetector
 
                 if (string.Equals(previous.Designator, item.Designator, StringComparison.Ordinal)
                     && string.Equals(previous.NativePartFileName, item.NativePartFileName, StringComparison.OrdinalIgnoreCase)
-                    && SolidWorksAssemblySyncPlanner.TransformMatches(previous.AppliedTransform, item.AppliedTransform)
-                    && string.Equals(previous.OccurrenceName, item.OccurrenceName, StringComparison.Ordinal))
+                    && SolidWorksAssemblySyncPlanner.TransformMatches(previous.AppliedTransform, item.AppliedTransform))
                 {
                     changes.Add(new BridgeSyncChange(
                         BridgeSyncChangeCategory.Preserved,
@@ -272,24 +258,6 @@ public static class BridgeSyncChangeDetector
                 continue;
             }
 
-            if (!string.Equals(
-                    item.OccurrenceName,
-                    SolidWorksAssemblySyncPlanner.BuildOccurrenceName(item.ComponentId, item.BodyOrdinal),
-                    StringComparison.Ordinal))
-            {
-                changes.Add(new BridgeSyncChange(
-                    BridgeSyncChangeCategory.IdentityUnresolved,
-                    key,
-                    item.ComponentId,
-                    item.BodyOrdinal,
-                    "The " + side + " inventory uses an occurrence name that is not proven Bridge-owned.",
-                    item,
-                    null,
-                    null,
-                    null));
-                continue;
-            }
-
             if (!byIdentity.TryAdd(key, item))
             {
                 changes.Add(new BridgeSyncChange(
@@ -311,8 +279,7 @@ public static class BridgeSyncChangeDetector
         if (before is null || after is null)
             return before is null && after is null;
 
-        return string.Equals(before.OccurrenceName, after.OccurrenceName, StringComparison.Ordinal)
-            && string.Equals(before.NativePartFileName, after.NativePartFileName, StringComparison.OrdinalIgnoreCase)
+        return string.Equals(before.NativePartFileName, after.NativePartFileName, StringComparison.OrdinalIgnoreCase)
             && SolidWorksAssemblySyncPlanner.TransformMatches(before.AppliedTransform, after.AppliedTransform);
     }
 }

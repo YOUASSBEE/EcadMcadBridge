@@ -490,11 +490,17 @@ public sealed class BridgeSyncDiagnosticsService
                 confirmedByKey.TryAdd(SolidWorksAssemblySyncPlanner.BuildKey(entity.ComponentId, entity.BodyOrdinal), entity);
         }
 
+        var identityByKey = IdentityByKey(state);
+        var actualById = new Dictionary<int, SolidWorksAssemblyComponentSnapshot>();
         var actualByName = new Dictionary<string, SolidWorksAssemblyComponentSnapshot>(StringComparer.Ordinal);
         if (actualComponents is not null)
         {
             foreach (var component in actualComponents)
+            {
+                if (component.SolidWorksComponentId > 0)
+                    actualById.TryAdd(component.SolidWorksComponentId, component);
                 actualByName.TryAdd(component.OccurrenceName, component);
+            }
         }
 
         foreach (var entity in state.Entities)
@@ -505,14 +511,14 @@ public sealed class BridgeSyncDiagnosticsService
             if (!confirmedByKey.ContainsKey(key))
                 reasons.Add("The current identity is not part of the confirmed inventory.");
 
-            var ownership = string.Equals(
-                entity.OccurrenceName,
-                SolidWorksAssemblySyncPlanner.BuildOccurrenceName(entity.ComponentId, entity.BodyOrdinal),
-                StringComparison.Ordinal)
+            var ownership = identityByKey.TryGetValue(key, out var identity)
+                            && identity.SolidWorksComponentId > 0
                 ? entity.Status == BridgeAssemblyEntityStatus.Stale ? "stale bridge-owned" : "bridge-owned"
-                : "unproven";
+                : IsDeterministicName(entity)
+                    ? entity.Status == BridgeAssemblyEntityStatus.Stale ? "stale bridge-owned" : "bridge-owned"
+                    : "unproven";
             if (ownership == "unproven")
-                reasons.Add("The occurrence name is not the deterministic Bridge-owned name for its key.");
+                reasons.Add("The occurrence has no persistent identity mapping (GetID).");
 
             string assemblyState;
             var hasChanges = false;
@@ -520,27 +526,34 @@ public sealed class BridgeSyncDiagnosticsService
             {
                 assemblyState = "unverified";
             }
-            else if (!actualByName.TryGetValue(entity.OccurrenceName, out var actual))
-            {
-                assemblyState = "missing";
-                hasChanges = true;
-                reasons.Add("The bridge-owned occurrence is missing from the assembly.");
-            }
             else
             {
-                var partMatches = string.Equals(
-                    actual.NativePartFileName,
-                    entity.NativePartFileName,
-                    StringComparison.OrdinalIgnoreCase);
-                var transformMatches = SolidWorksAssemblySyncPlanner.TransformMatches(
-                    entity.AppliedTransform,
-                    actual.Transform);
-                assemblyState = partMatches && transformMatches ? "verified" : "changed";
-                hasChanges = !partMatches || !transformMatches;
-                if (!partMatches)
-                    reasons.Add("The assembly occurrence references a different part than the recorded state.");
-                if (!transformMatches)
-                    reasons.Add("The assembly occurrence placement differs from the recorded state.");
+                var actual = FindActual(entity, identity, actualById, actualByName);
+                if (actual is null)
+                {
+                    assemblyState = "missing";
+                    hasChanges = true;
+                    reasons.Add("The bridge-owned occurrence is missing from the assembly.");
+                }
+                else
+                {
+                    var partMatches = string.Equals(
+                        actual.NativePartFileName,
+                        entity.NativePartFileName,
+                        StringComparison.OrdinalIgnoreCase);
+                    var transformMatches = SolidWorksAssemblySyncPlanner.TransformMatches(
+                        entity.AppliedTransform,
+                        actual.Transform);
+                    var suppressed = actual.Suppressed;
+                    assemblyState = partMatches && transformMatches && !suppressed ? "verified" : "changed";
+                    hasChanges = !partMatches || !transformMatches || suppressed;
+                    if (!partMatches)
+                        reasons.Add("The assembly occurrence references a different part than the recorded state.");
+                    if (!transformMatches)
+                        reasons.Add("The assembly occurrence placement differs from the recorded state.");
+                    if (suppressed)
+                        reasons.Add("The assembly occurrence is suppressed.");
+                }
             }
 
             var canUpdate = ownership != "unproven"
@@ -562,14 +575,25 @@ public sealed class BridgeSyncDiagnosticsService
         if (actualComponents is null)
             return result;
 
+        var recordedIds = identityByKey.Values
+            .Select(item => item.SolidWorksComponentId)
+            .ToHashSet();
         var recordedNames = new HashSet<string>(
             state.Entities.Select(item => item.OccurrenceName)
                 .Concat(state.Board is null ? Array.Empty<string>() : new[] { state.Board.OccurrenceName }),
             StringComparer.Ordinal);
+        var hasIdentityMap = state.Identities.Count > 0;
         foreach (var component in actualComponents)
         {
-            if (recordedNames.Contains(component.OccurrenceName))
+            if (hasIdentityMap)
+            {
+                if (component.SolidWorksComponentId > 0 && recordedIds.Contains(component.SolidWorksComponentId))
+                    continue;
+            }
+            else if (recordedNames.Contains(component.OccurrenceName))
+            {
                 continue;
+            }
 
             var bridgeNamed = IsBridgeOwnedName(component.OccurrenceName);
             result.Add(new BridgeSyncComponentDiagnostic(
@@ -591,6 +615,53 @@ public sealed class BridgeSyncDiagnosticsService
         return result;
     }
 
+    private static Dictionary<string, BridgeOccurrenceIdentity> IdentityByKey(BridgeAssemblyState state) =>
+        state.Identities
+            .GroupBy(
+                item => SolidWorksAssemblySyncPlanner.BuildKey(item.BridgeComponentId, item.BodyOrdinal),
+                StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First(), StringComparer.Ordinal);
+
+    private static SolidWorksAssemblyComponentSnapshot? FindActual(
+        BridgeAssemblyEntity entity,
+        BridgeOccurrenceIdentity? identity,
+        IReadOnlyDictionary<int, SolidWorksAssemblyComponentSnapshot> byId,
+        IReadOnlyDictionary<string, SolidWorksAssemblyComponentSnapshot> byName)
+    {
+        if (identity is not null)
+        {
+            return identity.SolidWorksComponentId > 0
+                   && byId.TryGetValue(identity.SolidWorksComponentId, out var byIdMatch)
+                ? byIdMatch
+                : null;
+        }
+        byName.TryGetValue(entity.OccurrenceName, out var byNameMatch);
+        return byNameMatch;
+    }
+
+    private static SolidWorksAssemblyComponentSnapshot? FindBoard(
+        BridgeAssemblyBoardEntity board,
+        BridgeOccurrenceIdentity? identity,
+        IReadOnlyDictionary<int, SolidWorksAssemblyComponentSnapshot> byId,
+        IReadOnlyDictionary<string, SolidWorksAssemblyComponentSnapshot> byName)
+    {
+        if (identity is not null)
+        {
+            return identity.SolidWorksComponentId > 0
+                   && byId.TryGetValue(identity.SolidWorksComponentId, out var byIdMatch)
+                ? byIdMatch
+                : null;
+        }
+        byName.TryGetValue(board.OccurrenceName, out var byNameMatch);
+        return byNameMatch;
+    }
+
+    private static bool IsDeterministicName(BridgeAssemblyEntity entity) =>
+        string.Equals(
+            entity.OccurrenceName,
+            SolidWorksAssemblySyncPlanner.BuildOccurrenceName(entity.ComponentId, entity.BodyOrdinal),
+            StringComparison.Ordinal);
+
     private static void AddActualInventoryFindings(
         BridgeAssemblyState state,
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actualComponents,
@@ -601,27 +672,38 @@ public sealed class BridgeSyncDiagnosticsService
             return;
 
         var byName = new Dictionary<string, SolidWorksAssemblyComponentSnapshot>(StringComparer.Ordinal);
+        var byId = new Dictionary<int, SolidWorksAssemblyComponentSnapshot>();
         foreach (var component in actualComponents)
         {
             if (!byName.TryAdd(component.OccurrenceName, component))
             {
-                blockers.Add(Block(
-                    "EMB-DIAG-009",
-                    "Duplicated occurrence name in the assembly: " + component.OccurrenceName,
+                // Display names are not identity; duplicate names are a UI warning, not a sync blocker.
+                warnings.Add(new BridgeSyncDiagnosticMessage(
+                    "EMB-DIAG-010",
+                    "Warning",
+                    "Duplicated occurrence display name in the assembly: " + component.OccurrenceName,
                     "assembly"));
             }
+            if (component.SolidWorksComponentId > 0)
+                byId.TryAdd(component.SolidWorksComponentId, component);
         }
 
         AddIdentityFindings(state, actualComponents, blockers);
 
+        var identityByKey = IdentityByKey(state);
+        var hasIdentityMap = state.Identities.Count > 0;
         foreach (var entity in state.Entities)
         {
-            if (!byName.TryGetValue(entity.OccurrenceName, out var component))
+            identityByKey.TryGetValue(
+                SolidWorksAssemblySyncPlanner.BuildKey(entity.ComponentId, entity.BodyOrdinal),
+                out var identity);
+            var component = FindActual(entity, identity, byId, byName);
+            if (component is null)
             {
                 blockers.Add(Block(
                     "EMB-DIAG-009",
-                    "A bridge-owned occurrence is missing from the assembly: " + entity.OccurrenceName,
-                    entity.OccurrenceName));
+                    "A bridge-owned occurrence is missing from the assembly: " + entity.Designator,
+                    entity.Designator));
                 continue;
             }
 
@@ -633,8 +715,8 @@ public sealed class BridgeSyncDiagnosticsService
                 blockers.Add(Block(
                     "EMB-DIAG-009",
                     "The assembly occurrence references a different part than the recorded state: " +
-                    entity.OccurrenceName,
-                    entity.OccurrenceName));
+                    entity.Designator,
+                    entity.Designator));
             }
 
             if (!SolidWorksAssemblySyncPlanner.TransformMatches(
@@ -644,7 +726,25 @@ public sealed class BridgeSyncDiagnosticsService
                 blockers.Add(Block(
                     "EMB-DIAG-009",
                     "The assembly occurrence placement differs from the recorded state: " +
-                    entity.OccurrenceName,
+                    entity.Designator,
+                    entity.Designator));
+            }
+
+            if (component.Suppressed)
+            {
+                blockers.Add(Block(
+                    "EMB-DIAG-009",
+                    "A bridge-owned occurrence is suppressed: " + entity.Designator,
+                    entity.Designator));
+            }
+
+            if (hasIdentityMap && !IsDeterministicName(entity))
+            {
+                warnings.Add(new BridgeSyncDiagnosticMessage(
+                    "EMB-DIAG-010",
+                    "Warning",
+                    "The occurrence display name differs from the deterministic Bridge name; " +
+                    "identity is GetID-based: " + entity.OccurrenceName,
                     entity.OccurrenceName));
             }
 
@@ -654,19 +754,29 @@ public sealed class BridgeSyncDiagnosticsService
                     "EMB-DIAG-010",
                     "Warning",
                     "A stale bridge-owned occurrence is still present in the assembly: " +
-                    entity.OccurrenceName,
-                    entity.OccurrenceName));
+                    entity.Designator,
+                    entity.Designator));
             }
         }
 
+        var recordedIds = identityByKey.Values
+            .Select(item => item.SolidWorksComponentId)
+            .ToHashSet();
         var recordedNames = new HashSet<string>(
             state.Entities.Select(item => item.OccurrenceName)
                 .Concat(state.Board is null ? Array.Empty<string>() : new[] { state.Board.OccurrenceName }),
             StringComparer.Ordinal);
         foreach (var component in actualComponents)
         {
-            if (recordedNames.Contains(component.OccurrenceName))
+            if (hasIdentityMap)
+            {
+                if (component.SolidWorksComponentId > 0 && recordedIds.Contains(component.SolidWorksComponentId))
+                    continue;
+            }
+            else if (recordedNames.Contains(component.OccurrenceName))
+            {
                 continue;
+            }
 
             var message = IsBridgeOwnedName(component.OccurrenceName)
                 ? "The assembly contains an unrecorded bridge-owned occurrence: " + component.OccurrenceName
@@ -677,7 +787,10 @@ public sealed class BridgeSyncDiagnosticsService
 
         if (state.Board is not null)
         {
-            if (!byName.TryGetValue(state.Board.OccurrenceName, out var board))
+            var boardIdentity = state.Identities.FirstOrDefault(item =>
+                string.Equals(item.BridgeComponentId, "board", StringComparison.Ordinal));
+            var board = FindBoard(state.Board, boardIdentity, byId, byName);
+            if (board is null)
             {
                 blockers.Add(Block(
                     "EMB-DIAG-009",
@@ -704,6 +817,15 @@ public sealed class BridgeSyncDiagnosticsService
         if (state.Identities.Count == 0)
             return;
 
+        var catalog = new BridgeOccurrenceIdentityCatalog(
+            BridgeOccurrenceIdentityCatalog.SchemaName,
+            state.IdentitySchemaVersion,
+            state.Identities);
+        foreach (var error in catalog.Validate())
+        {
+            blockers.Add(Block("EMB-DIAG-013", error, "identity"));
+        }
+
         var actualIds = actualComponents
             .Where(item => item.SolidWorksComponentId > 0)
             .Select(item => item.SolidWorksComponentId)
@@ -714,13 +836,8 @@ public sealed class BridgeSyncDiagnosticsService
                 "EMB-DIAG-013",
                 "At least one assembly occurrence has no SOLIDWORKS component ID.",
                 "assembly"));
-            return;
         }
 
-        var catalog = new BridgeOccurrenceIdentityCatalog(
-            BridgeOccurrenceIdentityCatalog.SchemaName,
-            state.IdentitySchemaVersion,
-            state.Identities);
         var reconciliation = catalog.Reconcile(actualIds);
         foreach (var componentId in reconciliation.DuplicateComponentIds)
         {
@@ -746,6 +863,38 @@ public sealed class BridgeSyncDiagnosticsService
                 "The assembly contains an occurrence whose SOLIDWORKS component ID is not recorded " +
                 "in the bridge identity map: " + componentId + ".",
                 componentId.ToString(CultureInfo.InvariantCulture)));
+        }
+
+        var identityByKey = IdentityByKey(state);
+        foreach (var entity in state.Entities)
+        {
+            var key = SolidWorksAssemblySyncPlanner.BuildKey(entity.ComponentId, entity.BodyOrdinal);
+            if (!identityByKey.TryGetValue(key, out var identity))
+            {
+                blockers.Add(Block(
+                    "EMB-DIAG-013",
+                    "A bridge-owned occurrence has no persistent identity mapping: " + entity.Designator,
+                    entity.Designator));
+                continue;
+            }
+
+            if (!string.Equals(identity.PartFileName, entity.NativePartFileName, StringComparison.OrdinalIgnoreCase))
+            {
+                blockers.Add(Block(
+                    "EMB-DIAG-013",
+                    "The identity part mapping differs from the recorded part: " + entity.Designator,
+                    entity.Designator));
+            }
+        }
+
+        if (state.Board is not null
+            && !state.Identities.Any(item =>
+                string.Equals(item.BridgeComponentId, "board", StringComparison.Ordinal)))
+        {
+            blockers.Add(Block(
+                "EMB-DIAG-013",
+                "The board occurrence has no persistent identity mapping.",
+                "board"));
         }
     }
 

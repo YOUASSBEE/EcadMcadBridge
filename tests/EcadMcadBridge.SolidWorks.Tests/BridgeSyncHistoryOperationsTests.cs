@@ -86,9 +86,11 @@ public sealed class BridgeSyncHistoryOperationsTests
         Assert.Contains(BridgeSyncChangeCategory.PlacementChanged, categories);
         Assert.Contains(BridgeSyncChangeCategory.BoardChanged, categories);
         Assert.Contains(BridgeSyncChangeCategory.Conflict, categories);
-        Assert.Contains(BridgeSyncChangeCategory.IdentityUnresolved, categories);
+        // A display-name-only difference is not identity: the non-BRIDGE name must not
+        // produce IdentityUnresolved now that GetID is the durable identity.
+        Assert.DoesNotContain(BridgeSyncChangeCategory.IdentityUnresolved, categories);
         Assert.True(result.Comparison.Conflicts > 0);
-        Assert.True(result.Comparison.Unresolved > 0);
+        Assert.Equal(0, result.Comparison.Unresolved);
         Assert.Equal(result.Comparison.Changes.Count, result.ChangeCount);
     }
 
