@@ -8,8 +8,8 @@ created: 2026-12-03T00:00:00+03:00
 updated: 2026-12-03T00:00:00+03:00
 base: source
 branch: agent/BRIDGE-000149-universal-seating-migration-plan
-commit: PENDING
-pr:
+commit: d7a2232
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/110
 related: [BRIDGE-000148, BRIDGE-000147, BRIDGE-000146, BRIDGE-000145]
 ---
 
@@ -229,9 +229,10 @@ Evidence: `open-questions.json`.
 ## 11. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000149-universal-seating-migration-plan`.
-- Commit: будет указан после push.
-- PR: отдельный, base `source`, без merge; #107/#108/#109 остаются
-  открытыми.
+- Implementation commit: `d7a2232`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/110 (base `source`).
+- Ветка стоит поверх BRIDGE-000148; merge не выполнялся, #107/#108/#109
+  остаются открытыми.
 
 ## 12. История изменений
 
