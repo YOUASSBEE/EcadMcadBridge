@@ -1,0 +1,31 @@
+{
+  "schema": "ecad-mcad-bridge/br147-limitations",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000147",
+  "limitations": [
+    {
+      "id": "L1",
+      "detail": "9 components require operator confirmation: L1/U1/U4/U6/U10/UA1/UA2 have their nearest horizontal face 0.0254 mm above the board top; L2/T2 use basic 3D models with no STEP body."
+    },
+    {
+      "id": "L2",
+      "detail": "C3/C4/C5 are geometryless logical occurrences with no 3D body; they cannot have a seating surface and are classified Unknown."
+    },
+    {
+      "id": "L3",
+      "detail": "Altium angled/raytraced 3D render requires the optional eda-agent[render3d] path tracer, which is not installed; Altium top/bottom flat renders and SOLIDWORKS 3D views are provided."
+    },
+    {
+      "id": "L4",
+      "detail": "The audit derives seating surfaces from the placed SOLIDWORKS geometry and the Altium component transform; it is AltiumModelDerived, not an Altium SDK-provided seating plane."
+    },
+    {
+      "id": "L5",
+      "detail": "Bottom components are audited with the same rule (18/18 multiple seating surfaces) but production Bottom placement remains disabled."
+    },
+    {
+      "id": "L6",
+      "detail": "P1-P5/T1 transforms are operator-confirmed and unchanged; the contract does not alter operator-placement-final.json."
+    }
+  ]
+}
