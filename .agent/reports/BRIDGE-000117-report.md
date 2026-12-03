@@ -8,8 +8,8 @@ created: 2026-12-03T12:35:00+03:00
 updated: 2026-12-03T12:35:00+03:00
 base: source
 branch: agent/BRIDGE-000117-step-compatibility
-commit: PENDING
-pr:
+commit: 6be8416
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/80
 related: [BRIDGE-000116, BRIDGE-000115, BRIDGE-000114, BRIDGE-000113]
 ---
 
@@ -208,8 +208,10 @@ not production-placeable.
 
 ## 10. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: will be added in a follow-up commit.
+- Implementation/report commit: `6be8416`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/80 (base `source`).
+- Стек: PR #80 стоит поверх BRIDGE-000116 (#79) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 11. History
 
