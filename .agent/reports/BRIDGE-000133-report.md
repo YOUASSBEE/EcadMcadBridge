@@ -8,7 +8,7 @@ created: 2026-12-04T02:30:00+03:00
 updated: 2026-12-04T02:30:00+03:00
 base: source
 branch: agent/BRIDGE-000133-api-body-persistence
-commit: 7e1660b
+commit: 3e927ef
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/95
 related: [BRIDGE-000132, BRIDGE-000131, BRIDGE-000130]
 ---
