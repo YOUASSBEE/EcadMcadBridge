@@ -1,0 +1,75 @@
+{
+  "schema": "ecad-mcad-bridge/br155-c3-c5-geometry",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000155",
+  "status": "passed",
+  "source": "Altium PCB component 3D body export (pcb_export_component_3d, STEP AP214), model coordinate system preserved",
+  "rows": [
+    {
+      "designator": "C3",
+      "stepPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-models\\C3-local.step",
+      "stepSha256": "52acb7d9ab5e65ad17d79b28df6ed6fca4a4a7c262a46675bdf90c8c54d9fb36",
+      "standoffMm": 0.0127,
+      "overallMm": 1.972701,
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\parts\\C3-rev155.SLDPRT",
+      "nativeSha256": "ce5924afbd3a0e3472a435e0fddf738d0f9187993ee63a539709b2a46cf8136f",
+      "bodyCount": 1,
+      "bboxMm": [
+        -3.65,
+        -2.15,
+        -1,
+        3.65,
+        2.15,
+        0.96
+      ],
+      "importContainer": "assembly",
+      "status": "passed",
+      "saveErrors": 0,
+      "saveWarnings": 0
+    },
+    {
+      "designator": "C4",
+      "stepPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-models\\C4-local.step",
+      "stepSha256": "17b05551d8b1620c89f12bec48e5efd26a8107b577067e721587d1b812f4669a",
+      "standoffMm": 0.0127,
+      "overallMm": 1.972701,
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\parts\\C4-rev155.SLDPRT",
+      "nativeSha256": "8ed4b529780221dc770b6fc1914420be357610f1789d0e99a14f7be3552bf372",
+      "bodyCount": 1,
+      "bboxMm": [
+        -3.65,
+        -2.15,
+        -1,
+        3.65,
+        2.15,
+        0.96
+      ],
+      "importContainer": "assembly",
+      "status": "passed",
+      "saveErrors": 0,
+      "saveWarnings": 0
+    },
+    {
+      "designator": "C5",
+      "stepPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-models\\C5-local.step",
+      "stepSha256": "5798e140ee65371d8f13fcba2497b73d3759ef533970eebe03c711597f45e902",
+      "standoffMm": 0.0127,
+      "overallMm": 1.972701,
+      "nativePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\parts\\C5-rev155.SLDPRT",
+      "nativeSha256": "025515586d7a1b7790e8572c4acbcba1a88cdb5a71a9a5aec063bd4be26d8fd4",
+      "bodyCount": 1,
+      "bboxMm": [
+        -3.65,
+        -2.15,
+        -1,
+        3.65,
+        2.15,
+        0.96
+      ],
+      "importContainer": "assembly",
+      "status": "passed",
+      "saveErrors": 0,
+      "saveWarnings": 0
+    }
+  ]
+}

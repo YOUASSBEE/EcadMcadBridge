@@ -1,0 +1,90 @@
+{
+  "schema": "ecad-mcad-bridge/br155-artifact-integrity",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000155",
+  "pcbDocChangedByThisTask": false,
+  "previousPcbDocSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+  "note": "The PcbDoc was updated by the operator before this task; it was only read here. BRIDGE-000146, 153 and 154 artifacts were not modified.",
+  "hashes": {
+    "pcbDoc": {
+      "path": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+      "exists": true,
+      "sha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa"
+    },
+    "assembly146": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+      "exists": true,
+      "sha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407"
+    },
+    "sidecar146": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.bridge-sync.json",
+      "exists": true,
+      "sha256": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
+    },
+    "assembly153": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+      "exists": true,
+      "sha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277"
+    },
+    "sidecar153": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
+      "exists": true,
+      "sha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de"
+    },
+    "assembly154": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.SLDASM",
+      "exists": true,
+      "sha256": "dfbc86d63f532427346419fa7b1a98d6a473b320c68268c290cb7faca1ab5f10"
+    },
+    "sidecar154": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_standoffheight.bridge-sync.json",
+      "exists": true,
+      "sha256": "e84128baf63a1d6c9bcd01d1cfaa535dc481a987e0d78f2f42765270164b8aaa"
+    },
+    "pcb154": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000154\\Dev_board_editable.SLDPRT",
+      "exists": true,
+      "sha256": "31808c425399f61a9cd103fb7b2bc43418d713803c3e1d8069ca9b8f7c05196f"
+    },
+    "assembly155": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
+      "exists": true,
+      "sha256": "3f70f2ea6effad97515880f91455bd23ff55a34bf9b5e07a9fdf516749f64eff"
+    },
+    "sidecar155": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.bridge-sync.json",
+      "exists": true,
+      "sha256": "a21b9cab85c26aaad9b5c9f5935cb8ddd0ba1030404f622160d0bc7f61127d4a"
+    },
+    "pcb155": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDPRT",
+      "exists": true,
+      "sha256": "415a547027eb4df88cfe5b92908ba3e1700cd7780786804386ca9536cbe6f7fd"
+    },
+    "boardStep": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-board.step",
+      "exists": true,
+      "sha256": "d44d6741c9ddebb4c523b0d5f5295d5c268ce05a3937ead0c80c72f1220d8e93"
+    },
+    "c3Part": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\parts\\C3-rev155.SLDPRT",
+      "exists": true,
+      "sha256": "ce5924afbd3a0e3472a435e0fddf738d0f9187993ee63a539709b2a46cf8136f"
+    },
+    "c4Part": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\parts\\C4-rev155.SLDPRT",
+      "exists": true,
+      "sha256": "8ed4b529780221dc770b6fc1914420be357610f1789d0e99a14f7be3552bf372"
+    },
+    "c5Part": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\parts\\C5-rev155.SLDPRT",
+      "exists": true,
+      "sha256": "025515586d7a1b7790e8572c4acbcba1a88cdb5a71a9a5aec063bd4be26d8fd4"
+    },
+    "operatorPlacementFinal": {
+      "path": "D:\\Git\\Projects\\EcadMcadBridge\\.agent\\calibrations\\BRIDGE-000146\\operator-placement-final.json",
+      "exists": true,
+      "sha256": "6ee034698965e57d1d8108fb110aa0a60bf46e83235ee364c238ecf6e05a6ad9"
+    }
+  }
+}
