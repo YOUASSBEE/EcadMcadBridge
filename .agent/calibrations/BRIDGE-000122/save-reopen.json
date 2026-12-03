@@ -1,0 +1,922 @@
+{
+  "schema": "ecad-mcad-bridge/physical-save-reopen",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000122",
+  "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000122\\BRIDGE-000122-Dev-board.SLDASM",
+  "assemblySha256": "ba2b814b38b0c697658d96b89b322c6547cfa16889d286ce516cf4658c569d1f",
+  "verifiedOccurrences": 130,
+  "totalOccurrences": 130,
+  "allTransformsResidualZero": true,
+  "components": [
+    {
+      "Designator": "C1",
+      "SolidWorksComponentId": 28,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C10",
+      "SolidWorksComponentId": 29,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C11",
+      "SolidWorksComponentId": 30,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C12",
+      "SolidWorksComponentId": 31,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C13",
+      "SolidWorksComponentId": 32,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C14",
+      "SolidWorksComponentId": 33,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C15",
+      "SolidWorksComponentId": 34,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C16",
+      "SolidWorksComponentId": 35,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C17",
+      "SolidWorksComponentId": 36,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C18",
+      "SolidWorksComponentId": 37,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C19",
+      "SolidWorksComponentId": 39,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C2",
+      "SolidWorksComponentId": 40,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C20",
+      "SolidWorksComponentId": 41,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C21",
+      "SolidWorksComponentId": 42,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C22",
+      "SolidWorksComponentId": 43,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C23",
+      "SolidWorksComponentId": 44,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C24",
+      "SolidWorksComponentId": 45,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C25",
+      "SolidWorksComponentId": 46,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C26",
+      "SolidWorksComponentId": 47,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C27",
+      "SolidWorksComponentId": 48,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C28",
+      "SolidWorksComponentId": 49,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C29",
+      "SolidWorksComponentId": 50,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C3",
+      "SolidWorksComponentId": 51,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C30",
+      "SolidWorksComponentId": 52,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C31",
+      "SolidWorksComponentId": 53,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C32",
+      "SolidWorksComponentId": 54,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C33",
+      "SolidWorksComponentId": 55,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C34",
+      "SolidWorksComponentId": 56,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C35",
+      "SolidWorksComponentId": 57,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C36",
+      "SolidWorksComponentId": 58,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C37",
+      "SolidWorksComponentId": 59,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C4",
+      "SolidWorksComponentId": 60,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C5",
+      "SolidWorksComponentId": 61,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C6",
+      "SolidWorksComponentId": 62,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C7",
+      "SolidWorksComponentId": 63,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C8",
+      "SolidWorksComponentId": 64,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "C9",
+      "SolidWorksComponentId": 65,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D1",
+      "SolidWorksComponentId": 66,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D2",
+      "SolidWorksComponentId": 67,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D3",
+      "SolidWorksComponentId": 68,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D4",
+      "SolidWorksComponentId": 69,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D5",
+      "SolidWorksComponentId": 70,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D6",
+      "SolidWorksComponentId": 71,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D7",
+      "SolidWorksComponentId": 72,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D8",
+      "SolidWorksComponentId": 73,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "D9",
+      "SolidWorksComponentId": 74,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "J1",
+      "SolidWorksComponentId": 75,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "J2",
+      "SolidWorksComponentId": 76,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "L1",
+      "SolidWorksComponentId": 77,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "L2",
+      "SolidWorksComponentId": 78,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "P1",
+      "SolidWorksComponentId": 79,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "P2",
+      "SolidWorksComponentId": 80,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "P3",
+      "SolidWorksComponentId": 81,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "P4",
+      "SolidWorksComponentId": 82,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "P5",
+      "SolidWorksComponentId": 83,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "Q1",
+      "SolidWorksComponentId": 84,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "Q2",
+      "SolidWorksComponentId": 85,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "Q3",
+      "SolidWorksComponentId": 86,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "Q4",
+      "SolidWorksComponentId": 87,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "Q5",
+      "SolidWorksComponentId": 88,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "Q6",
+      "SolidWorksComponentId": 89,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R1",
+      "SolidWorksComponentId": 90,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R10",
+      "SolidWorksComponentId": 91,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R11",
+      "SolidWorksComponentId": 92,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R12",
+      "SolidWorksComponentId": 93,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R13",
+      "SolidWorksComponentId": 94,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R14",
+      "SolidWorksComponentId": 95,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R15",
+      "SolidWorksComponentId": 96,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R16",
+      "SolidWorksComponentId": 97,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R17",
+      "SolidWorksComponentId": 98,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R18",
+      "SolidWorksComponentId": 99,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R19",
+      "SolidWorksComponentId": 100,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R2",
+      "SolidWorksComponentId": 101,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R20",
+      "SolidWorksComponentId": 102,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R21",
+      "SolidWorksComponentId": 103,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R22",
+      "SolidWorksComponentId": 104,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R23",
+      "SolidWorksComponentId": 105,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R24",
+      "SolidWorksComponentId": 106,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R25",
+      "SolidWorksComponentId": 107,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R26",
+      "SolidWorksComponentId": 108,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R27",
+      "SolidWorksComponentId": 109,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R28",
+      "SolidWorksComponentId": 110,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R29",
+      "SolidWorksComponentId": 111,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R3",
+      "SolidWorksComponentId": 112,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R30",
+      "SolidWorksComponentId": 113,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R31",
+      "SolidWorksComponentId": 114,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R32",
+      "SolidWorksComponentId": 115,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R33",
+      "SolidWorksComponentId": 116,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R34",
+      "SolidWorksComponentId": 117,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R35",
+      "SolidWorksComponentId": 118,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R36",
+      "SolidWorksComponentId": 119,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R37",
+      "SolidWorksComponentId": 120,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R38",
+      "SolidWorksComponentId": 121,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R39",
+      "SolidWorksComponentId": 122,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R4",
+      "SolidWorksComponentId": 123,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R40",
+      "SolidWorksComponentId": 124,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R41",
+      "SolidWorksComponentId": 125,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R42",
+      "SolidWorksComponentId": 126,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R43",
+      "SolidWorksComponentId": 127,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R44",
+      "SolidWorksComponentId": 128,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R45",
+      "SolidWorksComponentId": 129,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R46",
+      "SolidWorksComponentId": 130,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R47",
+      "SolidWorksComponentId": 131,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R48",
+      "SolidWorksComponentId": 132,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R49",
+      "SolidWorksComponentId": 133,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R5",
+      "SolidWorksComponentId": 134,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R50",
+      "SolidWorksComponentId": 135,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R51",
+      "SolidWorksComponentId": 136,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R52",
+      "SolidWorksComponentId": 137,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R53",
+      "SolidWorksComponentId": 138,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R6",
+      "SolidWorksComponentId": 139,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R7",
+      "SolidWorksComponentId": 140,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R8",
+      "SolidWorksComponentId": 141,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "R9",
+      "SolidWorksComponentId": 142,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "T1",
+      "SolidWorksComponentId": 143,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "T2",
+      "SolidWorksComponentId": 144,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U1",
+      "SolidWorksComponentId": 145,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U10",
+      "SolidWorksComponentId": 146,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U11",
+      "SolidWorksComponentId": 147,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U12",
+      "SolidWorksComponentId": 148,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U2",
+      "SolidWorksComponentId": 149,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U3",
+      "SolidWorksComponentId": 150,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U4",
+      "SolidWorksComponentId": 151,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U5",
+      "SolidWorksComponentId": 152,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U6",
+      "SolidWorksComponentId": 153,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U7",
+      "SolidWorksComponentId": 154,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U8",
+      "SolidWorksComponentId": 155,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "U9",
+      "SolidWorksComponentId": 156,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "UA1",
+      "SolidWorksComponentId": 157,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    },
+    {
+      "Designator": "UA2",
+      "SolidWorksComponentId": 158,
+      "resolved": true,
+      "residualMm": 0,
+      "ok": true
+    }
+  ]
+}

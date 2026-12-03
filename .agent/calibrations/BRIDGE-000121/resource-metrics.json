@@ -1,0 +1,15 @@
+{
+  "schema": "ecad-mcad-bridge/tht-resource-metrics",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000121",
+  "applyMs": 115255,
+  "reopenMs": 9789,
+  "repeatReadMs": 16632,
+  "repeatPreviewMs": 95,
+  "repeatSyncMs": 13959,
+  "verifiedOccurrences": 130,
+  "changedFrom120": [
+    "T1"
+  ],
+  "rpcFault": false
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "ecad-mcad-bridge/tht-mounting-plane-root-cause",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000121",
+  "classification": "BRIDGE-000120 over-correction of duplicate negative Dz",
+  "rootCause": "BRIDGE-000120 correctly used |StandoffHeight| for Top placement, but also discarded an exact duplicate ModelState.Dz. For T1 the duplicate Dz is a real model offset that cancels the standoff magnitude, so discarding it raised the housing 1.3873 mm above the PCB. The correct contract keeps the signed Dz and applies the standoff magnitude.",
+  "evidence": [
+    "T1: StandoffHeight=-1.38729974, Dz=-1.38729974; old 119 transform Z=-1.9675983; 120 Z=+2.1943009; 121 Z=+0.8070012.",
+    "P1-P5: StandoffHeight=-3.95, Dz=0; 120 and 121 both put the housing bottom at Z=+0.807001 (PCB top)."
+  ],
+  "notCause": [
+    "STEP mounting plane is not the global bounding box.",
+    "No per-designator offset is introduced.",
+    "Lead-to-hole geometry is not inferred."
+  ],
+  "changedFrom120": [
+    "T1"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ecad-mcad-bridge/tht-alignment-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000123",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "hole-geometry",
+      "detail": "Current package has 0 pads with hole fields; documented IPCB_Pad hole API is implemented in the adapter but not present in the existing package.",
+      "required": "Regenerate the exchange package with the new Pad.Hole contract from the open PcbDoc."
+    },
+    {
+      "id": "B2",
+      "area": "lead-geometry",
+      "detail": "T1 and P1-P5 STEP bodies do not include leads extending below the housing mounting plane.",
+      "required": "Provide a STEP/model with full through-hole lead geometry or documented manufacturer lead data."
+    },
+    {
+      "id": "B3",
+      "area": "altium-runtime",
+      "detail": "Altium polling loop is not running; no new PcbDoc pad export could be executed without disturbing the user session.",
+      "required": "Operator-prepared Altium session or package regeneration step."
+    },
+    {
+      "id": "B4",
+      "area": "hole-cut",
+      "detail": "No derived PCB with drill holes was created because hole diameters/positions are not available in the package.",
+      "required": "B1 resolved first."
+    }
+  ],
+  "notDone": [
+    "No fake holes",
+    "No fake lead lengths",
+    "No per-component Z offset",
+    "No new assembly claiming alignment"
+  ]
+}
