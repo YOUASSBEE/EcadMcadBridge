@@ -8,8 +8,8 @@ created: 2026-12-04T13:00:00+03:00
 updated: 2026-12-04T13:00:00+03:00
 base: source
 branch: agent/BRIDGE-000142-full-devboard-audit
-commit: PENDING
-pr:
+commit: f049662
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/103
 related: [BRIDGE-000141, BRIDGE-000140, BRIDGE-000139, BRIDGE-000138, BRIDGE-000119]
 ---
 
@@ -115,5 +115,6 @@ Evidence: `.agent/calibrations/BRIDGE-000142/blockers.json`.
 ## 8. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000142-full-devboard-audit`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `f049662`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/103 (base `source`).
+- Ветка стоит поверх BRIDGE-000141 (PR #102); merge не выполнялся.
