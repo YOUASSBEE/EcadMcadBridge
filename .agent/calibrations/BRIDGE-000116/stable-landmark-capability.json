@@ -1,0 +1,21 @@
+{
+  "schema": "ecad-mcad-bridge/stable-landmark-capability",
+  "schemaVersion": "1.0.0",
+  "documentedApisChecked": [
+    "SOLIDWORKS IBody2/GetBodyBox/GetVertices and IComponent2 geometry APIs",
+    "Altium IPCB_ComponentBody/IPCB_Model read-only metadata",
+    "Existing BRIDGE-000113/000114/000115 evidence"
+  ],
+  "stableNamedVertexIdentityAvailable": false,
+  "reason": "The supported APIs expose body bounds and vertex coordinates but no stable named STEP vertex/feature identity. Vertex ordering is not treated as identity; no undocumented API or reflection was used.",
+  "fallback": {
+    "landmarkKind": "eight extremal body-box corners",
+    "source": ".agent/calibrations/BRIDGE-000115/named-landmarks.json",
+    "nonCollinear": true,
+    "toleranceMm": 0.001,
+    "maxResidualMm": 0.00000512,
+    "saveReopenVerified": true
+  },
+  "limitation": "The fallback is independent of calibration offsets but is not a persistent named STEP vertex. A future task with a documented stable-vertex API may replace it.",
+  "status": "documented-fallback"
+}

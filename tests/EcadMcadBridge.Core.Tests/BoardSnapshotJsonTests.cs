@@ -9,6 +9,39 @@ namespace EcadMcadBridge.Core.Tests;
 public sealed class BoardSnapshotJsonTests
 {
     [Fact]
+    public void Serialize_PadHole_RoundTrips()
+    {
+        var snapshot = BoardSnapshotFixture.CreateValid();
+        var pad = snapshot.Pads[0];
+        var withHole = new Pad
+        {
+            Id = pad.Id,
+            ComponentId = pad.ComponentId,
+            NetId = pad.NetId,
+            LayerId = pad.LayerId,
+            PadStackId = pad.PadStackId,
+            Position = pad.Position,
+            RotationDeg = pad.RotationDeg,
+            Hole = new PadHole
+            {
+                Diameter = LengthValue.FromIu(800_000),
+                SlotWidth = LengthValue.FromIu(400_000),
+                RotationDeg = 90,
+                Plated = true,
+            },
+        };
+        var json = BoardSnapshotJson.Serialize(BoardSnapshotFixture.With(snapshot, pads: new[] { withHole }));
+        var roundTrip = BoardSnapshotJson.Deserialize(json);
+        var hole = Assert.Single(roundTrip.Pads).Hole;
+
+        Assert.NotNull(hole);
+        Assert.Equal(withHole.Hole!.Diameter.Mm!.Value, hole!.Diameter.Mm!.Value, precision: 9);
+        Assert.Equal(withHole.Hole!.SlotWidth.Mm!.Value, hole.SlotWidth.Mm!.Value, precision: 9);
+        Assert.Equal(90, hole.RotationDeg);
+        Assert.True(hole.Plated);
+    }
+
+    [Fact]
     public void Serialize_AllTypes_RoundTripsExactly()
     {
         var snapshot = BoardSnapshotFixture.CreateValid();
@@ -288,3 +321,4 @@ public sealed class BoardSnapshotJsonTests
             });
     }
 }
+

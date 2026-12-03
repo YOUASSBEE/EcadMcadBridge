@@ -1,0 +1,3004 @@
+[
+  {
+    "designator": "P1",
+    "status": "measured",
+    "topTransform": [
+      6.123233995736766E-17,
+      1,
+      0,
+      3.9000074399999995,
+      -1,
+      6.123233995736766E-17,
+      0,
+      29.59999922,
+      0,
+      0,
+      1,
+      -3.14299854,
+      0,
+      0,
+      0,
+      1
+    ],
+    "bodyCount": 17,
+    "housing": {
+      "index": 5,
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "localBox": {
+        "minX": -2.404741,
+        "minY": -3.9,
+        "minZ": -3.95,
+        "maxX": 1.905,
+        "maxY": 3.5,
+        "maxZ": 8.55
+      },
+      "assemblyBox": {
+        "minX": 7E-06,
+        "minY": 27.694999,
+        "minZ": -7.092999,
+        "maxX": 7.400007,
+        "maxY": 32.00474,
+        "maxZ": 5.407001
+      },
+      "localVolumeEstimate": 398.651049607824,
+      "localBottomZ": -3.95,
+      "localTopZ": 8.55,
+      "assemblyBottomZ": -7.09299854,
+      "assemblyTopZ": 5.407001460000001,
+      "bottomRelativeToPcbTopMm": -7.9,
+      "heightMm": 12.5
+    },
+    "pins": {
+      "count": 16,
+      "minAssemblyZ": -7.092999,
+      "maxAssemblyZ": 5.407001
+    },
+    "bodies": [
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -4.71,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": -2.91,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 5.900007,
+          "minY": 32.509999,
+          "minZ": -0.592999,
+          "maxX": 7.200007,
+          "maxY": 34.309999,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 1,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.997834,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 1.27233,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.897842,
+          "minY": 27.693999,
+          "minZ": 2.736506,
+          "maxX": 5.172338,
+          "maxY": 27.694999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 8.373914215974016E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 2,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.615801,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.890297,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.515809,
+          "minY": 27.693999,
+          "minZ": 3.220461,
+          "maxX": 4.790305,
+          "maxY": 27.694999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 8.37391421591053E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 3,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.73254,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.980912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.632548,
+          "minY": 27.693999,
+          "minZ": 2.736506,
+          "maxX": 4.88092,
+          "maxY": 27.694999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 7.576964993675505E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 4,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -0.9,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": 0.9,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 5.900007,
+          "minY": 28.699999,
+          "minZ": -0.592999,
+          "maxX": 7.200007,
+          "maxY": 30.499999,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 5,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 7E-06,
+          "minY": 27.694999,
+          "minZ": -7.092999,
+          "maxX": 7.400007,
+          "maxY": 32.00474,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.651049607824,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 6,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -6.214741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": -1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 7E-06,
+          "minY": 31.504999,
+          "minZ": -7.092999,
+          "maxX": 7.400007,
+          "maxY": 35.81474,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.6510496078239,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 7,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.093479,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.240631,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 3.993486,
+          "minY": 27.693999,
+          "minZ": 2.731359,
+          "maxX": 4.140638,
+          "maxY": 27.694999,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.355337930992663E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 8,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.160664,
+          "minZ": 6.358313,
+          "maxX": 1.906,
+          "maxY": 0.067745,
+          "maxZ": 6.673671
+        },
+        "assemblyBox": {
+          "minX": 3.739344,
+          "minY": 27.693999,
+          "minZ": 3.215314,
+          "maxX": 3.967752,
+          "maxY": 27.694999,
+          "maxZ": 3.530673
+        },
+        "LocalVolumeEstimate": 7.203068030982254E-05,
+        "localBottomZ": 6.35831266600498,
+        "localTopZ": 6.67367124202426,
+        "assemblyBottomZ": 3.21531412600498,
+        "assemblyTopZ": 3.53067270202426
+      },
+      {
+        "Index": 9,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.350507,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.598879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.250515,
+          "minY": 27.693999,
+          "minZ": 3.220461,
+          "maxX": 4.498887,
+          "maxY": 27.694999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 7.576964993675567E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 10,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": -0.169944,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 3.56599,
+          "minY": 27.693999,
+          "minZ": 2.736506,
+          "maxX": 3.730064,
+          "maxY": 27.694999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350227E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 11,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.510838,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.674912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.410845,
+          "minY": 27.693999,
+          "minZ": 2.736506,
+          "maxX": 4.574919,
+          "maxY": 27.694999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350166E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 12,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -1.96767,
+          "minZ": 5.735293,
+          "maxX": 1.906,
+          "maxY": -0.58386,
+          "maxZ": 6.750376
+        },
+        "assemblyBox": {
+          "minX": 1.932338,
+          "minY": 27.693999,
+          "minZ": 2.592295,
+          "maxX": 3.316148,
+          "maxY": 27.694999,
+          "maxZ": 3.607378
+        },
+        "LocalVolumeEstimate": 0.0014046815614266756,
+        "localBottomZ": 5.73529343358814,
+        "localTopZ": 6.75037632804271,
+        "assemblyBottomZ": 2.5922948935881402,
+        "assemblyTopZ": 3.60737778804271
+      },
+      {
+        "Index": 13,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.13337,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.041699,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 3.766637,
+          "minY": 27.693999,
+          "minZ": 2.731359,
+          "maxX": 3.941706,
+          "maxY": 27.694999,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.9919097271326046E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 14,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.260516,
+          "minZ": 5.77688,
+          "maxX": 1.906,
+          "maxY": 0.469663,
+          "maxZ": 6.097385
+        },
+        "assemblyBox": {
+          "minX": 4.160523,
+          "minY": 27.693999,
+          "minZ": 2.633881,
+          "maxX": 4.369671,
+          "maxY": 27.694999,
+          "maxZ": 2.954387
+        },
+        "LocalVolumeEstimate": 6.703283594243282E-05,
+        "localBottomZ": 5.77688003919981,
+        "localTopZ": 6.097385416905241,
+        "assemblyBottomZ": 2.63388149919981,
+        "assemblyTopZ": 2.9543868769052413
+      },
+      {
+        "Index": 15,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": -0.173141,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 3.56599,
+          "minY": 27.693999,
+          "minZ": 3.220461,
+          "maxX": 3.726866,
+          "maxY": 27.694999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 4.907779837373692E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 16,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.128805,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.292879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.028812,
+          "minY": 27.693999,
+          "minZ": 3.220461,
+          "maxX": 4.192886,
+          "maxY": 27.694999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 5.005316906318439E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      }
+    ]
+  },
+  {
+    "designator": "P2",
+    "status": "measured",
+    "topTransform": [
+      6.123233995736766E-17,
+      -1,
+      0,
+      66.10000749999999,
+      1,
+      6.123233995736766E-17,
+      0,
+      33.710001160000004,
+      0,
+      0,
+      1,
+      -3.14299854,
+      0,
+      0,
+      0,
+      1
+    ],
+    "bodyCount": 17,
+    "housing": {
+      "index": 5,
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "localBox": {
+        "minX": -2.404741,
+        "minY": -3.9,
+        "minZ": -3.95,
+        "maxX": 1.905,
+        "maxY": 3.5,
+        "maxZ": 8.55
+      },
+      "assemblyBox": {
+        "minX": 62.600007,
+        "minY": 31.30526,
+        "minZ": -7.092999,
+        "maxX": 70.000008,
+        "maxY": 35.615001,
+        "maxZ": 5.407001
+      },
+      "localVolumeEstimate": 398.651049607824,
+      "localBottomZ": -3.95,
+      "localTopZ": 8.55,
+      "assemblyBottomZ": -7.09299854,
+      "assemblyTopZ": 5.407001460000001,
+      "bottomRelativeToPcbTopMm": -7.9,
+      "heightMm": 12.5
+    },
+    "pins": {
+      "count": 16,
+      "minAssemblyZ": -7.092999,
+      "maxAssemblyZ": 5.407001
+    },
+    "bodies": [
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -4.71,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": -2.91,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 62.800007,
+          "minY": 29.000001,
+          "minZ": -0.592999,
+          "maxX": 64.100007,
+          "maxY": 30.800001,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 1,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.997834,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 1.27233,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 64.827677,
+          "minY": 35.615001,
+          "minZ": 2.736506,
+          "maxX": 65.102173,
+          "maxY": 35.616001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 8.373914215974016E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 2,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.615801,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.890297,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 65.20971,
+          "minY": 35.615001,
+          "minZ": 3.220461,
+          "maxX": 65.484206,
+          "maxY": 35.616001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 8.37391421591053E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 3,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.73254,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.980912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 65.119095,
+          "minY": 35.615001,
+          "minZ": 2.736506,
+          "maxX": 65.367467,
+          "maxY": 35.616001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 7.576964993675505E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 4,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -0.9,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": 0.9,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 62.800007,
+          "minY": 32.810001,
+          "minZ": -0.592999,
+          "maxX": 64.100007,
+          "maxY": 34.610001,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 5,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 62.600007,
+          "minY": 31.30526,
+          "minZ": -7.092999,
+          "maxX": 70.000008,
+          "maxY": 35.615001,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.651049607824,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 6,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -6.214741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": -1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 62.600007,
+          "minY": 27.49526,
+          "minZ": -7.092999,
+          "maxX": 70.000008,
+          "maxY": 31.805001,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.6510496078239,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 7,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.093479,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.240631,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 65.859377,
+          "minY": 35.615001,
+          "minZ": 2.731359,
+          "maxX": 66.006529,
+          "maxY": 35.616001,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.355337930992663E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 8,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.160664,
+          "minZ": 6.358313,
+          "maxX": 1.906,
+          "maxY": 0.067745,
+          "maxZ": 6.673671
+        },
+        "assemblyBox": {
+          "minX": 66.032263,
+          "minY": 35.615001,
+          "minZ": 3.215314,
+          "maxX": 66.260671,
+          "maxY": 35.616001,
+          "maxZ": 3.530673
+        },
+        "LocalVolumeEstimate": 7.203068030982254E-05,
+        "localBottomZ": 6.35831266600498,
+        "localTopZ": 6.67367124202426,
+        "assemblyBottomZ": 3.21531412600498,
+        "assemblyTopZ": 3.53067270202426
+      },
+      {
+        "Index": 9,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.350507,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.598879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 65.501128,
+          "minY": 35.615001,
+          "minZ": 3.220461,
+          "maxX": 65.7495,
+          "maxY": 35.616001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 7.576964993675567E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 10,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": -0.169944,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 66.269951,
+          "minY": 35.615001,
+          "minZ": 2.736506,
+          "maxX": 66.434025,
+          "maxY": 35.616001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350227E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 11,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.510838,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.674912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 65.425096,
+          "minY": 35.615001,
+          "minZ": 2.736506,
+          "maxX": 65.58917,
+          "maxY": 35.616001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350166E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 12,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -1.96767,
+          "minZ": 5.735293,
+          "maxX": 1.906,
+          "maxY": -0.58386,
+          "maxZ": 6.750376
+        },
+        "assemblyBox": {
+          "minX": 66.683867,
+          "minY": 35.615001,
+          "minZ": 2.592295,
+          "maxX": 68.067677,
+          "maxY": 35.616001,
+          "maxZ": 3.607378
+        },
+        "LocalVolumeEstimate": 0.0014046815614266756,
+        "localBottomZ": 5.73529343358814,
+        "localTopZ": 6.75037632804271,
+        "assemblyBottomZ": 2.5922948935881402,
+        "assemblyTopZ": 3.60737778804271
+      },
+      {
+        "Index": 13,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.13337,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.041699,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 66.058308,
+          "minY": 35.615001,
+          "minZ": 2.731359,
+          "maxX": 66.233378,
+          "maxY": 35.616001,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.9919097271326046E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 14,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.260516,
+          "minZ": 5.77688,
+          "maxX": 1.906,
+          "maxY": 0.469663,
+          "maxZ": 6.097385
+        },
+        "assemblyBox": {
+          "minX": 65.630344,
+          "minY": 35.615001,
+          "minZ": 2.633881,
+          "maxX": 65.839491,
+          "maxY": 35.616001,
+          "maxZ": 2.954387
+        },
+        "LocalVolumeEstimate": 6.703283594243282E-05,
+        "localBottomZ": 5.77688003919981,
+        "localTopZ": 6.097385416905241,
+        "assemblyBottomZ": 2.63388149919981,
+        "assemblyTopZ": 2.9543868769052413
+      },
+      {
+        "Index": 15,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": -0.173141,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 66.273148,
+          "minY": 35.615001,
+          "minZ": 3.220461,
+          "maxX": 66.434025,
+          "maxY": 35.616001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 4.907779837373692E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 16,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.128805,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.292879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 65.807129,
+          "minY": 35.615001,
+          "minZ": 3.220461,
+          "maxX": 65.971203,
+          "maxY": 35.616001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 5.005316906318439E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      }
+    ]
+  },
+  {
+    "designator": "P3",
+    "status": "measured",
+    "topTransform": [
+      6.123233995736766E-17,
+      1,
+      0,
+      3.9000074399999995,
+      -1,
+      6.123233995736766E-17,
+      0,
+      21.9899992,
+      0,
+      0,
+      1,
+      -3.14299854,
+      0,
+      0,
+      0,
+      1
+    ],
+    "bodyCount": 17,
+    "housing": {
+      "index": 5,
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "localBox": {
+        "minX": -2.404741,
+        "minY": -3.9,
+        "minZ": -3.95,
+        "maxX": 1.905,
+        "maxY": 3.5,
+        "maxZ": 8.55
+      },
+      "assemblyBox": {
+        "minX": 7E-06,
+        "minY": 20.084999,
+        "minZ": -7.092999,
+        "maxX": 7.400007,
+        "maxY": 24.39474,
+        "maxZ": 5.407001
+      },
+      "localVolumeEstimate": 398.651049607824,
+      "localBottomZ": -3.95,
+      "localTopZ": 8.55,
+      "assemblyBottomZ": -7.09299854,
+      "assemblyTopZ": 5.407001460000001,
+      "bottomRelativeToPcbTopMm": -7.9,
+      "heightMm": 12.5
+    },
+    "pins": {
+      "count": 16,
+      "minAssemblyZ": -7.092999,
+      "maxAssemblyZ": 5.407001
+    },
+    "bodies": [
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -4.71,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": -2.91,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 5.900007,
+          "minY": 24.899999,
+          "minZ": -0.592999,
+          "maxX": 7.200007,
+          "maxY": 26.699999,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 1,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.997834,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 1.27233,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.897842,
+          "minY": 20.083999,
+          "minZ": 2.736506,
+          "maxX": 5.172338,
+          "maxY": 20.084999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 8.373914215974016E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 2,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.615801,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.890297,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.515809,
+          "minY": 20.083999,
+          "minZ": 3.220461,
+          "maxX": 4.790305,
+          "maxY": 20.084999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 8.37391421591053E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 3,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.73254,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.980912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.632548,
+          "minY": 20.083999,
+          "minZ": 2.736506,
+          "maxX": 4.88092,
+          "maxY": 20.084999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 7.576964993675505E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 4,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -0.9,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": 0.9,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 5.900007,
+          "minY": 21.089999,
+          "minZ": -0.592999,
+          "maxX": 7.200007,
+          "maxY": 22.889999,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 5,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 7E-06,
+          "minY": 20.084999,
+          "minZ": -7.092999,
+          "maxX": 7.400007,
+          "maxY": 24.39474,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.651049607824,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 6,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -6.214741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": -1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 7E-06,
+          "minY": 23.894999,
+          "minZ": -7.092999,
+          "maxX": 7.400007,
+          "maxY": 28.20474,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.6510496078239,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 7,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.093479,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.240631,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 3.993486,
+          "minY": 20.083999,
+          "minZ": 2.731359,
+          "maxX": 4.140638,
+          "maxY": 20.084999,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.355337930992663E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 8,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.160664,
+          "minZ": 6.358313,
+          "maxX": 1.906,
+          "maxY": 0.067745,
+          "maxZ": 6.673671
+        },
+        "assemblyBox": {
+          "minX": 3.739344,
+          "minY": 20.083999,
+          "minZ": 3.215314,
+          "maxX": 3.967752,
+          "maxY": 20.084999,
+          "maxZ": 3.530673
+        },
+        "LocalVolumeEstimate": 7.203068030982254E-05,
+        "localBottomZ": 6.35831266600498,
+        "localTopZ": 6.67367124202426,
+        "assemblyBottomZ": 3.21531412600498,
+        "assemblyTopZ": 3.53067270202426
+      },
+      {
+        "Index": 9,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.350507,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.598879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.250515,
+          "minY": 20.083999,
+          "minZ": 3.220461,
+          "maxX": 4.498887,
+          "maxY": 20.084999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 7.576964993675567E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 10,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": -0.169944,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 3.56599,
+          "minY": 20.083999,
+          "minZ": 2.736506,
+          "maxX": 3.730064,
+          "maxY": 20.084999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350227E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 11,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.510838,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.674912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.410845,
+          "minY": 20.083999,
+          "minZ": 2.736506,
+          "maxX": 4.574919,
+          "maxY": 20.084999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350166E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 12,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -1.96767,
+          "minZ": 5.735293,
+          "maxX": 1.906,
+          "maxY": -0.58386,
+          "maxZ": 6.750376
+        },
+        "assemblyBox": {
+          "minX": 1.932338,
+          "minY": 20.083999,
+          "minZ": 2.592295,
+          "maxX": 3.316148,
+          "maxY": 20.084999,
+          "maxZ": 3.607378
+        },
+        "LocalVolumeEstimate": 0.0014046815614266756,
+        "localBottomZ": 5.73529343358814,
+        "localTopZ": 6.75037632804271,
+        "assemblyBottomZ": 2.5922948935881402,
+        "assemblyTopZ": 3.60737778804271
+      },
+      {
+        "Index": 13,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.13337,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.041699,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 3.766637,
+          "minY": 20.083999,
+          "minZ": 2.731359,
+          "maxX": 3.941706,
+          "maxY": 20.084999,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.9919097271326046E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 14,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.260516,
+          "minZ": 5.77688,
+          "maxX": 1.906,
+          "maxY": 0.469663,
+          "maxZ": 6.097385
+        },
+        "assemblyBox": {
+          "minX": 4.160523,
+          "minY": 20.083999,
+          "minZ": 2.633881,
+          "maxX": 4.369671,
+          "maxY": 20.084999,
+          "maxZ": 2.954387
+        },
+        "LocalVolumeEstimate": 6.703283594243282E-05,
+        "localBottomZ": 5.77688003919981,
+        "localTopZ": 6.097385416905241,
+        "assemblyBottomZ": 2.63388149919981,
+        "assemblyTopZ": 2.9543868769052413
+      },
+      {
+        "Index": 15,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": -0.173141,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 3.56599,
+          "minY": 20.083999,
+          "minZ": 3.220461,
+          "maxX": 3.726866,
+          "maxY": 20.084999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 4.907779837373692E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 16,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.128805,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.292879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.028812,
+          "minY": 20.083999,
+          "minZ": 3.220461,
+          "maxX": 4.192886,
+          "maxY": 20.084999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 5.005316906318439E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      }
+    ]
+  },
+  {
+    "designator": "P4",
+    "status": "measured",
+    "topTransform": [
+      6.123233995736766E-17,
+      -1,
+      0,
+      66.10000749999999,
+      1,
+      6.123233995736766E-17,
+      0,
+      26.100001140000003,
+      0,
+      0,
+      1,
+      -3.14299854,
+      0,
+      0,
+      0,
+      1
+    ],
+    "bodyCount": 17,
+    "housing": {
+      "index": 5,
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "localBox": {
+        "minX": -2.404741,
+        "minY": -3.9,
+        "minZ": -3.95,
+        "maxX": 1.905,
+        "maxY": 3.5,
+        "maxZ": 8.55
+      },
+      "assemblyBox": {
+        "minX": 62.600007,
+        "minY": 23.69526,
+        "minZ": -7.092999,
+        "maxX": 70.000008,
+        "maxY": 28.005001,
+        "maxZ": 5.407001
+      },
+      "localVolumeEstimate": 398.651049607824,
+      "localBottomZ": -3.95,
+      "localTopZ": 8.55,
+      "assemblyBottomZ": -7.09299854,
+      "assemblyTopZ": 5.407001460000001,
+      "bottomRelativeToPcbTopMm": -7.9,
+      "heightMm": 12.5
+    },
+    "pins": {
+      "count": 16,
+      "minAssemblyZ": -7.092999,
+      "maxAssemblyZ": 5.407001
+    },
+    "bodies": [
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -4.71,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": -2.91,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 62.800007,
+          "minY": 21.390001,
+          "minZ": -0.592999,
+          "maxX": 64.100007,
+          "maxY": 23.190001,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 1,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.997834,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 1.27233,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 64.827677,
+          "minY": 28.005001,
+          "minZ": 2.736506,
+          "maxX": 65.102173,
+          "maxY": 28.006001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 8.373914215974016E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 2,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.615801,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.890297,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 65.20971,
+          "minY": 28.005001,
+          "minZ": 3.220461,
+          "maxX": 65.484206,
+          "maxY": 28.006001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 8.37391421591053E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 3,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.73254,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.980912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 65.119095,
+          "minY": 28.005001,
+          "minZ": 2.736506,
+          "maxX": 65.367467,
+          "maxY": 28.006001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 7.576964993675505E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 4,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -0.9,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": 0.9,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 62.800007,
+          "minY": 25.200001,
+          "minZ": -0.592999,
+          "maxX": 64.100007,
+          "maxY": 27.000001,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 5,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 62.600007,
+          "minY": 23.69526,
+          "minZ": -7.092999,
+          "maxX": 70.000008,
+          "maxY": 28.005001,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.651049607824,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 6,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -6.214741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": -1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 62.600007,
+          "minY": 19.88526,
+          "minZ": -7.092999,
+          "maxX": 70.000008,
+          "maxY": 24.195001,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.6510496078239,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 7,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.093479,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.240631,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 65.859377,
+          "minY": 28.005001,
+          "minZ": 2.731359,
+          "maxX": 66.006529,
+          "maxY": 28.006001,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.355337930992663E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 8,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.160664,
+          "minZ": 6.358313,
+          "maxX": 1.906,
+          "maxY": 0.067745,
+          "maxZ": 6.673671
+        },
+        "assemblyBox": {
+          "minX": 66.032263,
+          "minY": 28.005001,
+          "minZ": 3.215314,
+          "maxX": 66.260671,
+          "maxY": 28.006001,
+          "maxZ": 3.530673
+        },
+        "LocalVolumeEstimate": 7.203068030982254E-05,
+        "localBottomZ": 6.35831266600498,
+        "localTopZ": 6.67367124202426,
+        "assemblyBottomZ": 3.21531412600498,
+        "assemblyTopZ": 3.53067270202426
+      },
+      {
+        "Index": 9,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.350507,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.598879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 65.501128,
+          "minY": 28.005001,
+          "minZ": 3.220461,
+          "maxX": 65.7495,
+          "maxY": 28.006001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 7.576964993675567E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 10,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": -0.169944,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 66.269951,
+          "minY": 28.005001,
+          "minZ": 2.736506,
+          "maxX": 66.434025,
+          "maxY": 28.006001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350227E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 11,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.510838,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.674912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 65.425096,
+          "minY": 28.005001,
+          "minZ": 2.736506,
+          "maxX": 65.58917,
+          "maxY": 28.006001,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350166E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 12,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -1.96767,
+          "minZ": 5.735293,
+          "maxX": 1.906,
+          "maxY": -0.58386,
+          "maxZ": 6.750376
+        },
+        "assemblyBox": {
+          "minX": 66.683867,
+          "minY": 28.005001,
+          "minZ": 2.592295,
+          "maxX": 68.067677,
+          "maxY": 28.006001,
+          "maxZ": 3.607378
+        },
+        "LocalVolumeEstimate": 0.0014046815614266756,
+        "localBottomZ": 5.73529343358814,
+        "localTopZ": 6.75037632804271,
+        "assemblyBottomZ": 2.5922948935881402,
+        "assemblyTopZ": 3.60737778804271
+      },
+      {
+        "Index": 13,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.13337,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.041699,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 66.058308,
+          "minY": 28.005001,
+          "minZ": 2.731359,
+          "maxX": 66.233378,
+          "maxY": 28.006001,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.9919097271326046E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 14,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.260516,
+          "minZ": 5.77688,
+          "maxX": 1.906,
+          "maxY": 0.469663,
+          "maxZ": 6.097385
+        },
+        "assemblyBox": {
+          "minX": 65.630344,
+          "minY": 28.005001,
+          "minZ": 2.633881,
+          "maxX": 65.839491,
+          "maxY": 28.006001,
+          "maxZ": 2.954387
+        },
+        "LocalVolumeEstimate": 6.703283594243282E-05,
+        "localBottomZ": 5.77688003919981,
+        "localTopZ": 6.097385416905241,
+        "assemblyBottomZ": 2.63388149919981,
+        "assemblyTopZ": 2.9543868769052413
+      },
+      {
+        "Index": 15,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": -0.173141,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 66.273148,
+          "minY": 28.005001,
+          "minZ": 3.220461,
+          "maxX": 66.434025,
+          "maxY": 28.006001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 4.907779837373692E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 16,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.128805,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.292879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 65.807129,
+          "minY": 28.005001,
+          "minZ": 3.220461,
+          "maxX": 65.971203,
+          "maxY": 28.006001,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 5.005316906318439E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      }
+    ]
+  },
+  {
+    "designator": "P5",
+    "status": "measured",
+    "topTransform": [
+      6.123233995736766E-17,
+      1,
+      0,
+      3.9000074399999995,
+      -1,
+      6.123233995736766E-17,
+      0,
+      14.389999160000002,
+      0,
+      0,
+      1,
+      -3.14299854,
+      0,
+      0,
+      0,
+      1
+    ],
+    "bodyCount": 17,
+    "housing": {
+      "index": 5,
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "localBox": {
+        "minX": -2.404741,
+        "minY": -3.9,
+        "minZ": -3.95,
+        "maxX": 1.905,
+        "maxY": 3.5,
+        "maxZ": 8.55
+      },
+      "assemblyBox": {
+        "minX": 7E-06,
+        "minY": 12.484999,
+        "minZ": -7.092999,
+        "maxX": 7.400007,
+        "maxY": 16.79474,
+        "maxZ": 5.407001
+      },
+      "localVolumeEstimate": 398.651049607824,
+      "localBottomZ": -3.95,
+      "localTopZ": 8.55,
+      "assemblyBottomZ": -7.09299854,
+      "assemblyTopZ": 5.407001460000001,
+      "bottomRelativeToPcbTopMm": -7.9,
+      "heightMm": 12.5
+    },
+    "pins": {
+      "count": 16,
+      "minAssemblyZ": -7.092999,
+      "maxAssemblyZ": 5.407001
+    },
+    "bodies": [
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -4.71,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": -2.91,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 5.900007,
+          "minY": 17.299999,
+          "minZ": -0.592999,
+          "maxX": 7.200007,
+          "maxY": 19.099999,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 1,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.997834,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 1.27233,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.897842,
+          "minY": 12.483999,
+          "minZ": 2.736506,
+          "maxX": 5.172338,
+          "maxY": 12.484999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 8.373914215974016E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 2,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.615801,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.890297,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.515809,
+          "minY": 12.483999,
+          "minZ": 3.220461,
+          "maxX": 4.790305,
+          "maxY": 12.484999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 8.37391421591053E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 3,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.73254,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.980912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.632548,
+          "minY": 12.483999,
+          "minZ": 2.736506,
+          "maxX": 4.88092,
+          "maxY": 12.484999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 7.576964993675505E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 4,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -0.9,
+          "minY": 2,
+          "minZ": 2.55,
+          "maxX": 0.9,
+          "maxY": 3.3,
+          "maxZ": 2.85
+        },
+        "assemblyBox": {
+          "minX": 5.900007,
+          "minY": 13.489999,
+          "minZ": -0.592999,
+          "maxX": 7.200007,
+          "maxY": 15.289999,
+          "maxZ": -0.292999
+        },
+        "LocalVolumeEstimate": 0.7019999999999995,
+        "localBottomZ": 2.5500000000000003,
+        "localTopZ": 2.85,
+        "assemblyBottomZ": -0.5929985399999995,
+        "assemblyTopZ": -0.2929985399999997
+      },
+      {
+        "Index": 5,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -2.404741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": 1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 7E-06,
+          "minY": 12.484999,
+          "minZ": -7.092999,
+          "maxX": 7.400007,
+          "maxY": 16.79474,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.651049607824,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 6,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": -6.214741,
+          "minY": -3.9,
+          "minZ": -3.95,
+          "maxX": -1.905,
+          "maxY": 3.5,
+          "maxZ": 8.55
+        },
+        "assemblyBox": {
+          "minX": 7E-06,
+          "minY": 16.294999,
+          "minZ": -7.092999,
+          "maxX": 7.400007,
+          "maxY": 20.60474,
+          "maxZ": 5.407001
+        },
+        "LocalVolumeEstimate": 398.6510496078239,
+        "localBottomZ": -3.95,
+        "localTopZ": 8.55,
+        "assemblyBottomZ": -7.09299854,
+        "assemblyTopZ": 5.407001460000001
+      },
+      {
+        "Index": 7,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.093479,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.240631,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 3.993486,
+          "minY": 12.483999,
+          "minZ": 2.731359,
+          "maxX": 4.140638,
+          "maxY": 12.484999,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.355337930992663E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 8,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.160664,
+          "minZ": 6.358313,
+          "maxX": 1.906,
+          "maxY": 0.067745,
+          "maxZ": 6.673671
+        },
+        "assemblyBox": {
+          "minX": 3.739344,
+          "minY": 12.483999,
+          "minZ": 3.215314,
+          "maxX": 3.967752,
+          "maxY": 12.484999,
+          "maxZ": 3.530673
+        },
+        "LocalVolumeEstimate": 7.203068030982254E-05,
+        "localBottomZ": 6.35831266600498,
+        "localTopZ": 6.67367124202426,
+        "assemblyBottomZ": 3.21531412600498,
+        "assemblyTopZ": 3.53067270202426
+      },
+      {
+        "Index": 9,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.350507,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.598879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.250515,
+          "minY": 12.483999,
+          "minZ": 3.220461,
+          "maxX": 4.498887,
+          "maxY": 12.484999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 7.576964993675567E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 10,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": -0.169944,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 3.56599,
+          "minY": 12.483999,
+          "minZ": 2.736506,
+          "maxX": 3.730064,
+          "maxY": 12.484999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350227E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 11,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.510838,
+          "minZ": 5.879504,
+          "maxX": 1.906,
+          "maxY": 0.674912,
+          "maxZ": 6.184569
+        },
+        "assemblyBox": {
+          "minX": 4.410845,
+          "minY": 12.483999,
+          "minZ": 2.736506,
+          "maxX": 4.574919,
+          "maxY": 12.484999,
+          "maxZ": 3.041571
+        },
+        "LocalVolumeEstimate": 5.005316906350166E-05,
+        "localBottomZ": 5.87950414554187,
+        "localTopZ": 6.18456911818887,
+        "assemblyBottomZ": 2.73650560554187,
+        "assemblyTopZ": 3.04157057818887
+      },
+      {
+        "Index": 12,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -1.96767,
+          "minZ": 5.735293,
+          "maxX": 1.906,
+          "maxY": -0.58386,
+          "maxZ": 6.750376
+        },
+        "assemblyBox": {
+          "minX": 1.932338,
+          "minY": 12.483999,
+          "minZ": 2.592295,
+          "maxX": 3.316148,
+          "maxY": 12.484999,
+          "maxZ": 3.607378
+        },
+        "LocalVolumeEstimate": 0.0014046815614266756,
+        "localBottomZ": 5.73529343358814,
+        "localTopZ": 6.75037632804271,
+        "assemblyBottomZ": 2.5922948935881402,
+        "assemblyTopZ": 3.60737778804271
+      },
+      {
+        "Index": 13,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.13337,
+          "minZ": 5.874357,
+          "maxX": 1.906,
+          "maxY": 0.041699,
+          "maxZ": 6.102376
+        },
+        "assemblyBox": {
+          "minX": 3.766637,
+          "minY": 12.483999,
+          "minZ": 2.731359,
+          "maxX": 3.941706,
+          "maxY": 12.484999,
+          "maxZ": 2.959378
+        },
+        "LocalVolumeEstimate": 3.9919097271326046E-05,
+        "localBottomZ": 5.87435734385572,
+        "localTopZ": 6.102376254904111,
+        "assemblyBottomZ": 2.73135880385572,
+        "assemblyTopZ": 2.959377714904111
+      },
+      {
+        "Index": 14,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.260516,
+          "minZ": 5.77688,
+          "maxX": 1.906,
+          "maxY": 0.469663,
+          "maxZ": 6.097385
+        },
+        "assemblyBox": {
+          "minX": 4.160523,
+          "minY": 12.483999,
+          "minZ": 2.633881,
+          "maxX": 4.369671,
+          "maxY": 12.484999,
+          "maxZ": 2.954387
+        },
+        "LocalVolumeEstimate": 6.703283594243282E-05,
+        "localBottomZ": 5.77688003919981,
+        "localTopZ": 6.097385416905241,
+        "assemblyBottomZ": 2.63388149919981,
+        "assemblyTopZ": 2.9543868769052413
+      },
+      {
+        "Index": 15,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": -0.334018,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": -0.173141,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 3.56599,
+          "minY": 12.483999,
+          "minZ": 3.220461,
+          "maxX": 3.726866,
+          "maxY": 12.484999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 4.907779837373692E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      },
+      {
+        "Index": 16,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-117-import-8fc88da6cf5c4ace98c028a1bb272b62\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "localBox": {
+          "minX": 1.905,
+          "minY": 0.128805,
+          "minZ": 6.363459,
+          "maxX": 1.906,
+          "maxY": 0.292879,
+          "maxZ": 6.668524
+        },
+        "assemblyBox": {
+          "minX": 4.028812,
+          "minY": 12.483999,
+          "minZ": 3.220461,
+          "maxX": 4.192886,
+          "maxY": 12.484999,
+          "maxZ": 3.525526
+        },
+        "LocalVolumeEstimate": 5.005316906318439E-05,
+        "localBottomZ": 6.36345946769112,
+        "localTopZ": 6.66852444033812,
+        "assemblyBottomZ": 3.2204609276911205,
+        "assemblyTopZ": 3.5255259003381205
+      }
+    ]
+  },
+  {
+    "designator": "T1",
+    "status": "measured",
+    "topTransform": [
+      6.123233995736766E-17,
+      6.123233995736766E-17,
+      -1,
+      33.58548019999999,
+      -1,
+      3.749399456654644E-33,
+      -6.123233995736766E-17,
+      42.5442634,
+      0,
+      1,
+      6.123233995736766E-17,
+      -1.9675983000000001,
+      0,
+      0,
+      0,
+      1
+    ],
+    "bodyCount": 10,
+    "housing": {
+      "index": 0,
+      "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\ER14.5-3-7.step.SLDPRT",
+      "localBox": {
+        "minX": -7.25,
+        "minY": 0,
+        "minZ": -3.4,
+        "maxX": 7.25,
+        "maxY": 2.95,
+        "maxZ": 3.4
+      },
+      "assemblyBox": {
+        "minX": 30.18548,
+        "minY": 35.294263,
+        "minZ": 0.982402,
+        "maxX": 36.98548,
+        "maxY": 49.794263,
+        "maxZ": 3.932402
+      },
+      "localVolumeEstimate": 290.87,
+      "localBottomZ": -3.4,
+      "localTopZ": 3.4,
+      "assemblyBottomZ": 0.9824016999999996,
+      "assemblyTopZ": 3.9324016999999993,
+      "bottomRelativeToPcbTopMm": 0.175401,
+      "heightMm": 6.8
+    },
+    "pins": {
+      "count": 9,
+      "minAssemblyZ": -1.967598,
+      "maxAssemblyZ": 2.813359
+    },
+    "bodies": [
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Sec_6L_1.step.SLDPRT",
+        "localBox": {
+          "minX": 92.9,
+          "minY": 72.9,
+          "minZ": -1.24632,
+          "maxX": 108.65,
+          "maxY": 84.6,
+          "maxZ": 0
+        },
+        "assemblyBox": {
+          "minX": 27.42548,
+          "minY": 36.684263,
+          "minZ": 0.24972,
+          "maxX": 43.17548,
+          "maxY": 48.384263,
+          "maxZ": 1.49604
+        },
+        "LocalVolumeEstimate": 229.66554060449977,
+        "localBottomZ": -1.24631958,
+        "localTopZ": 0,
+        "assemblyBottomZ": 0.24972035999999942,
+        "assemblyTopZ": 1.4960399400000002
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Prim_4L_bot_1.step.SLDPRT",
+        "localBox": {
+          "minX": 87,
+          "minY": 98.29,
+          "minZ": -0.817319,
+          "maxX": 104.204,
+          "maxY": 109.99,
+          "maxZ": 0
+        },
+        "assemblyBox": {
+          "minX": 22.54148,
+          "minY": 36.694263,
+          "minZ": -0.567598,
+          "maxX": 39.74548,
+          "maxY": 48.394263,
+          "maxZ": 0.24972
+        },
+        "LocalVolumeEstimate": 164.5154576516881,
+        "localBottomZ": -0.81731866,
+        "localTopZ": 0,
+        "assemblyBottomZ": -0.5675982999999939,
+        "assemblyTopZ": 0.24972036000000608
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\ER14.5-3-7.step.SLDPRT",
+        "localBox": {
+          "minX": -7.25,
+          "minY": 0,
+          "minZ": -3.4,
+          "maxX": 7.25,
+          "maxY": 2.95,
+          "maxZ": 3.4
+        },
+        "assemblyBox": {
+          "minX": 30.18548,
+          "minY": 35.294263,
+          "minZ": 0.982402,
+          "maxX": 36.98548,
+          "maxY": 49.794263,
+          "maxZ": 3.932402
+        },
+        "LocalVolumeEstimate": 290.87,
+        "localBottomZ": -3.4,
+        "localTopZ": 3.4,
+        "assemblyBottomZ": 0.9824016999999996,
+        "assemblyTopZ": 3.9324016999999993
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Output pin trans sec.step.SLDPRT",
+        "localBox": {
+          "minX": -3.7,
+          "minY": -0.9,
+          "minZ": -0.9,
+          "maxX": 0,
+          "maxY": 0.9,
+          "maxZ": 0.9
+        },
+        "assemblyBox": {
+          "minX": 40.87548,
+          "minY": 37.184263,
+          "minZ": -1.70396,
+          "maxX": 42.67548,
+          "maxY": 38.984263,
+          "maxZ": 1.99604
+        },
+        "LocalVolumeEstimate": 11.988000000000001,
+        "localBottomZ": -0.9,
+        "localTopZ": 0.9,
+        "assemblyBottomZ": -1.703960060000001,
+        "assemblyTopZ": 1.996039939999999
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\ER14.5-3-7.step.SLDPRT",
+        "localBox": {
+          "minX": -7.25,
+          "minY": 0,
+          "minZ": -3.4,
+          "maxX": 7.25,
+          "maxY": 2.95,
+          "maxZ": 3.4
+        },
+        "assemblyBox": {
+          "minX": 30.18548,
+          "minY": 35.294263,
+          "minZ": -1.967598,
+          "maxX": 36.98548,
+          "maxY": 49.794263,
+          "maxZ": 0.982402
+        },
+        "LocalVolumeEstimate": 290.87,
+        "localBottomZ": -3.4,
+        "localTopZ": 3.4,
+        "assemblyBottomZ": -1.9675983000000004,
+        "assemblyTopZ": 0.9824016999999996
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Prim_4L_top_1.step.SLDPRT",
+        "localBox": {
+          "minX": 87,
+          "minY": 98.29,
+          "minZ": -0.817319,
+          "maxX": 104.204,
+          "maxY": 109.99,
+          "maxZ": 0
+        },
+        "assemblyBox": {
+          "minX": 22.54148,
+          "minY": 36.694263,
+          "minZ": 1.49604,
+          "maxX": 39.74548,
+          "maxY": 48.394263,
+          "maxZ": 2.313359
+        },
+        "LocalVolumeEstimate": 164.5154576516881,
+        "localBottomZ": -0.81731866,
+        "localTopZ": 0,
+        "assemblyBottomZ": 1.4960399400000057,
+        "assemblyTopZ": 2.3133586000000057
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Output pin trans sec.step.SLDPRT",
+        "localBox": {
+          "minX": -3.7,
+          "minY": -0.9,
+          "minZ": -0.9,
+          "maxX": 0,
+          "maxY": 0.9,
+          "maxZ": 0.9
+        },
+        "assemblyBox": {
+          "minX": 40.87548,
+          "minY": 46.074263,
+          "minZ": -1.70396,
+          "maxX": 42.67548,
+          "maxY": 47.874263,
+          "maxZ": 1.99604
+        },
+        "LocalVolumeEstimate": 11.988000000000001,
+        "localBottomZ": -0.9,
+        "localTopZ": 0.9,
+        "assemblyBottomZ": -1.703960060000001,
+        "assemblyTopZ": 1.996039939999999
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "localBox": {
+          "minX": -4.5,
+          "minY": -0.9,
+          "minZ": -0.9,
+          "maxX": 0,
+          "maxY": 0.9,
+          "maxZ": 0.9
+        },
+        "assemblyBox": {
+          "minX": 22.96048,
+          "minY": 37.199263,
+          "minZ": -1.686641,
+          "maxX": 24.76048,
+          "maxY": 38.999263,
+          "maxZ": 2.813359
+        },
+        "LocalVolumeEstimate": 14.580000000000004,
+        "localBottomZ": -0.9,
+        "localTopZ": 0.9,
+        "assemblyBottomZ": -1.6866414,
+        "assemblyTopZ": 2.813358600000001
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "localBox": {
+          "minX": -4.5,
+          "minY": -0.9,
+          "minZ": -0.9,
+          "maxX": 0,
+          "maxY": 0.9,
+          "maxZ": 0.9
+        },
+        "assemblyBox": {
+          "minX": 22.96048,
+          "minY": 41.646263,
+          "minZ": -1.686641,
+          "maxX": 24.76048,
+          "maxY": 43.446263,
+          "maxZ": 2.813359
+        },
+        "LocalVolumeEstimate": 14.580000000000004,
+        "localBottomZ": -0.9,
+        "localTopZ": 0.9,
+        "assemblyBottomZ": -1.6866414,
+        "assemblyTopZ": 2.813358600000001
+      },
+      {
+        "Index": 0,
+        "Name": "",
+        "MassVolume": 0,
+        "SurfaceArea": 0,
+        "Path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\Output pin trans prim_1.step.SLDPRT",
+        "localBox": {
+          "minX": -4.5,
+          "minY": -0.9,
+          "minZ": -0.9,
+          "maxX": 0,
+          "maxY": 0.9,
+          "maxZ": 0.9
+        },
+        "assemblyBox": {
+          "minX": 22.96048,
+          "minY": 46.094263,
+          "minZ": -1.686641,
+          "maxX": 24.76048,
+          "maxY": 47.894263,
+          "maxZ": 2.813359
+        },
+        "LocalVolumeEstimate": 14.580000000000004,
+        "localBottomZ": -0.9,
+        "localTopZ": 0.9,
+        "assemblyBottomZ": -1.6866414,
+        "assemblyTopZ": 2.813358600000001
+      }
+    ]
+  }
+]
