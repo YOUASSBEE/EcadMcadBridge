@@ -58,6 +58,8 @@ Top placement не менялись.
   search and WDFN blocker evidence.
 - `.agent/calibrations/BRIDGE-000113/qualification.json` — per-record D-024
   qualification.
+- `.agent/calibrations/BRIDGE-000113/corrections.json` — RES correction
+  evidence (body-centre transform, R43/R44/R53, no production record).
 
 Existing BRIDGE-000112 records were **not overwritten**.
 
