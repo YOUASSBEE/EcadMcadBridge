@@ -115,6 +115,8 @@ public static class PlacementTransformBuilder
         var position = request.ComponentPositionBoardMm;
         var frame = request.BoardSurfaceFrame;
         var asset = request.AssetOriginLocalMm;
+        var standoff = TopStandoffMm(request.StandoffHeightMm);
+        var dz = TopModelDzMm(request.StandoffHeightMm, state.DzMm);
 
         var baseTransform = Matrix4x4D.Multiply(
             Matrix4x4D.Multiply(
@@ -122,8 +124,8 @@ public static class PlacementTransformBuilder
                     Matrix4x4D.CreateTranslation(
                         position.X + offset.Value.X,
                         position.Y + offset.Value.Y,
-                        frame.TopSurfaceZMm + request.StandoffHeightMm),
-                    Matrix4x4D.CreateTranslation(0, 0, state.DzMm)),
+                        frame.TopSurfaceZMm + standoff),
+                    Matrix4x4D.CreateTranslation(0, 0, dz)),
                 StateRotation(state)),
             Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, -asset.Z));
 
@@ -138,6 +140,20 @@ public static class PlacementTransformBuilder
 
         return Complete(transform, state);
     }
+
+    /// <summary>
+    /// Top-side standoff is a clearance above the board surface. A negative source value means the
+    /// model origin is below the body, not that the body may be pushed into the board, so its
+    /// magnitude is used.
+    /// </summary>
+    private static double TopStandoffMm(double standoffMm) => Math.Abs(standoffMm);
+
+    /// <summary>
+    /// Some exporters repeat the negative standoff in the model-state Dz. Applying both would
+    /// double the vertical offset, so an exact duplicate is applied once.
+    /// </summary>
+    private static double TopModelDzMm(double standoffMm, double modelDzMm) =>
+        standoffMm < 0 && Math.Abs(modelDzMm - standoffMm) <= 1e-6 ? 0 : modelDzMm;
 
     private static PlacementTransformResult BuildBottom(
         PlacementTransformRequest request,

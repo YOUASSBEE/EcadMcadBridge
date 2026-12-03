@@ -1,0 +1,31 @@
+{
+  "schema": "ecad-mcad-bridge/body-clearance-root-cause",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000120",
+  "classification": "general-placement-contract-defect",
+  "rootCause": "Top placement added the signed StandoffHeight to the board top surface. A negative standoff therefore moved the model origin below the PCB instead of treating it as a model-origin convention. T1 additionally has ModelState.Dz equal to StandoffHeight, so the same negative offset was applied twice.",
+  "evidence": [
+    "P1-P5: StandoffHeight=-3.95 mm; STEP housing local Z=-3.95..8.55 mm; old origin Z=-3.143 mm; housing bottom Z=-7.093 mm.",
+    "T1: StandoffHeight=-1.38729974 mm and Dz=-1.38729974 mm; old origin Z=-1.9675983 mm; body bottom Z=-1.9675983 mm.",
+    "All other negative-standoff components (C12, J1, J2, Q5, Q6, U3) show the same sign/double-offset pattern."
+  ],
+  "notCause": [
+    "The STEP files are not modified and are not invalid.",
+    "The model origin is not silently changed; the placement contract is corrected.",
+    "No per-designator vertical fudge is used."
+  ],
+  "affectedDesignators": [
+    "T1",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "C12",
+    "J1",
+    "J2",
+    "Q5",
+    "Q6",
+    "U3"
+  ]
+}
