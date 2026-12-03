@@ -5,10 +5,10 @@
   "status": "written",
   "sidecar": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
-    "sha256": "2e169d3fbb863e1025b50eb7d7a05525fc6477b11e6741c36f690c87c22097d3",
+    "sha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
     "entities": 109,
     "identities": 110,
-    "confirmedSyncId": "623fcac750984ef7b878187e06375d5b"
+    "confirmedSyncId": "2345fa9304ab4aeaaa7bda39ef621abd"
   },
   "identityPolicy": {
     "oldGetIDsReused": false,

@@ -7,9 +7,9 @@
   "finalAssembly": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
     "sizeBytes": 2031431,
-    "sha256": "6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d",
+    "sha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277",
     "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
-    "sidecarSha256": "2e169d3fbb863e1025b50eb7d7a05525fc6477b11e6741c36f690c87c22097d3",
+    "sidecarSha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
     "reopened": true,
     "verified": true,
     "screenshots": 18
@@ -67,6 +67,20 @@
         "getComponentById": "110/110",
         "screenshots": 20,
         "assemblySha256": "6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d"
+      }
+    },
+    {
+      "order": 6,
+      "method": "operator-arrangement rebuild: use BRIDGE-000146/operator-arrangement.json transforms",
+      "result": "passed",
+      "observed": {
+        "P1-P5Zmm": 0.75700118,
+        "T1Zmm": -0.59299882,
+        "standoffAdjusted": 7,
+        "reopened": true,
+        "getComponentById": "110/110",
+        "screenshots": 20,
+        "assemblySha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277"
       }
     }
   ],

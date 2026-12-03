@@ -6,20 +6,20 @@
   "reason": "Top-only assembly created, saved, reopened, verified and visually inspected. Bottom remains pending confirmation; Geometryless components are not placed.",
   "assembly": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
-    "sizeBytes": 2031369,
-    "sha256": "6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d",
-    "lastWriteTime": "2026-12-04T00:27:29",
+    "sizeBytes": 2027402,
+    "sha256": "34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277",
+    "lastWriteTime": "2026-12-04T00:38:21",
     "saved": true,
     "reopened": true,
     "verified": true
   },
   "sidecar": {
     "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
-    "sizeBytes": 113305,
-    "sha256": "2e169d3fbb863e1025b50eb7d7a05525fc6477b11e6741c36f690c87c22097d3",
+    "sizeBytes": 113247,
+    "sha256": "bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de",
     "entities": 109,
     "identities": 110,
-    "syncId": "623fcac750984ef7b878187e06375d5b"
+    "syncId": "2345fa9304ab4aeaaa7bda39ef621abd"
   },
   "composition": {
     "board": 1,
@@ -36,6 +36,15 @@
     "offsetMm": -0.0127,
     "newResidualGapMm": 0.0127,
     "note": "Standoff removed; the remaining dz + localMin part is 0.0127 mm."
+  },
+  "p1p5Correction": {
+    "appliedTo": ["P1", "P2", "P3", "P4", "P5", "T1"],
+    "source": "BRIDGE-000146/operator-arrangement.json",
+    "values": {
+      "P1-P5Zmm": 0.75700118,
+      "T1Zmm": -0.59299882
+    },
+    "note": "The previous build used the pre-operator build-log (P1-P5 Z 4.757, T1 Z 0.807). They are now at the confirmed transforms and visually seated; the probe reports the THT pins below the board, which is expected."
   },
   "verification": {
     "getComponentById": "110/110",

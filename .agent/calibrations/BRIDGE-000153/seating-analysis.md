@@ -31,10 +31,10 @@ not the bounding-box minimum and not the body underside.
 
 | Status | Count |
 |---|---:|
-| contact (a downward face is on the board) | 102 |
+| contact (a downward face is on the board) | 96 |
 | residual gap 0.0127 mm after standoff correction | 7 |
+| THT pins below the board (P1–P5, T1) | 6 |
 | floating without explanation | 0 |
-| sunk | 0 |
 | unknown | 0 |
 
 ### 3.1 Seven standoff components
@@ -51,17 +51,27 @@ correction the residual is `0.0127 mm` (`dz + localMin`), below screenshot resol
   underside. Lowering the body by 0.175 mm would sink the leads into the board.
 - BRIDGE-000147 also lists exactly three contact faces at the board for Q5/Q6.
 
-### 3.3 All other Top components
+### 3.3 P1–P5 and T1 (THT)
 
-A downward contact face is at the board (within 1 µm). Their body underside is therefore seated
-or has lead/pad geometry smaller than 1 µm.
+The probe reports their lowest downward face below the board (`sunk`). That face is the **pin
+tip**, not the body seating face. These are THT parts: the body rests on the board and the pins
+pass through it. BRIDGE-000146 `operator-arrangement` places them at the confirmed Z
+(P1–P5 `0.75700118`, T1 `−0.59299882`); the close-ups show the bodies seated and the pins through
+the board. Do not "correct" this by the probe's negative gap.
+
+### 3.4 All other Top components
+
+A downward contact face is at the board (within 1 µm).
 
 ## 4. Answer to "which surface does the part lie on"
 
-The seating surface is the **lowest cluster of downward-facing contact faces**:
+The seating surface is the **body/lead face that rests on the board**, not the lowest point of a
+through-hole pin:
 
 - for SOT-323 Q5/Q6: the three leads at the board, not the body underside;
-- for the seven gap components: the nearest body face at 0.0254 mm (no lower contact face);
+- for the seven standoff components: the body face at `0.0127 mm` residual after the standoff
+  correction;
+- for P1–P5/T1: the body face at the board; pins continue below the board;
 - for the rest: the lowest pad/lead/body face at the board.
 
 ## 5. Options

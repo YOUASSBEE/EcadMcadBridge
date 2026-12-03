@@ -63,13 +63,13 @@ Evidence: `.agent/calibrations/BRIDGE-000153/assembly-result.json`.
 |---|---|
 | Path | `Acceptance\BRIDGE-000153\Dev_board_practical_test.SLDASM` |
 | Size | 2 031 369 bytes |
-| SHA-256 | `6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d` |
+| SHA-256 | `34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277` |
 | Saved | да |
 | Reopened | да |
 | Verified | да |
-| Sidecar SHA-256 | `2e169d3fbb863e1025b50eb7d7a05525fc6477b11e6741c36f690c87c22097d3` |
+| Sidecar SHA-256 | `bee0de93ddf0e58e26cff84d57037b41d691bfe1544ab6a47cf861cdb1d730de` |
 | Sidecar entities / identities | 109 / 110 |
-| Sync id | `623fcac750984ef7b878187e06375d5b` |
+| Sync id | `2345fa9304ab4aeaaa7bda39ef621abd` |
 
 Состав:
 
@@ -98,12 +98,11 @@ Evidence: `.agent/calibrations/BRIDGE-000153/placement-table.json`.
 - 18 Bottom — `bottom-not-placed-pending-confirmation`.
 - C3/C4/C5 — `geometryless-not-placed`.
 - X/Y и orientation взяты из BRIDGE-000146 placement.
-- **P1–P5 и T1 в текущей сборке стоят по pre-operator `build-log.json`**
-  (P1–P5 Z `4.7570009`, T1 Z `0.80700118`), поэтому висят. Причина:
-  build-log — это исходная сборка, а не подтверждённый
-  `operator-arrangement`. Подготовлена пересборка с
-  `operator-arrangement` (P1–P5 Z `0.75700118`, T1 Z `−0.59299882`);
-  применение заблокировано RPC. Evidence: `p1p5-correction.json`.
+- **P1–P5 и T1 пересобраны по подтверждённому
+  `operator-arrangement`**: P1–P5 Z `0.75700118`, T1 Z `−0.59299882`.
+  Ранее они стояли по pre-operator `build-log.json` (4.757 / 0.807) и
+  висели. Теперь корпуса на плате, выводы проходят сквозь плату
+  (THT). Evidence: `p1p5-correction.json`.
 - Семь компонентов (`L1, U1, U4, U6, U10, UA1, UA2`) опущены на
   `−StandoffHeight = −0.0127 мм`; их зазор уменьшился с 0.0254 до
   0.0127 мм. Остаток — `dz + localMin`, не standoff.
@@ -179,10 +178,10 @@ Evidence: `.agent/calibrations/BRIDGE-000153/seating-analysis.md`,
 
 | Статус | Кол-во |
 |---|---:|
-| contact (контактная грань на плате) | 102 |
+| contact (контактная грань на плате) | 96 |
 | residual gap 0.0127 мм (standoff снят) | 7 |
+| THT pins below the board (P1–P5, T1) | 6 |
 | floating без объяснения | 0 |
-| sunk | 0 |
 | unknown | 0 |
 
 - **7 компонентов** (`L1, U1, U4, U6, U10, UA1, UA2`) после поправки
@@ -192,7 +191,10 @@ Evidence: `.agent/calibrations/BRIDGE-000153/seating-analysis.md`,
   а низ корпуса выше на `0.175 мм`. Это реальная геометрия SOT-323:
   деталь лежит на выводах, а не на корпусе. Опускать её на 0.175 мм
   нельзя — выводы уйдут в плату.
-- Остальные 102 компонента имеют контактную грань на плате.
+- **P1–P5/T1** — probe видит самую низкую грань как конец вывода ниже
+  платы (`sunk`), потому что это THT: корпус на плате, выводы проходят
+  сквозь неё. Это ожидаемо; визуально корпуса seated.
+- Остальные 96 компонентов имеют контактную грань на плате.
 
 **Инструкция оператора (2026-12-04):** опустить компоненты на величину
 `StandoffHeight`. Поправка **применена** к семи компонентам с
@@ -201,7 +203,7 @@ Q5/Q6 исключены: их standoff отрицательный (−0.075 м�
 глубину выводов; выводы уже на плате.
 
 Сборка пересобрана, сохранена, переоткрыта и проверена; новый SHA
-`6f77bad411c910d947db0db77ad9849afed3389b510ac774aa9bcd299fc6d32d`.
+`34f8ea9ed0cdcb74f206b8a7af4d1d1863d7713ca304dc56e1f0598732324277`.
 Evidence: `standoff-correction.json`.
 
 ## 8. Bottom
@@ -237,6 +239,10 @@ Evidence: `standoff-correction.json`.
    `−0.0127 мм` применена к семи положительным standoff; сборка
    пересобрана, сохранена, переоткрыта и проверена. Остаточный зазор
    0.0127 мм — это `dz + localMin`, не standoff.
+6. Оператор указал опустить P1–P5. Причина их «висания» — pre-operator
+   `build-log` (Z 4.757). Пересборка взяла transforms из
+   `operator-arrangement`: P1–P5 Z 0.757, T1 Z −0.593. Сборка
+   сохранена, переоткрыта, проверена; P1–P5/T1 визуально seated.
 
 ## 11. Проверки
 
