@@ -1,3 +1,4 @@
+using System.IO;
 using System.Text;
 using EcadMcadBridge.Core.Diagnostics;
 using EcadMcadBridge.Core.Model;
@@ -160,6 +161,116 @@ public sealed class SolidWorksPlacementTests
                 projection: ComponentBodyProjection.Top));
 
         var plan = SolidWorksPlacementRequestBuilder.Build(package.Read, ImportPlan(package, temp));
+
+        Assert.False(plan.IsValid);
+        Assert.Empty(plan.Requests);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-PLC-006");
+    }
+
+    [Fact]
+    public void BottomWithQualifiedSchema2Calibration_IsPlaced()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var snapshot = CreateSnapshot(
+            LengthValue.FromIu(AltiumUnits.MmToIu(ThicknessMm)),
+            new[]
+            {
+                Component(
+                    "component-1",
+                    "U101",
+                    240,
+                    220,
+                    0,
+                    BoardSide.Bottom,
+                    footprint: "CAP 0402_1005"),
+            });
+        var package = WritePackage(temp, snapshot, component =>
+            Body(
+                ModelOriginFor(component),
+                0,
+                ComponentModelStateSource.PlacedBodyEffective,
+                projection: ComponentBodyProjection.Bottom,
+                state: new ModelState
+                {
+                    RotationXDegRaw = 90,
+                    RotationYDegRaw = 0,
+                    RotationZDegRaw = 0,
+                    DzIu = 0,
+                    DzMm = 0,
+                }));
+        var record = CalibrationRecordFor(package, "CAP 0402_1005", 90, 1.5);
+        var catalog = FootprintCalibrationCatalog.FromRecords(new[] { record });
+
+        var plan = SolidWorksPlacementRequestBuilder.Build(
+            package.Read,
+            ImportPlan(package, temp),
+            calibrationCatalog: catalog,
+            enableBottomPlacement: true);
+
+        Assert.True(plan.IsValid, Describe(plan.Diagnostics));
+        var request = Assert.Single(plan.Requests);
+        Assert.Equal(BoardSide.Bottom, request.ComponentSide);
+        Assert.Equal(ComponentBodyProjection.Bottom, request.BodyProjection);
+    }
+
+    [Fact]
+    public void BottomWithoutActivationPolicy_RemainsFailClosed()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var snapshot = CreateSnapshot(
+            LengthValue.FromIu(AltiumUnits.MmToIu(ThicknessMm)),
+            new[] { Component("component-1", "U101", 240, 220, 0, BoardSide.Bottom, "CAP 0402_1005") });
+        var package = WritePackage(temp, snapshot, component =>
+            Body(
+                ModelOriginFor(component),
+                0,
+                ComponentModelStateSource.PlacedBodyEffective,
+                projection: ComponentBodyProjection.Bottom,
+                state: new ModelState
+                {
+                    RotationXDegRaw = 90,
+                    RotationYDegRaw = 0,
+                    RotationZDegRaw = 0,
+                    DzIu = 0,
+                    DzMm = 0,
+                }));
+
+        var plan = SolidWorksPlacementRequestBuilder.Build(package.Read, ImportPlan(package, temp));
+
+        Assert.False(plan.IsValid);
+        Assert.Empty(plan.Requests);
+        Assert.Contains(plan.Diagnostics, item => item.Code == "SW-PLC-006");
+    }
+
+    [Fact]
+    public void BottomWithStaleCalibrationRotation_IsRejected()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var snapshot = CreateSnapshot(
+            LengthValue.FromIu(AltiumUnits.MmToIu(ThicknessMm)),
+            new[] { Component("component-1", "U101", 240, 220, 0, BoardSide.Bottom, "CAP 0402_1005") });
+        var package = WritePackage(temp, snapshot, component =>
+            Body(
+                ModelOriginFor(component),
+                0,
+                ComponentModelStateSource.PlacedBodyEffective,
+                projection: ComponentBodyProjection.Bottom,
+                state: new ModelState
+                {
+                    RotationXDegRaw = 90,
+                    RotationYDegRaw = 0,
+                    RotationZDegRaw = 0,
+                    DzIu = 0,
+                    DzMm = 0,
+                }));
+        var record = CalibrationRecordFor(package, "CAP 0402_1005", 0, 1.5);
+        var catalog = FootprintCalibrationCatalog.FromRecords(new[] { record });
+
+        var plan = SolidWorksPlacementRequestBuilder.Build(
+            package.Read,
+            ImportPlan(package, temp),
+            calibrationCatalog: catalog,
+            enableBottomPlacement: true);
 
         Assert.False(plan.IsValid);
         Assert.Empty(plan.Requests);
@@ -675,11 +786,13 @@ public sealed class SolidWorksPlacementTests
         double x,
         double y,
         double rotation,
-        BoardSide side = BoardSide.Top) =>
+        BoardSide side = BoardSide.Top,
+        string? footprint = null) =>
         new()
         {
             Id = id,
             Designator = designator,
+            Footprint = footprint,
             LayerId = "layer-top",
             Placement = new Transform
             {
@@ -688,6 +801,56 @@ public sealed class SolidWorksPlacementTests
                 Side = side,
             },
         };
+
+    private static FootprintCalibrationRecordV2 CalibrationRecordFor(
+        TestPackage package,
+        string footprint,
+        double rotationXDeg,
+        double bodyCenterZ)
+    {
+        var body = package.Read.Models!.Components.Single().Bodies.Single();
+        var assetSha = Path.GetFileNameWithoutExtension(body.AssetPath!);
+        var rotation = ModelRotation.FromEulerDegrees(rotationXDeg, 0, 0);
+        return new FootprintCalibrationRecordV2
+        {
+            Footprint = footprint,
+            FootprintSourceUniqueId = "64000001",
+            FootprintIdentityKind = "pcblib-package-specific-hash",
+            LibraryDocumentSha256 = new string('a', 64),
+            StepAssetSha256 = assetSha,
+            BodyIdentityKind = "step-asset-sha256",
+            BodyOrdinal = 0,
+            ModelRotation = rotation.Matrix.ToArray(),
+            SourceEulerDeg = new[] { rotationXDeg, 0.0, 0 },
+            EulerOrder = "Rz*Ry*Rx",
+            BodyCenterModelMm = new[] { 0.0, 0, 0 },
+            BodyCenterLocalMm = new[] { 0.0, 0, bodyCenterZ },
+            FootprintOriginBoardMm = new[] { 240.0, 220.0 },
+            ModelOriginBoardMm = new[] { 240.0, 220.0 },
+            BottomTransform = Identity16(),
+            TopTransform = null,
+            ThicknessMm = ThicknessMm,
+            TopSurfaceZMm = ThicknessMm / 2,
+            BottomSurfaceZMm = -ThicknessMm / 2,
+            LandmarkCount = 3,
+            MaxLandmarkResidualMm = 0,
+            ReopenMaxLandmarkResidualMm = 0,
+            SaveReopen = true,
+            FixtureId = "test",
+            AdVersion = "26",
+            MeasuredAtUtc = "2026-12-03T00:00:00Z",
+            MethodVersion = "test",
+            Status = FootprintCalibrationRecordV2.QualifiedStatus,
+        }.WithComputedId();
+    }
+
+    private static double[] Identity16() => new[]
+    {
+        1.0, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1,
+    };
 
     private static double RotationAroundZ(Matrix4x4D matrix) =>
         Math.Atan2(matrix[1, 0], matrix[0, 0]) * 180.0 / Math.PI;
