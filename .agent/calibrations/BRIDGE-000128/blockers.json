@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/br128-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000128",
+  "status": "partial",
+  "remaining": [
+    {
+      "id": "B1",
+      "detail": "True SOLIDWORKS section views not produced; only top/bottom/side/isometric screenshots."
+    },
+    {
+      "id": "B2",
+      "detail": "Lead-through-hole physical fit cannot be validated because STEP bodies do not extend below housing."
+    },
+    {
+      "id": "B3",
+      "detail": "T1 pad/hole centers differ by up to 0.015 mm; hole diameter/center verified, but exact pad-origin offset remains."
+    },
+    {
+      "id": "B4",
+      "detail": "Full Add-in package path still unconfirmed; perforated board built from the package hole data in BRIDGE-000126."
+    }
+  ]
+}

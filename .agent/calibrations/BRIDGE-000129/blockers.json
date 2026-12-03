@@ -1,0 +1,33 @@
+{
+  "schema": "ecad-mcad-bridge/br129-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000129",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "drill center API",
+      "detail": "Altium SDK 4.0.1 documented IPCB_Pad exposes pad X/Y and hole size/width/rotation/plated, but no independent hole X/Y."
+    },
+    {
+      "id": "B2",
+      "area": "P2/P4 residual",
+      "detail": "0.300 mm residual is not reproduced by simple translation; second attempt overshot. Cause remains ProvenanceIncomplete."
+    },
+    {
+      "id": "B3",
+      "area": "board construction",
+      "detail": "Sketch on the imported top face gives non-global coordinates/partial cylinders near cutouts; a reference-plane/global-coordinate construction is required."
+    },
+    {
+      "id": "B4",
+      "area": "process",
+      "detail": "BRIDGE-000128 board part was re-cut with its original hole set; geometry restored, but native SHA changed."
+    },
+    {
+      "id": "B5",
+      "area": "assembly",
+      "detail": "No 129 assembly/updated validation; BRIDGE-000128 assembly retained."
+    }
+  ]
+}
