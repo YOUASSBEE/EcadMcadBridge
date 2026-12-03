@@ -1,4 +1,5 @@
 using EcadMcadBridge.Altium.UI;
+using EcadMcadBridge.Core.Snapshots;
 using Xunit;
 
 namespace EcadMcadBridge.Altium.Tests;
@@ -800,6 +801,157 @@ public sealed class BridgePanelPresenterTests
             sync == "Changed",
             string.Empty);
 
+    [Fact]
+    public async Task Import_WhenCliMissing_ShowsBlockedBeforeCom()
+    {
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend();
+        var resolver = new FakeCliResolver
+        {
+            Status = new BridgeCliStatus(BridgeCliState.Missing, "Bridge CLI is missing."),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(),
+            new BridgeUiSettings(AssemblyPath: @"C:\work\Main.SLDASM"),
+            backendFactory: new FakeBackendFactory(backend), cliResolver: resolver);
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-cli");
+
+        Assert.Equal(BridgeImportUiState.Blocked, presenter.Snapshot.ImportStatus.State);
+        Assert.Equal("corr-cli", presenter.Snapshot.ImportStatus.CorrelationId);
+        Assert.Equal("corr-cli", presenter.Snapshot.ImportStatus.DiagnosticId);
+        Assert.Contains("CLI", presenter.Snapshot.ImportStatus.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal(0, board.ReadCalls);
+        Assert.Equal(0, backend.StatusCalls);
+    }
+
+    [Fact]
+    public async Task Import_WhenBoardReadFails_ShowsFailureAndStopsFurtherCom()
+    {
+        var (presenter, backend, board, _) = CreateImportPresenter();
+        await presenter.RefreshAsync();
+        var reads = board.ReadCalls;
+        var exports = board.ExportCalls;
+        var previews = backend.PreviewCalls;
+        board.ReadError = new InvalidOperationException("RPC_E_DISCONNECTED");
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-com");
+
+        Assert.Equal(BridgeImportUiState.Failed, presenter.Snapshot.ImportStatus.State);
+        Assert.Equal("corr-com", presenter.Snapshot.ImportStatus.DiagnosticId);
+        Assert.Contains("RPC_E_DISCONNECTED", presenter.Snapshot.ImportStatus.Message);
+        Assert.Equal(reads + 1, board.ReadCalls);
+        Assert.Equal(exports, board.ExportCalls);
+        Assert.Equal(previews, backend.PreviewCalls);
+        Assert.Equal(0, backend.ApplyCalls);
+    }
+
+    [Fact]
+    public async Task Import_Success_ShowsCompletedAndKeepsCorrelation()
+    {
+        var (presenter, backend, _, _) = CreateImportPresenter();
+        await presenter.RefreshAsync();
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-ok");
+
+        Assert.Equal(BridgeImportUiState.Completed, presenter.Snapshot.ImportStatus.State);
+        Assert.Equal("corr-ok", presenter.Snapshot.ImportStatus.CorrelationId);
+        Assert.Equal("corr-ok", presenter.Snapshot.ImportStatus.DiagnosticId);
+        Assert.False(presenter.Snapshot.IsBusy);
+        Assert.Contains("completed", presenter.Snapshot.ImportStatus.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.True(backend.ApplyCalls > 0);
+    }
+
+    [Fact]
+    public async Task Import_WhenPreviewIsBlocked_ShowsFailure()
+    {
+        var (presenter, backend, _, _) = CreateImportPresenter();
+        await presenter.RefreshAsync();
+        backend.Preview = Preview(false,
+            Blocking("SW-PKG-001", "Geometry is missing for R1."),
+            Component("R1", "component-1", "Block", geometry: "absent"));
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-blocked");
+
+        Assert.Equal(BridgeImportUiState.Failed, presenter.Snapshot.ImportStatus.State);
+        Assert.Contains("Geometry is missing", presenter.Snapshot.ImportStatus.Message);
+        Assert.Equal(0, backend.ApplyCalls);
+    }
+
+    [Fact]
+    public async Task Import_WhileBusy_DoesNotStartSecondImport()
+    {
+        var (presenter, backend, board, _) = CreateImportPresenter();
+        await presenter.RefreshAsync();
+        var gate = new TaskCompletionSource<BridgePreviewData>();
+        backend.PreviewHandler = _ => gate.Task;
+        var first = presenter.ImportToSolidWorksAsync("note", _ => true, "corr-first");
+        Assert.True(presenter.Snapshot.IsBusy);
+        Assert.Equal(BridgeImportUiState.Importing, presenter.Snapshot.ImportStatus.State);
+        var reads = board.ReadCalls;
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-second");
+
+        Assert.Equal(reads, board.ReadCalls);
+        Assert.Equal(BridgeImportUiState.Importing, presenter.Snapshot.ImportStatus.State);
+        Assert.Equal("corr-first", presenter.Snapshot.ImportStatus.CorrelationId);
+        gate.SetResult(backend.Preview);
+        await first;
+        Assert.Equal(BridgeImportUiState.Completed, presenter.Snapshot.ImportStatus.State);
+    }
+
+    [Fact]
+    public async Task Import_WhenCancelled_ShowsCancelled()
+    {
+        var (presenter, backend, _, _) = CreateImportPresenter();
+        await presenter.RefreshAsync();
+        var gate = new TaskCompletionSource<BridgePreviewData>();
+        backend.PreviewHandler = _ => gate.Task;
+        var first = presenter.ImportToSolidWorksAsync("note", _ => true, "corr-cancel");
+        Assert.True(presenter.Snapshot.IsBusy);
+
+        presenter.Cancel();
+        gate.SetException(new OperationCanceledException());
+        await first;
+
+        Assert.Equal(BridgeImportUiState.Cancelled, presenter.Snapshot.ImportStatus.State);
+        Assert.Equal("corr-cancel", presenter.Snapshot.ImportStatus.DiagnosticId);
+        Assert.False(presenter.Snapshot.IsBusy);
+    }
+
+    [Fact]
+    public async Task Import_WhenBackendThrows_ShowsFailureAndKeepsTheException()
+    {
+        var (presenter, backend, _, _) = CreateImportPresenter();
+        await presenter.RefreshAsync();
+        backend.PreviewHandler = _ => Task.FromException<BridgePreviewData>(
+            new InvalidOperationException("RPC_E_DISCONNECTED"));
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-preview");
+
+        Assert.Equal(BridgeImportUiState.Failed, presenter.Snapshot.ImportStatus.State);
+        Assert.Contains("RPC_E_DISCONNECTED", presenter.Snapshot.ImportStatus.Message);
+        Assert.Equal(0, backend.ApplyCalls);
+    }
+
+    private static (BridgePanelPresenter Presenter, FakeBackend Backend, FakeBoardSource Board,
+        FakeSnapshotHistory History) CreateImportPresenter()
+    {
+        var board = new FakeBoardSource();
+        board.Board = board.Board with { ContentFingerprint = "fp" };
+        var backend = new FakeBackend();
+        var history = new FakeSnapshotHistory();
+        var presenter = new BridgePanelPresenter(
+            board,
+            backend,
+            new FakeReportLauncher(),
+            new BridgeUiSettings(AssemblyPath: @"C:\work\Main.SLDASM"),
+            now: () => FixedTime,
+            history: history,
+            snapshotPackages: new FakePackageSource());
+        return (presenter, backend, board, history);
+    }
+
     private static (BridgePanelPresenter Presenter, FakeBackend Backend, FakeBoardSource Board)
         CreatePresenter()
     {
@@ -907,6 +1059,64 @@ public sealed class BridgePanelPresenterTests
 
     private static BridgePreviewDiagnostic Blocking(string code, string message) =>
         new(code, "Error", message, null);
+
+    private sealed class FakeSnapshotHistory : IBridgeSnapshotHistory
+    {
+        private readonly List<BoardSnapshotRevision> _revisions = new();
+
+        public string BoardKey(string? projectName, string? boardName) => "test-board-key";
+
+        public IReadOnlyList<BoardSnapshotRevision> Read(string boardKey) => _revisions.ToArray();
+
+        public BoardSnapshotAppendResult Append(string boardKey, BoardSnapshotRevisionDraft draft)
+        {
+            var revision = new BoardSnapshotRevision
+            {
+                SnapshotId = Guid.NewGuid(),
+                Revision = _revisions.Count + 1,
+                CreatedAtUtc = draft.CreatedAtUtc,
+                ProjectName = draft.ProjectName,
+                BoardName = draft.BoardName,
+                DocumentSha256 = draft.DocumentSha256,
+                ContentFingerprint = draft.ContentFingerprint,
+                ComponentCount = draft.ComponentCount,
+                ComponentsWithGeometry = draft.ComponentsWithGeometry,
+                GeometryStatus = draft.GeometryStatus,
+                Comment = draft.Comment,
+                PackageId = draft.PackageId,
+                ExportStatus = draft.ExportStatus,
+            };
+            _revisions.Insert(0, revision);
+            return new BoardSnapshotAppendResult(true, true, revision, "Revision created.");
+        }
+
+        public string? ResolvePackageDirectory(string packageId) => null;
+    }
+
+    private sealed class FakePackageSource : IBridgeSnapshotPackageSource
+    {
+        public BridgeSnapshotPackageReadResult Read(
+            string packageDirectory,
+            string projectName,
+            string boardName,
+            string exportStatus,
+            string? comment,
+            DateTimeOffset createdAt) =>
+            new(true, "Package read.", new BoardSnapshotRevisionDraft
+            {
+                CreatedAtUtc = createdAt,
+                ProjectName = projectName,
+                BoardName = boardName,
+                DocumentSha256 = "document-sha",
+                ContentFingerprint = "fp",
+                ComponentCount = 2,
+                ComponentsWithGeometry = 2,
+                GeometryStatus = BoardSnapshotRevision.PreparedGeometry,
+                Comment = comment ?? string.Empty,
+                PackageId = Guid.NewGuid(),
+                ExportStatus = exportStatus,
+            });
+    }
 
     private sealed class FakeCliResolver : IBridgeCliResolver
     {

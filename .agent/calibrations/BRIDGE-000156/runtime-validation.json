@@ -1,0 +1,63 @@
+{
+  "schema": "ecad-mcad-bridge/br156-runtime-validation",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000156",
+  "environment": {
+    "altium": "26.12.2.9",
+    "installedAddIn": "BRIDGE-000154 UI build (Import Altium to SOLIDWORKS)",
+    "solidWorks": "2026 SP3.2 / 34.3.2",
+    "bridgeCli": "0.4.1 (installation manifest)",
+    "board": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "boardSha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa"
+  },
+  "reproduction": {
+    "executed": true,
+    "method": "UI Automation located the Import button and invoked InvokePattern",
+    "buttonEnabled": true,
+    "handlerRan": true,
+    "logEvidence": [
+      "EXCHANGE_IMPORT_START direction=altium-to-solidworks",
+      "ADAPTER ... 130 components",
+      "MODEL_EXPORT_SUMMARY components=130 bodies=130 withModel=130",
+      "BOARD_MODEL_EXPORT boardStepSize=214305",
+      "EMB-VAL-009 board.outline.contours[1..4].segments[31]: Line segment has zero length.",
+      "EXPORT_REQUEST_END outcome=Failed"
+    ],
+    "visibleResult": "Panel unchanged; status control measured 65x31 px and clipped the full error text",
+    "screenshots": [
+      "screenshots/repro-old-ui-panel.png",
+      "screenshots/repro-old-ui-status-area.png"
+    ],
+    "note": "The full Altium screenshot contains the customer PCB and is kept outside Git; only the panel crop is committed."
+  },
+  "postFixUi": {
+    "executed": true,
+    "host": "WinForms host harness using the real BridgePanelForm and fake board/backend/history",
+    "states": [
+      {
+        "state": "Blocked",
+        "message": "Bridge CLI is not available: Bridge CLI is missing.",
+        "screenshot": "screenshots/ui-blocked.png"
+      },
+      {
+        "state": "Failed",
+        "message": "InvalidOperationException: RPC_E_DISCONNECTED",
+        "diagnosticId": "shown",
+        "screenshot": "screenshots/ui-failed.png"
+      },
+      {
+        "state": "Completed",
+        "message": "Import completed. Synchronized (NoOp).",
+        "diagnosticId": "corr-completed",
+        "screenshot": "screenshots/ui-completed.png"
+      }
+    ],
+    "note": "The host harness executes the same BridgePanelForm layout, Render and state transitions as the Add-in panel; board/backend are fakes."
+  },
+  "postFixRealImport": {
+    "executed": false,
+    "reason": "The Add-in assembly is loaded into the running Altium process. Replacing the DLL does not reload the loaded .NET types, and terminating/restarting Altium is prohibited by the task. The new build and the zero-length exporter fix are covered by unit tests; the operator can restart Altium to run scenario A on the new DLL."
+  },
+  "acceptance": "partial",
+  "acceptanceNote": "Defect reproduced, root cause proven, fix implemented and tested; new terminal UI states verified in the real panel form. Real-environment successful import remains unverified because the host cannot be reloaded without a restart."
+}

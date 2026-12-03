@@ -40,11 +40,23 @@ namespace CSharpPlugin
         private readonly DataGridView _history = new();
         private readonly Label _historyDetails = new() { AutoSize = true };
 
-        private readonly Label _status = new()
+        private readonly Label _importState = new()
         {
-            AutoSize = false,
+            AutoSize = true,
+            Font = new Font(FontFamily.GenericSansSerif, 9F, FontStyle.Bold),
+        };
+        private readonly TextBox _status = new()
+        {
             Dock = DockStyle.Fill,
-            TextAlign = ContentAlignment.MiddleLeft,
+            Multiline = true,
+            ReadOnly = true,
+            ScrollBars = ScrollBars.Vertical,
+            WordWrap = true,
+            Height = 56,
+            MinimumSize = new Size(0, 56),
+            BorderStyle = BorderStyle.FixedSingle,
+            BackColor = SystemColors.Control,
+            TabStop = false,
         };
         private readonly ProgressBar _progress = new()
         {
@@ -264,7 +276,7 @@ namespace CSharpPlugin
             {
                 Dock = DockStyle.Fill,
                 ColumnCount = 4,
-                RowCount = 1,
+                RowCount = 3,
                 AutoSize = true,
                 Margin = new Padding(0, 0, 0, 6),
             };
@@ -272,14 +284,20 @@ namespace CSharpPlugin
             progressRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 160f));
             progressRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             progressRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            progressRow.Controls.Add(_status, 0, 0);
+            progressRow.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            progressRow.RowStyles.Add(new RowStyle(SizeType.Absolute, 60f));
+            progressRow.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            progressRow.Controls.Add(_importState, 0, 0);
+            progressRow.SetColumnSpan(_importState, 4);
+            progressRow.Controls.Add(_status, 0, 1);
+            progressRow.SetColumnSpan(_status, 4);
             _progress.Height = 16;
-            _progress.Margin = new Padding(6, 4, 6, 0);
-            progressRow.Controls.Add(_progress, 1, 0);
+            _progress.Margin = new Padding(0, 4, 6, 0);
+            progressRow.Controls.Add(_progress, 0, 2);
             _cancel.Click += (_, _) => _presenter.Cancel();
             _report.Click += (_, _) => _presenter.OpenReport();
-            progressRow.Controls.Add(_cancel, 2, 0);
-            progressRow.Controls.Add(_report, 3, 0);
+            progressRow.Controls.Add(_cancel, 2, 2);
+            progressRow.Controls.Add(_report, 3, 2);
             root.Controls.Add(progressRow, 0, 7);
 
             var logGroup = new GroupBox
@@ -347,8 +365,28 @@ namespace CSharpPlugin
 
         private async void OnImportToSolidWorks(object? sender, EventArgs e)
         {
-            _presenter.UpdateSnapshotComment(_comment.Text);
-            await RunAsync(() => _presenter.ImportToSolidWorksAsync(_comment.Text, ShowConfirmation));
+            var correlation = BridgeImportDiagnostics.NewCorrelationId();
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.Clicked,
+                correlation,
+                "clicked",
+                "button pressed");
+            try
+            {
+                _presenter.UpdateSnapshotComment(_comment.Text);
+                await _presenter.ImportToSolidWorksAsync(
+                    _comment.Text,
+                    ShowConfirmation,
+                    correlation);
+            }
+            catch (Exception ex)
+            {
+                BridgeLogger.Write(
+                    "ERROR",
+                    "PANEL_OPERATION_ERROR",
+                    ex.GetType().Name + ": " + ex.Message);
+                _presenter.ReportImportUiException(correlation, ex);
+            }
         }
 
         private bool ShowConfirmation(BridgeImportConfirmation plan) =>
@@ -401,6 +439,7 @@ namespace CSharpPlugin
             catch (Exception ex)
             {
                 BridgeLogger.Write("ERROR", "PANEL_OPERATION_ERROR", ex.GetType().Name + ": " + ex.Message);
+                _presenter.ReportOperationError(action.Method.Name, ex);
             }
         }
 
@@ -445,8 +484,12 @@ namespace CSharpPlugin
                 ? "   |   Last exchange: none"
                 : "   |   " + snapshot.LastExchangeStatus;
 
+            var import = snapshot.ImportStatus ?? BridgeImportUiStatus.Ready;
             _importToSolidWorks.Enabled = !snapshot.IsBusy;
             _importToAltium.Enabled = !snapshot.IsBusy;
+            _importToSolidWorks.Text = import.State == BridgeImportUiState.Importing
+                ? "Importing..."
+                : "Import  Altium \u2192 SOLIDWORKS";
             _cancel.Enabled = snapshot.IsBusy;
             _cliPath.Enabled = !snapshot.IsBusy;
             _cliBrowse.Enabled = !snapshot.IsBusy;
@@ -457,9 +500,16 @@ namespace CSharpPlugin
                 _cliPath.Text = configuredCli;
             _progress.Style = snapshot.IsBusy ? ProgressBarStyle.Marquee : ProgressBarStyle.Blocks;
             _progress.MarqueeAnimationSpeed = snapshot.IsBusy ? 30 : 0;
-            _status.Text = snapshot.IsBusy && !string.IsNullOrWhiteSpace(snapshot.ProgressText)
-                ? snapshot.ProgressText
+            _importState.Text = "Import: " + ImportStateText(import.State);
+            _importState.ForeColor = ImportStateColor(import.State);
+            var statusText = import.State != BridgeImportUiState.Ready || import.IsTerminal
+                ? import.Message
                 : snapshot.StatusMessage;
+            if (snapshot.IsBusy && !string.IsNullOrWhiteSpace(snapshot.ProgressText))
+                statusText = snapshot.ProgressText;
+            if (import.IsTerminal && !string.IsNullOrWhiteSpace(import.DiagnosticId))
+                statusText += Environment.NewLine + "Diagnostic ID: " + import.DiagnosticId;
+            _status.Text = statusText;
 
             var comment = snapshot.Settings.SnapshotComment ?? string.Empty;
             if (!_comment.Focused && !string.Equals(_comment.Text, comment, StringComparison.Ordinal))
@@ -665,6 +715,25 @@ namespace CSharpPlugin
             BridgePanelState.ChangesDetected => "changes detected",
             BridgePanelState.RecoveryRequired => "recovery required",
             _ => "error",
+        };
+
+        private static string ImportStateText(BridgeImportUiState state) => state switch
+        {
+            BridgeImportUiState.Ready => "Ready",
+            BridgeImportUiState.Validating => "Validating...",
+            BridgeImportUiState.Importing => "Importing...",
+            BridgeImportUiState.Completed => "Completed",
+            BridgeImportUiState.Failed => "Failed",
+            BridgeImportUiState.Cancelled => "Cancelled",
+            _ => "Blocked",
+        };
+
+        private static Color ImportStateColor(BridgeImportUiState state) => state switch
+        {
+            BridgeImportUiState.Completed => Color.DarkGreen,
+            BridgeImportUiState.Failed or BridgeImportUiState.Blocked => Color.Firebrick,
+            BridgeImportUiState.Validating or BridgeImportUiState.Importing => Color.DarkOrange,
+            _ => SystemColors.ControlText,
         };
     }
 

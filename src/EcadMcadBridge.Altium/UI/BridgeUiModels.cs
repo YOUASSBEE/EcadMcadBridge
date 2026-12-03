@@ -23,6 +23,38 @@ public enum BridgePanelState
     Error,
 }
 
+/// <summary>Operator-visible state of one Import Altium → SOLIDWORKS command.</summary>
+public enum BridgeImportUiState
+{
+    Ready,
+    Validating,
+    Importing,
+    Completed,
+    Failed,
+    Cancelled,
+    Blocked,
+}
+
+/// <summary>One import run: stage, result and the correlation/diagnostic id shown by the panel.</summary>
+public sealed record BridgeImportUiStatus(
+    BridgeImportUiState State,
+    string Message,
+    string? CorrelationId = null,
+    string? DiagnosticId = null,
+    string? Stage = null,
+    DateTimeOffset? StartedAt = null,
+    DateTimeOffset? CompletedAt = null)
+{
+    public static BridgeImportUiStatus Ready { get; } = new(BridgeImportUiState.Ready, "Ready.");
+
+    public bool IsBusy => State is BridgeImportUiState.Validating or BridgeImportUiState.Importing;
+
+    public bool IsTerminal => State is BridgeImportUiState.Completed
+        or BridgeImportUiState.Failed
+        or BridgeImportUiState.Cancelled
+        or BridgeImportUiState.Blocked;
+}
+
 /// <summary>Geometry preparation state shown for one board component.</summary>
 public enum BridgeGeometryStatus
 {
@@ -463,6 +495,9 @@ public sealed record BridgePanelSnapshot(
     BridgeCliStatus? Cli = null,
     BridgeReadiness Readiness = BridgeReadiness.Blocked)
 {
+    /// <summary>Import command state and result; never cleared by unrelated panel operations.</summary>
+    public BridgeImportUiStatus ImportStatus { get; init; } = BridgeImportUiStatus.Ready;
+
     public static BridgePanelSnapshot Empty { get; } = new(
         BridgePanelState.NotConnected,
         "Not connected",

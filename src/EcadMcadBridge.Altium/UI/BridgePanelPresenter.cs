@@ -40,6 +40,10 @@ public sealed class BridgePanelPresenter
     private IReadOnlyList<string> _selectedDesignators = Array.Empty<string>();
     private HashSet<string> _excludedDesignators = new(StringComparer.Ordinal);
     private volatile bool _acceptApplyProgress;
+    private string? _activeImportCorrelation;
+    private string? _activeImportStage;
+    private DateTimeOffset? _activeImportStartedAt;
+    private bool _lastSynchronizeSucceeded;
 
     public IReadOnlyList<string> SelectedDesignators => _selectedDesignators;
 
@@ -135,9 +139,51 @@ public sealed class BridgePanelPresenter
     /// the current one when the board is unchanged), build the existing preview, ask for confirmation
     /// and apply it through the existing synchronization services.
     /// </summary>
-    public Task ImportToSolidWorksAsync(string? comment, Func<BridgeImportConfirmation, bool>? confirm = null) =>
-        RunExclusiveAsync("Import Altium to SOLIDWORKS",
-            cancellationToken => ImportCoreAsync(comment, confirm, cancellationToken));
+    public Task ImportToSolidWorksAsync(
+        string? comment,
+        Func<BridgeImportConfirmation, bool>? confirm = null,
+        string? correlationId = null)
+    {
+        var correlation = string.IsNullOrWhiteSpace(correlationId)
+            ? BridgeImportDiagnostics.NewCorrelationId()
+            : correlationId;
+        if (_snapshot.IsBusy)
+        {
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.CommandAccepted,
+                correlation,
+                "accepted",
+                "rejected-busy",
+                "Another operation is still running.");
+            if (!_snapshot.ImportStatus.IsBusy)
+            {
+                SetImportStatus(
+                    BridgeImportUiState.Blocked,
+                    "Another operation is still running. Wait for it to finish or cancel it.",
+                    correlation,
+                    "blocked",
+                    terminal: true);
+            }
+
+            return Task.CompletedTask;
+        }
+
+        _activeImportCorrelation = correlation;
+        _activeImportStage = "accepted";
+        _activeImportStartedAt = _now();
+        BridgeImportDiagnostics.Write(
+            BridgeImportDiagnostics.CommandAccepted,
+            correlation,
+            "accepted",
+            "accepted");
+        SetImportStatus(
+            BridgeImportUiState.Validating,
+            "Checking the CLI, SOLIDWORKS and the active board...",
+            correlation,
+            "preflight");
+        return RunExclusiveAsync("Import Altium to SOLIDWORKS",
+            cancellationToken => ImportCoreAsync(comment, confirm, cancellationToken, correlation));
+    }
 
     /// <summary>
     /// Read-only SOLIDWORKS to Altium analysis: compares the live assembly with the last snapshot and
@@ -427,6 +473,21 @@ public sealed class BridgePanelPresenter
                 StatusMessage = "Cancelled.",
                 ProgressText = string.Empty,
             });
+            if (_activeImportCorrelation is not null)
+            {
+                BridgeImportDiagnostics.Write(
+                    BridgeImportDiagnostics.Cancelled,
+                    _activeImportCorrelation,
+                    "cancelled",
+                    "cancelled",
+                    "The import operation was cancelled.");
+                SetImportStatus(
+                    BridgeImportUiState.Cancelled,
+                    "Import cancelled. The SOLIDWORKS assembly may need reconciliation.",
+                    _activeImportCorrelation,
+                    "cancelled",
+                    terminal: true);
+            }
         }
         catch (BridgeUiException ex)
         {
@@ -445,11 +506,89 @@ public sealed class BridgePanelPresenter
         }
     }
 
+    private async Task<(bool Ok, string Message)> PreflightImportAsync(
+        string correlationId,
+        CancellationToken cancellationToken)
+    {
+        if (_cliResolver is not null)
+        {
+            _cli = _cliResolver.Resolve(_settings);
+            if (!_cli.Available)
+                return (false, "Bridge CLI is not available: " + _cli.Message);
+        }
+
+        if (string.IsNullOrWhiteSpace(_settings.AssemblyPath))
+        {
+            return (false,
+                "No SOLIDWORKS assembly path is selected. Select the target assembly first.");
+        }
+
+        try
+        {
+            var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
+                .ConfigureAwait(true);
+            _solidWorksStatus = status;
+            Update(snapshot => snapshot with { SolidWorks = status, Cli = _cli });
+            if (!status.Connected)
+                return (false, "SOLIDWORKS is not connected: " + status.Message);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            return (false,
+                "SOLIDWORKS preflight failed: " + ex.GetType().Name + ": " + ex.Message);
+        }
+
+        return (true, "Preflight passed.");
+    }
+
     private async Task ImportCoreAsync(
         string? comment,
         Func<BridgeImportConfirmation, bool>? confirm,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        string correlationId)
     {
+        BridgeImportDiagnostics.Write(
+            BridgeImportDiagnostics.PreflightStarted,
+            correlationId,
+            "preflight",
+            "started");
+        var preflight = await PreflightImportAsync(correlationId, cancellationToken).ConfigureAwait(true);
+        if (!preflight.Ok)
+        {
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.PreflightFinished,
+                correlationId,
+                "preflight",
+                "blocked",
+                preflight.Message);
+            SetImportStatus(
+                BridgeImportUiState.Blocked,
+                preflight.Message,
+                correlationId,
+                "blocked",
+                terminal: true);
+            return;
+        }
+
+        BridgeImportDiagnostics.Write(
+            BridgeImportDiagnostics.PreflightFinished,
+            correlationId,
+            "preflight",
+            "passed");
+        SetImportStatus(
+            BridgeImportUiState.Importing,
+            "Reading the active PCB and exporting the snapshot...",
+            correlationId,
+            "importing");
+        BridgeImportDiagnostics.Write(
+            BridgeImportDiagnostics.ImportStarted,
+            correlationId,
+            "importing",
+            "started");
         BridgeLogger.Write("INFO", "EXCHANGE_IMPORT_START", "direction=altium-to-solidworks");
         if (_boardSnapshot is null)
         {
@@ -572,6 +711,17 @@ public sealed class BridgePanelPresenter
                 LastExchangeStatus = "Altium → SOLIDWORKS: cancelled",
                 ProgressText = string.Empty,
             });
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.Cancelled,
+                correlationId,
+                "cancelled",
+                "user-cancelled");
+            SetImportStatus(
+                BridgeImportUiState.Cancelled,
+                "Import cancelled before any SOLIDWORKS change.",
+                correlationId,
+                "cancelled",
+                terminal: true);
             return;
         }
 
@@ -585,10 +735,25 @@ public sealed class BridgePanelPresenter
             append.Created ? "Created" : "Unchanged", append.Message, null, "None");
 
         await SynchronizeCoreAsync(cancellationToken).ConfigureAwait(true);
+        if (!_lastSynchronizeSucceeded)
+            throw new BridgeUiException("Import did not complete: " + _snapshot.StatusMessage);
+        var completedMessage = "Import completed. " + _snapshot.StatusMessage;
         Update(snapshot => snapshot with
         {
             LastExchangeStatus = "Altium → SOLIDWORKS: " + snapshot.StatusMessage,
         });
+        BridgeImportDiagnostics.Write(
+            BridgeImportDiagnostics.Completed,
+            correlationId,
+            "completed",
+            "success",
+            _snapshot.StatusMessage);
+        SetImportStatus(
+            BridgeImportUiState.Completed,
+            completedMessage,
+            correlationId,
+            "completed",
+            terminal: true);
         BridgeLogger.Write("INFO", "EXCHANGE_IMPORT_END", "revision=" + append.Revision.Revision +
             " status=" + _snapshot.State);
     }
@@ -607,7 +772,13 @@ public sealed class BridgePanelPresenter
                    "remains a separate step (D-026).";
         }
 
-        return prefix + preview.Reason;
+        var reasons = preview.BlockingReasons
+            .Where(item => !string.IsNullOrWhiteSpace(item.Message))
+            .Select(item => item.Code + ": " + item.Message)
+            .Take(3)
+            .ToArray();
+        return prefix + preview.Reason +
+               (reasons.Length == 0 ? string.Empty : " " + string.Join("; ", reasons));
     }
 
     private async Task<string> EnsureAssemblyAsync(CancellationToken cancellationToken)
@@ -1089,6 +1260,7 @@ public sealed class BridgePanelPresenter
 
     private async Task SynchronizeCoreAsync(CancellationToken cancellationToken)
     {
+        _lastSynchronizeSucceeded = false;
         EnsureBackendAvailable();
         if (_preview is null || string.IsNullOrWhiteSpace(_preview.RawJsonPath))
             throw new BridgeUiException("Refresh the preview before synchronizing.");
@@ -1146,6 +1318,7 @@ public sealed class BridgePanelPresenter
                 LastReportPath = apply.RawJsonPath,
                 CanSynchronize = false,
             });
+            _lastSynchronizeSucceeded = true;
             await TryRefreshPreviewAfterApplyAsync(cancellationToken).ConfigureAwait(true);
             return;
         }
@@ -1161,6 +1334,7 @@ public sealed class BridgePanelPresenter
                 LastReportPath = apply.RawJsonPath,
                 CanSynchronize = false,
             });
+            _lastSynchronizeSucceeded = true;
             return;
         }
 
@@ -1238,15 +1412,95 @@ public sealed class BridgePanelPresenter
             : result.Blockers.Count > 0 ? BridgeGeometryStatus.Failed : BridgeGeometryStatus.NotPrepared;
     }
 
+    private void SetImportStatus(
+        BridgeImportUiState state,
+        string message,
+        string? correlationId,
+        string? stage,
+        bool terminal = false)
+    {
+        var correlation = string.IsNullOrWhiteSpace(correlationId)
+            ? _activeImportCorrelation
+            : correlationId;
+        _activeImportStage = stage;
+        DateTimeOffset? completedAt = terminal ? _now() : null;
+        Update(snapshot => snapshot with
+        {
+            StatusMessage = message,
+            ImportStatus = new BridgeImportUiStatus(
+                state,
+                message,
+                correlation,
+                correlation,
+                stage,
+                _activeImportStartedAt,
+                completedAt),
+        });
+        if (terminal && !string.IsNullOrWhiteSpace(correlation))
+        {
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.ResultDelivered,
+                correlation,
+                stage ?? state.ToString(),
+                state.ToString(),
+                message);
+        }
+
+        if (terminal)
+            _activeImportCorrelation = null;
+    }
+
+    /// <summary>Safety net used by the panel when an exception escapes the import task.</summary>
+    public void ReportImportUiException(string correlationId, Exception exception)
+    {
+        _activeImportCorrelation ??= correlationId;
+        _activeImportStartedAt ??= _now();
+        _activeImportStage = "failed";
+        Fail("Import Altium to SOLIDWORKS",
+            "Import failed: " + exception.GetType().Name + ": " + exception.Message);
+    }
+
+    /// <summary>Makes an exception from any panel command visible instead of only logging it.</summary>
+    public void ReportOperationError(string operation, Exception exception) =>
+        Fail(operation, exception.GetType().Name + ": " + exception.Message);
+
     private void Fail(string operation, string message)
     {
         AddLog(operation, string.Empty, "Failed", message, _snapshot.ChangeSetId, "None");
+        var importCorrelation = _activeImportCorrelation;
         Update(snapshot => snapshot with
         {
             State = BridgePanelState.Error,
             StatusMessage = message,
             CanSynchronize = false,
+            ImportStatus = importCorrelation is null
+                ? snapshot.ImportStatus
+                : new BridgeImportUiStatus(
+                    BridgeImportUiState.Failed,
+                    message,
+                    importCorrelation,
+                    importCorrelation,
+                    "failed",
+                    _activeImportStartedAt,
+                    _now()),
         });
+        if (!string.IsNullOrWhiteSpace(importCorrelation))
+        {
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.Failed,
+                importCorrelation,
+                "failed",
+                "error",
+                message);
+            BridgeImportDiagnostics.Write(
+                BridgeImportDiagnostics.ResultDelivered,
+                importCorrelation,
+                "failed",
+                BridgeImportUiState.Failed.ToString(),
+                message);
+        }
+
+        _activeImportCorrelation = null;
         Notify(message);
     }
 

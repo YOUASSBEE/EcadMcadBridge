@@ -1,0 +1,54 @@
+{
+  "schema": "ecad-mcad-bridge/br156-root-cause",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000156",
+  "primaryCause": {
+    "summary": "The Import command is wired and runs, but its operator-visible result is clipped to a 65x31 px status control, so the panel looks unchanged.",
+    "detail": "BridgePanel._status was a Label (AutoSize=false, Dock=Fill) in column 0 of a 4-column row whose remaining columns were a 160 px ProgressBar, an AutoSize Cancel button and an AutoSize Open report button. In a ~380 px panel this leaves about 65 px for the status text. The presenter set the full EMB-VAL-009 message on failure, but only a sliver was visible. UI Automation confirmed the complete text was present in that 65x31 control.",
+    "evidence": [
+      ".agent/calibrations/BRIDGE-000156/reproduction.md",
+      ".agent/calibrations/BRIDGE-000156/screenshots/repro-old-ui-panel.png",
+      ".agent/calibrations/BRIDGE-000156/screenshots/repro-old-ui-status-area.png",
+      "bridge.log EXCHANGE_IMPORT_START + EMB-VAL-009 + EXPORT_REQUEST_END outcome=Failed (2026-12-03T23:20:05Z..23:20:08Z)",
+      "UI Automation: Text @1511,732 size 65x31 with the full error"
+    ]
+  },
+  "secondaryCause": {
+    "summary": "The import could not complete on the updated PcbDoc because AltiumOutlineReader emitted a zero-length line segment in the four mounting-hole clip loops and the Core validator rejected the Exchange Package.",
+    "detail": "Each mounting-hole contour had a duplicated vertex at segment index 31. MapRegionContours already dropped duplicate vertices, but the clip-loop/geometric contour paths did not. Core reported EMB-VAL-009 at board.outline.contours[1..4].segments[31].",
+    "evidence": [
+      "bridge.log EMB-VAL-009 x4",
+      "src/EcadMcadBridge.Altium/Adapter/AltiumOutlineReader.cs",
+      "tests/EcadMcadBridge.Altium.Tests/AltiumOutlineDegenerateTests.cs"
+    ]
+  },
+  "notTheCause": [
+    {
+      "hypothesis": "Import button is not bound to a Click handler",
+      "result": "rejected: Click += OnImportToSolidWorks; UI Automation invoked the button and the handler logged EXCHANGE_IMPORT_START"
+    },
+    {
+      "hypothesis": "Import button is disabled / CanExecute is false",
+      "result": "rejected: UIA reported Enabled=True; the click ran the import"
+    },
+    {
+      "hypothesis": "Async void exception is lost",
+      "result": "partly: the presenter catches errors into Fail, but the panel RunAsync only logged exceptions that escaped. Fixed with ReportOperationError."
+    },
+    {
+      "hypothesis": "UI thread blocked by COM",
+      "result": "not observed: click returned to the message loop; the import ran asynchronously and the panel was re-rendered"
+    }
+  ],
+  "fix": {
+    "uiFeedback": "BridgePanel now has an Import state label, a full-width multiline read-only status TextBox (60 px row) and a Diagnostic ID line; progress remains indeterminate (marquee).",
+    "stateMachine": "BridgeImportUiState Ready/Validating/Importing/Completed/Failed/Cancelled/Blocked; Completed is set only after _lastSynchronizeSucceeded.",
+    "diagnostics": "IMPORT-UI-001..009 with one correlation id per run; panel logs 001, presenter logs 002-009; 007 includes exception type+message.",
+    "preflight": "CLI, assembly path and SOLIDWORKS status are checked before the board read; block reasons are shown as Blocked.",
+    "repeatProtection": "RunExclusiveAsync busy gate plus an explicit import busy check; the button is disabled while busy.",
+    "errorPropagation": "Panel catches escaped exceptions and calls ReportImportUiException; no exception is only logged.",
+    "exporter": "AltiumOutlineReader.ToCoreSegments drops zero-length line segments from clip, analytic and geometric contours; zero-length arcs are preserved."
+  },
+  "acceptance": "partial",
+  "acceptanceReason": "Root cause found and fixed, tests pass, new UI states verified in the real BridgePanelForm host harness, but the installed Add-in cannot be reloaded into the running Altium without restarting the process (prohibited), so a post-fix real-environment import could not be executed."
+}

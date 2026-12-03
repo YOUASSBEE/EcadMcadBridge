@@ -280,7 +280,7 @@ internal static class AltiumOutlineReader
                             {
                                 Id = id,
                                 Role = ContourRole.Hole,
-                                Segments = loop.Select(ToCoreSegment).ToArray(),
+                                Segments = ToCoreSegments(loop),
                             });
                             exportedHoles.Add(new CutoutExistingHole(
                                 existingHoles.Length + exportedHoles.Count,
@@ -660,8 +660,12 @@ internal static class AltiumOutlineReader
     {
         var segments = new List<ContourSegment>();
         for (var i = 0; i + 1 < points.Count; i++)
+        {
+            if (PointsEqual(points[i], points[i + 1]))
+                continue;
             segments.Add(new LineSegment { Start = points[i], End = points[i + 1] });
-        if (points.Count > 2 && PointsEqual(points[0], points[^1]) == false)
+        }
+        if (points.Count > 2 && PointsEqual(points[^1], points[0]) == false)
             segments.Add(new LineSegment { Start = points[^1], End = points[0] });
         return new Contour
         {
@@ -833,7 +837,7 @@ internal static class AltiumOutlineReader
         {
             Id = "altium:contour:" + geometric.Index.ToString(System.Globalization.CultureInfo.InvariantCulture),
             Role = geometric.Role,
-            Segments = loop.Select(ToCoreSegment).ToArray(),
+            Segments = ToCoreSegments(loop),
         };
     }
 
@@ -845,6 +849,8 @@ internal static class AltiumOutlineReader
             var next = (p + 1) % geometric.Points.Count;
             if (p == geometric.Points.Count - 1 && PointsEqual(geometric.Points[p], geometric.Points[0]))
                 break;
+            if (PointsEqual(geometric.Points[p], geometric.Points[next]))
+                continue;
 
             segments.Add(new LineSegment
             {
@@ -1081,6 +1087,24 @@ internal static class AltiumOutlineReader
 
     private static bool PointsEqual(Point2D left, Point2D right) =>
         left.XIu == right.XIu && left.YIu == right.YIu;
+
+    /// <summary>
+    /// Converts a board-outline loop to Core segments, dropping zero-length line segments.
+    /// The updated board cutout loops contain one duplicated vertex per mounting hole; keeping it
+    /// produces EMB-VAL-009 and the whole Exchange Package export fails.
+    /// </summary>
+    internal static ContourSegment[] ToCoreSegments(IEnumerable<OutlineSegment> segments)
+    {
+        var result = new List<ContourSegment>();
+        foreach (var segment in segments)
+        {
+            if (segment.SweepDirection is null && PointsEqual(segment.Start, segment.End))
+                continue;
+            result.Add(ToCoreSegment(segment));
+        }
+
+        return result.ToArray();
+    }
 
     private static ContourSegment ToCoreSegment(OutlineSegment segment)
     {
