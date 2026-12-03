@@ -1,0 +1,109 @@
+{
+  "schema": "ecad-mcad-bridge/br148-resolution-table",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "rows": [
+    {
+      "designator": "L1",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.0254,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "U1",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.025399,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "U4",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.025399,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "U6",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.025399,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "U10",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.025399,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "UA1",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.025399,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "UA2",
+      "seatingStatus": "ConfirmedPhysicalGap",
+      "geometryStatus": "Available",
+      "gapMm": 0.025399,
+      "evidence": "gap-analysis.json; 147 audit; screenshots",
+      "decision": "ConfirmedPhysicalGap"
+    },
+    {
+      "designator": "L2",
+      "seatingStatus": "SeatingAndGeometryValidated",
+      "geometryStatus": "Available",
+      "gapMm": -0.0,
+      "evidence": "basic-models.json; 147 audit; package STEP",
+      "decision": "SeatingAndGeometryValidated"
+    },
+    {
+      "designator": "T2",
+      "seatingStatus": "SeatingAndGeometryValidated",
+      "geometryStatus": "Available",
+      "gapMm": -0.0,
+      "evidence": "basic-models.json; 147 audit; package STEP",
+      "decision": "SeatingAndGeometryValidated"
+    },
+    {
+      "designator": "C3",
+      "seatingStatus": "Geometryless",
+      "geometryStatus": "Geometryless",
+      "gapMm": null,
+      "evidence": "geometryless.json; 146 identity/sidecar",
+      "decision": "Geometryless"
+    },
+    {
+      "designator": "C4",
+      "seatingStatus": "Geometryless",
+      "geometryStatus": "Geometryless",
+      "gapMm": null,
+      "evidence": "geometryless.json; 146 identity/sidecar",
+      "decision": "Geometryless"
+    },
+    {
+      "designator": "C5",
+      "seatingStatus": "Geometryless",
+      "geometryStatus": "Geometryless",
+      "gapMm": null,
+      "evidence": "geometryless.json; 146 identity/sidecar",
+      "decision": "Geometryless"
+    }
+  ],
+  "counts": {
+    "total": 12,
+    "confirmedPhysicalGap": 7,
+    "seatingAndGeometryValidated": 2,
+    "geometryless": 3
+  }
+}

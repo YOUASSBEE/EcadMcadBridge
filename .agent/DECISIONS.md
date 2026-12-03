@@ -1947,3 +1947,35 @@ Package `ce9bf18d-c9ad-46a8-9a22-2f024623fdf6`.
 - Полная сборка BRIDGE-000146 остаётся заблокированной не из-за этого
   решения, а из-за production Sync cleanup и RPC-инцидента; см. отчёт
   BRIDGE-000146.
+
+---
+
+## D-043 — Geometryless components are first-class ECAD occurrences
+
+**Статус:** Accepted (policy only, BRIDGE-000148; production placement unchanged).
+
+**Контекст.** `C3`, `C4`, `C5` не имеют 3D-тела. В BRIDGE-000119/000146 они
+присутствуют как logical occurrences; BRIDGE-000147 классифицировал их
+`Unknown`, потому что seating surface для них не применима. Это не потеря
+identity и не повод создавать тело.
+
+**Решение.**
+
+1. `Geometryless` — полноценная ECAD occurrence: сохраняются
+   `ComponentId`, `Designator`, footprint, координаты, ориентация, сторона
+   PCB и `BridgeOccurrenceId`.
+2. Компонент остаётся в Component Browser и ECAD inventory.
+3. `representationKind = Geometryless`, `geometryStatus = GeometryAbsent`;
+   синтетическое тело, bbox или фиктивный STEP/SLDPRT не создаются.
+4. Sync/placement не пытается бесконечно создавать отсутствующую
+   геометрию; occurrence сохраняется, body creation пропускается.
+5. Если в старом документе есть empty-part placeholder, он считается
+   только логическим контейнером, не физическим телом и не geometry
+   evidence.
+6. Валидация/тесты: Core manifest отклоняет body count и bbox для
+   Geometryless; отдельный тест подтверждает сохранение identity и
+   `GeometryAbsent`.
+
+**Следствия.** `C3/C4/C5` остаются в 131 identity, не получают
+физического тела и не блокируют inventory. BRIDGE-000147 `Unknown` для
+них заменяется явным `Geometryless` в BRIDGE-000148.

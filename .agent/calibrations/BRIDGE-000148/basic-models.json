@@ -1,0 +1,62 @@
+{
+  "schema": "ecad-mcad-bridge/br148-basic-models",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000148",
+  "rows": [
+    {
+      "designator": "L2",
+      "footprint": "SMD3x3(1212)",
+      "altiumSourceKind": "Basic 3D model",
+      "stepBodyCount": 0,
+      "packageAssetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets/3d/42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step",
+      "packageAssetExists": true,
+      "packageAssetSha256": "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d",
+      "packageAssetFormat": "step-ap214",
+      "standoffHeightMm": 0,
+      "dzMm": 0,
+      "localMinZMm": -0.0,
+      "bodyBottomZMm": 0.807001,
+      "boardTopMm": 0.80700118,
+      "gapMm": -0.0,
+      "seatingStatus": "SeatingAndGeometryValidated",
+      "geometryStatus": "Available",
+      "geometrySource": "AltiumExportedStepOfBasicBody",
+      "decision": "SeatingAndGeometryValidated",
+      "note": "Altium source is a Basic 3D model (no native STEP model), but the package contains the exact Altium-exported STEP of that basic body; it is used by the rebuilt SOLIDWORKS subassembly. No substitute library model and no synthetic geometry were created.",
+      "evidence": [
+        "models.json assetPath/standoff/dz",
+        "package STEP asset SHA and existence",
+        "BRIDGE-000147 seating audit",
+        "BRIDGE-000145/146 rebuilt subassembly"
+      ]
+    },
+    {
+      "designator": "T2",
+      "footprint": "PA0173NL",
+      "altiumSourceKind": "Basic 3D model",
+      "stepBodyCount": 0,
+      "packageAssetPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6\\assets/3d/ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step",
+      "packageAssetExists": true,
+      "packageAssetSha256": "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b",
+      "packageAssetFormat": "step-ap214",
+      "standoffHeightMm": 0,
+      "dzMm": 0,
+      "localMinZMm": -0.0,
+      "bodyBottomZMm": 0.807001,
+      "boardTopMm": 0.80700118,
+      "gapMm": -0.0,
+      "seatingStatus": "SeatingAndGeometryValidated",
+      "geometryStatus": "Available",
+      "geometrySource": "AltiumExportedStepOfBasicBody",
+      "decision": "SeatingAndGeometryValidated",
+      "note": "Altium source is a Basic 3D model (no native STEP model), but the package contains the exact Altium-exported STEP of that basic body; it is used by the rebuilt SOLIDWORKS subassembly. No substitute library model and no synthetic geometry were created.",
+      "evidence": [
+        "models.json assetPath/standoff/dz",
+        "package STEP asset SHA and existence",
+        "BRIDGE-000147 seating audit",
+        "BRIDGE-000145/146 rebuilt subassembly"
+      ]
+    }
+  ],
+  "summary": "L2/T2: seating validated and exact Altium-exported STEP geometry available; source model remains Basic in Altium."
+}

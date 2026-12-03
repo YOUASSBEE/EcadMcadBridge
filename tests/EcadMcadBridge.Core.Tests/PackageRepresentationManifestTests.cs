@@ -46,6 +46,21 @@ public sealed class PackageRepresentationManifestTests
     }
 
     [Fact]
+    public void Geometryless_PreservesEcadIdentityWithoutGeometry()
+    {
+        var manifest = Manifest();
+        var entry = manifest.Components[2];
+
+        Assert.Equal("altium:component:EMPTY", entry.ComponentId);
+        Assert.Equal("C3", entry.Designator);
+        Assert.Equal("CASE-A", entry.Footprint);
+        Assert.True(entry.IsGeometryless);
+        Assert.Equal(RepresentationGeometryStatuses.GeometryAbsent, entry.GeometryStatus);
+        Assert.True(entry.OccurrenceSupported);
+        Assert.True(PackageRepresentationManifestJson.Validate(manifest).IsValid);
+    }
+
+    [Fact]
     public void DuplicateDesignator_IsRejected()
     {
         var manifest = Manifest();
