@@ -8,8 +8,8 @@ created: 2026-12-04T12:00:00+03:00
 updated: 2026-12-04T12:00:00+03:00
 base: source
 branch: agent/BRIDGE-000141-t1-geometry
-commit: PENDING
-pr:
+commit: 575c4cc
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/102
 related: [BRIDGE-000140, BRIDGE-000139, BRIDGE-000136, BRIDGE-000126, BRIDGE-000121]
 ---
 
@@ -138,5 +138,6 @@ section properties, но не creation method; side view + 10-solid Z/body
 ## 10. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000141-t1-geometry`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `575c4cc`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/102 (base `source`).
+- Ветка стоит поверх BRIDGE-000140 (PR #101); merge не выполнялся.
