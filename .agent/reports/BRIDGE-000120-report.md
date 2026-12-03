@@ -8,8 +8,8 @@ created: 2026-12-03T14:30:00+03:00
 updated: 2026-12-03T14:30:00+03:00
 base: source
 branch: agent/BRIDGE-000120-body-clearance
-commit: PENDING
-pr:
+commit: 3ff5a5b
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/83
 related: [BRIDGE-000119, BRIDGE-000118, BRIDGE-000115]
 ---
 
@@ -207,8 +207,10 @@ environment lifecycle warning; assembly/sidecar не изменялись.
 
 ## 11. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `3ff5a5b`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/83 (base `source`).
+- Ветка стоит поверх BRIDGE-000119 (#82) и предыдущих незамерженных
+  task-веток; merge не выполнялся.
 
 ## 12. История
 
