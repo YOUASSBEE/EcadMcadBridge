@@ -8,8 +8,8 @@ created: 2026-12-04T15:00:00+03:00
 updated: 2026-12-04T15:00:00+03:00
 base: source
 branch: agent/BRIDGE-000144-validate-addcomponents3-targets
-commit: PENDING
-pr:
+commit: e992d5a
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/105
 related: [BRIDGE-000143, BRIDGE-000142, BRIDGE-000141, BRIDGE-000140, BRIDGE-000139, BRIDGE-000136]
 ---
 
@@ -122,5 +122,6 @@ Evidence: `.agent/calibrations/BRIDGE-000144/geometry.json`.
 ## 9. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000144-validate-addcomponents3-targets`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `e992d5a`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/105 (base `source`).
+- Ветка стоит поверх BRIDGE-000143 (PR #104); merge не выполнялся.
