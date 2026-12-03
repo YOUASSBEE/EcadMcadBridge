@@ -8,8 +8,8 @@ created: 2026-12-04T02:30:00+03:00
 updated: 2026-12-04T02:30:00+03:00
 base: source
 branch: agent/BRIDGE-000133-api-body-persistence
-commit: PENDING
-pr:
+commit: 7e1660b
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/95
 related: [BRIDGE-000132, BRIDGE-000131, BRIDGE-000130]
 ---
 
@@ -100,8 +100,9 @@ Evidence: `.agent/calibrations/BRIDGE-000133/session-state.json`.
 
 ## 9. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `7e1660b`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/95 (base `source`).
+- Ветка стоит поверх BRIDGE-000132 (#94); merge не выполнялся.
 
 ## 10. История
 
