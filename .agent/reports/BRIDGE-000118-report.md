@@ -8,8 +8,8 @@ created: 2026-12-03T12:20:00+03:00
 updated: 2026-12-03T12:20:00+03:00
 base: source
 branch: agent/BRIDGE-000118-step-representation
-commit: PENDING
-pr:
+commit: d239531
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/81
 related: [BRIDGE-000117, BRIDGE-000116, BRIDGE-000115, BRIDGE-000109, BRIDGE-000108, BRIDGE-000107, BRIDGE-000106]
 ---
 
@@ -285,8 +285,10 @@ Part workflow: 122 компонента остаются `Part`; ни один �
 
 ## 12. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `d239531`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/81 (base `source`).
+- Ветка стоит поверх BRIDGE-000117 (#80) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 13. История
 
