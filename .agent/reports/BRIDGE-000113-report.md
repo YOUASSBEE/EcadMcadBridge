@@ -8,8 +8,8 @@ created: 2026-12-03T10:40:00+03:00
 updated: 2026-12-03T10:40:00+03:00
 base: source
 branch: agent/BRIDGE-000113-bottom-calibration-validation
-commit: PENDING
-pr:
+commit: 188acf9
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/76
 related: [BRIDGE-000112, BRIDGE-000111, BRIDGE-000024]
 ---
 
@@ -220,8 +220,10 @@ unchanged**; no Bottom production activation is claimed.
 
 ## 9. Commit SHA и PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом после создания.
+- Implementation/report commit: `188acf9`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/76 (base `source`).
+- Стек: PR #76 стоит поверх BRIDGE-000112 (#75) и предыдущих незамерженных
+  task-веток; это ожидаемая схема стека.
 
 ## 10. История изменений
 
