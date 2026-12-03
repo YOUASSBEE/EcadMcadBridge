@@ -1,0 +1,56 @@
+{
+  "schema": "ecad-mcad-bridge/package-provenance-proposal",
+  "schemaVersion": "1.0.0",
+  "status": "proposal",
+  "purpose": "Make PcbLib identity a package-level, runtime-verifiable field instead of a catalog-only check.",
+  "packageFile": "provenance/footprints.json",
+  "manifestCapability": "footprint-provenance",
+  "manifestChanges": [
+    "Add capability 'footprint-provenance' to the package manifest.",
+    "Add provenance/footprints.json to manifest.files and checksums.sha256.",
+    "Keep schemaVersion readable by older readers; absent provenance remains a documented partial state."
+  ],
+  "recordFields": [
+    "componentId",
+    "designator",
+    "footprintRef",
+    "footprintSourceUniqueId",
+    "footprintSourceKind",
+    "pcbLibPath",
+    "pcbLibSha256",
+    "dblibDatabase",
+    "dblibTable",
+    "dblibRecordKey",
+    "stepSha256",
+    "calibrationId",
+    "provenanceStatus"
+  ],
+  "validationRules": [
+    "pcbLibSha256 must be 64 lower-case hex and must equal the catalog/calibration record value.",
+    "stepSha256 must equal the content-addressed asset name and the calibration record value.",
+    "footprintSourceUniqueId must equal the package component PackageSpecificHash.",
+    "dblibRecordKey is required when the source is a DbLib table; absent/ambiguous record key yields ProvenanceIncomplete for that component.",
+    "A component with ProvenanceIncomplete must not be placed in production; the preflight reports it explicitly."
+  ],
+  "examples": [
+    {
+      "componentId": "altium:component:BCEEDHTH",
+      "designator": "L1",
+      "footprintRef": "SMD_L13.5-W12.6-H6.2",
+      "footprintSourceUniqueId": "97823A9F",
+      "pcbLibPath": "D:\\Git\\gortpowerlib\\footprints\\Fixed Inductors\\SMD_L13.5-W12.6-H6.2.PcbLib",
+      "pcbLibSha256": "453cae16c01b2dd98de93d9286e92e853260f01bce082338c5eab70aa85fb883",
+      "dblibDatabase": "D:\\Git\\gortpowerlib\\gortpower.sqlite",
+      "dblibTable": "Fixed Inductors",
+      "dblibRecordKey": "21",
+      "stepSha256": "2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167",
+      "calibrationId": null,
+      "provenanceStatus": "Complete"
+    }
+  ],
+  "notes": [
+    "The example values are taken from the actual package and the local DbLib/GortPower library.",
+    "The DbLib database path is local environment provenance; the portable package should carry the PcbLib SHA and a stable record key, not a machine-specific path.",
+    "No source PCB or PcbLib was modified."
+  ]
+}

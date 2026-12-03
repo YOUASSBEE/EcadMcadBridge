@@ -1,0 +1,50 @@
+{
+  "schema": "ecad-mcad-bridge/wdfn-investigation",
+  "schemaVersion": "1.0.0",
+  "footprint": "WDFN-8(2x2)",
+  "exactStepAssetSha256": "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+  "existingBoardComponents": [
+    { "designator": "U11", "side": "bottom", "componentId": "altium:component:CNUPMQBS", "normalizedRzDeg": 90 },
+    { "designator": "U12", "side": "bottom", "componentId": "altium:component:GJNGADML", "normalizedRzDeg": 90 }
+  ],
+  "packageSearch": {
+    "packagesScanned": ["09e9245f-1b6f-46e5-9242-03aa362cc5d8", "8ce1d035-aa5e-45f3-8d30-529e292d3db1", "b66dfafc-6ba6-4fa1-813e-ce0093b3d0e8", "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6"],
+    "matches": 8,
+    "topMatches": 0,
+    "conclusion": "Every package occurrence of WDFN-8(2x2) is U11/U12 on Bottom; no Top occurrence exists in the available packages."
+  },
+  "librarySearch": {
+    "matchingNameLibrary": "D:\\Git\\altium-library\\footprints\\Leadless - DFN\\PCB - LEADLESS - DFN - MICROCHIP WDFN-8 2x2MM.PcbLib",
+    "footprint": "MICROCHIP WDFN-8 2X2MM",
+    "modelMatch": false,
+    "reason": "The library has six non-STEP bodies (step=false, model_type=0, no model file). It does not contain the exact STEP asset SHA d2dd7262…c4bb, so matching footprint name alone is insufficient."
+  },
+  "libraryBodyEvidence": {
+    "library": "D:\\Git\\gortpowerlib\\footprints\\DFN\\WDFN-8(2x2).PcbLib",
+    "bodyCount": 1,
+    "step": true,
+    "centerXmm": 0,
+    "centerYmm": 0,
+    "standoffMm": 0,
+    "overallHeightMm": 0.920001,
+    "rotationDeg": [0, 0, 90],
+    "modelFile": "DFN-8_2x2mm_P0.5mm.step",
+    "meaning": "The library body itself is rotated 90 degrees about Z; the placed normalized Rz=90 is a genuine model/library orientation, not an artifact of the component rotation."
+  },
+  "independentTransform": {
+    "designator": "U11",
+    "method": "Rotation from model state plus component rotation; translation solved from the Altium body bounding-box center, independently of ModelOrigin/calibration offsets.",
+    "maxLandmarkResidualMm": 0.000000853053339715636,
+    "reopenMaxLandmarkResidualMm": 0.000000560000003702044,
+    "saved": true,
+    "reopened": true,
+    "noPcbIntersection": true,
+    "conclusion": "The geometry and origin are independently understood and reproducible in SOLIDWORKS. The remaining blocker is the D-024 zero-normalized-Rz / no-compound-state contract, not the geometry."
+  },
+  "d024Representability": {
+    "currentSchemaCanRepresent": false,
+    "reason": "D-024 requires BodyProjection=Bottom, Component.Side=Bottom and zero model state. WDFN has normalized Rz=90, a real library orientation. A record with nonzero normalized Rz is rejected by the current research validator. A documented schema/transform extension would be required."
+  },
+  "status": "blocked",
+  "blockedReason": "No Top reference with the exact model identity; normalized Rz=90 is a genuine library rotation and current D-024 cannot represent it without a new extension. No offsets were invented."
+}

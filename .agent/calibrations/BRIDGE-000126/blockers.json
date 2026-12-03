@@ -1,0 +1,38 @@
+{
+  "schema": "ecad-mcad-bridge/br126-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000126",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "full add-in path",
+      "detail": "Production Add-in export did not complete; HoleWidth, HoleRotation and Plated are not present in the new package."
+    },
+    {
+      "id": "B2",
+      "area": "T1 identity",
+      "detail": "Board T1 is MDM15-1V05M, not PA0173NL; no official lead geometry."
+    },
+    {
+      "id": "B3",
+      "area": "P1-P5 identity",
+      "detail": "Board part is WJ124-3.81-02P-14-00A; STEP is generic KF128."
+    },
+    {
+      "id": "B4",
+      "area": "lead geometry",
+      "detail": "No STEP body extends below the housing mounting plane for any target component."
+    },
+    {
+      "id": "B5",
+      "area": "mapping",
+      "detail": "No Pad Designator in STEP; 15 contact fragments cannot be mapped to 2 pads per connector."
+    },
+    {
+      "id": "B6",
+      "area": "acceptance",
+      "detail": "No THT assembly or Save/Reopen test was performed because mapping is blocked."
+    }
+  ]
+}

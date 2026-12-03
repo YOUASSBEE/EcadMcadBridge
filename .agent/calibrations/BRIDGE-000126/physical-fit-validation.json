@@ -1,0 +1,9 @@
+{
+  "schema": "ecad-mcad-bridge/physical-fit-validation",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000126",
+  "status": "Blocked",
+  "validatedComponents": 0,
+  "totalComponents": 6,
+  "reason": "Without pad-to-lead mapping, lead axis, section, hole fit, body contact and penetration cannot be validated."
+}

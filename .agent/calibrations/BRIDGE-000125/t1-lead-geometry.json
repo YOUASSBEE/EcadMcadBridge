@@ -1,0 +1,24 @@
+{
+  "schema": "ecad-mcad-bridge/t1-lead-geometry",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000125",
+  "designator": "T1",
+  "boardPart": "MDM15-1V05M",
+  "taskPart": "PA0173NL",
+  "officialTaskPart": "SMT, 11.8 x 8.8 x 4.0 mm, 5 terminals, no through-hole leads",
+  "boardPads": 5,
+  "holeDiametersMm": [
+    1.20000014,
+    1.20000014,
+    1.49999954,
+    1.49999954,
+    1.20000014
+  ],
+  "physicalLeadCount": null,
+  "leadCoordinates": null,
+  "leadProfile": null,
+  "leadBelowMountingPlaneMm": null,
+  "padDesignatorMapping": null,
+  "status": "ProvenanceIncomplete",
+  "reason": "Task identity PA0173NL is SMT and cannot be the 5-pin THT T1. Actual part MDM15-1V05M has no official mechanical source in the collected evidence."
+}

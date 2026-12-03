@@ -1276,7 +1276,7 @@ internal static class AltiumBoardSnapshotAdapter
             iterator.AddFilter_Method(TIterationMethod.eProcessAll);
 
             var index = 0;
-            var holeWarning = false;
+
             var componentIdsSeen = new HashSet<string>(StringComparer.Ordinal);
             for (var primitive = iterator.FirstPCBObject(); primitive is not null; primitive = iterator.NextPCBObject())
             {
@@ -1350,7 +1350,6 @@ internal static class AltiumBoardSnapshotAdapter
                     padStacks,
                     pads,
                     warnings,
-                    ref holeWarning,
                     diagnostics);
                 index++;
             }
@@ -1369,7 +1368,6 @@ internal static class AltiumBoardSnapshotAdapter
         List<PadStack> padStacks,
         List<Pad> pads,
         List<string> warnings,
-        ref bool holeWarning,
         AltiumAdapterDiagnostics diagnostics)
     {
         var iterator = component.GroupIterator_Create();
@@ -1409,6 +1407,8 @@ internal static class AltiumBoardSnapshotAdapter
                     diagnostics);
 
                 padStacks.Add(new PadStack { Id = stackId, Shapes = shapes });
+                var holeSize = pad.GetState_HoleSize();
+                var holeWidth = pad.GetState_HoleWidth();
                 pads.Add(new Pad
                 {
                     Id = padId,
@@ -1418,13 +1418,16 @@ internal static class AltiumBoardSnapshotAdapter
                     PadStackId = stackId,
                     Position = Point2D.FromIu(pad.GetState_XLocation(), pad.GetState_YLocation()),
                     RotationDeg = AngleNormalizer.NormalizeDegrees(pad.GetState_Rotation()),
+                    Hole = holeSize > 0 || holeWidth > 0
+                        ? new PadHole
+                        {
+                            Diameter = LengthValue.FromIu(holeSize),
+                            SlotWidth = LengthValue.FromIu(holeWidth),
+                            RotationDeg = pad.GetState_HoleRotation(),
+                            Plated = pad.GetState_Plated(),
+                        }
+                        : null,
                 });
-
-                if (pad.GetState_HoleSize() > 0 && !holeWarning)
-                {
-                    holeWarning = true;
-                    warnings.Add("Pad holes are present but the Core Pad contract has no hole fields; hole data was not exported.");
-                }
 
                 index++;
             }
@@ -1748,3 +1751,4 @@ internal static class AltiumBoardSnapshotAdapter
         }
     }
 }
+
