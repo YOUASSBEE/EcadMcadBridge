@@ -1,0 +1,104 @@
+{
+  "schema": "ecad-mcad-bridge/br153-build-attempt",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "status": "blocked",
+  "reason": "SOLIDWORKS RPC was lost before Save/Reopen verification and visual inspection. Per the task, all COM calls were stopped.",
+  "assemblyArtifact": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.SLDASM",
+    "exists": true,
+    "sizeBytes": 2046506,
+    "lastWriteTime": "2026-12-03T23:48:45",
+    "sha256": "d544490abfb38a841c7b03567d24518e0ef1fe9c8d7e1021695db69c028585a2",
+    "verified": false,
+    "sidecar": null,
+    "screenshots": 0,
+    "usableAsAcceptance": false
+  },
+  "attempts": [
+    {
+      "order": 1,
+      "method": "existing tools/EcadMcadBridge.SolidWorks.Smoke --placed-assembly",
+      "result": "failed",
+      "observed": {
+        "selectedUniqueAssets": 29,
+        "importedAssets": 9,
+        "nativeParts": 9,
+        "mappedBodyParts": 43,
+        "placedOccurrences": 0,
+        "reopened": 0,
+        "transformsVerified": false,
+        "cleanup": "Failed/Verified",
+        "baselineDocuments": 0,
+        "finalDocuments": 52,
+        "error": "SW-PLC-ASM-018 native SLDPRT is missing (because the import stopped after 9 of 29 assets)."
+      },
+      "cause": "The import lifecycle could not identify one post-baseline document (the unsaved user document). Cleanup failed, the remaining assets were not imported, and the placement referenced missing native parts.",
+      "artifact": "Acceptance\\BRIDGE-000153\\build\\smoke-result.json"
+    },
+    {
+      "order": 2,
+      "method": "dedicated AddComponents3 harness using BRIDGE-000146 confirmed native parts and transforms",
+      "result": "created-and-saved-but-unverified",
+      "observed": {
+        "requestedComponents": 127,
+        "placedOccurrences": 128,
+        "batchCalls": 28,
+        "geometrylessOmitted": 3,
+        "bottomNotPlaced": 18,
+        "closedOurBuildDocuments": 23,
+        "save": "SaveAs3 succeeded",
+        "failure": "IOException while reading the saved file for SHA-256 because SOLIDWORKS held the file open; the harness stopped before Close/Reopen, sidecar and screenshots."
+      },
+      "assembly": "Dev_board_practical_test.SLDASM",
+      "note": "The failure is a harness file-read bug, not a CAD failure. The assembly file was saved."
+    },
+    {
+      "order": 3,
+      "method": "retry to reopen and verify the saved assembly",
+      "result": "blocked",
+      "observed": {
+        "error": "COMException 0x80010108 RPC_E_DISCONNECTED",
+        "baselineDocuments": 52,
+        "closedDocuments": 0,
+        "reopened": 0,
+        "sidecar": false,
+        "screenshots": 0
+      },
+      "action": "All COM calls stopped immediately. No process was terminated."
+    }
+  ],
+  "countsBySource": {
+    "source": "BRIDGE-000146 build-log.json",
+    "board": 1,
+    "part": 122,
+    "subassembly": 5,
+    "geometryless": 3,
+    "totalLogical": 130,
+    "plannedTopPlacement": 127,
+    "plannedBottomPlacement": 0
+  },
+  "bottom": {
+    "productionEnabled": false,
+    "placedAutomatically": false,
+    "designators": ["C34", "C35", "C36", "C37", "D9", "R43", "R44", "R45", "R46", "R47", "R48", "R49", "R50", "R51", "R52", "R53", "U11", "U12"],
+    "status": "pending-confirmation",
+    "reason": "The actual Altium Bottom transform / FlippedOnLayer semantics remain unconfirmed (OQ-01). The task forbids automatic placement without a proven hypothesis."
+  },
+  "geometryless": {
+    "designators": ["C3", "C4", "C5"],
+    "placedAutomatically": false,
+    "status": "Geometryless",
+    "reason": "D-043: no 3D body, no synthetic geometry."
+  },
+  "environmentAfterFailure": {
+    "solidWorksProcess": { "pid": 33352, "responding": true, "rpc": "disconnected" },
+    "openDocuments": "52 baseline documents were observed; 9 were unsaved. Our assembly was open. We did not close user documents or terminate processes.",
+    "requiredOperatorAction": "Save/close the unsaved documents, restart SOLIDWORKS to recover RPC, then rerun verification/screenshots on the saved assembly."
+  },
+  "unchangedArtifacts": {
+    "pcbDoc": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "assembly146": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecar146": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10"
+  }
+}

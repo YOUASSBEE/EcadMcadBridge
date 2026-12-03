@@ -1,0 +1,26 @@
+{
+  "schema": "ecad-mcad-bridge/br153-identity",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "status": "not-written",
+  "reason": "SOLIDWORKS RPC was lost before Save/Reopen verification and before the new sidecar could be written.",
+  "sidecar": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000153\\Dev_board_practical_test.bridge-sync.json",
+    "exists": false
+  },
+  "identityPolicy": {
+    "oldGetIDsReused": false,
+    "newGetIDsPersisted": false,
+    "occurrenceNamesUsedAsIdentity": false,
+    "note": "The build harness read new GetID values immediately after AddComponents3, but they were not persisted. No old BRIDGE-000146 GetID was copied into the new sidecar. A rerun must read fresh IDs and write a new sidecar."
+  },
+  "counts": {
+    "plannedOccurrences": 128,
+    "plannedTop": 109,
+    "plannedBottomExperimental": 18,
+    "board": 1,
+    "geometrylessOmitted": 3,
+    "persistedIdentities": 0
+  },
+  "requiredNextStep": "After RPC recovery, reopen Dev_board_practical_test.SLDASM or rebuild a Top-only assembly, read GetID for every occurrence, verify GetComponentByID after reopen, and write a new sidecar."
+}

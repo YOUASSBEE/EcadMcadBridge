@@ -1,0 +1,18 @@
+{
+  "schema": "ecad-mcad-bridge/br153-screenshots",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "status": "not-captured",
+  "reason": "SOLIDWORKS RPC was lost before the assembly could be reopened. No visual inspection was performed, and none is claimed.",
+  "required": [
+    { "id": "isometric", "status": "missing" },
+    { "id": "top", "status": "missing" },
+    { "id": "bottom", "status": "missing-experimental-group-not-acceptable" },
+    { "id": "side", "status": "missing" },
+    { "id": "close-P1-P5", "status": "missing" },
+    { "id": "close-T1", "status": "missing" },
+    { "id": "close-J1-J2", "status": "missing" },
+    { "id": "close-gap-components", "status": "missing" }
+  ],
+  "captured": []
+}

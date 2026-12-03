@@ -1,0 +1,57 @@
+{
+  "schema": "ecad-mcad-bridge/br153-defects",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000153",
+  "status": "blocked-before-visual-acceptance",
+  "defects": [
+    {
+      "id": "D-153-01",
+      "severity": "blocker",
+      "category": "preflight",
+      "finding": "Nine unsaved user documents were open. Preflight should have stopped before any build attempt. The import lifecycle could not identify one post-baseline document.",
+      "impact": "The first import attempt failed cleanup and left 52 documents open."
+    },
+    {
+      "id": "D-153-02",
+      "severity": "blocker",
+      "category": "build",
+      "finding": "The existing --placed-assembly import path imported only 9 of 29 unique assets. Placement referenced missing native SLDPRTs and placed 0 occurrences (SW-PLC-ASM-008/018).",
+      "impact": "No assembly was produced by that path."
+    },
+    {
+      "id": "D-153-03",
+      "severity": "blocker",
+      "category": "bottom",
+      "finding": "The second harness placed all 127 non-geometryless components, including 18 Bottom components, using the BRIDGE-000146 transform. The actual Altium Bottom transform is not proven (OQ-01), and the task forbids automatic Bottom placement without a fixed hypothesis.",
+      "impact": "The saved assembly is not an acceptable acceptance artifact; the Bottom group is not visually or structurally separated as required."
+    },
+    {
+      "id": "D-153-04",
+      "severity": "blocker",
+      "category": "verification",
+      "finding": "The assembly file was saved, but the harness failed while reading it for SHA-256 because SOLIDWORKS held the file open. Reopen, GetComponentByID verification, sidecar write and screenshots were not completed.",
+      "impact": "The artifact is unverified and has no identity sidecar."
+    },
+    {
+      "id": "D-153-05",
+      "severity": "blocker",
+      "category": "environment",
+      "finding": "A retry to reopen and verify the saved assembly failed with COMException 0x80010108 RPC_E_DISCONNECTED.",
+      "impact": "All COM calls were stopped. No process was terminated. The session needs operator recovery."
+    }
+  ],
+  "positiveFindings": [
+    "The BRIDGE-000146 assembly, sidecar and PcbDoc hashes are unchanged.",
+    "The new assembly was created using AddComponents3 (28 batch calls) from confirmed BRIDGE-000146 part/subassembly paths.",
+    "C3/C4/C5 were omitted; no synthetic geometry was created.",
+    "The saved assembly file exists at the requested path with SHA-256 d544490abfb38a841c7b03567d24518e0ef1fe9c8d7e1021695db69c028585a2."
+  ],
+  "notAssessed": [
+    "Whether any component is sunk into the board.",
+    "Whether any component hangs above the board without a confirmed gap.",
+    "Whether P1-P5/T1 seat on the board.",
+    "Whether board holes align with STEP leads.",
+    "Orientation and side against Altium.",
+    "Unexpected offsets or collisions."
+  ]
+}
