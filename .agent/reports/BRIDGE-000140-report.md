@@ -8,8 +8,8 @@ created: 2026-12-04T11:00:00+03:00
 updated: 2026-12-04T11:00:00+03:00
 base: source
 branch: agent/BRIDGE-000140-altium-3d-placement
-commit: PENDING
-pr:
+commit: 7db9017
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/101
 related: [BRIDGE-000139, BRIDGE-000138, BRIDGE-000136, BRIDGE-000121, BRIDGE-000119]
 ---
 
@@ -174,5 +174,6 @@ T1 lead/frame point set; либо подтверждение, что lead/frame 
 ## 11. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000140-altium-3d-placement`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `7db9017`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/101 (base `source`).
+- Ветка стоит поверх BRIDGE-000139 (PR #100); merge не выполнялся.
