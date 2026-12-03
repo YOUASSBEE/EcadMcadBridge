@@ -8,8 +8,8 @@ created: 2026-12-03T23:35:00+03:00
 updated: 2026-12-03T23:35:00+03:00
 base: source
 branch: agent/BRIDGE-000130-global-coordinate-holes
-commit: PENDING
-pr:
+commit: 3115fa4
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/92
 related: [BRIDGE-000129, BRIDGE-000128, BRIDGE-000126]
 ---
 
@@ -112,8 +112,9 @@ BRIDGE-000128 board Part был перерезан во время 129 и вос
 
 ## 10. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `3115fa4`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/92 (base `source`).
+- Ветка стоит поверх BRIDGE-000129 (#91); merge не выполнялся.
 
 ## 11. История
 
