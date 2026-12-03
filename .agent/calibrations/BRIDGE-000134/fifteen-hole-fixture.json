@@ -324,5 +324,11 @@
   "stepPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000134\\solid-fifteen-holes.step",
   "partSha256": "3ade78d5301c30ec375a96627a6ad523ca54ca46e85b798ffd22f6e5e06e1441",
   "stepSha256": "f67fa09972f5de86f7041530e7e883f01952f41be4a3560ae0dd5ad2788c8c59",
-  "result": "PASSED. 15 THT cuts + 4 corner holes persisted as one solid body; 19 rounded cylinder faces; bbox preserved; Save/Reopen verified."
+  "result": "PASSED. 15 THT cuts + 4 corner holes persisted as one solid body; 19 rounded cylinder faces; bbox preserved; Save/Reopen verified.",
+  "sourceCrossCheck": {
+    "inventory": ".agent/calibrations/BRIDGE-000126/altium-pad-hole-inventory.json",
+    "rule": "board-local = pad absolute - 25.4 mm",
+    "matched": 15,
+    "total": 15
+  }
 }

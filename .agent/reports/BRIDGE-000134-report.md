@@ -28,6 +28,10 @@ related: [BRIDGE-000133, BRIDGE-000132, BRIDGE-000131, BRIDGE-000129, BRIDGE-000
 - Bbox исходной платы `0,0,-1.614002 … 70,50,0` сохранён до и после Reopen.
 - Все 19 отверстий совпали с ожидаемыми центрами и радиусами: residual **0**.
 
+Координаты и радиусы 15 THT сверены с авторитетным
+`.agent/calibrations/BRIDGE-000126/altium-pad-hole-inventory.json`
+(board-local = pad absolute − 25.4 мм): 15/15 совпали точно.
+
 Общий статус `partial`, а не `passed`, только из-за остаточного ограничения
 P2/P4: независимый drill center подтвердить нельзя (SDK даёт Pad origin).
 Корректность persistence и геометрии это не отменяет.
