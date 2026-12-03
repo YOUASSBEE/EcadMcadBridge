@@ -1,0 +1,28 @@
+{
+  "schema": "ecad-mcad-bridge/br132-blockers",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000132",
+  "status": "blocked",
+  "blockers": [
+    {
+      "id": "B1",
+      "area": "persistence",
+      "detail": "Boolean cuts succeed on a copied API body, but CreateBaseFeature raises RPC_E_SERVERFAULT; no native Part/STEP was saved."
+    },
+    {
+      "id": "B2",
+      "area": "imported body",
+      "detail": "Operations2 on the imported body itself returns swBodyOperationNonApiBody; Copy2 is required."
+    },
+    {
+      "id": "B3",
+      "area": "verification",
+      "detail": "No persisted PCB, so hole verification, Save/Reopen and screenshots are not available."
+    },
+    {
+      "id": "B4",
+      "area": "drill center",
+      "detail": "SDK still exposes Pad origin, not an independent drill center."
+    }
+  ]
+}
