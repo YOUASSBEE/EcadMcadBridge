@@ -1512,7 +1512,9 @@ public sealed class SolidWorksAssemblySyncService
             .GroupBy(item => item.SolidWorksComponentId)
             .ToDictionary(group => group.Key, group => group.First());
         var seenComponentIds = new HashSet<int>();
-        var rawComponents = assembly.GetComponents(false);
+        // Nested components of a Bridge subassembly are internal SOLIDWORKS structure, not
+        // additional Altium logical occurrences. Only top-level occurrences enter the inventory.
+        var rawComponents = assembly.GetComponents(true);
         if (calls is not null)
             calls.GetComponentsCalls++;
         if (rawComponents is not object[] items)
