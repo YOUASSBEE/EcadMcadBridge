@@ -1,0 +1,46 @@
+{
+  "schema": "ecad-mcad-bridge/br155-pcb-color-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000155",
+  "boardBodyColor": {
+    "rgb": [
+      24,
+      80,
+      33
+    ],
+    "hex": "#185021",
+    "stepColourRgb": [
+      0.09411764799993,
+      0.313725489865,
+      0.129411764627
+    ],
+    "source": "board.step STYLED_ITEM / COLOUR_RGB produced by Altium Board3DModelExporter",
+    "stepPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-board.step",
+    "stepSha256": "d44d6741c9ddebb4c523b0d5f5295d5c268ce05a3937ead0c80c72f1220d8e93"
+  },
+  "appliedTo": {
+    "target": "PCB Part body (Dev_board_rev155.SLDPRT)",
+    "method": "IBody2.MaterialPropertyValues",
+    "values": [
+      0.094117647,
+      0.31372549,
+      0.129411765,
+      0.2,
+      0.8,
+      0.5,
+      0.5,
+      0.0,
+      0.0
+    ],
+    "readback": "HasMaterialPropertyValues=true"
+  },
+  "notUsed": {
+    "topCopperLayerDisplay": "#FF0000",
+    "bottomCopperLayerDisplay": "#0000FF",
+    "topSolderLayerDisplay": "#800080",
+    "bottomSolderLayerDisplay": "#FF00FF",
+    "componentBodyColor3d": "#808080",
+    "note": "2D layer display colours and ComponentBody BODYCOLOR3D are not the PCB substrate colour."
+  },
+  "status": "passed"
+}

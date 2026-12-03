@@ -1,0 +1,33 @@
+﻿{
+    "task":  "BRIDGE-000155",
+    "commands":  [
+                     "dotnet build -c Release",
+                     "dotnet test -c Release --no-build"
+                 ],
+    "environment":  {
+                        "altium":  "26.12.2.9",
+                        "os":  "Windows",
+                        "dotnet":  "10",
+                        "solidWorks":  "2026 SP3.2 (34.3.2.0003)"
+                    },
+    "build":  {
+                  "status":  "passed",
+                  "errors":  0,
+                  "warnings":  0
+              },
+    "tests":  {
+                  "passed":  1136,
+                  "failed":  0,
+                  "core":  364,
+                  "total":  1136,
+                  "altium":  323,
+                  "solidworks":  449,
+                  "skipped":  0
+              },
+    "logPaths":  [
+                     "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-build.log",
+                     "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-test.log"
+                 ],
+    "schemaVersion":  "1.0.0",
+    "schema":  "ecad-mcad-bridge/br155-test-summary"
+}

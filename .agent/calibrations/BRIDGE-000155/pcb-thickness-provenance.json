@@ -1,0 +1,103 @@
+{
+  "schema": "ecad-mcad-bridge/br155-pcb-thickness-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000155",
+  "chosenThicknessMm": 1.614003,
+  "source": "Altium Layer Stack Manager (pcb_layer_stack_manager include_model=records): sum of enabled copper and dielectric plies; solder mask and overlay are excluded from the board body thickness.",
+  "stack": [
+    {
+      "name": "Top Overlay",
+      "type": "overlay",
+      "thicknessMm": 0.0
+    },
+    {
+      "name": "Top Solder",
+      "type": "solder_mask",
+      "thicknessMm": 0.01016
+    },
+    {
+      "name": "Top Layer",
+      "type": "copper",
+      "thicknessMm": 0.035001
+    },
+    {
+      "name": "Dielectric 2",
+      "type": "prepreg",
+      "thicknessMm": 0.218001
+    },
+    {
+      "name": "Dielectric 4",
+      "type": "prepreg",
+      "thicknessMm": 0.108999
+    },
+    {
+      "name": "Mid Layer 2",
+      "type": "copper",
+      "thicknessMm": 0.03
+    },
+    {
+      "name": "Dielectric 1",
+      "type": "core",
+      "thicknessMm": 0.830001
+    },
+    {
+      "name": "Mid Layer 3",
+      "type": "copper",
+      "thicknessMm": 0.03
+    },
+    {
+      "name": "Dielectric 5",
+      "type": "prepreg",
+      "thicknessMm": 0.108999
+    },
+    {
+      "name": "Dielectric 3",
+      "type": "prepreg",
+      "thicknessMm": 0.218001
+    },
+    {
+      "name": "Bottom Layer",
+      "type": "copper",
+      "thicknessMm": 0.035001
+    },
+    {
+      "name": "Bottom Solder",
+      "type": "solder_mask",
+      "thicknessMm": 0.01016
+    },
+    {
+      "name": "Bottom Overlay",
+      "type": "overlay",
+      "thicknessMm": 0.0
+    }
+  ],
+  "computedStackThicknessMm": 1.614003,
+  "boardApiCrossCheck": {
+    "valueMm": 1.61400236,
+    "source": "BRIDGE-000154 snapshot, IPCB_BoardHelper.GetState_MasterStack().Get_ZTop/Get_ZBottom (ledger C-75)",
+    "deltaMm": 6.4e-07
+  },
+  "boardStep": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-board.step",
+    "sha256": "d44d6741c9ddebb4c523b0d5f5295d5c268ce05a3937ead0c80c72f1220d8e93",
+    "size": 214303,
+    "zMinMm": 0.0,
+    "zMaxMm": 1.614,
+    "measuredThicknessMm": 1.614,
+    "note": "A single construction point at z=-1.614 is ignored; 611 points lie on z=0 and 305 on z=1.614."
+  },
+  "nativePart": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDPRT",
+    "thicknessMm": 1.614003,
+    "bboxMm": [
+      0,
+      0,
+      0,
+      70,
+      1.614003,
+      50
+    ]
+  },
+  "consistency": "passed",
+  "toleranceMm": 0.001
+}

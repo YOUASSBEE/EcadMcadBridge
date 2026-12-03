@@ -1,0 +1,15 @@
+{
+  "schema": "ecad-mcad-bridge/br155-save-reopen-report",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000155",
+  "status": "passed",
+  "assembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
+  "assemblySha256": "3f70f2ea6effad97515880f91455bd23ff55a34bf9b5e07a9fdf516749f64eff",
+  "sidecar": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.bridge-sync.json",
+  "placed": 131,
+  "reopened": 131,
+  "getComponentById": "131/131",
+  "tempReferences": 0,
+  "missingReferences": 0,
+  "note": "SaveAs3, CloseDoc and OpenDoc6 completed; all 131 top-level occurrences resolved through GetComponentByID with transform readback."
+}

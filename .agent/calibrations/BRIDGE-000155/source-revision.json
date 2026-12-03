@@ -1,0 +1,34 @@
+{
+  "schema": "ecad-mcad-bridge/br155-source-revision",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000155",
+  "pcbDoc": {
+    "path": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "sha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
+    "size": 7356928,
+    "lastWriteTime": "2026-12-04T01:48:02.609000",
+    "creationTime": "2026-12-04T01:48:00.896901",
+    "projectPath": "D:\\Git\\Projects\\mdm15-1v05m_electric\\MDM15-1V05M_electric.PrjPcb",
+    "altiumVersion": "26.12.2.9"
+  },
+  "previous154": {
+    "sha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "changed": true
+  },
+  "changeSummary": "The PcbDoc was re-created at 2026-12-04 01:48:02 and its SHA-256 differs from BRIDGE-000154. C3/C4/C5 now carry the embedded CAP-SMD_L7.3-W4.3-RD_177EC0013 3D model (1,123,422 bytes); the previous revision carried 2,614-byte generic placeholders.",
+  "extraction": {
+    "boardTextPath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-board-text.json",
+    "boardTextSha256": "f33d35cc9c8661b3d94ab7a589e0c24bab2e1fd8c6911db727be2c0464eb1e30",
+    "boardTextSize": 25435071,
+    "components": 130,
+    "componentBodies": 130,
+    "embeddedStepAssets": 27,
+    "format": "pcb_save_board_text JSON (Altium PcbDoc text export)"
+  },
+  "sourceReadOnly": {
+    "pcbDocShaBefore": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
+    "pcbDocShaAfter": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
+    "modified": false,
+    "note": "The board was opened read-only for extraction; no save, no Repeat Sync, no ReplaceReference."
+  }
+}
