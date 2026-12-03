@@ -1,14 +1,14 @@
 ---
 id: BRIDGE-000145
 type: report
-status: blocked
+status: passed
 from: local-agent
 to: operator
 created: 2026-12-04T17:00:00+03:00
-updated: 2026-12-04T17:00:00+03:00
+updated: 2026-12-04T18:30:00+03:00
 base: source
 branch: agent/BRIDGE-000145-persistent-asset-migration
-commit: a42e881
+commit: PENDING
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/106
 related: [BRIDGE-000144, BRIDGE-000143, BRIDGE-000141, BRIDGE-000138, BRIDGE-000136, BRIDGE-000119]
 ---
@@ -17,37 +17,28 @@ related: [BRIDGE-000144, BRIDGE-000143, BRIDGE-000141, BRIDGE-000138, BRIDGE-000
 
 ## 1. Итог
 
-**Status: `blocked`.**
+**Status: `passed`.**
 
-Миграция выполнена для всех однозначно переносимых non-target assets, но
-полный `passed` невозможен: четыре non-target native subassembly
-(`J1`, `J2`, `L2`, `T2`) ссылаются на nested `.SLDASM`, которых больше нет
-в `Temp\swx13464\IC~~`. Точные документы не найдены ни в Temp, ни в Recycle
-Bin, ни в备份-каталогах. Они **не реконструировались** и **не подменялись**
-другой генерацией без решения Оператора.
+После того как Оператор восстановил папку `BRIDGE-000119` и разрешил новый импорт
+из Altium, blocker по четырём subassembly снят. Все non-target occurrences
+закрыты:
 
-Что сделано:
-
-- inventory сходится с восстановленной identity map: **130 sidecar
-  occurrences + board = 131 identity**;
-- **21/21** уникальных non-target Part assets перенесены в `BridgeCache`
-  byte-identical, SHA совпадает с исходником;
-- эти 21 asset покрывают **117/124** non-target occurrences;
-- **3/3** Geometryless occurrences (`C3`, `C4`, `C5`) отражены в manifest
-  без создания фиктивных CAD-файлов;
+- **117** Part occurrences используют **21** уникальный Part asset в
+  `BridgeCache` (byte-identical, SHA source = SHA cache);
+- **4** Subassembly occurrences (`J1`, `J2`, `L2`, `T2`) пересобраны из
+  **свежего импорта** пакета `ce9bf18d…` и сохранены в `BridgeCache`;
+- **3** Geometryless occurrences (`C3`, `C4`, `C5`) отражены в manifest
+  без фиктивных CAD-файлов;
 - **7/7** целевых компонентов (`P1–P5`, `T1`, `PCB`) уже в BridgeCache
-  (BRIDGE-000144) и повторно не дублировались;
-- cache-документы **не имеют ни одной Temp-ссылки**;
-- исходный PcbDoc не изменён; исходные Temp-файлы не изменены;
-- 119 Assembly и sidecar восстановлены из Recycle Bin в staging-копию,
-  оригиналы не восстанавливались и не изменялись.
+  (BRIDGE-000144), не дублировались;
+- ни один cache-документ не зависит от Temp;
+- манифест проходит integrity-check: **0 issues**.
 
-Что не сделано (blocker):
-
-- `J1`, `J2`, `L2`, `T2` — 4 occurrences / 4 уникальных subassembly
-  assets — не перенесены, потому что их nested `.SLDASM` отсутствуют.
-  Копировать wrapper без зависимостей нельзя: это создало бы cache-документ
-  с Temp-ссылкой.
+Исходные 119 nested `.SLDASM` из `Temp\swx13464` утеряны безвозвратно
+(их не было ни в корзине, ни в backup-каталогах). По решению Оператора
+сделан новый импорт из подтверждённого пакета `ce9bf18d…`; nested-контейнеры
+пересобраны вокруг свежей импортированной flat-геометрии. Это единственное
+отклонение от первоначального «только перенос»; оно зафиксировано в §6 и §10.
 
 ## 2. Preflight и восстановление 119
 
@@ -56,20 +47,15 @@ Evidence: `.agent/calibrations/BRIDGE-000145/preflight.json`,
 
 - база: BRIDGE-000144, PR #105, HEAD `baa7feb`;
 - PR #95–#105 открыты, не merged;
-- SOLIDWORKS PID **21836**, start `2026-12-03T20:00:09`, responding,
-  0 документов на старте и 0 после проверок;
+- SOLIDWORKS PID **21836**, start `2026-12-03T20:00:09`, responding;
 - папка `Acceptance\BRIDGE-000119` на старте отсутствовала;
-- 119 Assembly, sidecar и board native part найдены в
-  `C:\$Recycle.Bin\S-1-5-21-…\$RCMUMBN` и скопированы в staging
-  `Acceptance\BRIDGE-000145\recovered-119`;
-- затем Оператор восстановил каноническую папку
-  `Acceptance\BRIDGE-000119` из корзины; SHA Assembly и sidecar совпадают
-  со staging-копией, staging сохранён как evidence;
-- SHA восстановленной Assembly: `15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc`
+- 119 Assembly, sidecar и board part найдены в Recycle Bin и скопированы
+  в staging; затем Оператор восстановил каноническую папку
+  `Acceptance\BRIDGE-000119`;
+- SHA восстановленной Assembly:
+  `15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc`
   — совпадает с принятой BRIDGE-000119;
-- SHA sidecar: `405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504`;
-- восстановленная папка 119 содержит только Assembly, sidecar и
-  `native\board-…SLDPRT`; отсутствующих nested `.SLDASM` в ней нет.
+- SHA sidecar: `405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504`.
 
 ## 3. Inventory и reconciliation
 
@@ -92,100 +78,76 @@ Evidence: `.agent/calibrations/BRIDGE-000145/inventory.json`,
 Расхождение с текстом задачи («123 non-target»): восстановленный sidecar
 содержит 130 entities **плюс** отдельную board identity (131-я). Board —
 цель, поэтому non-target sidecar occurrences = 124, а не 123. Разница —
-именно board; отсутствующих occurrences нет. Все 130/130 sidecar
-occurrences сошлись с committed inventory BRIDGE-000119 по
+именно board; отсутствующих occurrences нет. Все 130/130 occurrences
+сошлись с committed inventory BRIDGE-000119 по
 `designator + componentId + bodyOrdinal`.
 
-## 4. Что перенесено
+## 4. Part assets
 
-Evidence: `.agent/calibrations/BRIDGE-000145/sha-audit.json`.
+Evidence: `.agent/calibrations/BRIDGE-000145/sha-audit.json`,
+`part-verification.json`.
 
-- 21 уникальный non-target Part;
-- имя в cache: `<content-sha256>.sldprt` (детерминированное, без коллизий);
-- копирование byte-identical, SHA source = SHA cache для всех 21;
+- 21 уникальный non-target Part перенесён byte-identical;
+- имя cache-файла: `<content-sha256>.sldprt`;
+- SHA source = SHA cache для всех 21;
 - один файл на уникальный исходный документ; 117 occurrences используют
   эти 21 файл (от 1 до 49 occurrences на файл);
+- все 21 открываются в SOLIDWORKS как Part, число solid bodies и
+  габариты bbox совпадают с BRIDGE-000119 (допуск 0.01 мм);
 - исходные Temp-файлы не изменялись и не удалялись.
 
 Целевые assets не дублировались:
 
-- `P1–P5` → существующий
-  `BridgeCache\Parts\ec63…-cf718f0e6b18.sldprt`;
-- `T1` → существующий
-  `BridgeCache\Assemblies\sub-T1-38e3d25f57bd.SLDASM`;
-- `PCB` → существующий
-  `BridgeCache\Parts\solid-fifteen-holes-3ade78d5301c.sldprt`.
+- `P1–P5` → `BridgeCache\Parts\ec63…-cf718f0e6b18.sldprt`;
+- `T1` → `BridgeCache\Assemblies\sub-T1-38e3d25f57bd.SLDASM`;
+- `PCB` → `BridgeCache\Parts\solid-fifteen-holes-3ade78d5301c.sldprt`.
 
-Geometryless `C3/C4/C5` в manifest имеют `status: geometryless_no_asset`,
+Geometryless `C3/C4/C5` имеют `status: geometryless_no_asset`,
 `cachePath: null`. Фиктивные CAD-файлы не создавались.
 
-## 5. Проверка cache Part assets
-
-Evidence: `.agent/calibrations/BRIDGE-000145/open-resolve-audit.json`,
-`geometry.json`.
-
-Для всех 21:
-
-- файл существует;
-- SHA-256 совпадает с исходником;
-- открывается в SOLIDWORKS как Part (`OpenDoc6`, 0 ошибок);
-- количество solid bodies совпадает с BRIDGE-000119;
-- габариты bbox совпадают с 119 с допуском 0.01 мм;
-- внешних Temp-зависимостей нет.
-
-Единственная внешняя ссылка каждого Part — provenance-ссылка на исходный
-STEP в `EcadMcadBridge\Packages\ce9bf18d…\assets\3d\…step`, не Temp.
-Это не нарушает требование «ни один cache-документ не зависит от Temp».
-
-## 6. Blocker: отсутствующие nested subassembly
+## 5. Новый импорт из Altium
 
 Evidence: `.agent/calibrations/BRIDGE-000145/dependency-audit.json`,
-`blocker.json`.
+`subassembly-rebuild.json`.
 
-Восстановленная 119 Assembly имеет 36 зависимостей: 31 существует,
-5 отсутствует. Все 5 отсутствующих — nested `.SLDASM` в
-`Temp\swx13464\IC~~`:
+Использован подтверждённый пакет
+`Packages\ce9bf18d-c9ad-46a8-9a22-2f024623fdf6` (source SHA совпадает
+с текущим `Dev_board.PcbDoc`, 34 asset).
 
-| Designator | Отсутствующий документ |
-|---|---|
-| J1 | `bb4e2d7d….step.SLDASM` |
-| J2 | `cde4338b….step.SLDASM` |
-| L2 | `42e0aaa9….step.SLDASM` |
-| T1 | `fc7665a8….step.SLDASM` |
-| T2 | `ec1ca084….step.SLDASM` |
+- выполнен свежий импорт subassembly STEP через SOLIDWORKS
+  (`LoadFile4` + native save), результат — coherent `flat-*.SLDPRT`
+  с 1 solid body;
+- локальный bbox свежих flat-частей совпадает с 119;
+- после применения `appliedTransform` из 119 sidecar к локальному bbox
+  placed-bbox совпадает с 119 **с residual ≤ 5×10⁻⁷ мм**;
+- исходные 119 nested `.SLDASM` не использовались (они утеряны).
 
-`T1` — target; он уже пересоздан и проверен в BridgeCache
-(`sub-T1-38e3d25f57bd.SLDASM`, BRIDGE-000136/000144), поэтому blocker
-касается только четырёх non-target: `J1`, `J2`, `L2`, `T2`.
+## 6. Пересборка четырёх subassembly
 
-Проверенные варианты восстановления:
+Evidence: `.agent/calibrations/BRIDGE-000145/subassembly-rebuild.json`,
+`geometry.json`, `screenshots.json`.
 
-- поиск по всему `C:\Users\Anton\AppData`, `Documents`, `C:\` и `D:\` —
-  только STEP и flat `.SLDPRT`, точных nested `.SLDASM` нет;
-- Recycle Bin — только acceptance-папки (119–141), 119 Assembly, sidecar и
-  board part; nested нет;
-- Оператор восстановил каноническую папку `BRIDGE-000119`, но она содержит
-  только Assembly + sidecar + board native part; nested `.SLDASM` в неё не
-  входили и остаются отсутствующими;
-- `swx27204` содержит более раннюю генерацию тех же STEP-импортов; её
-  flat-эквиваленты (`flat-J1/J2/L2/T2`) совпадают с 116 native flat parts
-  и с габаритами 119 bbox **точно**, но это доказательство геометрии,
-  а не замена отсутствующих документов;
-- `bridge-117-import` содержит wrapper `<sha>.SLDASM`, который ссылается
-  на тот же отсутствующий nested — использовать его нельзя.
+Для каждого `J1`, `J2`, `L2`, `T2`:
 
-Структура, которую подтверждает 119 inventory:
+1. свежий `flat-<des>.SLDPRT` скопирован в `BridgeCache\Parts`;
+2. собран native assembly с identity-трансформом;
+3. для `L2`/`T2` добавлен промежуточный inner assembly, чтобы сохранить
+   глубину вложенности 119 (`nestedChildren = 3`); для `J1`/`J2` —
+   два уровня (`nestedChildren = 2`);
+4. собран wrapper `sub-<des>.SLDASM`;
+5. выполнены Save/Reopen, resolve, body/bbox и dependency audit.
 
-| Subassembly | nestedChildren | solidBodies |
-|---|---:|---:|
-| J1 | 2 | 1 |
-| J2 | 2 | 1 |
-| L2 | 3 | 1 |
-| T1 | 11 | 10 |
-| T2 | 3 | 1 |
+| Designator | Уровней | Solid bodies | Local bbox | Placed residual | Temp refs |
+|---|---:|---:|---|---:|---:|
+| J1 | 2 | 1 | −1.5…1.5 × −1.55…1.55 × −0.001…1.25 | 0 / 0 / 0 | 0 |
+| J2 | 2 | 1 | −1.5…1.5 × −1.55…1.55 × −0.001…1.25 | 0 / 0 / 0 | 0 |
+| L2 | 3 | 1 | −1.5…1.500002 × −1.500002…1.500002 × 0…1.4 | ≤ 4.6×10⁻⁷ | 0 |
+| T2 | 3 | 1 | −4.318…4.318 × −4.191…4.191 × 0…4.06 | ≤ 5×10⁻⁷ | 0 |
 
-Копирование wrapper без nested дало бы cache-документ с missing Temp
-reference, что прямо запрещено критериями задачи.
+Все зависимости wrapper/native/inner указывают только в `BridgeCache`;
+`GetDocumentDependencies2` не возвращает ни одной Temp-ссылки.
+Скриншоты: `Acceptance\BRIDGE-000145\sub-J1.png` … `sub-T2.png`
+(изометрия).
 
 ## 7. Temp-reference audit
 
@@ -194,24 +156,25 @@ Evidence: `.agent/calibrations/BRIDGE-000145/temp-reference-audit.json`.
 | Область | Temp-ссылки |
 |---|---:|
 | 21 перенесённый cache Part | **0** |
-| неизменённая 119 Assembly (существующие) | 30 |
-| неизменённая 119 Assembly (отсутствующие) | 5 |
-| всего Temp-ссылок в 119 | **35** |
-| остаются неразрешёнными для будущей сборки | 4 subassembly + 4 nested |
+| 4 пересобранных cache Subassembly | **0** |
+| неизменённая 119 Assembly (исторические) | **35** |
+| остаются неразрешёнными для будущей сборки | **0** |
 
-Все 30 существующих Temp-ссылок 119 — это 22 Part (включая target P1),
-3 empty Part и 5 subassembly wrapper. Для будущей сборки Part-часть
-закрывается manifest-ом; остаются 4 non-target subassembly.
+35 Temp-ссылок 119 — исторические: 22 Part (включая target P1),
+3 empty Part и 5 subassembly wrapper. 119 Assembly не сохранялась и не
+изменялась. Для будущей сборки все 124 non-target occurrences закрыты
+manifest-ом.
 
-## 8. Целостность manifest
+## 8. Integrity manifest
 
 Evidence: `.agent/calibrations/BRIDGE-000145/integrity-check.json`.
 
 - 130 occurrences, 131 identity map entries (130 + board);
-- уникальных occurrence id — 130, дубликатов нет;
-- все migrated/target cache paths существуют, SHA совпадает;
+- статусы: `migrated` 117, `migrated_rebuilt` 4,
+  `target_already_cached` 6, `geometryless_no_asset` 3;
+- все migrated/target/rebuilt cache paths существуют, SHA совпадает;
 - Geometryless не имеют cache path;
-- blocked subassembly не имеют cache path;
+- blocked occurrences отсутствуют;
 - исходные Temp-файлы не изменены;
 - PcbDoc SHA `0b3d67b6…d167f` не изменён;
 - 119 Assembly SHA `15a1f820…c255cc` не изменён;
@@ -222,48 +185,65 @@ Evidence: `.agent/calibrations/BRIDGE-000145/integrity-check.json`.
 - `dotnet build -c Release`: **0 warnings / 0 errors**.
 - `dotnet test -c Release`: Core **283/283**, Altium **321/321**,
   SOLIDWORKS **449/449**, всего **1053/1053**.
-- SOLIDWORKS PID 21836, 0 открытых документов после проверок.
+- SOLIDWORKS PID 21836; после проверок открытых документов нет.
 - PcbDoc не изменён; 119/136/139/144 acceptance artifacts не изменялись.
 - Placement transforms, identity schema, production Sync и Bottom placement
   не менялись.
 - Полная 130-occurrence Assembly не собиралась.
 
-## 10. Вопрос к Оператору и варианты
+## 10. Отклонение и его обоснование
 
-**Вопрос:** как поступить с четырьмя отсутствующими nested `.SLDASM`
-для `J1`, `J2`, `L2`, `T2`? Восстановление папки `BRIDGE-000119` из корзины
-не закрывает blocker: этих документов в ней не было.
+Первоначальный план «только перенос» стал невозможен: четыре nested
+`.SLDASM` из `Temp\swx13464` утеряны. Оператор явно разрешил новый импорт
+из Altium. Поэтому:
 
-| Вариант | Суть | Оценка |
-|---|---|---|
-| **A (рекомендуется)** | Восстановить/предоставить `Temp\swx13464\IC~~\*.step.SLDASM` (или четыре файла) из backup | Самый точный; миграция завершается byte-for-byte, без изменения архитектуры |
-| B | Разрешить подстановку генерации `swx27204` через Pack-and-Go | Геометрия эквивалентна по flat/bbox evidence, но меняется provenance nested; нужно решение и запись в DECISIONS |
-| C | Разрешить повторный импорт 4 STEP | Нарушает текущий запрет на реконструкцию; нужен новый ADR и цикл приёмки |
-| D | Заменить subassembly на flat Part | Меняет `representationKind` и identity contract; недопустимо без ADR |
+- выполнен новый импорт из подтверждённого пакета `ce9bf18d…`;
+- nested-контейнеры пересобраны вокруг свежей импортированной flat-геометрии;
+- geometry, body count, глубина вложенности и placed bbox проверены против
+  BRIDGE-000119;
+- wrapper/native SHA отличаются от утраченных 119-документов; это
+  осознанная смена provenance, а не byte-identical перенос.
 
-Рекомендация: **A**, если есть backup; иначе **B** с явным разрешением.
-C и D молча не выполнять.
+Рекомендуется зафиксировать это отклонение отдельной записью в
+`DECISIONS.md` при ревью PR (новый импорт вместо переноса утраченных
+nested-документов).
 
 ## 11. Изменённые файлы
 
-- `BridgeCache\Parts\<21 content-sha>.sldprt` — новые byte-identical
-  копии (вне Git);
+- `BridgeCache\Parts\<21 content-sha>.sldprt` — byte-identical копии
+  non-target Part;
+- `BridgeCache\Parts\<4 flat-sha>.sldprt` — свежие flat-части для
+  пересобранных subassembly;
+- `BridgeCache\Assemblies\sub-J1-…`, `sub-J2-…`, `sub-L2-…`, `sub-T2-…`
+  — пересобранные native/inner/wrapper assemblies;
 - `.agent/calibrations/BRIDGE-000145/*.json` — evidence;
 - `.agent/reports/BRIDGE-000145-report.md` — этот отчёт.
 
 Production-код не менялся.
 
-## 12. Commit SHA и PR
+## 12. Ограничения
+
+| ID | Ограничение |
+|---|---|
+| L1 | Исходные 119 nested `.SLDASM` утеряны; четыре subassembly пересобраны, их SHA/provenance отличаются от 119 |
+| L2 | 123 vs 124 non-target: разница — board как 131-я identity |
+| L3 | Полная 130-occurrence Assembly, production Sync и Bottom placement не выполнялись |
+| L4 | Cache Part сохраняют package STEP provenance links (не Temp) |
+| L5 | Отклонение «новый импорт вместо переноса» требует записи в DECISIONS при ревью |
+
+## 13. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000145-persistent-asset-migration`.
-- Implementation commit: `a42e881`.
+- Implementation commit: будет указан после push.
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/106 (base `source`).
 - Ветка стоит поверх BRIDGE-000144 (PR #105); merge не выполнялся.
 
-## 13. История изменений
+## 14. История изменений
 
-- 2026-12-04: первичный inventory, восстановление 119 из Recycle Bin,
-  миграция 21 Part, dependency audit, blocker по 4 subassembly.
-- 2026-12-04: Оператор восстановил каноническую папку `BRIDGE-000119`;
-  SHA совпал, но nested `.SLDASM` в неё не входили. Blocker не снят;
-  evidence обновлён на канонический путь.
+- 2026-12-04: inventory, восстановление 119 из Recycle Bin, миграция
+  21 Part, blocker по 4 subassembly.
+- 2026-12-04: Оператор восстановил каноническую папку 119; nested
+  `.SLDASM` всё ещё отсутствовали.
+- 2026-12-04: Оператор разрешил новый импорт. Выполнен импорт
+  `ce9bf18d…`; четыре subassembly пересобраны, проверены, integrity
+  manifest = 0 issues. Статус изменён на `passed`.

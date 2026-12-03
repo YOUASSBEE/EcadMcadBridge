@@ -2,6 +2,27 @@
   "schema": "ecad-mcad-bridge/br145-screenshots",
   "schemaVersion": "1.0.0",
   "task": "BRIDGE-000145",
-  "screenshots": [],
-  "note": "No subassembly screenshot possible: the exact nested documents are missing. Part open/geometry verification is recorded in JSON."
+  "screenshots": [
+    {
+      "designator": "J1",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-J1.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-J1.bmp"
+    },
+    {
+      "designator": "J2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-J2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-J2.bmp"
+    },
+    {
+      "designator": "L2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-L2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-L2.bmp"
+    },
+    {
+      "designator": "T2",
+      "png": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-T2.png",
+      "bmp": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\sub-T2.bmp"
+    }
+  ],
+  "note": "Isometric screenshots of the four rebuilt native subassemblies."
 }

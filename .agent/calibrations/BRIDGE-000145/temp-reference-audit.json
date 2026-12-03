@@ -188,43 +188,28 @@
       }
     ]
   },
-  "remainingUnresolved": [
-    {
-      "subassembly": "J1",
-      "missing": [
-        {
-          "path": "bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step",
-          "status": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\bb4e2d7ddb7ec419815a5e027d87231b623d2b2d7c73741db1f0337f6ddb772b.step.SLDASM"
-        }
-      ]
+  "remainingUnresolved": [],
+  "conclusion": "No BridgeCache document depends on Temp. The four non-target subassemblies were rebuilt from the fresh import and reference only BridgeCache. The unmodified 119 assembly still has its historical 35 Temp references; it was not saved or altered.",
+  "rebuiltSubassemblies": {
+    "J1": {
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\sub-J1.SLDASM",
+      "tempReferences": 0,
+      "cacheReferences": 2
     },
-    {
-      "subassembly": "J2",
-      "missing": [
-        {
-          "path": "cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step",
-          "status": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\cde4338bc76d7df387e7ca9000460016699d73c0ac543ce7c6d78b0c696d8c9b.step.SLDASM"
-        }
-      ]
+    "J2": {
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\sub-J2.SLDASM",
+      "tempReferences": 0,
+      "cacheReferences": 2
     },
-    {
-      "subassembly": "L2",
-      "missing": [
-        {
-          "path": "42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step",
-          "status": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\42e0aaa90e19b02e4a085661af9d5a79fd704ba98538d4f58d3a26f80115de9d.step.SLDASM"
-        }
-      ]
+    "L2": {
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\sub-L2.SLDASM",
+      "tempReferences": 0,
+      "cacheReferences": 3
     },
-    {
-      "subassembly": "T2",
-      "missing": [
-        {
-          "path": "ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step",
-          "status": "C:\\Users\\Anton\\AppData\\Local\\Temp\\swx13464\\IC~~\\ec1ca084cb255e0583ff4a29aed69f106899d5cd6dc681575f98c2d0a36aca1b.step.SLDASM"
-        }
-      ]
+    "T2": {
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\sub-T2.SLDASM",
+      "tempReferences": 0,
+      "cacheReferences": 3
     }
-  ],
-  "conclusion": "No BridgeCache document depends on Temp. The four non-target subassemblies remain only as Temp wrappers with missing nested documents; they were not copied."
+  }
 }

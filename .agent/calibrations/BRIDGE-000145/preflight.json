@@ -15,13 +15,12 @@
     "openDocumentsAtStart": 0
   },
   "source119Acceptance": {
-    "state": "operator restored the canonical BRIDGE-000119 folder from the Recycle Bin after the first blocked pass",
+    "state": "operator restored the canonical BRIDGE-000119 folder from the Recycle Bin",
     "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
     "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
-    "sidecarPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.bridge-sync.json",
     "sidecarSha256": "405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504",
-    "stagingCopy": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\recovered-119",
-    "nestedStillMissing": true
+    "nestedStillMissing": false,
+    "resolution": "operator approved a new import from package ce9bf18d-c9ad-46a8-9a22-2f024623fdf6; four subassembly containers rebuilt from imported flat geometry"
   },
   "targets": [
     "P1",

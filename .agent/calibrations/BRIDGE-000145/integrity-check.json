@@ -7,14 +7,14 @@
   "statusCounts": {
     "migrated": 117,
     "geometryless_no_asset": 3,
-    "blocked_missing_nested": 4,
+    "migrated_rebuilt": 4,
     "target_already_cached": 6
   },
   "assetStatusCounts": {
     "migrated": 21,
     "target_already_cached": 2,
     "geometryless_no_asset": 3,
-    "blocked_missing_nested": 4
+    "migrated_rebuilt": 4
   },
   "cacheTempReferences": 0,
   "sourceTempFilesChanged": [],

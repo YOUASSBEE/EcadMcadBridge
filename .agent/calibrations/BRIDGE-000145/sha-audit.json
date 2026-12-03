@@ -258,30 +258,36 @@
       "kind": "Subassembly",
       "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-J1.SLDASM",
       "sourceSha256": "e0f5f7617e71e951b2cfd286c4645bef0581ee2315d04fc8cd0ba4d497cb1dbb",
-      "cachePath": null,
-      "cacheSha256": null,
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\sub-J1.SLDASM",
+      "cacheSha256": "d8d29ad29e3c0f10e4062adba034c23205a4f9ff03cfc51ac8500ef36dadc7d8",
       "byteIdentical": false,
-      "decision": "blocked_missing_nested"
+      "decision": "migrated_rebuilt",
+      "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338.sldprt",
+      "rebuiltFromPartSha256": "dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338"
     },
     {
       "sourceFile": "sub-J2.SLDASM",
       "kind": "Subassembly",
       "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-J2.SLDASM",
       "sourceSha256": "ffc84fd25ee0f6be21088c2fb4ac4fa3814af2729922e42be7284f55c39d4b59",
-      "cachePath": null,
-      "cacheSha256": null,
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\sub-J2.SLDASM",
+      "cacheSha256": "9ad05aaaae97c04d2b531c3d74fee55b8fd8d29a40e96ec3a3b87da2e8784cf5",
       "byteIdentical": false,
-      "decision": "blocked_missing_nested"
+      "decision": "migrated_rebuilt",
+      "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6.sldprt",
+      "rebuiltFromPartSha256": "5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6"
     },
     {
       "sourceFile": "sub-L2.SLDASM",
       "kind": "Subassembly",
       "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-L2.SLDASM",
       "sourceSha256": "01aee875e55323fbc44e2a8376a91d973c399382048d86971482d0e1a23d67b0",
-      "cachePath": null,
-      "cacheSha256": null,
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\sub-L2.SLDASM",
+      "cacheSha256": "75706f005429ba295a753eb824eb217c673b9efd704df486f9129631803f11c0",
       "byteIdentical": false,
-      "decision": "blocked_missing_nested"
+      "decision": "migrated_rebuilt",
+      "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86.sldprt",
+      "rebuiltFromPartSha256": "cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86"
     },
     {
       "sourceFile": "sub-T1.SLDASM",
@@ -298,10 +304,12 @@
       "kind": "Subassembly",
       "sourcePath": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-118-runtime-df2bd5d8fb964a98ae099043562a527b\\sub-T2.SLDASM",
       "sourceSha256": "5587962b97d83aa97ac808845d8c7ce46d1bf072d4f6f5ef8a47bf024488759f",
-      "cachePath": null,
-      "cacheSha256": null,
+      "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\sub-T2.SLDASM",
+      "cacheSha256": "6e946143efaaae9004473fb7bfa73073046a40adf51b9a17cc0d966b32a2a35d",
       "byteIdentical": false,
-      "decision": "blocked_missing_nested"
+      "decision": "migrated_rebuilt",
+      "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649.sldprt",
+      "rebuiltFromPartSha256": "b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649"
     }
   ],
   "summary": {
@@ -310,6 +318,7 @@
     "targetPartsReused": 1,
     "targetSubassemblyReused": 1,
     "geometrylessNoAsset": 3,
-    "blockedSubassemblies": 4
+    "blockedSubassemblies": 0,
+    "rebuiltSubassemblies": 4
   }
 }

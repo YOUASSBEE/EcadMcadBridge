@@ -666,8 +666,199 @@
     ]
   },
   "cacheSubassemblies": {
-    "present": 0,
-    "reason": "not created because their nested documents are missing"
+    "present": 4,
+    "subassemblies": {
+      "J1": {
+        "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\sub-J1.SLDASM",
+        "cacheSha256": "d8d29ad29e3c0f10e4062adba034c23205a4f9ff03cfc51ac8500ef36dadc7d8",
+        "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338.sldprt",
+        "rebuiltFromPartSha256": "dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338",
+        "nestedComponents": 2,
+        "expectedNestedChildren119": 2,
+        "solidBodies": 1,
+        "localBboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        },
+        "placedBboxMm": {
+          "min": [
+            64.58494784,
+            36.95232838,
+            0.80500042
+          ],
+          "max": [
+            67.58494784,
+            40.05232838,
+            2.05600042
+          ]
+        },
+        "placedResidualMm": {
+          "min": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "max": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "tempReferences": 0,
+        "cacheReferences": 2,
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\native-J1.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\dbf7bc06538b24b209f94201a578d8ed5ec73bc19d3b0f2e3e7a880b099ef338.sldprt"
+        ]
+      },
+      "J2": {
+        "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\sub-J2.SLDASM",
+        "cacheSha256": "9ad05aaaae97c04d2b531c3d74fee55b8fd8d29a40e96ec3a3b87da2e8784cf5",
+        "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6.sldprt",
+        "rebuiltFromPartSha256": "5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6",
+        "nestedComponents": 2,
+        "expectedNestedChildren119": 2,
+        "solidBodies": 1,
+        "localBboxMm": {
+          "minX": -1.5,
+          "minY": -1.55,
+          "minZ": -0.001,
+          "maxX": 1.5,
+          "maxY": 1.55,
+          "maxZ": 1.25
+        },
+        "placedBboxMm": {
+          "min": [
+            10.75000842,
+            30.90000124,
+            0.80500042
+          ],
+          "max": [
+            13.85000842,
+            33.90000124,
+            2.05600042
+          ]
+        },
+        "placedResidualMm": {
+          "min": [
+            -0.0,
+            0.0,
+            -0.0
+          ],
+          "max": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "tempReferences": 0,
+        "cacheReferences": 2,
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\native-J2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\5e34a72b744ab154f7fde8e7a1707235b8dd5e1f6918fc646eacdd4026152df6.sldprt"
+        ]
+      },
+      "L2": {
+        "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\sub-L2.SLDASM",
+        "cacheSha256": "75706f005429ba295a753eb824eb217c673b9efd704df486f9129631803f11c0",
+        "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86.sldprt",
+        "rebuiltFromPartSha256": "cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86",
+        "nestedComponents": 3,
+        "expectedNestedChildren119": 3,
+        "solidBodies": 1,
+        "localBboxMm": {
+          "minX": -1.5,
+          "minY": -1.500002,
+          "minZ": 0,
+          "maxX": 1.500002,
+          "maxY": 1.500002,
+          "maxZ": 1.4
+        },
+        "placedBboxMm": {
+          "min": [
+            13.27501998,
+            0.82473046,
+            0.80700118
+          ],
+          "max": [
+            16.27502198,
+            3.82473446,
+            2.20700118
+          ]
+        },
+        "placedResidualMm": {
+          "min": [
+            -4.6e-07,
+            8e-08,
+            0.0
+          ],
+          "max": [
+            -8e-08,
+            -8e-08,
+            2.6e-07
+          ]
+        },
+        "tempReferences": 0,
+        "cacheReferences": 3,
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\native-L2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\inner-L2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\cd21e9e72ef238f30e7ef061be89367950d4f9f21a8cbba80cfdd1be7c450e86.sldprt"
+        ]
+      },
+      "T2": {
+        "cachePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\sub-T2.SLDASM",
+        "cacheSha256": "6e946143efaaae9004473fb7bfa73073046a40adf51b9a17cc0d966b32a2a35d",
+        "rebuiltFromPart": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649.sldprt",
+        "rebuiltFromPartSha256": "b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649",
+        "nestedComponents": 3,
+        "expectedNestedChildren119": 3,
+        "solidBodies": 1,
+        "localBboxMm": {
+          "minX": -4.318,
+          "minY": -4.191,
+          "minZ": 0,
+          "maxX": 4.318,
+          "maxY": 4.191,
+          "maxZ": 4.06
+        },
+        "placedBboxMm": {
+          "min": [
+            30.53200396,
+            14.40899836,
+            0.80700118
+          ],
+          "max": [
+            39.16800396,
+            22.79099836,
+            4.86700118
+          ]
+        },
+        "placedResidualMm": {
+          "min": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "max": [
+            0.0,
+            -0.0,
+            5e-07
+          ]
+        },
+        "tempReferences": 0,
+        "cacheReferences": 3,
+        "dependencies": [
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\native-T2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\inner-T2.SLDASM",
+          "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b152c25d70263d1fb5befb0b899c985f3d7c019bce8945a99be30dc3c169a649.sldprt"
+        ]
+      }
+    }
   },
   "source119Assembly": {
     "dependencies": 36,
@@ -698,5 +889,6 @@
         "exists": false
       }
     ]
-  }
+  },
+  "note": "All four rebuilt subassemblies open, resolve, contain 1 solid body, and reference only BridgeCache files."
 }

@@ -5,15 +5,15 @@
   "limitations": [
     {
       "id": "L1",
-      "detail": "The exact 119 nested SLDASM documents under Temp\\swx13464\\IC~~ are missing. J1, J2, L2 and T2 cannot be migrated without either recovering those files or authorising an equivalent-generation substitution/rebuild."
+      "detail": "The exact 119 nested .SLDASM documents from Temp\\swx13464 were lost. Under operator approval, a fresh import from package ce9bf18d was made and the four non-target subassembly containers were rebuilt from the imported flat geometry. Their SHA/provenance differ from the lost 119 files."
     },
     {
       "id": "L2",
-      "detail": "The 119 acceptance folder was found only in the Recycle Bin; recovered copies are staged under Acceptance\\BRIDGE-000145\\recovered-119. The originals were not restored or modified."
+      "detail": "The task text says 123 non-target occurrences; the 119 sidecar has 130 entities plus a separate board identity, giving 124 non-target sidecar occurrences. The difference is the board, a target."
     },
     {
       "id": "L3",
-      "detail": "The task text says 123 non-target occurrences; the recovered sidecar has 130 entities plus a separate board identity, giving 124 non-target sidecar occurrences. The difference is the board, which is the 131st identity and a target."
+      "detail": "The rebuilt subassemblies preserve representationKind, nested depth, body count, local bbox and the 119 placed bbox; they are not byte-identical to the lost nested documents."
     },
     {
       "id": "L4",
