@@ -499,3 +499,9 @@ R1 дополнительно подтвердил enumerate/close-only-created 
 | ID | Signature | Evidence | Status |
 |---|---|---|---|
 | S-026 | `object IAssemblyDoc.AddComponents3(object Names, object Transforms, object CoordinateSystemNames)` with a `.SLDASM` sub-assembly; `bool IComponent2.Select4(bool, object, bool)`; `void IModelDoc2.ViewZoomToSelection()` | SOLIDWORKS 2026 SP3.2 runtime: 7 components (PCB + T1 sub-assembly + 5 connector occurrences) inserted in one call; 7/7 transforms matched; two Save/Reopen cycles kept IDs 27-33 and all transforms | confirmed for visual assembly |
+
+## BRIDGE-000136 - persistent native asset cache
+
+| ID | Signature | Evidence | Status |
+|---|---|---|---|
+| S-027 | `bool IComponent2.IsFixed()`; `bool IComponent2.Select4(bool, object, bool)`; `void IAssemblyDoc.FixComponent()` | SOLIDWORKS 2026 SP3.2 runtime: the fully cached assembly board occurrence was fixed and reported `IsFixed=true`; used only for the BRIDGE-000136 board occurrence | confirmed for board fixing |

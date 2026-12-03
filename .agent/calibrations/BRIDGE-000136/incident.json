@@ -1,0 +1,13 @@
+{
+  "schema": "ecad-mcad-bridge/br136-incident",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000136",
+  "hresult": "0x800706BE",
+  "stage": "ISldWorks.CloseDoc",
+  "situation": "SOLIDWORKS process was no longer running after the exception; the session was lost.",
+  "beforeCrash": "Assembly saved with fixed board; sidecar written; 7 top-level / 18 total verified before the board fix.",
+  "action": "All further COM calls stopped immediately. No automatic restart, no process termination, no user documents closed.",
+  "artifactsIntact": true,
+  "assemblySha256": "e4f82940bee32fe9ac6427b7872cec379713b4c4662859c60c5aa3d7cb08f9b8",
+  "sidecarSha256": "b8dd01678021ad1edd887ee488db2886db9aead34d10118a739729a063603374"
+}
