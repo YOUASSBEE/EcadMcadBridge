@@ -26,5 +26,6 @@
   "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
   "sidecarSha256": "405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504",
   "issues": [],
-  "passed": true
+  "passed": true,
+  "canonical119Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM"
 }

@@ -60,11 +60,16 @@ Evidence: `.agent/calibrations/BRIDGE-000145/preflight.json`,
   0 документов на старте и 0 после проверок;
 - папка `Acceptance\BRIDGE-000119` на старте отсутствовала;
 - 119 Assembly, sidecar и board native part найдены в
-  `C:\$Recycle.Bin\S-1-5-21-…\$RCMUMBN`;
-- скопированы в `Acceptance\BRIDGE-000145\recovered-119` (не restore);
+  `C:\$Recycle.Bin\S-1-5-21-…\$RCMUMBN` и скопированы в staging
+  `Acceptance\BRIDGE-000145\recovered-119`;
+- затем Оператор восстановил каноническую папку
+  `Acceptance\BRIDGE-000119` из корзины; SHA Assembly и sidecar совпадают
+  со staging-копией, staging сохранён как evidence;
 - SHA восстановленной Assembly: `15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc`
   — совпадает с принятой BRIDGE-000119;
-- SHA sidecar: `405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504`.
+- SHA sidecar: `405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504`;
+- восстановленная папка 119 содержит только Assembly, sidecar и
+  `native\board-…SLDPRT`; отсутствующих nested `.SLDASM` в ней нет.
 
 ## 3. Inventory и reconciliation
 
@@ -155,9 +160,13 @@ Evidence: `.agent/calibrations/BRIDGE-000145/dependency-audit.json`,
 
 Проверенные варианты восстановления:
 
-- поиск по всему `C:\Users\Anton\AppData` и `Documents` — только STEP и
-  flat `.SLDPRT`, точных nested `.SLDASM` нет;
-- Recycle Bin — только 119 Assembly, sidecar и board part; nested нет;
+- поиск по всему `C:\Users\Anton\AppData`, `Documents`, `C:\` и `D:\` —
+  только STEP и flat `.SLDPRT`, точных nested `.SLDASM` нет;
+- Recycle Bin — только acceptance-папки (119–141), 119 Assembly, sidecar и
+  board part; nested нет;
+- Оператор восстановил каноническую папку `BRIDGE-000119`, но она содержит
+  только Assembly + sidecar + board native part; nested `.SLDASM` в неё не
+  входили и остаются отсутствующими;
 - `swx27204` содержит более раннюю генерацию тех же STEP-импортов; её
   flat-эквиваленты (`flat-J1/J2/L2/T2`) совпадают с 116 native flat parts
   и с габаритами 119 bbox **точно**, но это доказательство геометрии,
@@ -222,11 +231,12 @@ Evidence: `.agent/calibrations/BRIDGE-000145/integrity-check.json`.
 ## 10. Вопрос к Оператору и варианты
 
 **Вопрос:** как поступить с четырьмя отсутствующими nested `.SLDASM`
-для `J1`, `J2`, `L2`, `T2`?
+для `J1`, `J2`, `L2`, `T2`? Восстановление папки `BRIDGE-000119` из корзины
+не закрывает blocker: этих документов в ней не было.
 
 | Вариант | Суть | Оценка |
 |---|---|---|
-| **A (рекомендуется)** | Найти/предоставить точные `*.step.SLDASM` из backup или сохранившейся копии Temp | Самый точный; миграция завершается byte-for-byte, без изменения архитектуры |
+| **A (рекомендуется)** | Восстановить/предоставить `Temp\swx13464\IC~~\*.step.SLDASM` (или четыре файла) из backup | Самый точный; миграция завершается byte-for-byte, без изменения архитектуры |
 | B | Разрешить подстановку генерации `swx27204` через Pack-and-Go | Геометрия эквивалентна по flat/bbox evidence, но меняется provenance nested; нужно решение и запись в DECISIONS |
 | C | Разрешить повторный импорт 4 STEP | Нарушает текущий запрет на реконструкцию; нужен новый ADR и цикл приёмки |
 | D | Заменить subassembly на flat Part | Меняет `representationKind` и identity contract; недопустимо без ADR |
@@ -254,3 +264,6 @@ Production-код не менялся.
 
 - 2026-12-04: первичный inventory, восстановление 119 из Recycle Bin,
   миграция 21 Part, dependency audit, blocker по 4 subassembly.
+- 2026-12-04: Оператор восстановил каноническую папку `BRIDGE-000119`;
+  SHA совпал, но nested `.SLDASM` в неё не входили. Blocker не снят;
+  evidence обновлён на канонический путь.

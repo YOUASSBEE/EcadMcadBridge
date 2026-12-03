@@ -3,11 +3,12 @@
   "schemaVersion": "1.0.0",
   "task": "BRIDGE-000145",
   "source119": {
-    "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\recovered-119\\BRIDGE-000119-Dev-board.SLDASM",
+    "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.SLDASM",
     "assemblySha256": "15a1f8207d43bbf6b1e8252949e619708c8a2924ce8682c10f3d621531c255cc",
-    "sidecarPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000145\\recovered-119\\BRIDGE-000119-Dev-board.bridge-sync.json",
+    "sidecarPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\BRIDGE-000119-Dev-board.bridge-sync.json",
     "sidecarSha256": "405d0dbc4cbcffd438c459a227b216f8ffe25fb3c943a1143b0afbaaf7526504",
-    "recoveredFrom": "Recycle Bin copy; originals not restored or modified"
+    "recoveredFrom": "Recycle Bin; canonical folder restored by operator; staging copy retained",
+    "availability": "operator restored the canonical BRIDGE-000119 folder from the Recycle Bin after the first blocked pass; SHA matches the accepted 119. The staging copy under Acceptance\\BRIDGE-000145\\recovered-119 is retained as evidence."
   },
   "board": {
     "bridgeOccurrenceId": "BRIDGE-BOARD",

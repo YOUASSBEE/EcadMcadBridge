@@ -49,5 +49,6 @@
       "recommended": false
     }
   ],
-  "recommendation": "Option A if any backup exists; otherwise Option B with explicit approval. Do not proceed with C or D silently."
+  "recommendation": "Option A if any backup exists; otherwise Option B with explicit approval. Do not proceed with C or D silently.",
+  "restoreUpdate": "Operator restored the canonical BRIDGE-000119 folder (assembly + sidecar + board). That folder does not contain the nested .SLDASM from Temp\\swx13464; the four non-target nested documents remain missing."
 }
