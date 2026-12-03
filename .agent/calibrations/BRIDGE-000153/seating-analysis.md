@@ -74,3 +74,9 @@ The seating surface is the **lowest cluster of downward-facing contact faces**:
    lowering them would sink the leads.
 
 A decision is required before changing the assembly.
+
+## 6. Operator decision (2026-12-04)
+
+The operator chose to **preserve the confirmed 0.0254 mm gap**. No transform was changed and the
+assembly remains as verified. The seven components are intentionally 25.4 µm above the board;
+Q5/Q6 remain seated on their leads with the body 0.175 mm above, as the STEP geometry requires.
