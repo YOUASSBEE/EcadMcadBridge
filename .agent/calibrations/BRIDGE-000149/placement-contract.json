@@ -1,0 +1,282 @@
+{
+  "schema": "ecad-mcad-bridge/br149-placement-contract",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "component": "UniversalSeatingPlacementTransformBuilder",
+  "status": "design",
+  "supersedes": "The Z derivation of BRIDGE-000147/000148, not their math contract.",
+  "responsibility": "Solve the rigid board-local transform that maps the placed model frame onto the board frame so every seating surface lands on its contact plane, preserving the declared physical gap.",
+  "inputs": {
+    "seatingGeometry": "ComponentSeatingGeometry from ComponentSeatingExtractor.",
+    "placement": {
+      "componentId": "string",
+      "designator": "string",
+      "side": "Top | Bottom",
+      "positionBoardMm": "X/Y from Altium.",
+      "rotationDeg": "from Altium.",
+      "modelOriginBoardMm": "X/Y from Altium; Z only if proven.",
+      "modelState": "rx, ry, rz, dz from the placed effective model.",
+      "assetOriginLocalMm": "Explicit; zero only when the exported body is proven to be in the component frame."
+    },
+    "boardFrame": {
+      "topZMm": "0.80700118 for the Dev board (thickness/2).",
+      "bottomZMm": "-0.80700118.",
+      "normalTop": "(0,0,+1)",
+      "normalBottom": "(0,0,-1)",
+      "pcbRevision": "string"
+    },
+    "sideTransform": "Actual Altium side transform; for Bottom this must be proven, not assumed.",
+    "toleranceProfile": "Same profile object as the extractor contract."
+  },
+  "outputs": {
+    "placementSolution": {
+      "componentId": "string",
+      "designator": "string",
+      "capability": "Supported | Unsupported | Blocked",
+      "side": "Top | Bottom",
+      "componentTransformBoardMm": "4x4, F_M -> F_B, mm",
+      "bodyTransforms": [
+        {
+          "bodyOrdinal": 0,
+          "transformBoardMm": "4x4",
+          "seatingResidualMm": "double",
+          "gapPreservedMm": "double"
+        }
+      ],
+      "orientationBasis": "3x3",
+      "gapPreservedMm": "Declared gap actually used.",
+      "seatingResidualMm": "Max residual over all primary surfaces.",
+      "provenance": {
+        "position": "Altium",
+        "rotation": "Altium",
+        "seatingPlane": "AltiumModelDerived | OperatorConfirmed",
+        "gap": "PhysicalContact | StandoffPlusDzPlusLocalMin | OperatorConfirmed | NotApplicable",
+        "transform": "UniversalSeatingPlacementTransformBuilder"
+      },
+      "diagnostics": ["SeatingDiagnostic"]
+    }
+  },
+  "math": {
+    "frames": "See coordinate-transform-contract.md.",
+    "units": "mm and degrees in Core; metres only in SolidWorksTransformConverter.",
+    "top": {
+      "surfaceZ": "+thickness/2",
+      "contactNormal": "dot(n_seat, (0,0,1)) < 0",
+      "t_x": "model origin X in F_B",
+      "t_y": "model origin Y in F_B",
+      "t_z": "surfaceTopZ + gapMm - (R * p_seat).z"
+    },
+    "bottom": {
+      "surfaceZ": "-thickness/2",
+      "contactNormal": "dot(n_seat, (0,0,-1)) < 0",
+      "t_z": "surfaceBottomZ - gapMm - (R * p_seat).z"
+    },
+    "global": "T_B->M = T(t_x, t_y, t_z) * R * T(-assetOriginLocal)",
+    "multipleSurfaces": "One rigid transform is evaluated against all primary surfaces. If any residual exceeds tolerance, the component is Blocked (SEAT-013). Surfaces are not collapsed to an invented plane.",
+    "multiBody": "Each body has its own transform candidate derived from the shared component placement; all must agree on the same global component transform within tolerance.",
+    "gap": "gapMm is an explicit non-negative term. It is never inferred from the desired result, never rounded and never compensated."
+  },
+  "gapPolicy": {
+    "storage": "gapMm and gapProvenance are first-class fields on the seating geometry and the placement solution.",
+    "provenance": {
+      "PhysicalContact": "gap = 0; the seating plane coincides with the board surface.",
+      "StandoffPlusDzPlusLocalMin": "gap = standoff + dz + localMin, accepted only when the extractor reproduces it within gapProvenanceTolerance.",
+      "OperatorConfirmed": "operator-confirmed gap for the exact component/revision/asset.",
+      "NotApplicable": "Geometryless or no body."
+    },
+    "rules": [
+      "Do not round a physical gap to zero.",
+      "Do not treat any non-zero gap as an error.",
+      "Do not auto-compensate a gap by moving the body.",
+      "Record expected and actual gap separately; mismatch is SEAT-012.",
+      "A gap larger than maxAcceptedGapMm requires operator review."
+    ],
+    "controls": [
+      { "designator": "L1", "gapMm": 0.0254, "provenance": "0.0127 + 0.2126996 + (-0.2)" },
+      { "designator": "U1", "gapMm": 0.025399, "provenance": "0.0127 + 0.5626989 + (-0.55)" },
+      { "designator": "U4", "gapMm": 0.025399, "provenance": "0.0127 + 0.5626989 + (-0.55)" },
+      { "designator": "U6", "gapMm": 0.025399, "provenance": "0.0127 + 0.5626989 + (-0.55)" },
+      { "designator": "U10", "gapMm": 0.025399, "provenance": "0.0127 + 0.5626989 + (-0.55)" },
+      { "designator": "UA1", "gapMm": 0.025399, "provenance": "0.0127 + 1.10769908 + (-1.095)" },
+      { "designator": "UA2", "gapMm": 0.025399, "provenance": "0.0127 + 1.10769908 + (-1.095)" }
+    ]
+  },
+  "antiDoubleApplication": [
+    "Dz appears only in T_C->M.",
+    "StandoffHeight appears only inside validated gap provenance.",
+    "Component rotation is applied once, in R.",
+    "Board placement translation is applied once, in F_B -> F_W.",
+    "Unit conversion happens only in SolidWorksTransformConverter."
+  ],
+  "failClosed": [
+    {
+      "code": "SEAT-001",
+      "condition": "Unknown seating geometry",
+      "severity": "error",
+      "affected": "The designator whose faces cannot be resolved.",
+      "cause": "No planar face opposes the board normal, or the nearest face cannot be explained.",
+      "manualConfirmation": "Allowed for the exact component/revision/asset; stored as OperatorConfirmed.",
+      "preview": "Component shown as blocked with the diagnostic; no transform proposed.",
+      "sync": "Component skipped; assembly not mutated for it; no silent fallback."
+    },
+    {
+      "code": "SEAT-002",
+      "condition": "Ambiguous seating surfaces",
+      "severity": "error",
+      "affected": "Designator with two or more incompatible face clusters.",
+      "cause": "Multi-body or multi-model disagreement, or two candidate planes.",
+      "manualConfirmation": "Allowed with a scoped operator record that names the chosen surface.",
+      "preview": "Shows all candidate surfaces and the conflict.",
+      "sync": "Blocked for that component."
+    },
+    {
+      "code": "SEAT-003",
+      "condition": "Missing PCB surface reference",
+      "severity": "error",
+      "affected": "All components in the run.",
+      "cause": "Board thickness/outline/top or bottom Z unknown.",
+      "manualConfirmation": "Not allowed; fix the board data.",
+      "preview": "Run-level error; nothing proposed.",
+      "sync": "Run blocked."
+    },
+    {
+      "code": "SEAT-004",
+      "condition": "Invalid model transform",
+      "severity": "error",
+      "affected": "Designator/body.",
+      "cause": "Non-finite, non-rigid or degenerate matrix.",
+      "manualConfirmation": "Not allowed.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-005",
+      "condition": "Unknown coordinate system",
+      "severity": "error",
+      "affected": "Designator/body.",
+      "cause": "Frame or axis convention not in the contract.",
+      "manualConfirmation": "Not allowed.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-006",
+      "condition": "Incompatible units",
+      "severity": "error",
+      "affected": "Designator/body or run.",
+      "cause": "IU/mm/m mixed outside the single conversion boundary.",
+      "manualConfirmation": "Not allowed.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-007",
+      "condition": "STEP not proven to match the Altium model",
+      "severity": "error",
+      "affected": "Designator/body.",
+      "cause": "Asset hash or model hash mismatch; missing binding.",
+      "manualConfirmation": "Not allowed; re-export is required.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-008",
+      "condition": "Missing mandatory provenance",
+      "severity": "error",
+      "affected": "Designator/body.",
+      "cause": "No source for position, rotation, seating plane or gap.",
+      "manualConfirmation": "Not allowed until provenance is supplied.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-009",
+      "condition": "Residual exceeds category tolerance",
+      "severity": "error",
+      "affected": "Designator/body.",
+      "cause": "Seating solve cannot satisfy the surfaces.",
+      "manualConfirmation": "Allowed only as a scoped OperatorConfirmed decision, never as a tolerance change.",
+      "preview": "Shows residual and tolerance.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-010",
+      "condition": "Geometry unavailable",
+      "severity": "warning",
+      "affected": "Designator.",
+      "cause": "Seating metadata exists but no transferable body.",
+      "manualConfirmation": "Not needed.",
+      "preview": "Shown as metadata-only.",
+      "sync": "Occurrence/placement metadata retained; no body created; does not block the assembly."
+    },
+    {
+      "code": "SEAT-011",
+      "condition": "Geometryless occurrence",
+      "severity": "info",
+      "affected": "C3/C4/C5.",
+      "cause": "No 3D body by ECAD policy D-043.",
+      "manualConfirmation": "Not applicable.",
+      "preview": "Shown as Geometryless with identity.",
+      "sync": "No body, no retry loop; identity preserved."
+    },
+    {
+      "code": "SEAT-012",
+      "condition": "Physical gap mismatch",
+      "severity": "warning",
+      "affected": "Designator.",
+      "cause": "Measured gap differs from provenance.",
+      "manualConfirmation": "Allowed to confirm the measured value for that component.",
+      "preview": "Shows both values.",
+      "sync": "Blocked when the difference exceeds gapProvenanceTolerance; otherwise warning only."
+    },
+    {
+      "code": "SEAT-013",
+      "condition": "Multi-body/multi-model disagreement",
+      "severity": "error",
+      "affected": "Designator.",
+      "cause": "Bodies cannot share one rigid transform within tolerance.",
+      "manualConfirmation": "Scoped operator decision only.",
+      "preview": "Shows per-body candidates.",
+      "sync": "Blocked; never partially place a multi-body component."
+    },
+    {
+      "code": "SEAT-014",
+      "condition": "Side/projection mismatch",
+      "severity": "error",
+      "affected": "Designator.",
+      "cause": "Component side and body projection disagree.",
+      "manualConfirmation": "Not allowed.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    },
+    {
+      "code": "SEAT-015",
+      "condition": "Non-planar seating face",
+      "severity": "error",
+      "affected": "Designator/body.",
+      "cause": "Face fit exceeds planeFitTolerance.",
+      "manualConfirmation": "Not allowed; geometry must be re-exported.",
+      "preview": "Blocked.",
+      "sync": "Blocked."
+    }
+  ],
+  "manualConfirmation": {
+    "scope": "componentId + pcbRevision + assetSha256 + surfaceId.",
+    "stores": ["operator", "timestamp", "surfaceId", "reason", "beforeStatus", "afterStatus"],
+    "rules": [
+      "Never global.",
+      "Never changes a tolerance.",
+      "Never applies to a different asset or revision.",
+      "Visible in Preview and in the sidecar provenance.",
+      "Does not bypass SEAT-003/004/005/006/007/008."
+    ]
+  },
+  "acceptance": [
+    "130/130 components have a capability and a diagnostic set.",
+    "P1-P5/T1/J1/J2 reproduce BRIDGE-000146 within 1e-9 mm.",
+    "The seven gap components keep gap 0.0254 mm.",
+    "No rigid transform is produced from a bbox minimum or a Designator rule.",
+    "Every fail-closed case maps to a Preview and Sync behaviour.",
+    "Legacy and universal results are compared per component before any activation."
+  ]
+}

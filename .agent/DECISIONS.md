@@ -1979,3 +1979,50 @@ identity и не повод создавать тело.
 **Следствия.** `C3/C4/C5` остаются в 131 identity, не получают
 физического тела и не блокируют inventory. BRIDGE-000147 `Unknown` для
 них заменяется явным `Geometryless` в BRIDGE-000148.
+
+---
+
+## D-044 — Universal Altium-derived seating placement (migration plan)
+
+**Статус:** Proposed (planning only, BRIDGE-000149; production placement unchanged).
+
+**Контекст.** Текущий Top placement выводит Z как
+`boardTop + |StandoffHeight| + ModelState.Dz` плюс локальная геометрия
+модели. Это воспроизводит Altium для 130 компонентов, но не является
+seating contract: посадочная поверхность не измеряется, физический зазор
+0.0254 мм у семи компонентов не выражен явно, Bottom использует
+`RotX(180)` и calibration, Geometryless не является первоклассным
+статусом. BRIDGE-000147/000148 зафиксировали seating-статусы, но не
+механизм миграции.
+
+**Решение (план; активация отдельными PR).**
+
+1. Вводится `ComponentSeatingExtractor`, который получает посадочную
+   геометрию из фактически размещённой модели Altium и не использует
+   bbox-min или `StandoffHeight` как высоту.
+2. Вводится `UniversalSeatingPlacementTransformBuilder`, который решает
+   Z из посадочной плоскости и объявленного физического зазора:
+   Top `t_z = surfaceTop + gap - (R·p_seat).z`, Bottom
+   `t_z = surfaceBottom - gap - (R·p_seat).z`; X/Y и ориентация берутся
+   из Altium.
+3. Top и Bottom используют один математический контракт; различаются
+   только входные transforms и сторона, а не набор эвристик.
+4. `gapMm` и provenance — первоклассные поля. Зазор не округляется до
+   нуля и не компенсируется; расхождение — диагностика.
+5. Seating и geometry availability — независимые оси; Geometryless
+   следует D-043.
+6. Fail-closed per component: `Unknown`/`Blocked` останавливают только
+   этот компонент; Preview и Sync используют одну функцию решения.
+7. Миграция поэтапная: A shadow extraction, B shadow validation,
+   C controlled Top activation, D Bottom отдельным решением,
+   E legacy removal.
+8. `ReplaceReference` не используется; при необходимости — новая
+   Assembly и `AddComponents3`.
+
+**Следствия.** BRIDGE-000149 не меняет production placement, формулу,
+representation plan, `operator-placement-final.json`, Assembly, sidecar,
+PcbDoc и не активирует Bottom. План и контракты фиксируются в
+`.agent/calibrations/BRIDGE-000149/`. Открытые вопросы (фактический
+Bottom transform, Z модели, точность STEP-граней, ownership cleanup)
+перечислены в `open-questions.json` и блокируют соответствующие будущие
+PR, а не этот plan PR.

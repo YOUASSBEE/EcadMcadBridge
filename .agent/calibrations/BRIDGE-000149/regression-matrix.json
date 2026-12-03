@@ -1,0 +1,185 @@
+{
+  "schema": "ecad-mcad-bridge/br149-regression-matrix",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000149",
+  "status": "design",
+  "purpose": "Full regression matrix for the universal seating migration. It protects BRIDGE-000146 confirmed placement, the BRIDGE-000148 gap/Geometryless decisions and all 130 components.",
+  "baseline": {
+    "assembly": "BRIDGE-000146-Dev-board.SLDASM",
+    "assemblySha256": "89a803474e90bd7a74ade18aec2c0731a9a0376768c21563016dfe661470d407",
+    "sidecarSha256": "67e40b7db3717f58ebdcd91c740b0ef722f158d6bcdd7303b897ae2d6d495e10",
+    "operatorPlacementFinalSha256": "6ee034698965e57d1d8108fb110aa0a60bf46e83235ee364c238ecf6e05a6ad9",
+    "representationPlanSha256": "193edde68642fa44073abeadabe9df42641934793ade2880bb89259f1be3392a",
+    "pcbDocSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "entities": 130,
+    "identities": 131
+  },
+  "tolerancePolicy": {
+    "principle": "Each tolerance is derived from the precision of the source (Altium double metadata, STEP face fit, SOLIDWORKS API) and is documented here. No single arbitrary tolerance is applied to all groups.",
+    "values": {
+      "operatorControlMm": { "value": 1e-9, "why": "BRIDGE-000146 transforms are exact doubles; any drift is a contract regression." },
+      "gapProvenanceMm": { "value": 1e-6, "why": "gap is a sum of three Altium doubles; 1e-6 mm is above double noise and below physical relevance." },
+      "seatingResidualMm": { "value": 1e-5, "why": "STEP planar faces and tessellation fit; 10 nm is far below any manufacturing tolerance." },
+      "rotationBasis": { "value": 1e-9, "why": "rotation is reconstructed analytically, not measured." },
+      "thtP1toP5Mm": { "value": 1e-5, "why": "observed residual <= 7e-6 mm in BRIDGE-000147." },
+      "thtT1Mm": { "value": 0.025, "why": "observed residual <= 0.021 mm for 5 pins against 5 pads; pad/tip geometry is coarser." },
+      "bottomResearchMm": { "value": 1e-4, "why": "Bottom is design-only until the actual Altium flip is proven; 0.1 um is a research gate, not activation." },
+      "readbackMm": { "value": 1e-6, "why": "SOLIDWORKS MathTransform round-trip and insertion readback." }
+    }
+  },
+  "groups": [
+    {
+      "id": "controls-P1-P5",
+      "designators": ["P1", "P2", "P3", "P4", "P5"],
+      "count": 5,
+      "seating": "ValidatedWithMultipleSeatingSurfaces",
+      "checks": [
+        { "name": "componentZ", "expected": 0.75700118, "tolerance": "operatorControlMm" },
+        { "name": "seatingFaces", "expected": 2, "exact": true },
+        { "name": "contactZ", "expected": 0.80700118, "tolerance": "seatingResidualMm" },
+        { "name": "seatingResidual", "expected": 0, "tolerance": "seatingResidualMm" },
+        { "name": "thtLeadToPad", "expected": 0, "tolerance": "thtP1toP5Mm" },
+        { "name": "transformUnchanged", "expected": true, "exact": true }
+      ]
+    },
+    {
+      "id": "control-T1",
+      "designators": ["T1"],
+      "count": 1,
+      "seating": "Validated",
+      "checks": [
+        { "name": "componentZ", "expected": -0.59299882, "tolerance": "operatorControlMm" },
+        { "name": "seatingFaces", "expected": 1, "exact": true },
+        { "name": "contactZ", "expected": 0.80700118, "tolerance": "seatingResidualMm" },
+        { "name": "seatingResidual", "expected": 0, "tolerance": "seatingResidualMm" },
+        { "name": "thtPinsToPads", "pins": 5, "pads": 5, "expected": 0, "tolerance": "thtT1Mm" },
+        { "name": "transformUnchanged", "expected": true, "exact": true }
+      ]
+    },
+    {
+      "id": "control-U9",
+      "designators": ["U9"],
+      "count": 1,
+      "seating": "Validated",
+      "checks": [
+        { "name": "seatingFaces", "expected": 1, "exact": true },
+        { "name": "seatingResidual", "expected": 0, "tolerance": "seatingResidualMm" }
+      ]
+    },
+    {
+      "id": "subassemblies-J1-J2",
+      "designators": ["J1", "J2"],
+      "count": 2,
+      "checks": [
+        { "name": "componentZ", "expected": 0.80800194, "tolerance": "operatorControlMm" },
+        { "name": "transformUnchanged", "expected": true, "exact": true },
+        { "name": "identityPreserved", "expected": true, "exact": true }
+      ]
+    },
+    {
+      "id": "basic-models-L2-T2",
+      "designators": ["L2", "T2"],
+      "count": 2,
+      "seating": "SeatingAndGeometryValidated",
+      "geometryAvailability": "Available",
+      "checks": [
+        { "name": "seatingResidual", "expected": 0, "tolerance": "seatingResidualMm" },
+        { "name": "gapMm", "expected": 0, "tolerance": "gapProvenanceMm" },
+        { "name": "stepAssetPresent", "expected": true, "exact": true },
+        { "name": "stepAssetIsExactAltiumExport", "expected": true, "exact": true },
+        { "name": "substitutionUsed", "expected": false, "exact": true },
+        { "name": "assetSha256", "L2": "42e0aaa9...", "T2": "ec1ca084...", "exact": true }
+      ]
+    },
+    {
+      "id": "confirmed-physical-gap",
+      "designators": ["L1", "U1", "U4", "U6", "U10", "UA1", "UA2"],
+      "count": 7,
+      "seating": "ConfirmedPhysicalGap",
+      "checks": [
+        { "name": "gapMm", "expected": 0.0254, "tolerance": "gapProvenanceMm" },
+        { "name": "gapProvenance", "expected": "standoff + dz + localMin", "exact": true },
+        { "name": "gapCompensated", "expected": false, "exact": true },
+        { "name": "gapRoundedToZero", "expected": false, "exact": true },
+        { "name": "transformUnchanged", "expected": true, "exact": true }
+      ],
+      "rows": [
+        { "designator": "L1", "standoff": 0.0127, "dz": 0.2126996, "localMin": -0.2, "gap": 0.0254 },
+        { "designator": "U1", "standoff": 0.0127, "dz": 0.5626989, "localMin": -0.55, "gap": 0.025399 },
+        { "designator": "U4", "standoff": 0.0127, "dz": 0.5626989, "localMin": -0.55, "gap": 0.025399 },
+        { "designator": "U6", "standoff": 0.0127, "dz": 0.5626989, "localMin": -0.55, "gap": 0.025399 },
+        { "designator": "U10", "standoff": 0.0127, "dz": 0.5626989, "localMin": -0.55, "gap": 0.025399 },
+        { "designator": "UA1", "standoff": 0.0127, "dz": 1.10769908, "localMin": -1.095, "gap": 0.025399 },
+        { "designator": "UA2", "standoff": 0.0127, "dz": 1.10769908, "localMin": -1.095, "gap": 0.025399 }
+      ]
+    },
+    {
+      "id": "multiple-seating-surfaces",
+      "count": 116,
+      "seating": "ValidatedWithMultipleSeatingSurfaces",
+      "includes": ["P1-P5", "18 Bottom"],
+      "checks": [
+        { "name": "explicitStatus", "expected": true, "exact": true },
+        { "name": "surfaceCount", "expected": ">=2", "exact": true },
+        { "name": "allPrimarySurfacesAtContactPlane", "expected": true, "tolerance": "seatingResidualMm" },
+        { "name": "surfacesCollapsed", "expected": false, "exact": true },
+        { "name": "orientationMatchesAltium", "expected": true, "tolerance": "rotationBasis" }
+      ],
+      "note": "The 116 include the 18 Bottom components; Bottom stays ValidatedWithMultipleSeatingSurfaces with production disabled."
+    },
+    {
+      "id": "bottom",
+      "designators": ["C34", "C35", "C36", "C37", "D9", "R43", "R44", "R45", "R46", "R47", "R48", "R49", "R50", "R51", "R52", "R53", "U11", "U12"],
+      "count": 18,
+      "seating": "ValidatedWithMultipleSeatingSurfaces",
+      "productionEnabled": false,
+      "checks": [
+        { "name": "sameContractAsTop", "expected": true, "exact": true },
+        { "name": "simplifiedMirrorUsed", "expected": false, "exact": true },
+        { "name": "rotationMatchesActualAltiumFlip", "expected": "design-only until OQ-01", "exact": true },
+        { "name": "placementMetadataOnly", "expected": true, "exact": true }
+      ]
+    },
+    {
+      "id": "geometryless",
+      "designators": ["C3", "C4", "C5"],
+      "count": 3,
+      "seatingStatus": "NotApplicable",
+      "geometryAvailability": "Geometryless",
+      "checks": [
+        { "name": "componentIdPreserved", "expected": true, "exact": true },
+        { "name": "designatorPreserved", "expected": true, "exact": true },
+        { "name": "footprintPreserved", "expected": true, "exact": true },
+        { "name": "positionRotationSidePreserved", "expected": true, "exact": true },
+        { "name": "bridgeOccurrenceIdPreserved", "expected": true, "exact": true },
+        { "name": "solidBodyCount", "expected": 0, "exact": true },
+        { "name": "syntheticGeometryCreated", "expected": false, "exact": true },
+        { "name": "syncRetryLoop", "expected": false, "exact": true }
+      ]
+    }
+  ],
+  "crossCutting": [
+    { "name": "componentCoverage", "expected": 130, "exact": true },
+    { "name": "topCount", "expected": 112, "exact": true },
+    { "name": "bottomCount", "expected": 18, "exact": true },
+    { "name": "entities", "expected": 130, "exact": true },
+    { "name": "identities", "expected": 131, "exact": true },
+    { "name": "allowedStatuses", "expected": ["Validated", "ValidatedWithMultipleSeatingSurfaces", "ConfirmedPhysicalGap", "SeatingAndGeometryValidated", "Geometryless", "OperatorConfirmed", "NotApplicable"], "note": "Unknown/Blocked must be zero for the accepted fixture." },
+    { "name": "unknownOrBlocked", "expected": 0, "exact": true },
+    { "name": "unjustifiedTransformCorrections", "expected": 0, "exact": true },
+    { "name": "syntheticGeometry", "expected": 0, "exact": true },
+    { "name": "saveReopenIdentity", "expected": "131/131", "exact": true },
+    { "name": "repeatSyncNoOp", "expected": true, "exact": true },
+    { "name": "sourceArtifactsUnchanged", "expected": true, "exact": true, "hashes": ["pcbDocSha256", "assemblySha256", "sidecarSha256", "operatorPlacementFinalSha256", "representationPlanSha256"] }
+  ],
+  "executionOrder": [
+    "Static contracts and unit tests (no CAD).",
+    "Shadow extraction on the existing package (no Assembly).",
+    "Shadow transform on the 130 and comparison with BRIDGE-000146/147/148 fixtures.",
+    "Preview-only comparison.",
+    "Activation on a copy of the Assembly, Save/Reopen.",
+    "Repeat Sync NoOp.",
+    "Only then production flag."
+  ],
+  "failureHandling": "Any group failure blocks activation, not the whole plan. A failing component is reported with its diagnostic code; tolerances are never relaxed to pass."
+}
