@@ -8,10 +8,10 @@ using Xunit;
 namespace EcadMcadBridge.Altium.Tests;
 
 /// <summary>
-/// BRIDGE-000053: Top-only selected-package workflow orchestration.
+/// BRIDGE-000053: two-sided selected-package workflow orchestration.
 /// All CAD boundaries are delegate seams; the real SDK adapters stay outside these tests.
 /// </summary>
-public sealed class TopOnlyWorkflowTests
+public sealed class TwoSidedWorkflowTests
 {
     private static readonly ModelTestSnapshot.ComponentSeed Top1 =
         ModelTestSnapshot.Seed("component-1", "R1", side: BoardSide.Top);
@@ -23,7 +23,7 @@ public sealed class TopOnlyWorkflowTests
         ModelTestSnapshot.Seed("component-3", "C1", side: BoardSide.Bottom);
 
     [Fact]
-    public void SuccessfulExport_SelectsExportsAndVerifiesOnlyTopComponents()
+    public void SuccessfulExport_SelectsExportsAndVerifiesBothSides()
     {
         var counts = new BoundaryCounts();
         var requests = new List<ExportPackageWriteRequest>();
@@ -33,17 +33,16 @@ public sealed class TopOnlyWorkflowTests
             counts,
             writerCallback: (request, _) => requests.Add(request));
 
-        var result = pipeline.Execute("top-success");
+        var result = pipeline.Execute("two-sided-success");
 
         Assert.Equal(ExportRequestStatus.Completed, result.Outcome.Status);
         Assert.Equal((1, 1, 1, 1, 1, 1, 1, 1), counts.Values());
         var request = Assert.Single(requests);
-        AssertTopOnly(request, Top1.Id);
+        AssertTwoSided(request, Top1.Id, Bottom1.Id);
         Assert.NotNull(result.Selection);
         Assert.Equal(2, result.Selection!.Selected.Count);
-        Assert.Equal(new[] { "R1" }, result.Selection.Exported.Select(item => item.Reference));
-        Assert.Contains(result.Selection.Skipped, item =>
-            item.Reference == "C1" && item.Reason.Contains("Top", StringComparison.Ordinal));
+        Assert.Equal(new[] { "R1", "C1" }, result.Selection.Exported.Select(item => item.Reference));
+        Assert.Empty(result.Selection.Skipped);
         Assert.NotNull(result.Outcome.InvocationId);
     }
 
@@ -52,14 +51,14 @@ public sealed class TopOnlyWorkflowTests
     {
         var counts = new BoundaryCounts();
         var pipeline = CreatePipeline(
-            Array.Empty<TopOnlySelectionCandidate>(),
+            Array.Empty<TwoSidedSelectionCandidate>(),
             new[] { Top1, Bottom1 },
             counts);
 
         var result = pipeline.Execute("empty-selection");
 
         Assert.Equal(ExportRequestStatus.GateRejected, result.Outcome.Status);
-        Assert.Contains("Top-only contract", result.Message, StringComparison.Ordinal);
+        Assert.Contains("two-sided contract", result.Message, StringComparison.Ordinal);
         Assert.Equal(1, counts.Gate);
         Assert.Equal(1, counts.Snapshot);
         Assert.Equal(0, counts.PackageRoot);
@@ -70,24 +69,26 @@ public sealed class TopOnlyWorkflowTests
     }
 
     [Fact]
-    public void BottomOnlySelection_RejectsWithoutExport()
+    public void BottomOnlySelection_ExportsBottomComponents()
     {
         var counts = new BoundaryCounts();
+        var requests = new List<ExportPackageWriteRequest>();
         var pipeline = CreatePipeline(
             new[] { Candidate(Bottom1) },
             new[] { Top1, Bottom1 },
-            counts);
+            counts,
+            writerCallback: (request, _) => requests.Add(request));
 
         var result = pipeline.Execute("bottom-only");
 
-        Assert.Equal(ExportRequestStatus.GateRejected, result.Outcome.Status);
-        Assert.Equal(0, counts.Writer);
-        Assert.Contains(result.Selection!.Skipped, item =>
-            item.Reference == "C1" && item.Reason == "Only Top component side is supported.");
+        Assert.Equal(ExportRequestStatus.Completed, result.Outcome.Status);
+        Assert.Equal(1, counts.Writer);
+        Assert.Empty(result.Selection!.Skipped);
+        AssertTwoSided(Assert.Single(requests), Bottom1.Id);
     }
 
     [Fact]
-    public void MixedTopAndBottom_ExportsTopAndSkipsBottomWithReason()
+    public void MixedTopAndBottom_ExportsBothSides()
     {
         var counts = new BoundaryCounts();
         var requests = new List<ExportPackageWriteRequest>();
@@ -100,9 +101,9 @@ public sealed class TopOnlyWorkflowTests
         var result = pipeline.Execute("mixed");
 
         Assert.Equal(ExportRequestStatus.Completed, result.Outcome.Status);
-        Assert.Equal(new[] { "R1", "R2" }, result.Selection!.Exported.Select(item => item.Reference));
-        Assert.Equal(new[] { "C1" }, result.Selection.Skipped.Select(item => item.Reference));
-        AssertTopOnly(Assert.Single(requests), Top1.Id, Top2.Id);
+        Assert.Equal(new[] { "R1", "C1", "R2" }, result.Selection!.Exported.Select(item => item.Reference));
+        Assert.Empty(result.Selection.Skipped);
+        AssertTwoSided(Assert.Single(requests), Top1.Id, Bottom1.Id, Top2.Id);
     }
 
     [Fact]
@@ -144,7 +145,7 @@ public sealed class TopOnlyWorkflowTests
     }
 
     [Fact]
-    public void MissingModel_IsSkippedWhileOtherTopComponentIsExported()
+    public void MissingModel_IsKeptInInventoryWhileOtherComponentIsExported()
     {
         var counts = new BoundaryCounts();
         var requests = new List<ExportPackageWriteRequest>();
@@ -157,10 +158,26 @@ public sealed class TopOnlyWorkflowTests
         var result = pipeline.Execute("missing-model");
 
         Assert.Equal(ExportRequestStatus.Completed, result.Outcome.Status);
+        Assert.Equal(new[] { "R1", "R2" }, result.Selection!.Exported.Select(item => item.Reference));
+        Assert.Empty(result.Selection.Skipped);
+        AssertTwoSided(Assert.Single(requests), Top1.Id, Top2.Id);
+    }
+
+    [Fact]
+    public void UnknownBodyProjection_IsSkippedWithReason()
+    {
+        var counts = new BoundaryCounts();
+        var pipeline = CreatePipeline(
+            new[] { Candidate(Top1, bodyProjectionsValid: false), Candidate(Top2) },
+            new[] { Top1, Top2, Bottom1 },
+            counts);
+
+        var result = pipeline.Execute("unknown-projection");
+
+        Assert.Equal(ExportRequestStatus.Completed, result.Outcome.Status);
         Assert.Equal(new[] { "R2" }, result.Selection!.Exported.Select(item => item.Reference));
         Assert.Contains(result.Selection.Skipped, item =>
-            item.Reference == "R1" && item.Reason.Contains("model", StringComparison.OrdinalIgnoreCase));
-        AssertTopOnly(Assert.Single(requests), Top2.Id);
+            item.Reference == "R1" && item.Reason.Contains("projection", StringComparison.OrdinalIgnoreCase));
     }
 
     [Fact]
@@ -178,7 +195,7 @@ public sealed class TopOnlyWorkflowTests
 
         Assert.Equal(ExportRequestStatus.Completed, result.Outcome.Status);
         Assert.Empty(result.Selection!.Skipped);
-        AssertTopOnly(Assert.Single(requests), Top1.Id, Top2.Id);
+        AssertTwoSided(Assert.Single(requests), Top1.Id, Top2.Id);
     }
 
     [Fact]
@@ -205,8 +222,8 @@ public sealed class TopOnlyWorkflowTests
         Assert.NotEqual(first.Outcome.CorrelationId, second.Outcome.CorrelationId);
         Assert.NotEqual(first.Outcome.InvocationId, second.Outcome.InvocationId);
         Assert.Equal(2, requests.Count);
-        AssertTopOnly(requests[0], Top1.Id);
-        AssertTopOnly(requests[1], Top1.Id);
+        AssertTwoSided(requests[0], Top1.Id, Bottom1.Id);
+        AssertTwoSided(requests[1], Top1.Id, Bottom1.Id);
         Assert.Equal(2, invocations.Select(item => item.InvocationId).Distinct(StringComparer.Ordinal).Count());
     }
 
@@ -367,11 +384,11 @@ public sealed class TopOnlyWorkflowTests
     }
 
     [Fact]
-    public void PackageVerifier_AcceptsVerifiedTopOnlyReadback()
+    public void PackageVerifier_AcceptsVerifiedTwoSidedReadback()
     {
         using var temp = new TestTempDirectory();
         var source = Snapshot(new[] { Top1, Bottom1 });
-        var filtered = TopOnlySnapshotBuilder.Filter(source, new HashSet<string> { Top1.Id });
+        var filtered = TwoSidedSnapshotBuilder.Filter(source, new HashSet<string> { Top1.Id, Bottom1.Id });
         var written = ExchangePackageWriter.Write(
             temp.Path,
             filtered.Snapshot,
@@ -382,16 +399,15 @@ public sealed class TopOnlyWorkflowTests
         var read = ExchangePackageReader.Read(written.PackageDirectory!);
 
         Assert.True(read.IsSuccess, string.Join("; ", read.Errors.Select(item => item.Message)));
-        Assert.Null(TopOnlyPackageVerifier.Verify(read, filtered.Snapshot));
-        Assert.All(read.Snapshot!.Components, component =>
-            Assert.Equal(BoardSide.Top, component.Placement.Side));
-        Assert.DoesNotContain(
-            read.Models!.Components.SelectMany(component => component.Bodies),
-            body => body.BodyProjection != ComponentBodyProjection.Top);
+        Assert.Null(TwoSidedPackageVerifier.Verify(read, filtered.Snapshot));
+        Assert.Contains(read.Snapshot!.Components, component =>
+            component.Placement.Side == BoardSide.Top);
+        Assert.Contains(read.Snapshot.Components, component =>
+            component.Placement.Side == BoardSide.Bottom);
     }
 
     [Fact]
-    public void PackageVerifier_RejectsReadbackContainingBottomComponent()
+    public void PackageVerifier_RejectsReadbackOutsideSelection()
     {
         using var temp = new TestTempDirectory();
         var source = Snapshot(new[] { Top1, Bottom1 });
@@ -403,10 +419,10 @@ public sealed class TopOnlyWorkflowTests
 
         Assert.True(written.IsSuccess, string.Join("; ", written.Errors.Select(item => item.Message)));
         var read = ExchangePackageReader.Read(written.PackageDirectory!);
-        var expected = TopOnlySnapshotBuilder.Filter(source, new HashSet<string> { Top1.Id }).Snapshot;
+        var expected = TwoSidedSnapshotBuilder.Filter(source, new HashSet<string> { Top1.Id }).Snapshot;
 
         Assert.True(read.IsSuccess, string.Join("; ", read.Errors.Select(item => item.Message)));
-        var error = TopOnlyPackageVerifier.Verify(read, expected);
+        var error = TwoSidedPackageVerifier.Verify(read, expected);
 
         Assert.NotNull(error);
         Assert.Contains("differ", error!, StringComparison.Ordinal);
@@ -459,11 +475,11 @@ public sealed class TopOnlyWorkflowTests
         Capabilities = Array.Empty<string>(),
     };
 
-    private static TopOnlySelectionCandidate Candidate(
+    private static TwoSidedSelectionCandidate Candidate(
         ModelTestSnapshot.ComponentSeed seed,
         bool ownershipAvailable = true,
         bool bodyInventoryReadable = true,
-        bool bodyTopOnly = true,
+        bool bodyProjectionsValid = true,
         bool modelAvailable = true) =>
         new(
             seed.Designator,
@@ -477,10 +493,10 @@ public sealed class TopOnlyWorkflowTests
                 seed.Side),
             ownershipAvailable,
             bodyInventoryReadable,
-            bodyTopOnly,
+            bodyProjectionsValid,
             modelAvailable);
 
-    private static void AssertTopOnly(ExportPackageWriteRequest request, params string[] expectedIds)
+    private static void AssertTwoSided(ExportPackageWriteRequest request, params string[] expectedIds)
     {
         var expected = expectedIds.OrderBy(id => id, StringComparer.Ordinal).ToArray();
         Assert.Equal(expected, request.Snapshot.Snapshot.Components
@@ -489,14 +505,17 @@ public sealed class TopOnlyWorkflowTests
         Assert.Equal(expected, request.Model.Request.Components
             .Select(component => component.ComponentId)
             .OrderBy(id => id, StringComparer.Ordinal));
-        Assert.DoesNotContain(request.Snapshot.Snapshot.Components, component =>
-            component.Placement.Side != BoardSide.Top);
-        Assert.DoesNotContain(request.Model.Request.Components.SelectMany(component => component.Bodies), body =>
-            body.BodyProjection != ComponentBodyProjection.Top);
+        Assert.Equal(expected.Length, request.Snapshot.Snapshot.Components
+            .Select(component => component.Id)
+            .Distinct(StringComparer.Ordinal)
+            .Count());
+        Assert.DoesNotContain(
+            request.Model.Request.Components.SelectMany(component => component.Bodies),
+            body => body.BodyProjection is not (ComponentBodyProjection.Top or ComponentBodyProjection.Bottom));
     }
 
     private static ExportRequestPipeline CreatePipeline(
-        IReadOnlyList<TopOnlySelectionCandidate> candidates,
+        IReadOnlyList<TwoSidedSelectionCandidate> candidates,
         IReadOnlyList<ModelTestSnapshot.ComponentSeed> seeds,
         BoundaryCounts counts,
         LogSink? sink = null,
@@ -553,7 +572,7 @@ public sealed class TopOnlyWorkflowTests
             },
             Array.Empty<string>(),
             sink.Write,
-            snapshot => TopOnlySelectionFilter.Apply(snapshot, candidates));
+            snapshot => TwoSidedSelectionFilter.Apply(snapshot, candidates));
         return pipeline;
     }
 
@@ -595,6 +614,7 @@ public sealed class TopOnlyWorkflowTests
                         BodyProjection = component.Placement.Side == BoardSide.Top
                             ? ComponentBodyProjection.Top
                             : ComponentBodyProjection.Bottom,
+                        AssetAcquisition = ComponentModelAssetAcquisition.NotAcquired,
                     },
                 },
             })

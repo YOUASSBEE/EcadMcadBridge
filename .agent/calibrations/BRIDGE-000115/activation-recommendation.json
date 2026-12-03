@@ -1,0 +1,40 @@
+{
+  "schema": "ecad-mcad-bridge/bottom-activation-recommendation",
+  "schemaVersion": "1.0.0",
+  "status": "recommend-review-not-activated",
+  "activationPerformed": false,
+  "scope": {
+    "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+    "sourceDocumentSha256": "0b3d67b6144aa7d766c850daa797287319ca17aab8345be4557bd0d8807d167f",
+    "footprints": ["CAP 0402_1005", "RES 0402_1005", "SOD323", "WDFN-8(2x2)"],
+    "bottomComponents": 18,
+    "expectedRequestCount": 18,
+    "preflightRequestCount": 18,
+    "preflightPlanValid": true
+  },
+  "evidence": {
+    "schema2Records": 4,
+    "schema2RecordIds": {
+      "CAP 0402_1005": "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+      "RES 0402_1005": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "SOD323": "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+      "WDFN-8(2x2)": "e1c4eb72341b0f9d791a7d7fd4a133531bfeebf0cf54566f1e7baaad239d0656"
+    },
+    "maxLandmarkResidualMm": 0.00000512,
+    "maxReopenResidualMm": 0.00000512,
+    "namedLandmarks": 8,
+    "topRegressionMaxResidualMm": 0.00000512,
+    "bottomContractMaxResidualMm": 0.0000042429,
+    "allBottomEligible": true
+  },
+  "requirementsBeforeActivation": [
+    "Review and accept schema 2.0.0 and the body-centre transform contract.",
+    "Decide whether package-level PcbLib identity must be exported/matched at runtime; currently the catalog validates the PcbLib SHA but the package does not carry it.",
+    "Add named STEP vertex/feature landmarks where the supported API exposes stable IDs; current evidence uses eight extremal body-box corners.",
+    "Run a separate production acceptance task with Top regression, Bottom fail-closed regression, save/reopen, and a controlled production assembly.",
+    "Explicitly approve enabling the Bottom placement policy; the current default is disabled."
+  ],
+  "productionDefault": "disabled",
+  "globalD024Acceptance": "unchanged",
+  "note": "This file is a recommendation only. SW-PLC-006/007 remain the fail-closed production behavior until a separate operator decision."
+}
