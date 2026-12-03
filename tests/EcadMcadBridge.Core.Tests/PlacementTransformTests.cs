@@ -537,7 +537,7 @@ public sealed class PlacementTransformTests
     }
 
     [Fact]
-    public void Top_DuplicateNegativeStandoffAndDzIsAppliedOnce()
+    public void Top_DuplicateNegativeStandoffAndDzKeepsModelOffset()
     {
         var result = PlacementTransformBuilder.Build(CreateRequest(
             new Vector2Mm(27.4, 52.8),
@@ -549,7 +549,7 @@ public sealed class PlacementTransformTests
             standoff: -1.38729974));
 
         Assert.True(result.IsSupported);
-        Assert.Equal(1.38729974, result.Transform!.Value[2, 3], precision: 9);
+        Assert.Equal(0.0, result.Transform!.Value[2, 3], precision: 9);
     }
 
     [Fact]

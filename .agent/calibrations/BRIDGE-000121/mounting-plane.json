@@ -1,0 +1,208 @@
+{
+  "schema": "ecad-mcad-bridge/tht-mounting-plane",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000121",
+  "pcbTopSurfaceMm": 0.80700118,
+  "pcbThicknessMm": 1.61400236,
+  "contract": {
+    "pcbMountingSurface": "BoardSnapshot.Properties.Thickness / 2 (top surface)",
+    "componentMountingPlane": "Lowest structural body of the STEP representation",
+    "housingGeometry": "Structural bodies with XY footprint area >= 30 mm2",
+    "leadGeometry": "Small bodies and STEP contact bodies"
+  },
+  "result": "All six housings mounted on the PCB top surface (0.000 mm clearance).",
+  "components": [
+    {
+      "designator": "T1",
+      "componentId": "altium:component:SEHXEQAG",
+      "footprint": null,
+      "stepSha256": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+      "standoffHeightMm": -1.38729974,
+      "modelDzMm": -1.38729974,
+      "modelOriginLocalZMm": 0.0,
+      "mountingPlaneLocalZMm": -0.0,
+      "housingHeightMm": 2.95,
+      "before119": {
+        "bodyBottomZmm": -1.9675983000000004,
+        "bodyBottomRelativeToPcbTopMm": -2.774599
+      },
+      "before120": {
+        "bodyBottomZmm": 2.194301,
+        "bodyBottomRelativeToPcbTopMm": 1.3873
+      },
+      "after121": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 6.707001
+      },
+      "smallBodiesAfter121": {
+        "minZ": 1.070639,
+        "maxZ": 5.587958,
+        "count": 5
+      },
+      "mountingPlaneStatus": "ConfirmedByBodyGeometry",
+      "leadGeometryStatus": "ProvenanceIncomplete",
+      "leadGeometryNote": "Contact/pin bodies are present, but the STEP places them above the housing bottom; no part of the model extends below the PCB after mounting. Pad hole geometry is not present in the package snapshot, so lead-to-hole alignment cannot be proven."
+    },
+    {
+      "designator": "P1",
+      "componentId": "altium:component:ONSBUKYD",
+      "footprint": null,
+      "stepSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "modelOriginLocalZMm": 0.0,
+      "mountingPlaneLocalZMm": -3.95,
+      "housingHeightMm": 12.5,
+      "before119": {
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9
+      },
+      "before120": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0
+      },
+      "after121": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001
+      },
+      "smallBodiesAfter121": {
+        "minZ": 7.307001,
+        "maxZ": 11.507377,
+        "count": 15
+      },
+      "mountingPlaneStatus": "ConfirmedByBodyGeometry",
+      "leadGeometryStatus": "ProvenanceIncomplete",
+      "leadGeometryNote": "Contact/pin bodies are present, but the STEP places them above the housing bottom; no part of the model extends below the PCB after mounting. Pad hole geometry is not present in the package snapshot, so lead-to-hole alignment cannot be proven."
+    },
+    {
+      "designator": "P2",
+      "componentId": "altium:component:AWBUJNMD",
+      "footprint": null,
+      "stepSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "modelOriginLocalZMm": 0.0,
+      "mountingPlaneLocalZMm": -3.95,
+      "housingHeightMm": 12.5,
+      "before119": {
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9
+      },
+      "before120": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0
+      },
+      "after121": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001
+      },
+      "smallBodiesAfter121": {
+        "minZ": 7.307001,
+        "maxZ": 11.507377,
+        "count": 15
+      },
+      "mountingPlaneStatus": "ConfirmedByBodyGeometry",
+      "leadGeometryStatus": "ProvenanceIncomplete",
+      "leadGeometryNote": "Contact/pin bodies are present, but the STEP places them above the housing bottom; no part of the model extends below the PCB after mounting. Pad hole geometry is not present in the package snapshot, so lead-to-hole alignment cannot be proven."
+    },
+    {
+      "designator": "P3",
+      "componentId": "altium:component:POUJSYOF",
+      "footprint": null,
+      "stepSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "modelOriginLocalZMm": 0.0,
+      "mountingPlaneLocalZMm": -3.95,
+      "housingHeightMm": 12.5,
+      "before119": {
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9
+      },
+      "before120": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0
+      },
+      "after121": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001
+      },
+      "smallBodiesAfter121": {
+        "minZ": 7.307001,
+        "maxZ": 11.507377,
+        "count": 15
+      },
+      "mountingPlaneStatus": "ConfirmedByBodyGeometry",
+      "leadGeometryStatus": "ProvenanceIncomplete",
+      "leadGeometryNote": "Contact/pin bodies are present, but the STEP places them above the housing bottom; no part of the model extends below the PCB after mounting. Pad hole geometry is not present in the package snapshot, so lead-to-hole alignment cannot be proven."
+    },
+    {
+      "designator": "P4",
+      "componentId": "altium:component:CUMNEHBW",
+      "footprint": null,
+      "stepSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "modelOriginLocalZMm": 0.0,
+      "mountingPlaneLocalZMm": -3.95,
+      "housingHeightMm": 12.5,
+      "before119": {
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9
+      },
+      "before120": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0
+      },
+      "after121": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001
+      },
+      "smallBodiesAfter121": {
+        "minZ": 7.307001,
+        "maxZ": 11.507377,
+        "count": 15
+      },
+      "mountingPlaneStatus": "ConfirmedByBodyGeometry",
+      "leadGeometryStatus": "ProvenanceIncomplete",
+      "leadGeometryNote": "Contact/pin bodies are present, but the STEP places them above the housing bottom; no part of the model extends below the PCB after mounting. Pad hole geometry is not present in the package snapshot, so lead-to-hole alignment cannot be proven."
+    },
+    {
+      "designator": "P5",
+      "componentId": "altium:component:IHSIWDUT",
+      "footprint": null,
+      "stepSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "standoffHeightMm": -3.9499997199999997,
+      "modelDzMm": 0,
+      "modelOriginLocalZMm": 0.0,
+      "mountingPlaneLocalZMm": -3.95,
+      "housingHeightMm": 12.5,
+      "before119": {
+        "bodyBottomZmm": -7.09299854,
+        "bodyBottomRelativeToPcbTopMm": -7.9
+      },
+      "before120": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0
+      },
+      "after121": {
+        "bodyBottomZmm": 0.807001,
+        "bodyBottomRelativeToPcbTopMm": 0,
+        "bodyTopZmm": 13.307001
+      },
+      "smallBodiesAfter121": {
+        "minZ": 7.307001,
+        "maxZ": 11.507377,
+        "count": 15
+      },
+      "mountingPlaneStatus": "ConfirmedByBodyGeometry",
+      "leadGeometryStatus": "ProvenanceIncomplete",
+      "leadGeometryNote": "Contact/pin bodies are present, but the STEP places them above the housing bottom; no part of the model extends below the PCB after mounting. Pad hole geometry is not present in the package snapshot, so lead-to-hole alignment cannot be proven."
+    }
+  ]
+}

@@ -144,16 +144,12 @@ public static class PlacementTransformBuilder
     /// <summary>
     /// Top-side standoff is a clearance above the board surface. A negative source value means the
     /// model origin is below the body, not that the body may be pushed into the board, so its
-    /// magnitude is used.
+    /// magnitude is used. The model-state Dz remains an independent model offset and is not
+    /// discarded when it happens to equal the standoff.
     /// </summary>
     private static double TopStandoffMm(double standoffMm) => Math.Abs(standoffMm);
 
-    /// <summary>
-    /// Some exporters repeat the negative standoff in the model-state Dz. Applying both would
-    /// double the vertical offset, so an exact duplicate is applied once.
-    /// </summary>
-    private static double TopModelDzMm(double standoffMm, double modelDzMm) =>
-        standoffMm < 0 && Math.Abs(modelDzMm - standoffMm) <= 1e-6 ? 0 : modelDzMm;
+    private static double TopModelDzMm(double standoffMm, double modelDzMm) => modelDzMm;
 
     private static PlacementTransformResult BuildBottom(
         PlacementTransformRequest request,
