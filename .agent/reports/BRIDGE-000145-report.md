@@ -8,7 +8,7 @@ created: 2026-12-04T17:00:00+03:00
 updated: 2026-12-04T18:30:00+03:00
 base: source
 branch: agent/BRIDGE-000145-persistent-asset-migration
-commit: PENDING
+commit: 194eef5
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/106
 related: [BRIDGE-000144, BRIDGE-000143, BRIDGE-000141, BRIDGE-000138, BRIDGE-000136, BRIDGE-000119]
 ---
@@ -234,7 +234,7 @@ Production-код не менялся.
 ## 13. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000145-persistent-asset-migration`.
-- Implementation commit: будет указан после push.
+- Implementation commit: `194eef5`.
 - PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/106 (base `source`).
 - Ветка стоит поверх BRIDGE-000144 (PR #105); merge не выполнялся.
 
