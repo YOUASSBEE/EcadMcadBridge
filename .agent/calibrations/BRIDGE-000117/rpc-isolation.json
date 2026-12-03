@@ -1,0 +1,35 @@
+{
+  "schema": "ecad-mcad-bridge/rpc-isolation",
+  "schemaVersion": "1.0.0",
+  "previousFailure": {
+    "bridgeTask": "BRIDGE-000116",
+    "stage": "mass exact-STEP asset import",
+    "error": "RPC_E_SERVERFAULT (0x80010105) at ISldWorks.LoadFile4",
+    "sessionMemoryMb": 7075,
+    "comCallsStopped": true,
+    "processTerminated": false
+  },
+  "currentProbe": {
+    "connect": "SolidWorksConnection.TryConnect succeeded",
+    "version": "34.3.2",
+    "individualImports": 30,
+    "rpcFaults": 0,
+    "loadFailures": 1,
+    "loadFailureAsset": "1fe0daeb4fe157e9a87ae713c299c39201330c0c73bd8f86c06a0f0940c0a49c.step (C4)",
+    "loadFailureReason": "LoadFile4 returned null; asset is an empty/placeholder STEP",
+    "memoryBeforeMb": 73,
+    "memoryAfterMb": 342,
+    "sequence": "control solid asset, 8 problem assets one by one, remaining solid assets one by one",
+    "fullAssemblyPerformed": false,
+    "massImportPerformed": false
+  },
+  "conclusion": {
+    "reproduced": false,
+    "localizedToSpecificAsset": false,
+    "narrowedTo": "The previous RPC fault was not reproduced by individual imports in the current session. It is consistent with a session-state/sequence or prior mass-import/memory condition, not a defect of one STEP asset.",
+    "remainingLimitation": "The full 130-occurrence assembly mass-import path was not retried in this task. Individual asset imports are stable; a controlled full-assembly retry remains a separate requirement.",
+    "rpcRecoveryAttempted": false,
+    "processTerminated": false,
+    "userDocumentsClosed": false
+  }
+}

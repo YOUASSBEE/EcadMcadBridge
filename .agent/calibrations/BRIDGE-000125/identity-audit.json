@@ -1,0 +1,41 @@
+{
+  "schema": "ecad-mcad-bridge/tht-identity-audit",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000125",
+  "packageId": "ca3b23f2-7d3a-4a00-8252-9618124c7e89",
+  "components": [
+    {
+      "designator": "T1",
+      "boardComment": "MDM15-1V05M",
+      "boardFootprint": "MDM15-1V05M",
+      "taskIdentity": "PA0173NL",
+      "stepProducts": [
+        "mdm15-1v05m_trans",
+        "Prim_4L_top",
+        "Output pin trans prim",
+        "Output pin trans sec",
+        "ER14.5-3-7",
+        "Prim_4L_bot",
+        "Sec_6L"
+      ],
+      "padCount": 5,
+      "padsWithHole": 5,
+      "identityMatch": false,
+      "reason": "Board part is MDM15-1V05M, not PA0173NL. PA0173NL is an SMT gate-drive transformer; the board T1 has 5 through-hole pads."
+    },
+    {
+      "designator": "P1-P5",
+      "boardComment": "WJ124-3.81-02P-14-00A",
+      "boardFootprint": "CONN-TH_2P-P3.81",
+      "taskIdentity": "KF128",
+      "stepProducts": [
+        "CONN-TH_2P_L7.4-W7.6-P3.81"
+      ],
+      "padCountPerComponent": 2,
+      "padsWithHolePerComponent": 2,
+      "identityMatch": false,
+      "reason": "Board part is KANGNEX WJ124-3.81-02P-14-00A; STEP product is a generic KF128 model. 15 contact fragments are not 15 pins."
+    }
+  ],
+  "result": "Blocked"
+}

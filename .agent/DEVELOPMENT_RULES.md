@@ -200,6 +200,10 @@ tests/
 - Catalog 1.2.0 зарезервирован, но не реализован; текущий writer остаётся на
   1.1.0, API ledger и Exchange Package не меняются. SOLIDWORKS builder продолжает
   отклонять Bottom и projection mismatch.
+- D-041 (BRIDGE-000112) разрешает только research-записи калибровки `1.1.0`
+  (PcbLib package hash / STEP SHA как identity, явный model state). Эти записи
+  не читаются production-конвейером и не активируют Bottom; `SW-PLC-006/007`,
+  `BuildBottom` и D-024 acceptance state остаются неизменными.
 
 ## 5. Работа с API и данными
 

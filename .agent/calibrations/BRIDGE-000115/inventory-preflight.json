@@ -1,0 +1,459 @@
+{
+  "packageId": "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6",
+  "bottomCount": 18,
+  "requestCount": 18,
+  "planValid": true,
+  "errors": [],
+  "components": [
+    {
+      "designator": "C34",
+      "componentId": "altium:component:IEHSNVJO",
+      "footprint": "CAP 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "stepSha": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+      "pcblibSha": "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+      "calibrationId": "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.52399946,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        56.54992781999999,
+        40.97507198000001,
+        -0.80700068
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "C35",
+      "componentId": "altium:component:KUUSBQGN",
+      "footprint": "CAP 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "stepSha": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+      "pcblibSha": "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+      "calibrationId": "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 90,
+        "dz": 0
+      },
+      "heightMm": 0.52399946,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        42.89806736,
+        43.099919160000006,
+        -0.80700068
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "C36",
+      "componentId": "altium:component:SVOLUPTW",
+      "footprint": "CAP 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "stepSha": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+      "pcblibSha": "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+      "calibrationId": "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 90,
+        "dz": 0
+      },
+      "heightMm": 0.52399946,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        49.00364062,
+        41.89991901999999,
+        -0.80700068
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "C37",
+      "componentId": "altium:component:SQMHHCOO",
+      "footprint": "CAP 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+      "stepSha": "199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6",
+      "pcblibSha": "76832a0cf3744b02f1b33948f5200bf0101bed361c8145caa2ce4bb4cff45f82",
+      "calibrationId": "17a4e82f8740aa842497d592fae3845364eb2f00bc8e9a155774ccb8dbe25924",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.52399946,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        56.599920100000006,
+        44.630634900000004,
+        -0.80700068
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "D9",
+      "componentId": "altium:component:DFSPFOXI",
+      "footprint": "SOD323",
+      "side": "Bottom",
+      "assetPath": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+      "stepSha": "18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545",
+      "pcblibSha": "717fcd9e18522912c0d0040109e4df48774da5955e2a4e13e1793cb719e19456",
+      "calibrationId": "740399cc5676f1a14cf079f540b5adf4bcf51110d862c0b08d049581393ae4c3",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 1.10000034,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        45.37578428,
+        39.87129186,
+        -0.8070011800000001
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R43",
+      "componentId": "altium:component:TKEBPVOU",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 0,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        51.299920539999995,
+        40.700039759999996,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R44",
+      "componentId": "altium:component:OVDOTPWB",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 270,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        48.0268186,
+        41.89991902,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R45",
+      "componentId": "altium:component:WOTWTOKE",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        45.900088260000004,
+        42.849953160000005,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R46",
+      "componentId": "altium:component:PAWIWXQL",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 0,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        51.299920539999995,
+        39.30004002,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R47",
+      "componentId": "altium:component:ISEKAXYB",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        44.80008284,
+        41.64809882000001,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R48",
+      "componentId": "altium:component:LBRAXJVM",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        56.400082499999996,
+        39.998091960000004,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R49",
+      "componentId": "altium:component:UHQTCQWW",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        56.400082499999996,
+        38.79623762000001,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R50",
+      "componentId": "altium:component:LDESCJFJ",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 0,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        51.299920539999995,
+        43.20003984,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R51",
+      "componentId": "altium:component:SHRXMCKH",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 0,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        51.299920539999995,
+        41.80004009999999,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R52",
+      "componentId": "altium:component:JRGABDXC",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        56.400082499999996,
+        43.65365488,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "R53",
+      "componentId": "altium:component:LGNSDMJH",
+      "footprint": "RES 0402_1005",
+      "side": "Bottom",
+      "assetPath": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+      "stepSha": "24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4",
+      "pcblibSha": "212e5dffb8b7c0910e6b7a62f21abee4ded4bfbfe990be73ae95b41f1da2205e",
+      "calibrationId": "edc9e025aab8f255cfc289cdd7f814b7e1d940afb25031241b224412e7348d88",
+      "modelState": {
+        "rx": 90,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.34999929999999996,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        56.400082499999996,
+        42.45180054,
+        -0.8070006799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "U11",
+      "componentId": "altium:component:CNUPMQBS",
+      "footprint": "WDFN-8(2x2)",
+      "side": "Bottom",
+      "assetPath": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+      "stepSha": "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+      "pcblibSha": "dbc5edb00d4cf2f8bb6a2c287e007d54cdb2c88371e189cc5f01d313f42346cd",
+      "calibrationId": "e1c4eb72341b0f9d791a7d7fd4a133531bfeebf0cf54566f1e7baaad239d0656",
+      "modelState": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.9200006999999999,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        53.776516779999994,
+        40.24999061999999,
+        -0.8070016799999999
+      ],
+      "blocking": []
+    },
+    {
+      "designator": "U12",
+      "componentId": "altium:component:GJNGADML",
+      "footprint": "WDFN-8(2x2)",
+      "side": "Bottom",
+      "assetPath": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+      "stepSha": "d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb",
+      "pcblibSha": "dbc5edb00d4cf2f8bb6a2c287e007d54cdb2c88371e189cc5f01d313f42346cd",
+      "calibrationId": "e1c4eb72341b0f9d791a7d7fd4a133531bfeebf0cf54566f1e7baaad239d0656",
+      "modelState": {
+        "rx": 0,
+        "ry": 0,
+        "rz": 180,
+        "dz": 0
+      },
+      "heightMm": 0.9200006999999999,
+      "standoffMm": 0,
+      "eligible": true,
+      "transform": [
+        53.80000161999999,
+        42.749990699999984,
+        -0.8070016799999999
+      ],
+      "blocking": []
+    }
+  ]
+}

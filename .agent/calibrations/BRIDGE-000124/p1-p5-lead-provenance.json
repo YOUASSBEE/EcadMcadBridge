@@ -1,0 +1,247 @@
+{
+  "schema": "ecad-mcad-bridge/p1-p5-lead-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000124",
+  "components": [
+    {
+      "designator": "P1",
+      "pads": [
+        {
+          "componentId": "altium:component:ONSBUKYD",
+          "designator": "P1",
+          "padDesignator": "1",
+          "xMm": 29.3,
+          "yMm": 58.809999,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": -90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        },
+        {
+          "componentId": "altium:component:ONSBUKYD",
+          "designator": "P1",
+          "padDesignator": "2",
+          "xMm": 29.3,
+          "yMm": 54.999999,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": -90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        }
+      ],
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "stepProducts": [
+        "CONN-TH_2P_L7.4-W7.6-P3.81"
+      ],
+      "housingBottomLocalZmm": -3.95,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "15 STEP contact bodies are fragments of a 2-pin KF128 terminal; no Pad Designator mapping or lead length below housing is present."
+    },
+    {
+      "designator": "P2",
+      "pads": [
+        {
+          "componentId": "altium:component:AWBUJNMD",
+          "designator": "P2",
+          "padDesignator": "1",
+          "xMm": 91.5,
+          "yMm": 55.300001,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": 90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        },
+        {
+          "componentId": "altium:component:AWBUJNMD",
+          "designator": "P2",
+          "padDesignator": "2",
+          "xMm": 91.5,
+          "yMm": 59.110001,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": 90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        }
+      ],
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "stepProducts": [
+        "CONN-TH_2P_L7.4-W7.6-P3.81"
+      ],
+      "housingBottomLocalZmm": -3.95,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "15 STEP contact bodies are fragments of a 2-pin KF128 terminal; no Pad Designator mapping or lead length below housing is present."
+    },
+    {
+      "designator": "P3",
+      "pads": [
+        {
+          "componentId": "altium:component:POUJSYOF",
+          "designator": "P3",
+          "padDesignator": "1",
+          "xMm": 29.3,
+          "yMm": 51.199999,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": -90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        },
+        {
+          "componentId": "altium:component:POUJSYOF",
+          "designator": "P3",
+          "padDesignator": "2",
+          "xMm": 29.3,
+          "yMm": 47.389999,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": -90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        }
+      ],
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "stepProducts": [
+        "CONN-TH_2P_L7.4-W7.6-P3.81"
+      ],
+      "housingBottomLocalZmm": -3.95,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "15 STEP contact bodies are fragments of a 2-pin KF128 terminal; no Pad Designator mapping or lead length below housing is present."
+    },
+    {
+      "designator": "P4",
+      "pads": [
+        {
+          "componentId": "altium:component:CUMNEHBW",
+          "designator": "P4",
+          "padDesignator": "1",
+          "xMm": 91.5,
+          "yMm": 47.690001,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": 90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        },
+        {
+          "componentId": "altium:component:CUMNEHBW",
+          "designator": "P4",
+          "padDesignator": "2",
+          "xMm": 91.5,
+          "yMm": 51.500001,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": 90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        }
+      ],
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "stepProducts": [
+        "CONN-TH_2P_L7.4-W7.6-P3.81"
+      ],
+      "housingBottomLocalZmm": -3.95,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "15 STEP contact bodies are fragments of a 2-pin KF128 terminal; no Pad Designator mapping or lead length below housing is present."
+    },
+    {
+      "designator": "P5",
+      "pads": [
+        {
+          "componentId": "altium:component:IHSIWDUT",
+          "designator": "P5",
+          "padDesignator": "1",
+          "xMm": 29.3,
+          "yMm": 43.599999,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": -90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        },
+        {
+          "componentId": "altium:component:IHSIWDUT",
+          "designator": "P5",
+          "padDesignator": "2",
+          "xMm": 29.3,
+          "yMm": 39.789999,
+          "holeDiameterMm": 1.3999972,
+          "holeDiameterIu": 551180,
+          "slotWidthMm": null,
+          "holeRotationDeg": null,
+          "plated": null,
+          "layerId": "altium:layer:74",
+          "padRotationDeg": -90,
+          "provenance": "Altium live pcb_get_pad_properties + package Pad.Hole"
+        }
+      ],
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "stepProducts": [
+        "CONN-TH_2P_L7.4-W7.6-P3.81"
+      ],
+      "housingBottomLocalZmm": -3.95,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "15 STEP contact bodies are fragments of a 2-pin KF128 terminal; no Pad Designator mapping or lead length below housing is present."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "ecad-mcad-bridge/boolean-hole-test",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000132",
+  "status": "SingleHoleSucceeded",
+  "method": "IBody2.Copy2(true) -> API body; IModeler.CreateBodyFromCyl(tool); apiBody.Operations2(SWBODYCUT, tool)",
+  "sourceBoard": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000119\\native\\board-8fd153c2cd230656397951fe9ed353161c33e011696cf12466589a4f2023b2fc.SLDPRT",
+  "singleHole": {
+    "pad": "T1/5",
+    "xmm": 41.775471,
+    "ymm": 38.104265,
+    "radiusMm": 0.75
+  },
+  "before": {
+    "cylinders": 4,
+    "bboxMm": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ]
+  },
+  "operationError": 0,
+  "after": {
+    "cylinders": 5,
+    "bboxMm": [
+      0,
+      0,
+      -1.614002,
+      70,
+      50,
+      0
+    ]
+  },
+  "note": "Imported body itself returned swBodyOperationNonApiBody (1); Copy2 produced an API body that accepted the cut."
+}
