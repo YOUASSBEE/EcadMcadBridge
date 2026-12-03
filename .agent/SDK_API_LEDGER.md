@@ -472,3 +472,12 @@ R1 дополнительно подтвердил enumerate/close-only-created 
 | 2026-12-02 | BRIDGE-000107: S-022 `AddComponents3` (пакетная вставка с transforms, 105 вызовов на 371 occurrence, identity 371/371 после Save/Reopen); sequential A/B на 10 occurrence; `SetTransformAndSolve3` остаётся только в diagnostic-варианте | local-agent |
 | 2026-12-03 | BRIDGE-000108: S-022 уточнён (Parts не открываются заранее; один вызов на bounded-группу, 14/371); Rename occurrences убран из production; geometry cache хранит варианты по bodyCount; новых interop-сигнатур нет | local-agent |
 | 2026-12-03 | BRIDGE-000109: reopen verification одним проходом; `GetComponentByID` 371/371 сохранён, соответствие проверяется по COM identity без повторного `GetID`; lightweight-open проверен и отклонён; новых interop-сигнатур нет | local-agent |
+
+## BRIDGE-000123 - THT pad hole fields
+
+| ID | Signature | Evidence | Status |
+|---|---|---|---|
+| C-123-01 | `int PCB.IPCB_Pad.GetState_HoleSize()` | `Altium.SDK.Interfaces.dll` 1.0.0.0 AD26; already used by `AltiumBoardSnapshotAdapter` | confirmed |
+| C-123-02 | `int PCB.IPCB_Pad.GetState_HoleWidth()` | `Altium.SDK.Interfaces.dll` 1.0.0.0 AD26; slot width, IU | confirmed |
+| C-123-03 | `double PCB.IPCB_Pad.GetState_HoleRotation()` | `Altium.SDK.Interfaces.dll` 1.0.0.0 AD26 | confirmed |
+| C-123-04 | `bool PCB.IPCB_Pad.GetState_Plated()` | `Altium.SDK.Interfaces.dll` 1.0.0.0 AD26 | confirmed |
