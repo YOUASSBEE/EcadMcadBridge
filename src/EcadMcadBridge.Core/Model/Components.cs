@@ -71,4 +71,24 @@ public sealed class Pad
     public Point2D Position { get; init; }
 
     public double? RotationDeg { get; init; }
+
+    /// <summary>
+    /// Documented drill/slot data from Altium IPCB_Pad. Null for SMD pads and for legacy
+    /// snapshots produced before hole export was added.
+    /// </summary>
+    public PadHole? Hole { get; init; }
+}
+
+/// <summary>Drilled or routed pad hole. Sizes are stored in both IU and millimetres.</summary>
+public sealed class PadHole
+{
+    public LengthValue Diameter { get; init; } = LengthValue.FromIu(null);
+
+    public LengthValue SlotWidth { get; init; } = LengthValue.FromIu(null);
+
+    public double? RotationDeg { get; init; }
+
+    public bool? Plated { get; init; }
+
+    public bool IsThroughHole => Diameter.Mm is > 0 || SlotWidth.Mm is > 0;
 }

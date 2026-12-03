@@ -522,6 +522,37 @@ public sealed class PlacementTransformTests
     }
 
     [Fact]
+    public void Top_NegativeStandoffIsAppliedAsClearance()
+    {
+        var result = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            0,
+            side: ComponentSide.Top,
+            projection: BodyProjection.Top,
+            calibration: Calibration,
+            standoff: -3.95));
+
+        Assert.True(result.IsSupported);
+        Assert.Equal(3.95, result.Transform!.Value[2, 3], precision: 9);
+    }
+
+    [Fact]
+    public void Top_DuplicateNegativeStandoffAndDzKeepsModelOffset()
+    {
+        var result = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            0,
+            side: ComponentSide.Top,
+            projection: BodyProjection.Top,
+            state: new ModelStateInput(0, 0, 0, -1.38729974),
+            calibration: Calibration,
+            standoff: -1.38729974));
+
+        Assert.True(result.IsSupported);
+        Assert.Equal(0.0, result.Transform!.Value[2, 3], precision: 9);
+    }
+
+    [Fact]
     public void Projection_StandoffMovesBodyFromTheSelectedSurface()
     {
         var top = PlacementTransformBuilder.Build(CreateRequest(

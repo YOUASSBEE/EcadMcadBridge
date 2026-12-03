@@ -1,0 +1,82 @@
+{
+  "schema": "ecad-mcad-bridge/step-lead-geometry",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000126",
+  "components": [
+    {
+      "designator": "T1",
+      "stepBodies": 10,
+      "contactBodies": 5,
+      "contactAssemblyZmm": {
+        "min": 1.070639,
+        "max": 5.587958
+      },
+      "housingBottomZmm": 0.807001,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "No body extends below the housing mounting plane; STEP product is custom mdm15-1v05m_trans."
+    },
+    {
+      "designator": "P1",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete",
+      "reason": "Contacts are above housing bottom; STEP product is generic KF128, board part is WJ124."
+    },
+    {
+      "designator": "P2",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete"
+    },
+    {
+      "designator": "P3",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete"
+    },
+    {
+      "designator": "P4",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete"
+    },
+    {
+      "designator": "P5",
+      "stepBodies": 17,
+      "contactBodies": 15,
+      "contactLocalZmm": {
+        "min": 0.0,
+        "max": 6.669
+      },
+      "housingBottomLocalZmm": -3.95,
+      "leadBelowHousingMm": null,
+      "status": "ProvenanceIncomplete"
+    }
+  ],
+  "result": "ProvenanceIncomplete"
+}

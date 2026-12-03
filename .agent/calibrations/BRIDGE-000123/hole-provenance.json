@@ -1,0 +1,75 @@
+{
+  "schema": "ecad-mcad-bridge/tht-hole-provenance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000123",
+  "snapshotPadCount": 352,
+  "snapshotPadsWithHoleField": 0,
+  "snapshotPadStacks": 352,
+  "targetComponents": {
+    "P2": {
+      "componentId": "altium:component:AWBUJNMD",
+      "padCount": 2,
+      "padsWithHoleField": 0,
+      "padDesignators": [
+        "altium:pad:HMSQQDNH",
+        "altium:pad:NHTLCTMV"
+      ],
+      "holeDataStatus": "ProvenanceIncomplete"
+    },
+    "P4": {
+      "componentId": "altium:component:CUMNEHBW",
+      "padCount": 2,
+      "padsWithHoleField": 0,
+      "padDesignators": [
+        "altium:pad:GKJOWPMB",
+        "altium:pad:IQXWCCMA"
+      ],
+      "holeDataStatus": "ProvenanceIncomplete"
+    },
+    "P5": {
+      "componentId": "altium:component:IHSIWDUT",
+      "padCount": 2,
+      "padsWithHoleField": 0,
+      "padDesignators": [
+        "altium:pad:RCTULAUV",
+        "altium:pad:RGVORVOP"
+      ],
+      "holeDataStatus": "ProvenanceIncomplete"
+    },
+    "P1": {
+      "componentId": "altium:component:ONSBUKYD",
+      "padCount": 2,
+      "padsWithHoleField": 0,
+      "padDesignators": [
+        "altium:pad:FKPRKTGM",
+        "altium:pad:WJMBQBVD"
+      ],
+      "holeDataStatus": "ProvenanceIncomplete"
+    },
+    "P3": {
+      "componentId": "altium:component:POUJSYOF",
+      "padCount": 2,
+      "padsWithHoleField": 0,
+      "padDesignators": [
+        "altium:pad:NUAUMBAR",
+        "altium:pad:RGJIILAX"
+      ],
+      "holeDataStatus": "ProvenanceIncomplete"
+    },
+    "T1": {
+      "componentId": "altium:component:SEHXEQAG",
+      "padCount": 5,
+      "padsWithHoleField": 0,
+      "padDesignators": [
+        "altium:pad:EWEEBIGO",
+        "altium:pad:HJYDXFNA",
+        "altium:pad:QEKKTOSV",
+        "altium:pad:RPSMGWKR",
+        "altium:pad:TKEQFCMP"
+      ],
+      "holeDataStatus": "ProvenanceIncomplete"
+    }
+  },
+  "result": "Blocked",
+  "reason": "No THT pad in the current package carries documented hole diameter/slot/plated data. The package must be regenerated with the new Pad.Hole contract."
+}
