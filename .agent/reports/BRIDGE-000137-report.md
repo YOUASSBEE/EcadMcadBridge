@@ -8,8 +8,8 @@ created: 2026-12-04T06:30:00+03:00
 updated: 2026-12-04T06:30:00+03:00
 base: source
 branch: agent/BRIDGE-000137-getid-identity
-commit: PENDING
-pr:
+commit: f7e5e51
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/98
 related: [BRIDGE-000136, BRIDGE-000135, BRIDGE-000134, BRIDGE-000128, BRIDGE-000094]
 ---
 
@@ -186,5 +186,6 @@ Assembly и Sidecar не изменялись; sidecar BRIDGE-000136 не пер
 ## 11. Commit SHA и PR
 
 - Ветка: `agent/BRIDGE-000137-getid-identity`.
-- Commit: будет указан после push.
-- PR: будет добавлен отдельным коммитом.
+- Implementation commit: `f7e5e51`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/98 (base `source`).
+- Ветка стоит поверх BRIDGE-000136 (PR #97); merge не выполнялся.
