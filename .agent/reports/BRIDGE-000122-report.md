@@ -8,8 +8,8 @@ created: 2026-12-03T16:45:00+03:00
 updated: 2026-12-03T16:45:00+03:00
 base: source
 branch: agent/BRIDGE-000122-physical-mounting
-commit: PENDING
-pr:
+commit: 4fe8764
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/85
 related: [BRIDGE-000121, BRIDGE-000120, BRIDGE-000119, BRIDGE-000118]
 ---
 
@@ -191,8 +191,9 @@ Evidence: `.agent/calibrations/BRIDGE-000122/provenance.json`.
 
 ## 13. Commit SHA and PR
 
-- Implementation/report commit: `PENDING`.
-- PR: будет добавлен отдельным коммитом.
+- Implementation/report commit: `4fe8764`.
+- PR: https://github.com/YOUASSBEE/EcadMcadBridge/pull/85 (base `source`).
+- Ветка стоит поверх BRIDGE-000121 (#84); merge не выполнялся.
 
 ## 14. История
 
