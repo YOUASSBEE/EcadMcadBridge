@@ -8,8 +8,8 @@ created: 2026-12-05T02:55:00+03:00
 updated: 2026-12-05T02:55:00+03:00
 base: agent/BRIDGE-000161-placement-and-native-pcb
 branch: agent/BRIDGE-000162-package-geometry-and-initial-apply
-commit: pending
-pr: pending
+commit: a5a2706
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/122
 related: [BRIDGE-000161, BRIDGE-000154, BRIDGE-000155]
 ---
 
@@ -158,5 +158,6 @@ D-031 bootstrap создаёт пустую сборку; D-026 sync прове�
 
 ## 7. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Assessment HEAD: `a5a27061acd2ac1a9d0a030bfbbd1935093cbfbc`.
+- PR #122: https://github.com/YOUASSBEE/EcadMcadBridge/pull/122
+- База PR: `agent/BRIDGE-000161-placement-and-native-pcb` (stacked).
