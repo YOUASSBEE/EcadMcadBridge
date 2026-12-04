@@ -1,0 +1,120 @@
+{
+  "schema": "ecad-mcad-bridge/br161-placement-native-pcb-research",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000161",
+  "status": "blocked",
+  "blockingStage": "placement-provenance-and-native-pcb-data",
+  "branch": "agent/BRIDGE-000161-placement-and-native-pcb",
+  "baseHead": "7df2b1ced551d0dd7e8b25b34a757acebdd5033e",
+  "generatedAt": "2026-12-05T02:20:00+03:00",
+  "assemblyCreated": false,
+  "formula": {
+    "top": "t_z = boardTop + StandoffHeight - (R * p_reference).z",
+    "bottom": "t_z = boardBottom - StandoffHeight - (R * p_reference).z",
+    "interpretation": "t_z is the target world Z of p_reference. The transform translation is t_z - (R * p_reference).z. No Dz, localMin, bbox or individual seating offsets are added.",
+    "boardTopMm": 0.80700118,
+    "boardBottomMm": -0.80700118,
+    "thicknessMm": 1.61400236
+  },
+  "trace": [
+    {
+      "designator": "P1",
+      "standoffHeightMm": -3.94999972,
+      "standoffSource": "Altium IPCB_ComponentBody.GetStandoffHeight, exported in package models.json; BRIDGE-000154 source audit",
+      "assetPath": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+      "assetSha256": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e",
+      "pReferenceLocalMm": [-0.181618, 0.25, -3.95],
+      "pReferenceSource": "BRIDGE-000154 placement-transform-report.json; THT pin reference of the P1-P5 connector",
+      "rotation": "component -90 deg; model state rotationZ 270 deg; no X/Y rotation",
+      "boardTopMm": 0.80700118,
+      "targetReferenceZmm": 0.80700118,
+      "transformOriginZmm": 4.7570009,
+      "oldBr146OriginZmm": 0.75700118,
+      "deltaVsOldMm": 4.0,
+      "oldPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+      "newPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+      "cause": "The BRIDGE-000146 operator arrangement used the old model-state part variant with a different local origin. Under the mandated StandoffHeight formula the current asset lands at origin 4.757; the old 0.757 is not transferable. Current sync output already produces 4.757."
+    },
+    {
+      "designator": "T1",
+      "standoffHeightMm": -1.38729974,
+      "standoffSource": "Altium IPCB_ComponentBody.GetStandoffHeight, exported in package models.json; BRIDGE-000154 source audit",
+      "assetPath": "assets/3d/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+      "assetSha256": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7",
+      "pReferenceLocalMm": [0.0, 0.0, 0.0],
+      "pReferenceSource": "BRIDGE-000154 placement-transform-report.json; T1 was a subassembly with model origin as p_reference. New single Part origin must preserve that reference before the formula is applied.",
+      "rotation": "model state rotationX 90 deg, rotationZ -90 deg",
+      "boardTopMm": 0.80700118,
+      "targetReferenceZmm": -0.58029856,
+      "transformOriginZmm": -0.58029856,
+      "oldBr146OriginZmm": -0.59299882,
+      "deltaVsOldMm": 0.01270026,
+      "oldPart": "sub-T1-38e3d25f57bd.SLDASM",
+      "newPart": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.SLDPRT",
+      "cause": "T1 representation changes from subassembly (model origin p_reference) to one Part. The current sync builder adds model-state Dz and abs(standoff), producing origin 0.807; the mandated formula with p_reference=(0,0,0) produces -0.5803 (1.4 mm lower). The new part origin must be verified to remain the same reference before accepting the Part representation."
+    }
+  ],
+  "dataGap": {
+    "pReferenceInPackage": false,
+    "modelBodyKeys": [
+      "bodyOrdinal", "representation", "sourceOrigin", "assetAcquisition", "assetFormat",
+      "assetPath", "bodyProjection", "modelStateSource", "standoffHeight", "overallHeight",
+      "sdkOrigin", "sdkState", "modelRotationDegRaw"
+    ],
+    "pReferencePresentIn": "BRIDGE-000154 calibration report only, not in package models.json",
+    "affectedComponents": 130,
+    "conclusion": "The mandated formula cannot be applied to all 130 package bodies without a package-level p_reference/local-min field. A heuristic from standoff/dz would be an individual correction and is forbidden."
+  },
+  "nativePcb": {
+    "builderExistsInTemp": true,
+    "tempBuilder": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-pcb\\Program.cs",
+    "inRepositorySource": false,
+    "features": ["PCB_Outline_Extrude", "PCB_TopNotch_Cut", "15 pad holes", "4 mounting cutouts", "thickness 1.614003 mm", "color RGB 24/80/33"],
+    "dataSources": {
+      "outline": "hardcoded 70 x 50 mm in temp builder",
+      "padHoles": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-128-holes.json (Altium drill list, not in package)",
+      "mountingCutouts": "hardcoded corners (3,3), (67,3), (3,47), (67,47), R 1.6 mm",
+      "thickness": "Altium Layer Stack Manager 1.61400236 mm",
+      "color": "board STEP COLOUR_RGB 9.4117648e-2, 0.31372549, 0.12941176"
+    },
+    "packageHoleData": false,
+    "packageOutlineHoles": 4,
+    "packagePadHoles": 15,
+    "conclusion": "The verified builder is a standalone temp program, not an integrated source service. The package contains the 4 mounting cutouts in the outline but not the 15 drill holes; importing a fresh package would lose the drill data. Integration requires a package-level drill/cutout catalog and a production builder service."
+  },
+  "initialPipeline": {
+    "d031Bootstrap": "Creates the empty .SLDASM and empty Verified sidecar.",
+    "d026Sync": "In-place repeat sync; the Sync() path verifies board but has no insertion path for a native PCB board occurrence.",
+    "initialApply": "Current sync apply can insert component occurrences but does not create/insert the native PCB part.",
+    "conclusion": "A dedicated initial apply stage is required: build native PCB, insert it as the fixed board occurrence, then insert the 112 top occurrences and write the Verified history."
+  },
+  "assessment": [
+    {
+      "requirement": "StandoffHeight-only placement for P1-P5/T1",
+      "result": "Blocked for 130 components: p_reference is absent from the package. P1/T1 traces are available from BRIDGE-000154, but applying them from a calibration report would be a per-assembly correction, not a pipeline contract."
+    },
+    {
+      "requirement": "Native editable PCB with feature tree and current board holes",
+      "result": "Builder exists only as a temp program and needs drill data not present in the package. Not integrated into src or Initial Apply."
+    },
+    {
+      "requirement": "Separate D-031 / Initial Apply / Repeat Sync",
+      "result": "Not implemented: initial apply has no board insertion path; only repeat sync exists."
+    },
+    {
+      "requirement": "Do not create assembly before preflight",
+      "result": "Satisfied: no assembly or acceptance directory created."
+    }
+  ],
+  "notRun": {
+    "assemblyCreation": true,
+    "bootstrap": true,
+    "initialApply": true,
+    "saveReopen": true,
+    "screenshots": true,
+    "preview": true,
+    "import": true,
+    "merge": true
+  },
+  "reason": "The mandated StandoffHeight formula requires p_reference for every body, but the current package model catalog does not carry it. The verified native PCB builder is not in source and depends on drill data absent from the package. Both gaps are architectural data/schema changes; applying calibration values or heuristics would violate the task. No BRIDGE-000161 assembly was created."
+}
