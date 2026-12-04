@@ -8,8 +8,8 @@ created: 2026-12-05T01:20:00+03:00
 updated: 2026-12-05T01:20:00+03:00
 base: agent/BRIDGE-000159-runtime-preflight
 branch: agent/BRIDGE-000160-initial-assembly-preflight
-commit: pending
-pr: pending
+commit: 43d9ca2
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/120
 related: [BRIDGE-000159, BRIDGE-000158, BRIDGE-000154, BRIDGE-000153]
 ---
 
@@ -160,5 +160,6 @@ X/Y и rotation P1–P5 совпадают; у T1 меняется не толь
 
 ## 9. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Preflight HEAD: `43d9ca2cc21feb39d78ba2b9e6ea79aec68c0ead`.
+- PR #120: https://github.com/YOUASSBEE/EcadMcadBridge/pull/120
+- База PR: `agent/BRIDGE-000159-runtime-preflight` (stacked).
