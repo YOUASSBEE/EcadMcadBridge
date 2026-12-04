@@ -1,0 +1,1009 @@
+{
+  "schema": "ecad-mcad-bridge/br168-offline-placement-audit",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000168",
+  "packageId": "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+  "boardTopMm": 0.80700118,
+  "formula": "t_z = boardTop + StandoffHeight",
+  "componentCount": 130,
+  "rows": [
+    {
+      "designator": "C1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C10",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C11",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C12",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.01700022,
+      "expectedOriginZmm": 0.79000096,
+      "oldAbsOriginZmm": 0.8240014
+    },
+    {
+      "designator": "C13",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C14",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C15",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C16",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C17",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C18",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C19",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C20",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C21",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C22",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C23",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C24",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C25",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C26",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C27",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C28",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C29",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "C30",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C31",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C32",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C33",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C34",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C35",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C36",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C37",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "C5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "C6",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C7",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C8",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "C9",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D6",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D7",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D8",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "D9",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "J1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.0010007599999999998,
+      "expectedOriginZmm": 0.80600042,
+      "oldAbsOriginZmm": 0.80800194
+    },
+    {
+      "designator": "J2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.0010007599999999998,
+      "expectedOriginZmm": 0.80600042,
+      "oldAbsOriginZmm": 0.80800194
+    },
+    {
+      "designator": "L1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "L2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "P1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "Q1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "Q2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "Q3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "Q4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "Q5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.07500111999999999,
+      "expectedOriginZmm": 0.73200006,
+      "oldAbsOriginZmm": 0.8820023
+    },
+    {
+      "designator": "Q6",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.07500111999999999,
+      "expectedOriginZmm": 0.73200006,
+      "oldAbsOriginZmm": 0.8820023
+    },
+    {
+      "designator": "R1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R10",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R11",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R12",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R13",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R14",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R15",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R16",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R17",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R18",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R19",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R20",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R21",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R22",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R23",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R24",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R25",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R26",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R27",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R28",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R29",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R30",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R31",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R32",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R33",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R34",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R35",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R36",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R37",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R38",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R39",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R40",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R41",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R42",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R43",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R44",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R45",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R46",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R47",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R48",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R49",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R50",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R51",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R52",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R53",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R6",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R7",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R8",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "R9",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "T1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -1.38729974,
+      "expectedOriginZmm": -0.58029856,
+      "oldAbsOriginZmm": 2.19430092
+    },
+    {
+      "designator": "T2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U10",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U11",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U12",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.0050012599999999996,
+      "expectedOriginZmm": 0.80199992,
+      "oldAbsOriginZmm": 0.81200244
+    },
+    {
+      "designator": "U4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U6",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U7",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U8",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "U9",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0,
+      "expectedOriginZmm": 0.80700118,
+      "oldAbsOriginZmm": 0.80700118
+    },
+    {
+      "designator": "UA1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "UA2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    }
+  ],
+  "keyRows": [
+    {
+      "designator": "C12",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -0.01700022,
+      "expectedOriginZmm": 0.79000096,
+      "oldAbsOriginZmm": 0.8240014
+    },
+    {
+      "designator": "L1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "P1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P2",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P3",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "P5",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -3.9499997199999997,
+      "expectedOriginZmm": -3.14299854,
+      "oldAbsOriginZmm": 4.7570009
+    },
+    {
+      "designator": "T1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": -1.38729974,
+      "expectedOriginZmm": -0.58029856,
+      "oldAbsOriginZmm": 2.19430092
+    },
+    {
+      "designator": "U1",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U10",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U4",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    },
+    {
+      "designator": "U6",
+      "bodyOrdinal": 0,
+      "standoffHeightMm": 0.0127,
+      "expectedOriginZmm": 0.81970118,
+      "oldAbsOriginZmm": 0.81970118
+    }
+  ],
+  "minExpectedZmm": -3.14299854,
+  "maxExpectedZmm": 0.81970118
+}
