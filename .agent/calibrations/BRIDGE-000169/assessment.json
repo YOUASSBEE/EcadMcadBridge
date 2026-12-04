@@ -1,0 +1,59 @@
+{
+  "schema": "ecad-mcad-bridge/br169-native-initial-assessment",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000169",
+  "status": "blocked",
+  "blockingStage": "package-drill-catalog-and-initial-assembly-missing",
+  "branch": "agent/BRIDGE-000169-native-pcb-initial-import",
+  "baseHead": "78353d5b259cdbf1405e983a16d141456d9e5b23",
+  "generatedAt": "2026-12-05T04:10:00+03:00",
+  "placement": {
+    "implemented": true,
+    "pr": 127,
+    "commit": "80befc43ed456617b5380d0dcc91873d42a44094",
+    "formula": "Top origin Z = boardTop + signed StandoffHeight",
+    "tests": "371 Core / 1159 total passed",
+    "offlineAudit": ".agent/calibrations/BRIDGE-000168/offline-placement-audit.json"
+  },
+  "nativePcb": {
+    "implemented": false,
+    "reason": "The package has no board drill catalog. board.model.json has the STEP asset and thickness; board.snapshot.json has the outline and 4 mounting cutouts, but the 15 pad drill holes are absent. The verified BRIDGE-000155 builder uses a temp bridge-128-holes.json and hardcoded 70x50/mounting coordinates, both forbidden as production input.",
+    "missing": [
+      "board drill catalog: stable id, center, diameter, plated/non-plated, source Pad/Via",
+      "package persist/validation for that catalog",
+      "production native PCB builder that consumes the catalog and outline",
+      "Save/Reopen feature-tree/geometry verification"
+    ]
+  },
+  "initialAssembly": {
+    "implemented": false,
+    "reason": "D-031 bootstrap creates an empty assembly and sidecar; D-026 sync inserts component occurrences but has no native-PCB board insertion or initial-history path. A dedicated initial assembly service is required.",
+    "missing": [
+      "native PCB fixed board occurrence insertion",
+      "130 component occurrence insertion with GetID identity",
+      "sidecar history/confirmedSyncId creation",
+      "Save/Reopen and identity/ownership verification"
+    ]
+  },
+  "importUi": {
+    "verifiedInRealCad": false,
+    "reason": "The existing Import button targets a Bridge-owned assembly with a sidecar; a new assembly cannot be created through the current preview/apply path. Real UI E2E requires the initial assembly service and a rebuilt/installed Add-in+CLI."
+  },
+  "notRun": {
+    "initialImport": true,
+    "saveReopen": true,
+    "repeatImport": true,
+    "productionCode": true,
+    "schema": true,
+    "assembly": true,
+    "merge": true
+  },
+  "recommendedSequence": [
+    "Add board drill catalog to package schema/exporter from IPCB_Pad/Via data; validate 15 holes + 4 cutouts.",
+    "Implement production native PCB builder from outline/thickness/drill catalog/color.",
+    "Implement Initial Assembly service: bootstrap, native PCB, 130 component assets, GetID sidecar/history, save.",
+    "Wire Import UI to the initial assembly path; keep preview/apply for repeat sync.",
+    "Prepare a controlled E2E plan (Import, Save/Reopen, Repeat NoOp) and obtain operator approval before running."
+  ],
+  "reason": "BRIDGE-000169 cannot be implemented from the current package and architecture without adding a board drill catalog and an initial assembly service. Using temp holes/hardcoded geometry or the STEP board body would violate the task. No production changes, no assembly, no E2E."
+}
