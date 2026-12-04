@@ -8,7 +8,7 @@ created: 2026-12-04T17:10:00+03:00
 updated: 2026-12-04T22:48:00+03:00
 base: agent/BRIDGE-000156-import-ui-recovery
 branch: agent/BRIDGE-000157-first-real-import-acceptance
-commit: e024037
+commit: de57fef
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/117
 related: [BRIDGE-000156, BRIDGE-000155, BRIDGE-000154, BRIDGE-000146]
 ---
