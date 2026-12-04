@@ -1,20 +1,15 @@
 {
   "schema": "ecad-mcad-bridge/br157-correlation-report",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "task": "BRIDGE-000157",
   "status": "failed",
-  "correlationId": "e3075720abb24153bc679110ea362389",
-  "diagnosticId": "e3075720abb24153bc679110ea362389",
-  "sequence": [
-    "IMPORT-UI-001",
-    "IMPORT-UI-002",
-    "IMPORT-UI-003",
-    "IMPORT-UI-004",
-    "IMPORT-UI-005",
-    "IMPORT-UI-007",
-    "IMPORT-UI-009"
-  ],
-  "firstFailingStage": "preview-ownership",
-  "uiDisplay": "The panel status text (UIA edit 'Import: Failed', 393x56) contains the full message followed by 'Diagnostic ID: e3075720abb24153bc679110ea362389'.",
-  "operationLog": "22:36:11 Import Altium to SOLIDWORKS Failed ...; 22:36:04 Import Snapshot written status=Completed."
+  "correlationId": "ff40f19d38134bdd9ef17b034e5ad699",
+  "diagnosticId": "ff40f19d38134bdd9ef17b034e5ad699",
+  "sequence": ["IMPORT-UI-001", "IMPORT-UI-002", "IMPORT-UI-003", "IMPORT-UI-004", "IMPORT-UI-005", "IMPORT-UI-007", "IMPORT-UI-009"],
+  "firstFailingStage": "preview-integrity",
+  "uiDisplay": "UIA edit 'Import: Failed' contains the duplicate-component-ID message followed by 'Diagnostic ID: ff40f19d38134bdd9ef17b034e5ad699'.",
+  "previousAttempt": {
+    "correlationId": "e3075720abb24153bc679110ea362389",
+    "firstFailingStage": "preview-ownership"
+  }
 }

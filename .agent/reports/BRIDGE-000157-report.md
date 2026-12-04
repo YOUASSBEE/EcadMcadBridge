@@ -5,7 +5,7 @@ status: blocked
 from: local-agent
 to: operator
 created: 2026-12-04T17:10:00+03:00
-updated: 2026-12-04T22:40:00+03:00
+updated: 2026-12-04T22:48:00+03:00
 base: agent/BRIDGE-000156-import-ui-recovery
 branch: agent/BRIDGE-000157-first-real-import-acceptance
 commit: e024037
@@ -17,20 +17,27 @@ related: [BRIDGE-000156, BRIDGE-000155, BRIDGE-000154, BRIDGE-000146]
 
 ## 1. Итог
 
-**Status: `blocked` на стадии `preview-ownership`.** Первый реальный Import
-выполнен один раз через установленный BRIDGE-000156 UI.
+**Status: `blocked`.** Реальный Import выполнен дважды через
+установленный BRIDGE-000156 UI.
 
 - Add-in и Core DLL установлены и **совпадают** с артефактами 156;
 - UI работает: `Import: Ready` → `Importing` → `Failed`, полный статус и
   `Diagnostic ID` видны;
-- Exchange Package **успешно собран и провалидирован**: 130 компонентов,
-  130 тел, 28 STEP assets, 5 контуров, **0 zero-length сегментов**;
-- импорт остановлен **до любого изменения SOLIDWORKS** на preview/ownership
-  gate: активная сборка `Dev_board_rev155.SLDASM` не является Bridge-owned;
-- Apply, Save/Reopen и Repeat Import **не выполнялись** (первый импорт
-  неуспешен; повтор запрещён условиями задачи).
+- оба Exchange Package **успешно собраны и провалидированы**: 130
+  компонентов, 130 тел, 28 STEP assets, 5 контуров, **0 zero-length
+  сегментов**;
+- **попытка 1** (155): preview/ownership gate — `confirmedSyncId` 6dfd… не
+  имеет записи в history; `EMB-DIAG-008` occurrence names не proven
+  Bridge-owned;
+- **попытка 2** (146, Bridge-owned): preview/integrity gate —
+  `EMB-PREVIEW-006: The assembly contains a duplicate SOLIDWORKS component
+  ID`; live inventory 152 всех компонентов, 131 top-level, дубликаты id
+  27..36 из вложенных subassembly;
+- Apply, Save/Reopen и Repeat Import **не выполнялись** (оба импорта
+  неуспешны; повтор автоматически не запускался).
 
-**Correlation ID:** `e3075720abb24153bc679110ea362389`.
+**Correlation IDs:** `e3075720abb24153bc679110ea362389` (155),
+`ff40f19d38134bdd9ef17b034e5ad699` (146).
 
 ## 2. Среда и DLL
 
@@ -42,7 +49,7 @@ related: [BRIDGE-000156, BRIDGE-000155, BRIDGE-000154, BRIDGE-000146]
 | UI | BRIDGE-000156: state label + full-width status + Diagnostic ID |
 | PcbDoc | `185acf37…` — совпадает |
 | SOLIDWORKS | 2026 SP3.2, PID 3924, connected |
-| Active assembly | `Dev_board_rev155.SLDASM` |
+| Active assembly | `Dev_board_rev155.SLDASM` (попытка 1), `BRIDGE-000146-Dev-board.SLDASM` (попытка 2) |
 | CLI | 0.4.1, available |
 
 Первая попытка установки заменила только Add-in; новый UI загрузился, но
@@ -150,23 +157,57 @@ Evidence: `save-reopen-report.json` — `not_run`; `repeat-import-report.json`
 `save-reopen-report.json`, `repeat-import-report.json`,
 `ui-screenshots/`, `final-acceptance.json`.
 
-## 10. Следующий шаг (решение оператора)
+## 10. Вторая попытка — BRIDGE-000146
 
-Импорт остановлен после первой failing stage; автоматический retry не
-выполняется.
+По решению оператора открыта и активирована Bridge-owned сборка
+`BRIDGE-000146-Dev-board.SLDASM`; выполнен один новый Import.
 
-Варианты:
+- correlation: `ff40f19d38134bdd9ef17b034e5ad699`;
+- package: `ee1b86bf-beea-4137-a6a8-1f37e7eb8355`, export Completed,
+  validation passed; 130 components, 130 bodies, 28 STEP assets, 0
+  zero-length segments;
+- UI: `Import: Ready` → `Importing` → `Failed`; сообщение и Diagnostic ID
+  видны;
+- первая failing stage: **preview-integrity**, до любого изменения
+  SOLIDWORKS:
 
-1. Сделать активной **Bridge-owned** сборку (например,
-   `BRIDGE-000146-Dev-board.SLDASM`) и выполнить один новый Import; preview
-   должен стать applyable.
-2. Либо создать первую сборку через Bridge pipeline в соответствии с D-026;
-   `Dev_board_rev155.SLDASM` — тестовая сборка вне ownership history.
+```text
+The import is blocked before any SOLIDWORKS change:
+The assembly contains a duplicate SOLIDWORKS component ID.
+EMB-PREVIEW-006: The assembly contains a duplicate SOLIDWORKS component ID.
+```
 
-## 11. История
+Разбор live inventory 146-й сборки:
+
+- `GetComponents(false)` — 152 компонента (включая вложенные
+  subassembly-детали);
+- `GetComponents(true)` — 131 top-level;
+- дубликаты id `27, 28, 29, 30, 31, 32, 33, 34, 35, 36` — id top-level
+  компонентов совпадают с id вложенных деталей T1/J1/J2/L2/T2.
+
+146-я сборка имеет валидную ownership history (`confirmedSyncId
+933044d2-af3b-4ee9-8898-ee8d34e66009`), но preview получает inventory с
+вложенными компонентами и отклоняет duplicate IDs. Apply не вызывался.
+
+## 11. Следующий шаг (решение оператора)
+
+Оба импорта остановлены на первой failing stage; автоматический retry не
+выполняется. Варианты:
+
+1. Исправить/пересобрать 146-ю сборку так, чтобы nested subassembly не
+   давали duplicate top-level IDs.
+2. Либо минимально исправить preview/import inventory: использовать только
+   top-level occurrences и покрыть тестом; затем один новый Import на 146.
+3. Либо выбрать другую Bridge-owned сборку с валидной history и уникальными
+   top-level id.
+
+## 12. История
 
 - 2026-12-04: Add-in 156 установлен; новый UI загрузился, но Core был
   старый → PadHole; после установки пары Add-in+Core и второго перезапуска
   панель `Ready`.
-- 2026-12-04: выполнен один реальный Import; пакет собран и провалидирован,
-  zero-length fix подтверждён; preview/ownership gate заблокировал Apply.
+- 2026-12-04: первый реальный Import на 155-й сборке; package собран и
+  провалидирован; preview/ownership gate (6dfd…) заблокировал Apply.
+- 2026-12-04: второй Import на 146-й Bridge-owned сборке; package собран и
+  провалидирован; preview/integrity gate (duplicate component ID) заблокировал
+  Apply. UI и zero-length fix подтверждены.

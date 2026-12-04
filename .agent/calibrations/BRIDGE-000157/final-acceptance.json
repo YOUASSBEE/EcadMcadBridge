@@ -1,65 +1,54 @@
 {
   "schema": "ecad-mcad-bridge/br157-final-acceptance",
-  "schemaVersion": "1.2.0",
+  "schemaVersion": "1.3.0",
   "task": "BRIDGE-000157",
   "status": "blocked",
-  "blockingStage": "preview-ownership",
-  "summary": "The first real Import was executed once from the BRIDGE-000156 UI. The button, Validating/Importing states, full-width error and Diagnostic ID all worked. The Exchange Package export completed and validated (130 components, 130 bodies, 28 STEP assets, 0 zero-length segments). The import was then blocked before any SOLIDWORKS change because the active assembly Dev_board_rev155.SLDASM is not Bridge-owned: confirmedSyncId 6dfd697bb8044125b167a840aacbeb17 has no history entry and its occurrence names are not proven Bridge-owned.",
-  "correlationId": "e3075720abb24153bc679110ea362389",
-  "package": {
-    "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
-    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\152c5f56-df2f-40e6-8f40-1f78d01ed115",
-    "validation": "passed"
-  },
-  "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
-  "stages": [
+  "blockingStage": "preview-integrity",
+  "summary": "Two real Import attempts were made. The BRIDGE-000156 UI, correlation ids, diagnostics and Exchange Package export work. Both attempts were blocked at the preview gate before any SOLIDWORKS change: the 155 test assembly has no ownership history, and the Bridge-owned 146 assembly exposes a duplicate SOLIDWORKS component ID because its nested subassemblies reuse the top-level component ids. No Apply, Save/Reopen or Repeat Import was performed.",
+  "attempts": [
     {
-      "stage": "installed-addin",
-      "status": "passed",
-      "detail": "4302475c..., 581632 bytes"
+      "attempt": 1,
+      "correlationId": "e3075720abb24153bc679110ea362389",
+      "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
+      "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
+      "packageValidation": "passed",
+      "finalState": "Failed",
+      "firstFailingStage": "preview-ownership",
+      "error": "confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17; EMB-DIAG-008 occurrence names not proven Bridge-owned"
     },
     {
-      "stage": "installed-core",
-      "status": "passed",
-      "detail": "757d2427..., 378368 bytes"
-    },
-    {
-      "stage": "ui",
-      "status": "passed",
-      "detail": "Import: Ready -> Importing -> Failed; full-width status and Diagnostic ID visible"
-    },
-    {
-      "stage": "import-start",
-      "status": "passed",
-      "detail": "IMPORT-UI-001..005, correlation e3075720abb24153bc679110ea362389"
-    },
-    {
-      "stage": "exchange-validation",
-      "status": "passed",
-      "detail": "package 152c5f56...; 130 components, 130 bodies, 28 STEP assets, 5 outline contours, 0 zero-length segments"
-    },
-    {
-      "stage": "preview-ownership",
-      "status": "blocked",
-      "detail": "confirmedSyncId 6dfd697bb8044125b167a840aacbeb17 does not reference a history entry; EMB-DIAG-008 occurrence names are not proven Bridge-owned"
-    },
-    {
-      "stage": "solidworks-apply",
-      "status": "not_run",
-      "detail": "blocked before any SOLIDWORKS change"
-    },
-    {
-      "stage": "save-reopen",
-      "status": "not_run",
-      "detail": "first import failed; task prohibits Save/Reopen after failure"
-    },
-    {
-      "stage": "repeat-import-noop",
-      "status": "not_run",
-      "detail": "first import failed; repeat import prohibited"
+      "attempt": 2,
+      "correlationId": "ff40f19d38134bdd9ef17b034e5ad699",
+      "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+      "packageId": "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+      "packageValidation": "passed",
+      "finalState": "Failed",
+      "firstFailingStage": "preview-integrity",
+      "error": "The assembly contains a duplicate SOLIDWORKS component ID. EMB-PREVIEW-006",
+      "liveInventory": {
+        "allComponents": 152,
+        "topLevelComponents": 131,
+        "duplicateIds": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
+        "reason": "nested subassembly children (T1/J1/J2/L2/T2) reuse top-level component ids in the all-components inventory"
+      }
     }
   ],
-  "exactFirstError": "The import is blocked before any SOLIDWORKS change: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17 EMB-DIAG-005: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17; EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.; EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.",
+  "stages": [
+    {"stage": "installed-addin", "status": "passed", "detail": "4302475c..., 581632 bytes"},
+    {"stage": "installed-core", "status": "passed", "detail": "757d2427..., 378368 bytes"},
+    {"stage": "ui", "status": "passed", "detail": "Ready -> Importing -> Failed; full-width status and Diagnostic ID visible for both attempts"},
+    {"stage": "import-start", "status": "passed", "detail": "IMPORT-UI-001..005 for both correlations"},
+    {"stage": "exchange-validation", "status": "passed", "detail": "152c... and ee1b... packages; 130 components, 130 bodies, 0 zero-length segments"},
+    {"stage": "preview-ownership-155", "status": "blocked", "detail": "no history entry for 6dfd..."},
+    {"stage": "preview-integrity-146", "status": "blocked", "detail": "EMB-PREVIEW-006 duplicate SOLIDWORKS component ID"},
+    {"stage": "solidworks-apply", "status": "not_run", "detail": "blocked before any SOLIDWORKS change"},
+    {"stage": "save-reopen", "status": "not_run", "detail": "no successful import"},
+    {"stage": "repeat-import-noop", "status": "not_run", "detail": "no successful first import"}
+  ],
+  "sourceBoard": {
+    "sha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
+    "match": true
+  },
   "noDestructiveAction": {
     "applyChangedAssembly": false,
     "documentsClosed": false,
@@ -70,9 +59,10 @@
   "nextStep": {
     "owner": "operator",
     "options": [
-      "Select a Bridge-owned assembly (for example the BRIDGE-000146 assembly) as the active SOLIDWORKS document and run one new Import.",
-      "Or create the first assembly through the Bridge pipeline as required by D-026; the current 155 assembly was built by the test builder and is outside the Bridge ownership history."
+      "Repair the 146 assembly's nested-subassembly identity inventory (or rebuild it) so the preview sees unique top-level component ids.",
+      "Or fix the preview/import inventory minimally to use only top-level occurrences (with tests) and rerun once on the 146 assembly.",
+      "Or choose another Bridge-owned assembly with a valid history and unique top-level ids."
     ],
-    "note": "This run is stopped after the first failing stage; no retry is performed automatically."
+    "note": "Both attempts stopped at the first failing stage; no automatic retry is performed."
   }
 }

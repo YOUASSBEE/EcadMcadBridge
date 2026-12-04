@@ -1,40 +1,44 @@
 {
   "schema": "ecad-mcad-bridge/br157-exchange-validation",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "task": "BRIDGE-000157",
   "status": "passed",
   "package": {
-    "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
-    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\152c5f56-df2f-40e6-8f40-1f78d01ed115",
-    "manifestSchema": "ecad-mcad-bridge/package",
+    "packageId": "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
     "sourceDocumentSha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
-    "files": 32,
     "components": 130,
-    "outlineContours": 5,
-    "zeroLengthSegments": 0,
     "modelComponents": 130,
     "modelBodies": 130,
-    "stepAssets": 28,
-    "boardStepSha256": "a7bc7191952e3297faacd821be4bcdd084caf3a8df399db3e291a8e2f10b51ac",
-    "boardStepSize": 214295
+    "stepAssets": 130,
+    "outlineContours": 5,
+    "zeroLengthSegments": 0,
+    "boardStepSha256": "359af61534d8575a913bacb9e3af87226290ef4d3a2a0e54775d58992be50293",
+    "boardStepSize": 214299
   },
   "export": {
     "outcome": "Completed",
-    "at": "2026-12-04T19:36:04Z",
-    "log": "PACKAGE_EXPORT_OK ... layers=25 components=130 pads=352 nets=72 bodies=130 stepAssets=130 boardStepSize=214295"
+    "at": "2026-12-04T20:14:16Z",
+    "log": "PACKAGE_EXPORT_OK ... components=130 ... bodies=130 ... stepAssets=130 boardStepSize=214299"
   },
   "validation": {
     "result": "passed",
-    "note": "The previous EMB-VAL-009 zero-length mounting-hole failure is gone; the package was written and read back successfully."
+    "note": "The zero-length mounting-hole failure is gone; the package was written and read back."
   },
   "previewGate": {
     "result": "blocked",
-    "reason": "confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17",
-    "diagnostics": [
-      "EMB-DIAG-005: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17",
-      "EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.",
-      "EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned."
-    ],
-    "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM"
+    "code": "EMB-PREVIEW-006",
+    "reason": "The assembly contains a duplicate SOLIDWORKS component ID.",
+    "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+    "liveInventory": {
+      "getComponentsAll": 152,
+      "getComponentsTopLevel": 131,
+      "duplicateIds": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
+      "note": "The 146 assembly contains nested subassemblies (T1/J1/J2/L2/T2); nested component IDs collide with top-level IDs when the all-components inventory is used."
+    }
+  },
+  "previousPackage": {
+    "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
+    "validation": "passed"
   }
 }
