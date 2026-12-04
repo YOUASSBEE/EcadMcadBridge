@@ -8,8 +8,8 @@ created: 2026-12-05T02:20:00+03:00
 updated: 2026-12-05T02:20:00+03:00
 base: agent/BRIDGE-000160-initial-assembly-preflight
 branch: agent/BRIDGE-000161-placement-and-native-pcb
-commit: pending
-pr: pending
+commit: 99ac54b
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/121
 related: [BRIDGE-000160, BRIDGE-000154, BRIDGE-000153]
 ---
 
@@ -187,5 +187,6 @@ cutouts) и `SolidWorksNativePcbBuilder` в `src/`.
 
 ## 10. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Research HEAD: `99ac54b9ead75ae389bfb70804bbd9c908c4e2a6`.
+- PR #121: https://github.com/YOUASSBEE/EcadMcadBridge/pull/121
+- База PR: `agent/BRIDGE-000160-initial-assembly-preflight` (stacked).
