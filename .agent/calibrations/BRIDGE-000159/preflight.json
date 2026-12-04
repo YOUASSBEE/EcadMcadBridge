@@ -1,0 +1,158 @@
+{
+  "schema": "ecad-mcad-bridge/br159-runtime-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000159",
+  "status": "blocked",
+  "blockingStage": "preview-not-noop",
+  "branch": "agent/BRIDGE-000159-runtime-preflight",
+  "baseHead": "5793b7dca7ea9589e1045b251efe9f7d28792145",
+  "generatedAt": "2026-12-05T00:05:00+03:00",
+  "deployment": {
+    "build": {
+      "command": "dotnet build EcadMcadBridge.sln -c Release -t:Rebuild",
+      "head": "5793b7dca7ea9589e1045b251efe9f7d28792145",
+      "warnings": 0,
+      "errors": 0,
+      "inventoryFixProof": {
+        "tool": "System.Reflection.Metadata IL scan",
+        "typePresent": "BridgeInventoryDiagnostics",
+        "method": "SolidWorksAssemblySyncService.ReadComponents",
+        "topLevelCall": "ldc.i4.1 + callvirt IAssemblyDoc.GetComponents at IL_0076",
+        "nestedDiagnosticCall": "ldc.i4.0 + callvirt IAssemblyDoc.GetComponents at IL_00E6"
+      }
+    },
+    "installedBefore": {
+      "EcadMcadBridge.Core.dll": {
+        "sha256": "4B6ECAA19779AE927CF6C5558AB316CD34CD905BE31C9D9E062EDA8DABA9F899",
+        "lastWrite": "2026-12-03T01:20:10"
+      },
+      "EcadMcadBridge.SolidWorks.dll": {
+        "sha256": "0AAE2CE1CD617997ED78702CF7784EC043DF44197A4A176942213556CEC556E6",
+        "lastWrite": "2026-12-03T01:41:51"
+      },
+      "EcadMcadBridge.SolidWorks.Smoke.dll": {
+        "sha256": "2687A1B7784A353CCC36DFF5B8603E16E94C73D2C5CDABAF17F7704BC82FC07B",
+        "lastWrite": "2026-12-03T01:20:14"
+      },
+      "EcadMcadBridge.SolidWorks.Smoke.exe": {
+        "sha256": "DC4C22C7E012CE47345B66CE5497E830A4DC3C9785A0B14DF7F1492FFAACBF8D",
+        "lastWrite": "2026-12-03T01:20:14"
+      }
+    },
+    "installedAfter": {
+      "EcadMcadBridge.Core.dll": "54B9B890BAD3B785592C110C1AF9DCD5FF1B2CF4EB12FFDC1EA5347F3AAA7766",
+      "EcadMcadBridge.SolidWorks.dll": "11CE57ABBD7830C0AB733D98189B98337CB8640439D7339F5CF05504DC0DA4F2",
+      "EcadMcadBridge.SolidWorks.Smoke.dll": "E9859A4C7E7ABDACF7C18143F9530EDC0A55A7C9C4B2A33391220F64371E90EF",
+      "EcadMcadBridge.SolidWorks.Smoke.exe": "AFF5B46297C0F3CB5D9FFB70CC1754EF8117E70A8CCDFAFCCDF2E31F37A838CD"
+    },
+    "builtArtifacts": {
+      "EcadMcadBridge.Core.dll": "54B9B890BAD3B785592C110C1AF9DCD5FF1B2CF4EB12FFDC1EA5347F3AAA7766",
+      "EcadMcadBridge.SolidWorks.dll": "11CE57ABBD7830C0AB733D98189B98337CB8640439D7339F5CF05504DC0DA4F2",
+      "EcadMcadBridge.SolidWorks.Smoke.dll": "E9859A4C7E7ABDACF7C18143F9530EDC0A55A7C9C4B2A33391220F64371E90EF",
+      "EcadMcadBridge.SolidWorks.Smoke.exe": "AFF5B46297C0F3CB5D9FFB70CC1754EF8117E70A8CCDFAFCCDF2E31F37A838CD"
+    },
+    "unchangedDependencies": {
+      "EcadMcadBridge.SolidWorks.Smoke.deps.json": "0AF1EF0A97837647682C0CCF87EBD7676F7367489F2A44FBDE494922A16B87C1",
+      "EcadMcadBridge.SolidWorks.Smoke.runtimeconfig.json": "670B0881A616E6A2E64A25EF1F05EB0C21BD6CBA5339CADA94035EB056496D79",
+      "SolidWorks.Interop.sldworks.dll": "F3AF048BB4064B8FE7E3BB8E1B5D6E6AAB5DC78C04B3EBAA7927B3EE923F6279",
+      "SolidWorks.Interop.swconst.dll": "1F9D78F70B853F28A207425BF1122AEEEF66A14609AE2EB71EE6010E911768F1"
+    },
+    "replaceSucceeded": true,
+    "backup": "C:\\Users\\Anton\\Desktop\\BRIDGE-000159\\installed-before",
+    "processesTerminated": false,
+    "altiumPid": 16060,
+    "solidWorksPid": 3924,
+    "cliProcessRunning": false
+  },
+  "assembly": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+    "sha256": "89A803474E90BD7A74ADE18AEC2C0731A9A0376768C21563016DFE661470D407",
+    "activeDocument": true,
+    "activeDocumentPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+    "sidecar": {
+      "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.bridge-sync.json",
+      "sha256": "67E40B7DB3717F58EBDCD91C740B0EF722F158D6BCDD7303B897AE2D6D495E10",
+      "assemblyFileNameMatches": true,
+      "confirmedSyncId": "933044d2-af3b-4ee9-8898-ee8d34e66009",
+      "confirmedSyncInHistory": true,
+      "historyEntries": 2,
+      "identities": 131,
+      "entities": 130,
+      "allIdentityIdsPresentInLive": true,
+      "unknownLiveIds": [],
+      "missingIdentityIds": [],
+      "duplicateIdentityIds": [],
+      "allEntityIdentitiesPresentInLive": true,
+      "boardIdentityPresent": true
+    }
+  },
+  "inventory": {
+    "source": "IAssemblyDoc.GetComponents(true/false) via temporary read-only probe",
+    "topLevelOccurrences": 131,
+    "allComponents": 152,
+    "nestedOccurrences": 21,
+    "checkedComponentIds": 131,
+    "duplicateComponentIds": [],
+    "ownershipVerifiedTopLevel": 131
+  },
+  "preview": {
+    "command": "EcadMcadBridge.SolidWorks.Smoke.exe --sync-preview <assembly> --package <package> --output <dir>",
+    "readOnly": true,
+    "packagesTested": [
+      "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+      "ce9bf18d-c9ad-46a8-9a22-2f024623fdf6"
+    ],
+    "canApply": false,
+    "inventoryVerified": true,
+    "inventoryStatus": "verified",
+    "hasEmbPreview006": false,
+    "summary": {
+      "preserve": 0,
+      "reactivate": 0,
+      "replaceGeometry": 106,
+      "add": 0,
+      "markStale": 18,
+      "conflict": 6,
+      "unresolvedIdentity": 0
+    },
+    "blockers": {
+      "count": 6,
+      "codes": [
+        "EMB-PREVIEW-009"
+      ],
+      "message": "The package placement differs from the saved bridge-owned placement; no mutation was applied."
+    },
+    "unexpectedChanges": [
+      {
+        "kind": "ReplaceGeometry",
+        "count": 106,
+        "reason": "The 146 assembly references model-hash part files (for example 2f763ca4...sldprt); the current package requests asset-hash part files (for example 19929178...SLDPRT). The planner treats the native part file name as the geometry version, so every top-side occurrence is planned as a geometry replacement."
+      },
+      {
+        "kind": "MarkStale",
+        "count": 18,
+        "reason": "The placement plan contains the 112 top-side components only; the 18 bottom-side components (C34-C37, D9, R43-R53, U11, U12) are outside the current Bottom placement scope (D-022/D-024)."
+      },
+      {
+        "kind": "Conflict",
+        "count": 6,
+        "reason": "P1-P5 and T1 placement differs from the confirmed package because the 146 history records an operator contact-placement correction after the package (resultStatus=operator-contact-placement-correction); repeat import does not apply a new placement."
+      }
+    ]
+  },
+  "mutationCheck": {
+    "assemblyShaBefore": "89A803474E90BD7A74ADE18AEC2C0731A9A0376768C21563016DFE661470D407",
+    "assemblyShaAfter": "89A803474E90BD7A74ADE18AEC2C0731A9A0376768C21563016DFE661470D407",
+    "sidecarShaBefore": "67E40B7DB3717F58EBDCD91C740B0EF722F158D6BCDD7303B897AE2D6D495E10",
+    "sidecarShaAfter": "67E40B7DB3717F58EBDCD91C740B0EF722F158D6BCDD7303B897AE2D6D495E10",
+    "assemblyChanged": false,
+    "sidecarChanged": false
+  },
+  "notRun": {
+    "import": true,
+    "apply": true,
+    "saveReopen": true,
+    "repeatImport": true,
+    "merge": true
+  }
+}
