@@ -8,8 +8,8 @@ created: 2026-12-05T00:05:00+03:00
 updated: 2026-12-05T00:05:00+03:00
 base: agent/BRIDGE-000158-top-level-preview-inventory
 branch: agent/BRIDGE-000159-runtime-preflight
-commit: pending
-pr: pending
+commit: 12c1775
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/119
 related: [BRIDGE-000158, BRIDGE-000157]
 ---
 
@@ -172,5 +172,6 @@ Assembly и sidecar не изменены. Документы не закрыв�
 
 ## 8. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Preflight HEAD: `12c1775cf9f5fdd9710a2767cd28e033e4b7c010`.
+- PR #119: https://github.com/YOUASSBEE/EcadMcadBridge/pull/119
+- База PR: `agent/BRIDGE-000158-top-level-preview-inventory` (stacked).
