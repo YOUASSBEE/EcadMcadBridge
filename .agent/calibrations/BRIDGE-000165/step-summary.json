@@ -1,0 +1,768 @@
+[
+  {
+    "designators": [
+      "C12"
+    ],
+    "asset": "assets/3d/065b8626b8f660b66abc068f35c542b3daede84f82517e0985cc0c3045f0e138.step",
+    "standoffs": [
+      -0.01700022
+    ],
+    "overalls": [
+      1.2569977399999999
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.637,
+      0.637
+    ],
+    "mainSolidBottomZ": -0.637,
+    "mainFaceZ": -0.625,
+    "mainFaceArea": 1.5,
+    "downFaceZLevels": [
+      -0.637,
+      -0.625
+    ]
+  },
+  {
+    "designators": [
+      "Q6",
+      "Q5"
+    ],
+    "asset": "assets/3d/0b16a99a78954c7ac1a915beaf3252a51729385b52db15606a7019cb5928d3e3.step",
+    "standoffs": [
+      -0.07500111999999999
+    ],
+    "overalls": [
+      1.1010011
+    ],
+    "solids": 14,
+    "bboxZ": [
+      -0.075,
+      1.101
+    ],
+    "mainSolidBottomZ": -0.075,
+    "mainFaceZ": 0.1,
+    "mainFaceArea": 1.7876,
+    "downFaceZLevels": [
+      0.1,
+      0.11,
+      0.525
+    ]
+  },
+  {
+    "designators": [
+      "D9",
+      "D5",
+      "D7",
+      "D2",
+      "D8",
+      "D6",
+      "D1",
+      "D3",
+      "D4"
+    ],
+    "asset": "assets/3d/18d2685da9eea4b94f79cd178316adf52a0055aba84b4f85a0b34822bbfbf545.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      1.10000034
+    ],
+    "solids": 4,
+    "bboxZ": [
+      -0.625,
+      0.625
+    ],
+    "mainSolidBottomZ": -0.625,
+    "mainFaceZ": 0.5758,
+    "mainFaceArea": 0.0275,
+    "downFaceZLevels": [
+      -0.576,
+      -0.163,
+      0.576
+    ]
+  },
+  {
+    "designators": [
+      "C9",
+      "C18",
+      "C21",
+      "C16",
+      "C27",
+      "C28",
+      "C15",
+      "C26",
+      "C24",
+      "C17",
+      "C34",
+      "C25",
+      "C8",
+      "C35",
+      "C19",
+      "C31",
+      "C29",
+      "C22",
+      "C13",
+      "C37",
+      "C36",
+      "C20",
+      "C30",
+      "C32",
+      "C23",
+      "C33"
+    ],
+    "asset": "assets/3d/199291787bc3b21a3a9e34b0806302ed25d38b6e980f0c3c822e74d0986a8fb6.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.52399946
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.262,
+      0.262
+    ],
+    "mainSolidBottomZ": -0.262,
+    "mainFaceZ": -0.25,
+    "mainFaceArea": 0.3,
+    "downFaceZLevels": [
+      -0.262,
+      -0.25
+    ]
+  },
+  {
+    "designators": [
+      "R3",
+      "R40",
+      "R14",
+      "R42",
+      "R31",
+      "R9",
+      "R12",
+      "R13",
+      "R22",
+      "R32",
+      "R18",
+      "R29",
+      "R5",
+      "R15",
+      "R47",
+      "R37",
+      "R20",
+      "R17",
+      "R36",
+      "R2",
+      "R28",
+      "R52",
+      "R26",
+      "R30",
+      "R48",
+      "R50",
+      "R53",
+      "R6",
+      "R44",
+      "R10",
+      "R46",
+      "R41",
+      "R34",
+      "R33",
+      "R11",
+      "R39",
+      "R51",
+      "R23",
+      "R4",
+      "R19",
+      "R38",
+      "R43",
+      "R16",
+      "R49",
+      "R24",
+      "R45",
+      "R1",
+      "R21",
+      "R25"
+    ],
+    "asset": "assets/3d/24ddb5a4f16f3d1fcae169d667b9b3f8f4f04c1863f0b8b46252ac61de678aa4.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.34999929999999996
+    ],
+    "solids": 2,
+    "bboxZ": [
+      -0.0,
+      0.5
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 0.2976,
+    "downFaceZLevels": [
+      0.0
+    ]
+  },
+  {
+    "designators": [
+      "L1"
+    ],
+    "asset": "assets/3d/2ce131c7b659a4733004933e49c2b2494e2657c2a1c637c3f7e44bd8db685167.step",
+    "standoffs": [
+      0.0127
+    ],
+    "overalls": [
+      6.2127003
+    ],
+    "solids": 3,
+    "bboxZ": [
+      -0.2,
+      6.0
+    ],
+    "mainSolidBottomZ": -0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 126.2298,
+    "downFaceZLevels": [
+      -0.2,
+      0.0,
+      0.001,
+      0.2
+    ]
+  },
+  {
+    "designators": [
+      "U8"
+    ],
+    "asset": "assets/3d/3a43c30f85df84a46f7a811d70f537f4954705952036b0e4529a19de2e15a1f2.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      1.8499988399999998
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.0,
+      1.85
+    ],
+    "mainSolidBottomZ": -0.0,
+    "mainFaceZ": 0.1,
+    "mainFaceArea": 16.9894,
+    "downFaceZLevels": [
+      -0.0,
+      0.1
+    ]
+  },
+  {
+    "designators": [
+      "L2"
+    ],
+    "asset": "assets/3d/3feda57ae65d0dd72288731aacc4a3e7b0fed766a53f256ca7c8bd3ebe232d89.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      1.39999974
+    ],
+    "solids": 1,
+    "bboxZ": [
+      0.0,
+      1.4
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 9.0,
+    "downFaceZLevels": [
+      0.0
+    ]
+  },
+  {
+    "designators": [
+      "U2"
+    ],
+    "asset": "assets/3d/4672964215aa4510e5189d958d9ad3e5259af86a4b80262051b78f0663c358ef.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.9200006999999999
+    ],
+    "solids": 1,
+    "bboxZ": [
+      0.0,
+      0.92
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.02,
+    "mainFaceArea": 10.0577,
+    "downFaceZLevels": [
+      0.0,
+      0.02
+    ]
+  },
+  {
+    "designators": [
+      "J1"
+    ],
+    "asset": "assets/3d/51ffe886f71616b6f9f7046a8f6c18c872b2064a54f02d31f37dfed7e1d9bd40.step",
+    "standoffs": [
+      -0.0010007599999999998
+    ],
+    "overalls": [
+      1.25000004
+    ],
+    "parseError": "Standard_ConstructionError: Bnd_Box is void"
+  },
+  {
+    "designators": [
+      "U5"
+    ],
+    "asset": "assets/3d/601e604cd09001410799c60bc8d92966407cbe5a5105e6a62156709706198407.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      1.29999994
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.0,
+      1.3
+    ],
+    "mainSolidBottomZ": -0.0,
+    "mainFaceZ": 0.1,
+    "mainFaceArea": 3.6701,
+    "downFaceZLevels": [
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "designators": [
+      "R7",
+      "R8"
+    ],
+    "asset": "assets/3d/6302a18b70b292f366eecca3c187abca126217663a7589a76d988437bf377098.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.5999987999999999
+    ],
+    "solids": 2,
+    "bboxZ": [
+      -0.0,
+      1.6
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 1.7696,
+    "downFaceZLevels": [
+      0.0
+    ]
+  },
+  {
+    "designators": [
+      "Q4",
+      "Q1",
+      "Q3",
+      "Q2"
+    ],
+    "asset": "assets/3d/6cc2d1156d3cb3418aaa36ffee33f835f4252cd7ff5a2dbe8fa53c950d53c4d1.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.80000094
+    ],
+    "solids": 7,
+    "bboxZ": [
+      -1.65,
+      1.65
+    ],
+    "mainSolidBottomZ": -1.525,
+    "mainFaceZ": -1.525,
+    "mainFaceArea": 0.2063,
+    "downFaceZLevels": [
+      -1.65,
+      -1.525,
+      -1.125,
+      -1.055,
+      -0.475,
+      -0.175,
+      0.175,
+      0.475,
+      0.825,
+      1.055,
+      1.125
+    ]
+  },
+  {
+    "designators": [
+      "U7"
+    ],
+    "asset": "assets/3d/7262be9766fb932b854050ab3b39b9cd0c70c465ce1c6ac8fc69044dfe3e0f5d.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.95000064
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.0,
+      0.95
+    ],
+    "mainSolidBottomZ": -0.0,
+    "mainFaceZ": 0.05,
+    "mainFaceArea": 1.9981,
+    "downFaceZLevels": [
+      -0.0,
+      0.05
+    ]
+  },
+  {
+    "designators": [
+      "U4",
+      "U1",
+      "U6",
+      "U10"
+    ],
+    "asset": "assets/3d/7fa8eac5fee287a5f40c1053984a54ef81b94ca115c899861d59f828d5d6ef0b.step",
+    "standoffs": [
+      0.0127
+    ],
+    "overalls": [
+      1.1126977999999998
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -1.25,
+      1.25
+    ],
+    "mainSolidBottomZ": -1.25,
+    "mainFaceZ": -1.25,
+    "mainFaceArea": 0.0675,
+    "downFaceZLevels": [
+      -1.25
+    ]
+  },
+  {
+    "designators": [
+      "J2"
+    ],
+    "asset": "assets/3d/801e72a7d38b3cb970f37ce97e07b2cd22783b82a87d77776ba2eaef63c947ec.step",
+    "standoffs": [
+      -0.0010007599999999998
+    ],
+    "overalls": [
+      1.25000004
+    ],
+    "parseError": "Standard_ConstructionError: Bnd_Box is void"
+  },
+  {
+    "designators": [
+      "R35",
+      "R27"
+    ],
+    "asset": "assets/3d/84698b3420679c7dfdc585a009d604c98c12b5738e66452cf919df8eb0b07d40.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.4499991
+    ],
+    "solids": 2,
+    "bboxZ": [
+      -0.0,
+      0.8
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 0.6006,
+    "downFaceZLevels": [
+      0.0
+    ]
+  },
+  {
+    "designators": [
+      "C14",
+      "C10",
+      "C7"
+    ],
+    "asset": "assets/3d/9dc9de6ac4e5ba07564196b2e0b4a234829837493540f747f46de6f601616d8a.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.8239988599999999
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.412,
+      0.412
+    ],
+    "mainSolidBottomZ": -0.412,
+    "mainFaceZ": -0.4,
+    "mainFaceArea": 0.8,
+    "downFaceZLevels": [
+      -0.412,
+      -0.4
+    ]
+  },
+  {
+    "designators": [
+      "C11",
+      "C6"
+    ],
+    "asset": "assets/3d/b898f007951cbae5074dd15b4fd9b20b0ef938fd6ce9433f3638aa4ef788a713.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      1.7999989399999998
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -0.8,
+      0.8
+    ],
+    "mainSolidBottomZ": -0.8,
+    "mainFaceZ": -0.78,
+    "mainFaceArea": 3.784,
+    "downFaceZLevels": [
+      -0.8,
+      -0.78
+    ]
+  },
+  {
+    "designators": [
+      "T2"
+    ],
+    "asset": "assets/3d/caaf8e6e74e8c7743663ae35070808a6d15a0485482548ab9d5d9c0869ebdae3.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      4.0599995
+    ],
+    "solids": 1,
+    "bboxZ": [
+      0.0,
+      4.06
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 72.387,
+    "downFaceZLevels": [
+      0.0
+    ]
+  },
+  {
+    "designators": [
+      "UA1",
+      "UA2"
+    ],
+    "asset": "assets/3d/cf9556076e5c1c2fd86e2a35261fadd31c3bde608cd8f4a2989096ffc08b2853.step",
+    "standoffs": [
+      0.0127
+    ],
+    "overalls": [
+      2.10769962
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -1.3,
+      1.3
+    ],
+    "mainSolidBottomZ": -1.3,
+    "mainFaceZ": -1.3,
+    "mainFaceArea": 0.91,
+    "downFaceZLevels": [
+      -1.3,
+      -0.825,
+      0.445
+    ]
+  },
+  {
+    "designators": [
+      "U9"
+    ],
+    "asset": "assets/3d/d2a89df82ee5f0f56ef23ee59c8161b8d4e92af2b21959d72778316dde3f9f22.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.6400012599999999
+    ],
+    "solids": 1,
+    "bboxZ": [
+      0.0,
+      0.64
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 7.9721,
+    "downFaceZLevels": [
+      0.0
+    ]
+  },
+  {
+    "designators": [
+      "U11",
+      "U12"
+    ],
+    "asset": "assets/3d/d2dd72623456370941675ec7b1ddfbb90be72e0aee1f148a6f12c54dfc06c4bb.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      0.9200006999999999
+    ],
+    "solids": 1,
+    "bboxZ": [
+      0.0,
+      0.92
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.02,
+    "mainFaceArea": 3.1941,
+    "downFaceZLevels": [
+      0.0,
+      0.02
+    ]
+  },
+  {
+    "designators": [
+      "C2",
+      "C1"
+    ],
+    "asset": "assets/3d/d43642a764af51dd6d8daa36853645b831a1cabf8a534bb7066b2e4a905f9592.step",
+    "standoffs": [
+      0
+    ],
+    "overalls": [
+      2.50000008
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -1.25,
+      1.25
+    ],
+    "mainSolidBottomZ": -1.25,
+    "mainFaceZ": -1.23,
+    "mainFaceArea": 5.324,
+    "downFaceZLevels": [
+      -1.25,
+      -1.23
+    ]
+  },
+  {
+    "designators": [
+      "P2",
+      "P4",
+      "P5",
+      "P1",
+      "P3"
+    ],
+    "asset": "assets/3d/ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+    "standoffs": [
+      -3.9499997199999997
+    ],
+    "overalls": [
+      8.55000068
+    ],
+    "solids": 17,
+    "bboxZ": [
+      -3.95,
+      8.55
+    ],
+    "mainSolidBottomZ": -3.95,
+    "mainFaceZ": 0.05,
+    "mainFaceArea": 27.7937,
+    "downFaceZLevels": [
+      -3.95,
+      0.05,
+      2.187,
+      2.55,
+      3.15,
+      4.05
+    ]
+  },
+  {
+    "designators": [
+      "C3",
+      "C5",
+      "C4"
+    ],
+    "asset": "assets/3d/edf10f8dc18360e003bc0983c9aec8de485d536d310a3722afc997a22fcecf23.step",
+    "standoffs": [
+      0.0127
+    ],
+    "overalls": [
+      1.97270116
+    ],
+    "solids": 1,
+    "bboxZ": [
+      -1.0,
+      0.96
+    ],
+    "mainSolidBottomZ": -1.0,
+    "mainFaceZ": -0.83,
+    "mainFaceArea": 10.7042,
+    "downFaceZLevels": [
+      -1.0,
+      -0.95,
+      -0.83
+    ]
+  },
+  {
+    "designators": [
+      "U3"
+    ],
+    "asset": "assets/3d/f268b1e82b8745131ba38ce292eb1a0a2030e7a878ac3f0129347012e2f22854.step",
+    "standoffs": [
+      -0.0050012599999999996
+    ],
+    "overalls": [
+      0.90000074
+    ],
+    "solids": 22,
+    "bboxZ": [
+      -0.005,
+      0.9
+    ],
+    "mainSolidBottomZ": 0.0,
+    "mainFaceZ": 0.0,
+    "mainFaceArea": 6.9455,
+    "downFaceZLevels": [
+      -0.005,
+      0.0,
+      0.1
+    ]
+  },
+  {
+    "designators": [
+      "T1"
+    ],
+    "asset": "assets/3d/fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+    "standoffs": [
+      -1.38729974
+    ],
+    "overalls": [
+      4.51270116
+    ],
+    "solids": 10,
+    "bboxZ": [
+      -9.59,
+      11.044
+    ],
+    "mainSolidBottomZ": -9.59,
+    "mainFaceZ": -9.59,
+    "mainFaceArea": 14.5819,
+    "downFaceZLevels": [
+      -9.59,
+      -6.16,
+      -3.4
+    ]
+  }
+]
