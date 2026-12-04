@@ -8,8 +8,8 @@ created: 2026-12-05T04:10:00+03:00
 updated: 2026-12-05T04:10:00+03:00
 base: agent/BRIDGE-000168-standoffheight-placement
 branch: agent/BRIDGE-000169-native-pcb-initial-import
-commit: pending
-pr: pending
+commit: 9aa27f4
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/128
 related: [BRIDGE-000168, BRIDGE-000162, BRIDGE-000155]
 ---
 
@@ -94,5 +94,6 @@ BRIDGE-000168 placement реализован и проверен offline:
 
 ## 6. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Assessment HEAD: `9aa27f46799352274e73d5f789e1a99154d46cbb`.
+- PR #128: https://github.com/YOUASSBEE/EcadMcadBridge/pull/128
+- База PR: `agent/BRIDGE-000168-standoffheight-placement` (stacked).
