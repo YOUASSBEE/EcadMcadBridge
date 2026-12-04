@@ -1,0 +1,8 @@
+{
+  "schema": "ecad-mcad-bridge/br157-repeat-import-report",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000157",
+  "status": "not_run",
+  "result": null,
+  "reason": "Repeat Import is allowed only after a successful first Import and Save/Reopen; neither ran."
+}

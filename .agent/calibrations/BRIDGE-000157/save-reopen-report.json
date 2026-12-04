@@ -1,0 +1,12 @@
+{
+  "schema": "ecad-mcad-bridge/br157-save-reopen-report",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000157",
+  "status": "not_run",
+  "saved": false,
+  "reopened": false,
+  "getComponentById": null,
+  "transformsCompared": false,
+  "tempReferences": null,
+  "reason": "No successful Apply; Save/Reopen was not executed."
+}

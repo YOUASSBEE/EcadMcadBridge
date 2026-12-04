@@ -1,0 +1,9 @@
+{
+  "schema": "ecad-mcad-bridge/br157-correlation-report",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000157",
+  "status": "not_started",
+  "correlationId": null,
+  "sequence": [],
+  "reason": "No Import was started; the installed DLL is not the BRIDGE-000156 artifact."
+}

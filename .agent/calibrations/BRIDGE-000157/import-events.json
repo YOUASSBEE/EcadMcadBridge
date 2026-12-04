@@ -1,0 +1,20 @@
+{
+  "schema": "ecad-mcad-bridge/br157-import-events",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000157",
+  "status": "not_started",
+  "reason": "Installed Add-in DLL does not match BRIDGE-000156; no Import was started on the old DLL.",
+  "correlationId": null,
+  "events": [],
+  "expectedCodes": [
+    "IMPORT-UI-001",
+    "IMPORT-UI-002",
+    "IMPORT-UI-003",
+    "IMPORT-UI-004",
+    "IMPORT-UI-005",
+    "IMPORT-UI-006",
+    "IMPORT-UI-007",
+    "IMPORT-UI-008",
+    "IMPORT-UI-009"
+  ]
+}

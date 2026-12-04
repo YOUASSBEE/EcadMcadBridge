@@ -1,0 +1,60 @@
+{
+  "schema": "ecad-mcad-bridge/br157-final-acceptance",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000157",
+  "status": "blocked",
+  "blockingStage": "installed-dll",
+  "summary": "The installed Altium Add-in DLL is not the BRIDGE-000156 artifact. The DLL is locked by the running Altium and cannot be replaced without the operator closing Altium. No Import was started, so no runtime acceptance claim is made.",
+  "stages": [
+    {
+      "stage": "installed-dll",
+      "status": "blocked",
+      "detail": "installed 7b877397... (544768, 0.4.1.0, 2026-12-03 01:41:51) != expected 4302475c... (581632, BRIDGE-000156 build)"
+    },
+    {
+      "stage": "runtime-preflight",
+      "status": "blocked",
+      "detail": "Altium/SOLIDWORKS/CLI/board checks passed, but installed DLL mismatch blocks the start."
+    },
+    {
+      "stage": "import",
+      "status": "not_started"
+    },
+    {
+      "stage": "exchange-validation",
+      "status": "not_run"
+    },
+    {
+      "stage": "solidworks-apply",
+      "status": "not_run"
+    },
+    {
+      "stage": "save-reopen",
+      "status": "not_run"
+    },
+    {
+      "stage": "repeat-import-noop",
+      "status": "not_run"
+    },
+    {
+      "stage": "ui-acceptance",
+      "status": "not_run",
+      "detail": "The running Altium has the old UI DLL, so the BRIDGE-000156 state machine/layout is not loaded."
+    }
+  ],
+  "dll": {
+    "installedSha256": "7b8773978bf764f7d27d5eff396cc326f91ab1f234c1e1841778e5414c34b535",
+    "expectedSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37"
+  },
+  "sourceBoard": {
+    "sha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
+    "match": true
+  },
+  "correlationId": null,
+  "operatorActionRequired": [
+    "Close Altium Designer manually.",
+    "Run Acceptance\\BRIDGE-000157\\install-156-dll.ps1 (verifies the 156 SHA, backs up the old DLL, copies the new DLL, does not start Altium).",
+    "Start Altium Designer manually and open the PCB.",
+    "Confirm readiness; the agent will then run the real Import, Save/Reopen and Repeat Import."
+  ]
+}
