@@ -222,6 +222,30 @@ public sealed class BridgeOutputParserTests
     }
 
     [Fact]
+    public void InitialImport_ParsesSuccessAndErrors()
+    {
+        var result = BridgeOutputParser.ParseInitialImport("""
+        {
+          "mode": "initial-import",
+          "success": true,
+          "assemblyPath": "C:\\work\\Initial.SLDASM",
+          "sideCarPath": "C:\\work\\Initial.bridge-sync.json",
+          "confirmedSyncId": "sync-initial",
+          "components": 112,
+          "boardOccurrences": 1,
+          "identityCount": 113,
+          "diagnostics": []
+        }
+        """);
+
+        Assert.True(result.Success);
+        Assert.Equal(112, result.Components);
+        Assert.Equal(1, result.BoardOccurrences);
+        Assert.Equal(113, result.IdentityCount);
+        Assert.Equal("sync-initial", result.ConfirmedSyncId);
+    }
+
+    [Fact]
     public void InvalidPreview_ThrowsBridgeUiException()
     {
         Assert.Throws<BridgeUiException>(() => BridgeOutputParser.ParsePreview("{not json", "x"));

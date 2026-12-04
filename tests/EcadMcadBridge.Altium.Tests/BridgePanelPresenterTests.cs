@@ -802,6 +802,86 @@ public sealed class BridgePanelPresenterTests
             string.Empty);
 
     [Fact]
+    public async Task Import_WhenNoAssemblyAndNoSidecar_RunsInitialImport()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "EcadMcadBridge", "BRIDGE-000171-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var target = Path.Combine(directory, "initial.SLDASM");
+        var board = new FakeBoardSource();
+        board.Board = board.Board with { ContentFingerprint = "fp" };
+        var backend = new FakeBackend
+        {
+            Status = new BridgeSolidWorksStatus(
+                true, "Connected.", "34.3.2", "34/34/0", null, "none", null, null, null, "unknown"),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(),
+            new BridgeUiSettings(AssemblyPath: target),
+            history: new FakeSnapshotHistory(),
+            snapshotPackages: new FakePackageSource());
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-initial");
+
+        Assert.Equal(1, backend.InitialImportCalls);
+        Assert.Equal(0, backend.PreviewCalls);
+        Assert.Equal(1, board.ExportCalls);
+        Assert.Equal(BridgeImportUiState.Completed, presenter.Snapshot.ImportStatus.State);
+    }
+
+    [Fact]
+    public async Task Import_WhenTargetExistsWithoutSidecar_FailsClosedWithoutInitialImport()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "EcadMcadBridge", "BRIDGE-000171-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var target = Path.Combine(directory, "user.SLDASM");
+        File.WriteAllText(target, "assembly");
+        var board = new FakeBoardSource();
+        var backend = new FakeBackend
+        {
+            Status = new BridgeSolidWorksStatus(
+                true, "Connected.", "34.3.2", "34/34/0", null, "none", null, null, null, "unknown"),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(),
+            new BridgeUiSettings(AssemblyPath: target),
+            history: new FakeSnapshotHistory(),
+            snapshotPackages: new FakePackageSource());
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-user");
+
+        Assert.Equal(0, backend.InitialImportCalls);
+        Assert.Equal(BridgeImportUiState.Failed, presenter.Snapshot.ImportStatus.State);
+        Assert.Contains("Bridge ownership sidecar", presenter.Snapshot.ImportStatus.Message);
+    }
+
+    [Fact]
+    public async Task Import_WhenSidecarExists_UsesPreviewPath()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "EcadMcadBridge", "BRIDGE-000171-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        var target = Path.Combine(directory, "bridge.SLDASM");
+        File.WriteAllText(target, "assembly");
+        File.WriteAllText(Path.ChangeExtension(target, ".bridge-sync.json"), "{}");
+        var board = new FakeBoardSource();
+        board.Board = board.Board with { ContentFingerprint = "fp" };
+        var backend = new FakeBackend
+        {
+            Status = new BridgeSolidWorksStatus(
+                true, "Connected.", "34.3.2", "34/34/0", null, "none", target, null, target, "unknown"),
+        };
+        var presenter = new BridgePanelPresenter(
+            board, backend, new FakeReportLauncher(),
+            new BridgeUiSettings(AssemblyPath: target),
+            history: new FakeSnapshotHistory(),
+            snapshotPackages: new FakePackageSource());
+
+        await presenter.ImportToSolidWorksAsync("note", _ => true, "corr-sync");
+
+        Assert.Equal(0, backend.InitialImportCalls);
+        Assert.True(backend.PreviewCalls >= 1);
+    }
+
+    [Fact]
     public async Task Import_WhenCliMissing_ShowsBlockedBeforeCom()
     {
         var board = new FakeBoardSource();
@@ -1223,14 +1303,20 @@ public sealed class BridgePanelPresenterTests
 
         public int ReconcileCalls { get; private set; }
 
+        public int InitialImportCalls { get; private set; }
+
         public string[]? LastExclusions { get; private set; }
 
         public Task<BridgeInitialImportData> InitialImportAsync(
             string packageDirectory, string assemblyPath, CancellationToken cancellationToken,
-            Action<string>? progress = null) =>
-            Task.FromResult(new BridgeInitialImportData(
+            Action<string>? progress = null)
+        {
+            InitialImportCalls++;
+            progress?.Invoke("native-pcb");
+            return Task.FromResult(new BridgeInitialImportData(
                 true, assemblyPath, Path.ChangeExtension(assemblyPath, ".bridge-sync.json"),
                 "sync-initial", 130, 1, 131, Array.Empty<string>()));
+        }
 
         public Task<BridgeSolidWorksStatus> GetStatusAsync(
             string? assemblyPath,

@@ -713,9 +713,7 @@ public sealed class BridgePanelPresenter
             Update(snapshot => snapshot with { Settings = _settings });
         }
         var initialSidecar = Path.ChangeExtension(targetAssembly, ".bridge-sync.json");
-        if (!File.Exists(initialSidecar)
-            && string.IsNullOrWhiteSpace(_solidWorksStatus?.ActivePath)
-            && !File.Exists(targetAssembly))
+        if (!File.Exists(initialSidecar))
         {
             if (File.Exists(targetAssembly))
             {
@@ -724,9 +722,12 @@ public sealed class BridgePanelPresenter
                     "Initial import refuses to overwrite a user assembly.");
             }
 
-            await RunInitialImportAsync(targetAssembly, comment, correlationId, cancellationToken)
-                .ConfigureAwait(true);
-            return;
+            if (string.IsNullOrWhiteSpace(_solidWorksStatus?.ActivePath))
+            {
+                await RunInitialImportAsync(targetAssembly, comment, correlationId, cancellationToken)
+                    .ConfigureAwait(true);
+                return;
+            }
         }
 
         SetImportStatus(
