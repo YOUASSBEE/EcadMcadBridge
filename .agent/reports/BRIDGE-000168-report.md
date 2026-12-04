@@ -8,8 +8,8 @@ created: 2026-12-05T03:20:00+03:00
 updated: 2026-12-05T03:20:00+03:00
 base: agent/BRIDGE-000166-controlled-placement-fixture
 branch: agent/BRIDGE-000168-standoffheight-placement
-commit: pending
-pr: pending
+commit: 80befc4
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/127
 related: [BRIDGE-000168, BRIDGE-000154, BRIDGE-000165, BRIDGE-000166]
 ---
 
@@ -153,5 +153,6 @@ Formula: `0.80700118 + StandoffHeight`. Полный audit 130 строк:
 
 ## 10. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Implementation HEAD: `80befc43ed456617b5380d0dcc91873d42a44094`.
+- PR #127: https://github.com/YOUASSBEE/EcadMcadBridge/pull/127
+- База PR: `agent/BRIDGE-000166-controlled-placement-fixture` (stacked).
