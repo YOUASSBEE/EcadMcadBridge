@@ -8,8 +8,8 @@ created: 2026-12-05T03:25:00+03:00
 updated: 2026-12-05T03:25:00+03:00
 base: agent/BRIDGE-000162-package-geometry-and-initial-apply
 branch: agent/BRIDGE-000163-snappoint-runtime-validation
-commit: pending
-pr: pending
+commit: b765dc6
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/123
 related: [BRIDGE-000162, BRIDGE-000161, BRIDGE-000154]
 ---
 
@@ -137,5 +137,6 @@ Trace из BRIDGE-000161:
 
 ## 8. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Assessment HEAD: `b765dc6b14ae39eb562eed9fe6d0b7525c687a69`.
+- PR #123: https://github.com/YOUASSBEE/EcadMcadBridge/pull/123
+- База PR: `agent/BRIDGE-000162-package-geometry-and-initial-apply` (stacked).
