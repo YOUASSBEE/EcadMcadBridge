@@ -1,0 +1,75 @@
+{
+  "schema": "ecad-mcad-bridge/br166-controlled-fixture-assessment",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000166",
+  "status": "blocked",
+  "blockingStage": "fixture-harness-not-available",
+  "branch": "agent/BRIDGE-000166-controlled-placement-fixture",
+  "baseHead": "50105e00fcf5e959336753850c17a3ca61133ec8",
+  "generatedAt": "2026-12-05T02:00:00+03:00",
+  "fixtureCreated": false,
+  "runtimeObservations": false,
+  "productionChanged": false,
+  "blocker": {
+    "summary": "No safe, existing command can create a copied/synthetic Altium fixture with controlled StandoffHeight/rotation/flip, save variants, and export per-component 3D STEP for physical measurement.",
+    "missingPieces": [
+      "a temporary Add-in command that copies the active PcbDoc, opens the copy, mutates only the copy's selected ComponentBody model state/StandoffHeight/rotation/flip, saves each variant and restores/close only its own documents",
+      "a per-component 3D STEP export/measurement path (select one component, export, restore selection) or an equivalent documented physical-position reader",
+      "an operator-approved Altium restart to load the temporary fixture command"
+    ],
+    "whyNotDone": "Adding and loading such a command requires a new Add-in build and another Altium restart. That is a new controlled runtime step, not an existing capability. The task forbids production placement/schema/sync changes; a temporary command is possible but requires explicit operator authorization and a restart sequence.",
+    "whatIsConfirmed": [
+      "IPCB_ComponentBody.GetStandoffHeight/SetStandoffHeight exist",
+      "IPCB_ComponentBody.GetModel/SetModel and model state APIs exist",
+      "IPCB_Component.SetState_Rotation/FlipComponent exist",
+      "Board3DModelExporter exists and can export selected components",
+      "CadQuery/OCCT can parse exported STEP with transforms"
+    ],
+    "whatIsNotConfirmed": [
+      "safe fixture creation without modifying the original PcbDoc",
+      "exact physical world position via a documented API (STEP export is the candidate measurement path)",
+      "multi-model fixture creation semantics"
+    ]
+  },
+  "previousEvidence": {
+    "snapProbe": "D0B80F3C836E1A62DD1E57A51C0D6E1AC27F5A7C26EB8095549B166BD4E82C1F",
+    "stepAnalysis": ".agent/calibrations/BRIDGE-000165/analysis.json",
+    "conclusions": [
+      "SnapPoint is not a universal p_reference",
+      "STEP geometry has multiple contact levels; no universal p_reference rule",
+      "P1-P5 StandoffHeight aligns with lowest pin/lead, not body face",
+      "T1 has three downward levels and no match"
+    ]
+  },
+  "proposedFixturePlan": {
+    "fixture": "copy of Dev_board.PcbDoc in Acceptance\\BRIDGE-000166, never the original",
+    "components": ["P1", "P5", "T1", "C12", "L1", "Q1", "J1"],
+    "tests": [
+      "baseline",
+      "rotation 0/90/180/270 on P1 and C12",
+      "StandoffHeight +/- known delta on P1 and C12",
+      "flip to Bottom on C12 and P1 (research only)",
+      "T1 baseline and rotation",
+      "multi-solid L1/Q1 and parse-failure J1"
+    ],
+    "measurement": "Per component: select only that component, export 3D STEP, restore selection, parse with CadQuery; record component body bbox/contact faces in board frame. Optionally capture Altium 3D screenshots.",
+    "safety": [
+      "never save the original PcbDoc",
+      "each variant saved under Acceptance\\BRIDGE-000166\\variants",
+      "close only documents created by the fixture command",
+      "restore selection after every export",
+      "no production code/schema changes"
+    ]
+  },
+  "notRun": {
+    "fixtureCreation": true,
+    "controlledTransformations": true,
+    "runtimeMeasurements": true,
+    "productionCode": true,
+    "schema": true,
+    "assembly": true,
+    "importApply": true,
+    "merge": true
+  },
+  "reason": "The controlled fixture cannot be executed without a new temporary Add-in mutation/export command and another operator-approved Altium restart. No existing command creates or mutates a copied fixture or measures physical component position. Creating no fixture is safer than modifying the original or inventing measurements."
+}
