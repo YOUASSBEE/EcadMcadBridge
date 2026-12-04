@@ -1,0 +1,220 @@
+{
+  "schema": "ecad-mcad-bridge/br165-step-reference-analysis",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000165",
+  "status": "partial",
+  "productionBlocked": true,
+  "branch": "agent/BRIDGE-000165-step-reference-geometry",
+  "baseHead": "efe5c9b753c6914f4726853cc2556e87302973c8",
+  "generatedAt": "2026-12-05T01:20:00+03:00",
+  "input": {
+    "packageId": "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+    "pcbSha256": "185ACF37A95EA46917A2FF567911F345808EAA23C6B1EA31F51FC00379D927FA",
+    "snapProbeSha256": "D0B80F3C836E1A62DD1E57A51C0D6E1AC27F5A7C26EB8095549B166BD4E82C1F"
+  },
+  "parser": {
+    "tool": "CadQuery importStep (OpenCASCADE / OCCT B-Rep reader)",
+    "stepSchema": "AP214",
+    "transforms": "CadQuery/OCCT applies representation and assembly transforms; geometry was inspected after import, not from raw CARTESIAN_POINT values",
+    "repeatability": "P1 and T1 imported twice; solid/face counts, volume and bbox were identical",
+    "uniqueAssets": 28,
+    "parsedAssets": 26,
+    "failedAssets": [
+      {
+        "asset": "assets/3d/51ffe886f71616b6f9f7046a8f6c18c872b2064a54f02d31f37dfed7e1d9bd40.step",
+        "designator": "J1",
+        "error": "Standard_ConstructionError: Bnd_Box is void",
+        "fileHeader": "Open CASCADE 7.9 STEP export"
+      },
+      {
+        "asset": "assets/3d/801e72a7d38b3cb970f37ce97e07b2cd22783b82a87d77776ba2eaef63c947ec.step",
+        "designator": "J2",
+        "error": "Standard_ConstructionError: Bnd_Box is void",
+        "fileHeader": "Open CASCADE 7.9 STEP export"
+      }
+    ]
+  },
+  "classification": {
+    "components": 130,
+    "assets": 28,
+    "singleFaceAssets": 4,
+    "singleFaceComponents": 7,
+    "multiLevelAssets": 12,
+    "multiLevelComponents": 45,
+    "multiSolidAssets": 10,
+    "multiSolidComponents": 76,
+    "parseFailComponents": 2,
+    "multiBodyInModelsJson": 0,
+    "note": "models.json has 130 components / 130 bodies, but 10 unique STEP assets contain more than one solid. The current package body count does not represent STEP solid count."
+  },
+  "keyModels": [
+    {
+      "designators": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "standoffHeightMm": -3.94999972,
+      "overallHeightMm": 8.55000068,
+      "solids": 17,
+      "bboxZmm": [
+        -3.95,
+        8.55
+      ],
+      "mainSolidBottomZmm": 0.05,
+      "downFaceZLevelsMm": [
+        -3.95,
+        0.05,
+        2.187,
+        2.55,
+        3.15,
+        4.05
+      ],
+      "mainFaceAreaMm2": 27.7937,
+      "assessment": "Ambiguous: body contact plane at Z=0.05 and pin/lead geometry to Z=-3.95. StandoffHeight equals the lowest point, not the body face. Planar-face detection alone cannot select the reference without a THT rule."
+    },
+    {
+      "designators": [
+        "T1"
+      ],
+      "standoffHeightMm": -1.38729974,
+      "overallHeightMm": 4.51270116,
+      "solids": 10,
+      "bboxZmm": [
+        -9.59,
+        11.044
+      ],
+      "mainSolidBottomZmm": -9.59,
+      "downFaceZLevelsMm": [
+        -9.59,
+        -6.16,
+        -3.4
+      ],
+      "mainFaceAreaMm2": 14.5819,
+      "assessment": "Ambiguous: three downward planar levels; StandoffHeight does not match any of them. Transformer/terminal structure requires a model-specific reference convention."
+    },
+    {
+      "designators": [
+        "C12"
+      ],
+      "standoffHeightMm": -0.01700022,
+      "solids": 1,
+      "bboxZmm": [
+        -0.637,
+        0.637
+      ],
+      "downFaceZLevelsMm": [
+        -0.637,
+        -0.625
+      ],
+      "assessment": "Near-planar dual level (0.012 mm apart); candidate face exists but reference selection is still tolerance/convention dependent."
+    },
+    {
+      "designators": [
+        "L1"
+      ],
+      "standoffHeightMm": 0.0127,
+      "solids": 3,
+      "bboxZmm": [
+        -0.2,
+        6.0
+      ],
+      "downFaceZLevelsMm": [
+        -0.2,
+        0.0,
+        0.001,
+        0.2
+      ],
+      "assessment": "Multi-solid inductor: pad/pin faces at -0.2 and body face at 0.0. StandoffHeight alone does not identify which level is the reference."
+    },
+    {
+      "designators": [
+        "U1",
+        "U4",
+        "U6",
+        "U10"
+      ],
+      "standoffHeightMm": 0.0127,
+      "solids": 1,
+      "bboxZmm": [
+        -1.25,
+        1.25
+      ],
+      "downFaceZLevelsMm": [
+        -1.25
+      ],
+      "assessment": "Single planar level; candidate p_reference at -1.25. The observed StandoffHeight is not equal to it, so the StandoffHeight-to-face relation needs external confirmation."
+    },
+    {
+      "designators": [
+        "L2"
+      ],
+      "standoffHeightMm": 0.0,
+      "solids": 1,
+      "bboxZmm": [
+        0.0,
+        1.4
+      ],
+      "downFaceZLevelsMm": [
+        0.0
+      ],
+      "assessment": "Single planar level at 0.0; candidate p_reference (0,0,0). This is the simplest validated shape class."
+    },
+    {
+      "designators": [
+        "T2"
+      ],
+      "standoffHeightMm": 0.0,
+      "solids": 1,
+      "bboxZmm": [
+        0.0,
+        4.06
+      ],
+      "downFaceZLevelsMm": [
+        0.0
+      ],
+      "assessment": "Single planar level at 0.0; candidate p_reference (0,0,0). Transformer body still requires visual/operator confirmation."
+    }
+  ],
+  "singleFaceClasses": {
+    "assets": [
+      "L2",
+      "T2",
+      "U9",
+      "U1/U4/U6/U10"
+    ],
+    "components": 7,
+    "assessment": "Only 7/130 components present one downward planar level and one solid. Even there, the StandoffHeight relation is not self-evident for U1/U4/U6/U10."
+  },
+  "stepTransformPipeline": [
+    "Read AP214 STEP with CadQuery/OCCT; assembly and representation transforms are applied by the reader.",
+    "Extract solids and planar faces in the transformed model-local frame.",
+    "Downward faces: outward normal Z < 0 (Top); upward faces: Z > 0 (Bottom research only, not activated).",
+    "Group downward planar faces by local Z and area; keep face centroid and area.",
+    "Compare candidate Z levels with StandoffHeight and the Altium model state. Raw CARTESIAN_POINT values are never compared directly."
+  ],
+  "contractCheck": {
+    "top": "t_z = boardTop + StandoffHeight - (R * p_reference).z",
+    "bottom": "t_z = boardBottom - StandoffHeight - (R * p_reference).z",
+    "universalRuleProven": false,
+    "why": "STEP exposes multiple contact candidates for most assets; StandoffHeight does not consistently identify one. P1-P5 use a pin-tip reference while T1 uses a different model convention. 2 assets cannot be parsed. A Designator/MPN rule would be prohibited.",
+    "operatorConfirmationRequired": [
+      "P1-P5 (THT pin vs body contact)",
+      "T1 (transformer/terminal levels)",
+      "all multi-solid assets (76 components)",
+      "all multi-level assets (45 components)",
+      "J1/J2 parse failures"
+    ]
+  },
+  "recommendation": "Do not implement production p_reference from STEP geometry yet. The STEP parser is viable, but a universal contact-surface rule is not proven. Either (a) define and approve an explicit reference convention (for example lowest pin/lead point vs main body seating face) and validate it on a dedicated fixture with THT, transformer, connector, passive and multi-body cases, or (b) keep p_reference OperatorConfirmationRequired per ambiguous component. No production code/schema/placement changes.",
+  "notRun": {
+    "productionCode": true,
+    "schema": true,
+    "assembly": true,
+    "importApply": true,
+    "bottomPlacement": true,
+    "merge": true
+  }
+}
