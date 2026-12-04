@@ -76,6 +76,11 @@ internal static class SmokeRunner
             return RunBootstrapOperation(options, resultPath);
         }
 
+        if (options.InitialImportAssembly is not null)
+        {
+            return RunInitialImportOperation(options, resultPath);
+        }
+
         if (options.PreparationCommand is not null)
         {
             return RunPreparationOperation(options, resultPath);
@@ -915,6 +920,89 @@ internal static class SmokeRunner
             " components=" + result.ComponentCount.ToString(System.Globalization.CultureInfo.InvariantCulture) +
             " confirmedSyncId=" + (result.ConfirmedSyncId ?? "none") +
             " reason=" + (result.Error ?? "ok"));
+        foreach (var diagnostic in result.Diagnostics.Where(item =>
+                     item.Severity == SolidWorksDiagnosticSeverity.Error))
+        {
+            Console.Error.WriteLine("error=" + diagnostic.Code + " " + diagnostic.Message);
+        }
+
+        Console.WriteLine("result=" + resultPath);
+        return result.Success ? 0 : 1;
+    }
+
+    /// <summary>Creates the first Bridge-owned assembly from the package and writes its sidecar.</summary>
+    private static int RunInitialImportOperation(SmokeOptions options, string resultPath)
+    {
+        InitialAssemblyResult result;
+        if (!SolidWorksConnection.TryConnect(out var solidWorks, out var connectionMessage) || solidWorks is null)
+        {
+            result = new InitialAssemblyResult(
+                false,
+                options.InitialImportAssembly ?? string.Empty,
+                BridgeAssemblyState.SidePathFor(options.InitialImportAssembly ?? string.Empty),
+                null,
+                0,
+                0,
+                0,
+                new[]
+                {
+                    new SolidWorksDiagnostic(
+                        "SW-INIT-CONNECT",
+                        SolidWorksDiagnosticSeverity.Error,
+                        "solidworks",
+                        "SOLIDWORKS is unavailable: " + connectionMessage),
+                });
+        }
+        else
+        {
+            var read = ExchangePackageReader.Read(options.PackageDirectory);
+            var nativeDirectory = Path.Combine(options.OutputDirectory, "native");
+            var importPlan = SolidWorksImportPlanBuilder.Build(
+                read,
+                options.PackageDirectory,
+                nativeDirectory);
+            var placement = SolidWorksPlacementRequestBuilder.Build(
+                read,
+                importPlan,
+                designators: null,
+                maxComponents: int.MaxValue);
+            result = new InitialAssemblyService(solidWorks).Create(
+                options.AssemblyTemplate!,
+                options.InitialImportAssembly!,
+                options.PackageDirectory,
+                read,
+                importPlan,
+                placement,
+                nativeDirectory,
+                stage => Console.WriteLine("initial-progress|" + stage));
+        }
+
+        var report = new
+        {
+            mode = "initial-import",
+            result.Success,
+            result.AssemblyPath,
+            result.SideCarPath,
+            result.ConfirmedSyncId,
+            result.Components,
+            result.BoardOccurrences,
+            result.IdentityCount,
+            diagnostics = result.Diagnostics.Select(item => new
+            {
+                code = item.Code,
+                severity = item.Severity.ToString(),
+                path = item.Path,
+                message = item.Message,
+            }).ToArray(),
+        };
+        File.WriteAllText(resultPath, JsonSerializer.Serialize(report, JsonOptions()));
+        Console.WriteLine(
+            "mode=initial-import success=" + (result.Success ? "true" : "false") +
+            " assembly=" + result.AssemblyPath +
+            " components=" + result.Components.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+            " board=" + result.BoardOccurrences.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+            " identities=" + result.IdentityCount.ToString(System.Globalization.CultureInfo.InvariantCulture) +
+            " confirmedSyncId=" + (result.ConfirmedSyncId ?? "none"));
         foreach (var diagnostic in result.Diagnostics.Where(item =>
                      item.Severity == SolidWorksDiagnosticSeverity.Error))
         {
@@ -2532,6 +2620,8 @@ internal static class SmokeRunner
 
         public string? BootstrapAssembly { get; init; }
 
+        public string? InitialImportAssembly { get; init; }
+
         public string? SyncPreviewAssembly { get; init; }
 
         public string? SyncApplyAssembly { get; init; }
@@ -2595,6 +2685,7 @@ internal static class SmokeRunner
             string? diagnoseAssembly = null;
             string? bootstrapAssembly = null;
             var bootstrapRequested = false;
+            string? initialImportAssembly = null;
             string? syncPreviewAssembly = null;
             string? syncApplyAssembly = null;
             string? syncApplyPreview = null;
@@ -2694,6 +2785,9 @@ internal static class SmokeRunner
                     case "--bootstrap":
                         bootstrapRequested = true;
                         bootstrapAssembly = Next(args, ref i);
+                        break;
+                    case "--initial-import":
+                        initialImportAssembly = Next(args, ref i);
                         break;
                     case "--sync-preview":
                         syncPreviewRequested = true;
@@ -2800,6 +2894,19 @@ internal static class SmokeRunner
             var cadRecoveryRequested = retryUnfinished is not null || rollbackAssembly is not null;
             var diagnoseOnly = diagnoseRequested;
             var bootstrapOnly = bootstrapRequested || bootstrapAssembly is not null;
+            if (initialImportAssembly is not null)
+            {
+                if (!File.Exists(initialImportAssembly))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Initial-import assembly path does not exist.");
+                }
+                if (File.Exists(BridgeAssemblyState.SidePathFor(initialImportAssembly)))
+                {
+                    return new SmokeOptions("", "", null, false, false, false, null, null, 0,
+                        "Initial-import target already has a Bridge sidecar; use repeat sync.");
+                }
+            }
             if (bootstrapRequested && bootstrapAssembly is null)
                 return new SmokeOptions("", "", null, false, false, false, null, null, 0,
                     "--bootstrap requires a new assembly path.");
@@ -3438,6 +3545,7 @@ internal static class SmokeRunner
             return new SmokeOptions(package, output, template, sample, assembly, placedAssembly, onlyAsset,
                 ParseDesignators(designatorsValue), maxComponents, null)
             {
+                InitialImportAssembly = initialImportAssembly,
                 RepeatSyncAssembly = repeatSyncRequested ? repeatSyncAssembly : null,
                 RetryUnfinished = retryUnfinished,
                 RollbackAssembly = rollbackAssembly,
