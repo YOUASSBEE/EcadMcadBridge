@@ -1,0 +1,379 @@
+{
+  "schema": "ecad-mcad-bridge/br164-snap-reference-analysis",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000164",
+  "status": "blocked",
+  "blockingStage": "snappoint-semantics-not-proven",
+  "branch": "agent/BRIDGE-000164-step-reference-provenance",
+  "baseHead": "42618702e6e774446bb7a47d89cd90e3df7bb3fc",
+  "generatedAt": "2026-12-05T00:40:00+03:00",
+  "inputs": {
+    "snapProbePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Diagnostics\\BRIDGE-000163\\snap-probe.json",
+    "snapProbeSha256": "D0B80F3C836E1A62DD1E57A51C0D6E1AC27F5A7C26EB8095549B166BD4E82C1F",
+    "pcbPath": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "pcbSha256": "185ACF37A95EA46917A2FF567911F345808EAA23C6B1EA31F51FC00379D927FA",
+    "packageId": "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+    "capturedAtUtc": "2026-12-04T21:10:02.6821536+00:00"
+  },
+  "runtimeSummary": {
+    "bodies": 130,
+    "designators": 130,
+    "snapCountDistribution": {
+      "1": 129,
+      "9": 1
+    },
+    "bodiesWithOnlyOriginSnap": 129,
+    "bodiesWithMultipleSnaps": [
+      "T1"
+    ],
+    "stableAcrossTwoReads": 130,
+    "unstable": 0,
+    "readErrors": 0,
+    "modelTypes": {
+      "e3DModelType_Generic": 128,
+      "e3DModelType_Extruded": 2
+    },
+    "distinctModelDataSizes": 27,
+    "multiBodyComponents": 0,
+    "multiModelComponents": 0
+  },
+  "componentTable": [
+    {
+      "designator": "P1",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": -3.94999972,
+      "componentRotationDeg": 270,
+      "modelRotationXYZ": [
+        0,
+        0,
+        270
+      ],
+      "modelDzMm": 0,
+      "modelOriginMm": [
+        29.29999982,
+        54.99999922
+      ],
+      "conclusion": "single origin snap; no reference geometry",
+      "overallHeightMm": 8.55000068
+    },
+    {
+      "designator": "P2",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": -3.94999972,
+      "overallHeightMm": 8.55000068,
+      "componentRotationDeg": 90,
+      "modelRotationXYZ": [
+        0,
+        0,
+        90
+      ],
+      "modelDzMm": 0,
+      "modelOriginMm": [
+        91.49999988,
+        59.11000116
+      ],
+      "conclusion": "single origin snap; no reference geometry"
+    },
+    {
+      "designator": "P3",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": -3.94999972,
+      "overallHeightMm": 8.55000068,
+      "componentRotationDeg": 270,
+      "modelRotationXYZ": [
+        0,
+        0,
+        270
+      ],
+      "modelDzMm": 0,
+      "modelOriginMm": [
+        29.29999982,
+        47.3899992
+      ],
+      "conclusion": "single origin snap; no reference geometry"
+    },
+    {
+      "designator": "P4",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": -3.94999972,
+      "overallHeightMm": 8.55000068,
+      "componentRotationDeg": 90,
+      "modelRotationXYZ": [
+        0,
+        0,
+        90
+      ],
+      "modelDzMm": 0,
+      "modelOriginMm": [
+        91.49999988,
+        51.50000114
+      ],
+      "conclusion": "single origin snap; no reference geometry"
+    },
+    {
+      "designator": "P5",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": -3.94999972,
+      "overallHeightMm": 8.55000068,
+      "componentRotationDeg": 270,
+      "modelRotationXYZ": [
+        0,
+        0,
+        270
+      ],
+      "modelDzMm": 0,
+      "modelOriginMm": [
+        29.29999982,
+        39.78999916
+      ],
+      "conclusion": "single origin snap; no reference geometry"
+    },
+    {
+      "designator": "T1",
+      "snapCount": 9,
+      "snapsMm": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7.25009472,
+          0,
+          8.128e-05
+        ],
+        [
+          -7.24993216,
+          0,
+          8.128e-05
+        ],
+        [
+          8.128e-05,
+          0,
+          -3.3999424
+        ],
+        [
+          8.128e-05,
+          0,
+          3.40010496
+        ],
+        [
+          8.128e-05,
+          0,
+          -3.3999424
+        ],
+        [
+          7.25009472,
+          0,
+          8.128e-05
+        ],
+        [
+          8.128e-05,
+          0,
+          3.40010496
+        ],
+        [
+          -7.24993216,
+          0,
+          8.128e-05
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": -1.38729974,
+      "overallHeightMm": 4.51270116,
+      "componentRotationDeg": 0,
+      "modelRotationXYZ": [
+        90,
+        0,
+        -90
+      ],
+      "modelDzMm": -1.38729974,
+      "modelOriginMm": [
+        58.98547258,
+        67.9442634
+      ],
+      "conclusion": "nine model-local points (origin plus duplicated terminal/axis points at X=±7.25, Z=±3.4); consistent with transformer terminal/snap anchors, not with a seating plane"
+    },
+    {
+      "designator": "C5",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": 0.0127,
+      "componentRotationDeg": 270,
+      "modelRotationXYZ": [
+        0,
+        0,
+        90
+      ],
+      "modelDzMm": 1.01270054,
+      "conclusion": "SMD passive; single origin"
+    },
+    {
+      "designator": "L1",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": 0.0127,
+      "componentRotationDeg": 270,
+      "modelRotationXYZ": [
+        0,
+        0,
+        270
+      ],
+      "modelDzMm": 0.2126996,
+      "conclusion": "SMD inductor; single origin"
+    },
+    {
+      "designator": "U1",
+      "snapCount": 1,
+      "snaps": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "stable": true,
+      "standoffHeightMm": 0.0127,
+      "componentRotationDeg": 90,
+      "modelRotationXYZ": [
+        90,
+        0,
+        360
+      ],
+      "modelDzMm": 0.5626989,
+      "conclusion": "SMD IC; single origin"
+    }
+  ],
+  "coordinateSystem": {
+    "snapPointFrame": "model-local (ICoordPoint3D, IU/mm); T1 values are consistent with model feature coordinates, not board coordinates",
+    "owner": "ComponentBody's model; returned per body, not per component or board",
+    "originRelation": "index 0 is (0,0,0) for all 130 bodies; the only non-origin points are T1",
+    "rotationBehavior": "not experimentally changed; existing P1/P2 have different component/model rotations but both return only origin",
+    "flipBehavior": "not tested; no Bottom/flipped component in this Top-only set",
+    "repeatability": "130/130 identical across two consecutive reads"
+  },
+  "stepCorrelation": {
+    "p1Asset": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.step",
+    "t1Asset": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.step",
+    "p1StepRawBoundsMm": {
+      "x": [
+        -6.21474108,
+        1.906
+      ],
+      "y": [
+        -3.9,
+        3.5
+      ],
+      "z": [
+        -3.95,
+        8.55
+      ]
+    },
+    "t1StepRawBoundsMm": {
+      "x": [
+        -78.74,
+        108.65
+      ],
+      "y": [
+        0,
+        109.99
+      ],
+      "z": [
+        -8.19,
+        99.06
+      ]
+    },
+    "exactSnapToStepMatches": 0,
+    "note": "Raw CARTESIAN_POINT values include STEP representation transforms; exact coordinate matching without applying the STEP assembly/representation transform is not proof. T1 snap points (±7.25, ±3.4) are consistent with ER14.5-style terminal/axis features, but the mapping is not proven."
+  },
+  "semantics": {
+    "validated": false,
+    "partiallyValidated": [
+      "stability across repeated reads",
+      "model-local frame",
+      "per-body ownership"
+    ],
+    "unknown": [
+      "official purpose of SnapPoint",
+      "exact coordinate transform between STEP and SnapPoint",
+      "rotation/flip transformation rule",
+      "selection rule for placement reference",
+      "multi-body/multi-model behavior (none on this board)"
+    ],
+    "relationToStandoffHeight": "none demonstrated: P1 origin 0 vs standoff -3.95; T1 points ±3.4 vs standoff -1.3873",
+    "usableAsPReference": false
+  },
+  "multiBodyMultiModel": {
+    "currentBoard": "none: 130 components / 130 bodies; every designator has exactly one body",
+    "result": "Unknown; cannot validate multi-body/multi-model with the current board without modifying it"
+  },
+  "contract": {
+    "top": "t_z = boardTop + StandoffHeight - (R * p_reference).z",
+    "bottom": "t_z = boardBottom - StandoffHeight - (R * p_reference).z",
+    "pReferenceSource": "not proven",
+    "productionChanged": false
+  },
+  "conclusion": "SnapPoint is not a proven universal reference geometry. 129/130 bodies expose only the model origin; the single multi-point body (T1) exposes model-local terminal/axis points that do not correspond to StandoffHeight. Production placement must remain unchanged. A STEP-derived seating-face algorithm is the remaining candidate and requires a separate decision.",
+  "notRun": {
+    "productionCode": true,
+    "schema": true,
+    "assembly": true,
+    "importApply": true,
+    "bottomPlacement": true,
+    "merge": true
+  }
+}
