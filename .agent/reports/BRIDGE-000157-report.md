@@ -8,8 +8,8 @@ created: 2026-12-04T17:10:00+03:00
 updated: 2026-12-04T17:10:00+03:00
 base: agent/BRIDGE-000156-import-ui-recovery
 branch: agent/BRIDGE-000157-first-real-import-acceptance
-commit: pending
-pr: pending
+commit: c0a4175
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/117
 related: [BRIDGE-000156, BRIDGE-000155, BRIDGE-000154]
 ---
 
@@ -116,8 +116,10 @@ DLL загружена в работающий `X2.EXE` (PID 30536) и зало�
 - Ветка: `agent/BRIDGE-000157-first-real-import-acceptance`
   (от `agent/BRIDGE-000156-import-ui-recovery`, HEAD `be0eb2d`).
 - Base: UI-линия BRIDGE-000154 + BRIDGE-000156.
-- Commit/PR — после коммита; история PR #114/#116 не переписывается.
-- PR #116 и предыдущие PR не мержатся.
+- Implementation commit: `c0a4175`.
+- PR #117: https://github.com/YOUASSBEE/EcadMcadBridge/pull/117
+  (base `agent/BRIDGE-000156-import-ui-recovery`, open, не merged).
+- История PR #114/#116 не переписывается; #107–#116 не мержатся.
 
 ## 9. Evidence
 
