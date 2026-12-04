@@ -1,0 +1,84 @@
+{
+  "schema": "ecad-mcad-bridge/br162-package-geometry-assessment",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000162",
+  "status": "blocked",
+  "blockingStage": "reference-geometry-source-unproven",
+  "branch": "agent/BRIDGE-000162-package-geometry-and-initial-apply",
+  "baseHead": "acf5155b639aa4fda677d4c09f7ca8705284ebde",
+  "generatedAt": "2026-12-05T02:55:00+03:00",
+  "codeChanged": false,
+  "assemblyCreated": false,
+  "referenceGeometry": {
+    "requiredField": "pReferenceLocalMm",
+    "currentPackageHasField": false,
+    "currentPackageComponentsMissing": 130,
+    "calibrationSourceOnly": ".agent/calibrations/BRIDGE-000154/placement-transform-report.json",
+    "calibrationUseForProduction": "forbidden by the task",
+    "altiumApiInspection": {
+      "type": "PCB.IPCB_ComponentBody",
+      "assembly": "E:\\Program Files\\Altium\\AD26\\System\\Altium.SDK.Interfaces.dll",
+      "confirmedHeightMethods": ["GetStandoffHeight", "GetOverallHeight"],
+      "modelMethods": ["GetModel", "SetModel", "SaveModelToFile", "GetState_ModelHasChanged"],
+      "snapPointMethods": ["GetState_SnapCount", "GetState_SnapPoint(int)"],
+      "geometryMethods": [],
+      "bboxMethods": [],
+      "vertexMethods": [],
+      "conclusion": "The documented component-body interface exposes standoff/overall heights, model state and snap points; it does not expose geometry vertices, a local bounding box, or a local minimum. GetState_SnapPoint is not documented in SDK_API_LEDGER.md as a seating/reference point and its semantics (count, coordinate frame, relation to the lowest geometry point) are unverified."
+    },
+    "stepDerivationAllowed": false,
+    "stepOriginAllowed": false,
+    "multiBodyRisk": "Snap points and standoff heights are per IPCB_ComponentBody; using one body's point for another or for a multi-body/multi-model component is explicitly forbidden.",
+    "result": "No proven, package-level Altium-API source for pReferenceLocalMm. Schema/export cannot be implemented without either (a) runtime validation of GetState_SnapPoint semantics, or (b) explicit approval to derive p_reference from the STEP asset geometry."
+  },
+  "boardDrillCatalog": {
+    "feasible": true,
+    "confirmedApis": [
+      "IPCB_Pad.GetState_XLocation/YLocation/HoleSize/HoleWidth/HoleRotation/Plated (C-38, C-123)",
+      "IPCB_Via.GetState_XLocation/YLocation/HoleSize/Size (C-43)"
+    ],
+    "currentOutlineCutouts": 4,
+    "expectedPadHoles": 15,
+    "currentPackageDrillCatalog": false,
+    "status": "not implemented because Initial Apply is blocked on pReference; the API is available for a separate implementation task."
+  },
+  "placementBuilder": {
+    "currentDefectConfirmed": true,
+    "currentTopCode": "TopStandoffMm = Math.Abs(standoff); TopModelDzMm = dz; boardTop + abs(standoff) + dz",
+    "requiredFormula": "t_z = boardTop + StandoffHeight - (R * p_reference).z",
+    "t1CurrentWrongOriginZmm": 0.80700118,
+    "t1RequiredOriginZmm": -0.58029856,
+    "t1DeltaMm": 1.4,
+    "p1RequiredOriginZmm": 4.7570009,
+    "status": "Formula fix cannot be completed without pReferenceLocalMm for every body."
+  },
+  "nativePcbBuilder": {
+    "verifiedTempProgram": "C:\\Users\\Anton\\AppData\\Local\\Temp\\bridge-155-pcb\\Program.cs",
+    "inSource": false,
+    "dataGaps": [
+      "outline 70x50 hardcoded",
+      "15 drill holes from bridge-128-holes.json, not in package",
+      "mounting cutouts hardcoded",
+      "RGB hardcoded but source is board STEP COLOUR_RGB"
+    ],
+    "status": "not integrated"
+  },
+  "initialApply": {
+    "d031Bootstrap": "creates empty assembly and sidecar",
+    "d026Sync": "repeat sync; no native PCB insertion path",
+    "initialApply": "not implemented"
+  },
+  "notRun": {
+    "schemaChange": true,
+    "placementBuilderChange": true,
+    "nativePcbIntegration": true,
+    "initialApplyImplementation": true,
+    "assemblyCreation": true,
+    "bootstrap": true,
+    "apply": true,
+    "saveReopen": true,
+    "preview": true,
+    "merge": true
+  },
+  "reason": "The task requires pReferenceLocalMm from Altium API, but the documented component-body interface exposes no geometry/bbox/vertex data. The only candidate, GetState_SnapPoint, has unverified semantics and cannot be used without a runtime study. STEP-derived or calibration-derived p_reference is explicitly forbidden. No code or assembly was produced rather than adding a heuristic."
+}
