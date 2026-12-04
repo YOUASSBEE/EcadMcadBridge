@@ -1,20 +1,68 @@
 {
   "schema": "ecad-mcad-bridge/br157-import-events",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
-  "status": "not_started",
-  "reason": "Installed Add-in DLL does not match BRIDGE-000156; no Import was started on the old DLL.",
-  "correlationId": null,
-  "events": [],
-  "expectedCodes": [
-    "IMPORT-UI-001",
-    "IMPORT-UI-002",
-    "IMPORT-UI-003",
-    "IMPORT-UI-004",
-    "IMPORT-UI-005",
-    "IMPORT-UI-006",
-    "IMPORT-UI-007",
-    "IMPORT-UI-008",
-    "IMPORT-UI-009"
-  ]
+  "status": "failed",
+  "correlationId": "e3075720abb24153bc679110ea362389",
+  "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
+  "events": [
+    {
+      "at": "2026-12-04T19:35:48Z",
+      "code": "IMPORT-UI-001",
+      "stage": "clicked",
+      "result": "button pressed",
+      "diagnosticId": "e3075720abb24153bc679110ea362389"
+    },
+    {
+      "at": "2026-12-04T19:35:48Z",
+      "code": "IMPORT-UI-002",
+      "stage": "accepted",
+      "result": "accepted",
+      "diagnosticId": "e3075720abb24153bc679110ea362389"
+    },
+    {
+      "at": "2026-12-04T19:35:49Z",
+      "code": "IMPORT-UI-003",
+      "stage": "preflight",
+      "result": "started",
+      "diagnosticId": "e3075720abb24153bc679110ea362389"
+    },
+    {
+      "at": "2026-12-04T19:35:51Z",
+      "code": "IMPORT-UI-004",
+      "stage": "preflight",
+      "result": "passed",
+      "diagnosticId": "e3075720abb24153bc679110ea362389"
+    },
+    {
+      "at": "2026-12-04T19:35:51Z",
+      "code": "IMPORT-UI-005",
+      "stage": "importing",
+      "result": "started",
+      "diagnosticId": "e3075720abb24153bc679110ea362389"
+    },
+    {
+      "at": "2026-12-04T19:36:11Z",
+      "code": "IMPORT-UI-007",
+      "stage": "failed",
+      "result": "error",
+      "diagnosticId": "e3075720abb24153bc679110ea362389",
+      "detail": "The import is blocked before any SOLIDWORKS change: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17 EMB-DIAG-005: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17; EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.; EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned."
+    },
+    {
+      "at": "2026-12-04T19:36:11Z",
+      "code": "IMPORT-UI-009",
+      "stage": "failed",
+      "result": "Failed",
+      "diagnosticId": "e3075720abb24153bc679110ea362389",
+      "detail": "The failure is displayed in the panel; the status text contains the diagnostic id."
+    }
+  ],
+  "packageExport": {
+    "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
+    "requestId": "e95d7dff-705f-44fb-8406-5fd37ce40745",
+    "correlationId": "f80c288f-f28a-43be-884d-0ff09011281f",
+    "outcome": "Completed",
+    "at": "2026-12-04T19:36:04Z"
+  }
 }

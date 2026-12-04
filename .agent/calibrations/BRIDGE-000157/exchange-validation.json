@@ -1,9 +1,40 @@
 {
   "schema": "ecad-mcad-bridge/br157-exchange-validation",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
-  "status": "not_run",
-  "packageDirectory": null,
-  "validation": null,
-  "reason": "No Import was started; installed DLL mismatch."
+  "status": "passed",
+  "package": {
+    "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\152c5f56-df2f-40e6-8f40-1f78d01ed115",
+    "manifestSchema": "ecad-mcad-bridge/package",
+    "sourceDocumentSha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
+    "files": 32,
+    "components": 130,
+    "outlineContours": 5,
+    "zeroLengthSegments": 0,
+    "modelComponents": 130,
+    "modelBodies": 130,
+    "stepAssets": 28,
+    "boardStepSha256": "a7bc7191952e3297faacd821be4bcdd084caf3a8df399db3e291a8e2f10b51ac",
+    "boardStepSize": 214295
+  },
+  "export": {
+    "outcome": "Completed",
+    "at": "2026-12-04T19:36:04Z",
+    "log": "PACKAGE_EXPORT_OK ... layers=25 components=130 pads=352 nets=72 bodies=130 stepAssets=130 boardStepSize=214295"
+  },
+  "validation": {
+    "result": "passed",
+    "note": "The previous EMB-VAL-009 zero-length mounting-hole failure is gone; the package was written and read back successfully."
+  },
+  "previewGate": {
+    "result": "blocked",
+    "reason": "confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17",
+    "diagnostics": [
+      "EMB-DIAG-005: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17",
+      "EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.",
+      "EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned."
+    ],
+    "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM"
+  }
 }

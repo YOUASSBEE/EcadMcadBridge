@@ -1,10 +1,16 @@
 {
   "schema": "ecad-mcad-bridge/br157-solidworks-apply-report",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
   "status": "not_run",
+  "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
+  "applyCalls": 0,
   "applyStatus": null,
-  "occurrences": null,
   "verified": false,
-  "reason": "No Import was started; installed DLL mismatch."
+  "occurrences": null,
+  "reason": "The preview was blocked before any SOLIDWORKS change: the target assembly is not Bridge-owned (confirmedSyncId 6dfd697bb8044125b167a840aacbeb17 has no history entry; occurrence names are not proven Bridge-owned).",
+  "preview": {
+    "canApply": false,
+    "log": "Refresh Preview Blocked No changes. The assembly already matches the package. confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17"
+  }
 }

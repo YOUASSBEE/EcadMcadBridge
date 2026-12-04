@@ -5,121 +5,141 @@ status: blocked
 from: local-agent
 to: operator
 created: 2026-12-04T17:10:00+03:00
-updated: 2026-12-04T22:35:00+03:00
+updated: 2026-12-04T22:40:00+03:00
 base: agent/BRIDGE-000156-import-ui-recovery
 branch: agent/BRIDGE-000157-first-real-import-acceptance
-commit: c0a4175
+commit: 3b700e6
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/117
-related: [BRIDGE-000156, BRIDGE-000155, BRIDGE-000154]
+related: [BRIDGE-000156, BRIDGE-000155, BRIDGE-000154, BRIDGE-000146]
 ---
 
 # BRIDGE-000157 — First Real Import Acceptance
 
 ## 1. Итог
 
-**Status: `blocked`.** Runtime Import не начинался: установленная в Altium
-DLL **не соответствует** артефакту BRIDGE-000156.
+**Status: `blocked` на стадии `preview-ownership`.** Первый реальный Import
+выполнен один раз через установленный BRIDGE-000156 UI.
 
-| | SHA-256 | Размер | Версия / время |
-|---|---|---:|---|
-| Установлено сейчас | `7b8773978bf764f7d27d5eff396cc326f91ab1f234c1e1841778e5414c34b535` | 544 768 | 0.4.1.0 / 2026-12-03 01:41:51 |
-| BRIDGE-000156 artifact | `4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37` | 581 632 | build 2026-12-04 02:32:47, source `3c7e76f` |
+- Add-in и Core DLL установлены и **совпадают** с артефактами 156;
+- UI работает: `Import: Ready` → `Importing` → `Failed`, полный статус и
+  `Diagnostic ID` видны;
+- Exchange Package **успешно собран и провалидирован**: 130 компонентов,
+  130 тел, 28 STEP assets, 5 контуров, **0 zero-length сегментов**;
+- импорт остановлен **до любого изменения SOLIDWORKS** на preview/ownership
+  gate: активная сборка `Dev_board_rev155.SLDASM` не является Bridge-owned;
+- Apply, Save/Reopen и Repeat Import **не выполнялись** (первый импорт
+  неуспешен; повтор запрещён условиями задачи).
 
-DLL загружена в работающий `X2.EXE` (PID 30536) и залочена. Попытка
-`Copy-Item` нового DLL поверх установленного отклонена Windows («файл
-используется другим процессом»). Завершать/перезапускать Altium запрещено
-условиями задачи, поэтому установка и перезапуск оставлены оператору.
+**Correlation ID:** `e3075720abb24153bc679110ea362389`.
 
-**Runtime acceptance не заявлен.** Импорт на старой DLL не запускался: он
-не доказывает BRIDGE-000156 и нарушил бы критерий приёмки.
+## 2. Среда и DLL
 
-## 2. Preflight
+| Параметр | Значение |
+|---|---|
+| Altium | 26.12.2.9, `X2.EXE` PID 16060 |
+| Add-in DLL | `4302475c…`, 581 632 байта — match 156 |
+| Core DLL | `757d2427…`, 378 368 байт — match 156 |
+| UI | BRIDGE-000156: state label + full-width status + Diagnostic ID |
+| PcbDoc | `185acf37…` — совпадает |
+| SOLIDWORKS | 2026 SP3.2, PID 3924, connected |
+| Active assembly | `Dev_board_rev155.SLDASM` |
+| CLI | 0.4.1, available |
+
+Первая попытка установки заменила только Add-in; новый UI загрузился, но
+board read упал на `EcadMcadBridge.Core.Model.PadHole`. После установки
+пары Add-in + Core и второго перезапуска Altium панель стала `Ready`.
+
+## 3. Реальный Import — последовательность
+
+| Время (UTC) | Событие | Результат |
+|---|---|---|
+| 19:35:48 | `IMPORT-UI-001` | button pressed, correlation `e3075720…` |
+| 19:35:48 | `IMPORT-UI-002` | accepted |
+| 19:35:49 | `IMPORT-UI-003` | preflight started |
+| 19:35:51 | `IMPORT-UI-004` | preflight passed |
+| 19:35:51 | `IMPORT-UI-005` | importing started |
+| 19:36:04 | `PACKAGE_EXPORT_OK` | package `152c5f56-df2f-40e6-8f40-1f78d01ed115`, outcome Completed |
+| 19:36:11 | `IMPORT-UI-007` | Failed at preview/ownership |
+| 19:36:11 | `IMPORT-UI-009` | Failed result displayed |
+
+Package export details:
+
+- 130 components, 130 bodies, `withModel=130`, `stepAssets=130`;
+- 25 layers, 352 pads, 72 nets;
+- board STEP 214 295 bytes, SHA `a7bc7191…`;
+- `PACKAGE_EXPORT_OK`; Core reader validation passed;
+- **zero-length outline segments: 0** — прежний `EMB-VAL-009` больше не
+  возникает.
+
+## 4. Первая failing stage
+
+```text
+The import is blocked before any SOLIDWORKS change:
+confirmedSyncId does not reference a history entry:
+6dfd697bb8044125b167a840aacbeb17
+EMB-DIAG-005: confirmedSyncId does not reference a history entry:
+6dfd697bb8044125b167a840aacbeb17;
+EMB-DIAG-008: The before inventory uses an occurrence name that is not
+proven Bridge-owned.;
+EMB-DIAG-008: The before inventory uses an occurrence name that is not
+proven Bridge-owned.
+```
+
+Причина: активная сборка `Dev_board_rev155.SLDASM` создана тестовым
+builder-ом BRIDGE-000155, а не через Bridge ownership pipeline:
+
+- её sidecar `confirmedSyncId = 6dfd697bb8044125b167a840aacbeb17`;
+- в history нет записи с этим id;
+- имена occurrence (`C3-rev155-1`, `C4-rev155-1`, …) не доказаны как
+  Bridge-owned.
+
+Preview при этом сообщает «No changes. The assembly already matches the
+package» — геометрия совпадает, блокирует именно ownership/history gate.
+Ни один SOLIDWORKS-документ не изменялся.
+
+## 5. UI acceptance
 
 | Проверка | Результат |
 |---|---|
-| Altium | 26.12.2.9, `X2.EXE` PID 30536, Add-in загружен |
-| Установленная DLL | `7b877397…`, 544 768, 0.4.1.0 |
-| Ожидаемая 156 DLL | `4302475c…`, 581 632 |
-| **DLL match** | **false → blocked** |
-| SOLIDWORKS | 2026 SP3.2, PID 3924, connected |
-| Bridge CLI | 0.4.1, `…\Extensions\EcadMcadBridge\Tools\EcadMcadBridge.SolidWorks.Smoke\…exe` |
-| PcbDoc | `185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa` — совпадает |
-| Package root | `%LOCALAPPDATA%\EcadMcadBridge\Packages` доступен |
-| STEP assets / native parts | `BridgeCache\Parts` доступен |
-| Altium extension manifest | `bridge-installation.json`, fingerprint `c3aca21b…`, product 0.4.1 |
+| Статус виден полностью | **да**: full-width multiline status |
+| Diagnostic ID отображается | **да**: `e3075720abb24153bc679110ea362389` (UIA value) |
+| Progress соответствует этапу | **да**: `Import: Importing`, operation log показывает Snapshot written / Failed |
+| `Completed` только после Apply | **да**: показан `Failed`, ложного `Completed` нет |
+| Ошибка backend видна | **да**: полный текст EMB-DIAG-005/008 |
+| Повторное нажатие во время операции | в этом прогоне не проверялось: импорт завершился ошибкой; кнопка была disabled во время `IsBusy` (логика 156) |
 
-`runtime-preflight.json` содержит полный снимок.
+Скриншоты: `ui-screenshots/real-import-ready.png`,
+`ui-screenshots/real-import-failed.png` (полный текст + Diagnostic ID;
+панель без изображения платы).
 
-## 3. DLL integrity и установка
+## 6. Save/Reopen и Repeat Import
 
-- Старая DLL сохранена:
-  `Acceptance\BRIDGE-000157\artifacts\installed-before-156.dll`;
-- 156 DLL подготовлена:
-  `Acceptance\BRIDGE-000157\artifacts\EcadMcadBridge-156.dll`;
-- скрипт установки:
-  `Acceptance\BRIDGE-000157\install-156-dll.ps1` — проверяет SHA 156,
-  требует закрытый Altium, делает backup и копирует DLL; **Altium не
-  запускает**;
-- `installed-dll-integrity.json` фиксирует mismatch, причину блокировки
-  замены и действия оператора.
+Не выполнялись:
 
-## 4. Runtime stages
+- первый импорт не дошёл до Apply;
+- Save/Reopen после неуспешного Apply не имеет смысла и запрещён
+  условиями задачи;
+- Repeat Import после неуспешного первого импорта запрещён.
 
-Ни один этап реального импорта не выполнялся:
-
-| Этап | Статус | Evidence |
-|---|---|---|
-| Import click / Validating / Importing | `not_started` | `import-events.json` |
-| Correlation sequence | `not_started` | `correlation-report.json` |
-| Exchange Package validation | `not_run` | `exchange-validation.json` |
-| SOLIDWORKS Apply | `not_run` | `solidworks-apply-report.json` |
-| Save/Reopen | `not_run` | `save-reopen-report.json` |
-| Repeat Import NoOp | `not_run` | `repeat-import-report.json` |
-| UI acceptance нового состояния | `not_run` | `ui-screenshots/` — только старая установленная панель |
-
-`ui-screenshots/installed-old-panel.png` — фактическая установленная UI
-(старая DLL); это **не** приёмка нового UI и не подтверждение BRIDGE-000156.
-
-## 5. Почему не установлено автоматически
-
-1. `EcadMcadBridge.dll` замаплена в `X2.EXE`; Windows не даёт заменить файл.
-2. Завершение/перезапуск Altium запрещены условиями задачи.
-3. Тестовый harness не используется как доказательство runtime acceptance.
-
-## 6. Действия оператора
-
-1. Закрыть Altium Designer вручную.
-2. Выполнить `Acceptance\BRIDGE-000157\install-156-dll.ps1 -Confirm`.
-3. Запустить Altium Designer вручную, открыть PcbDoc.
-4. Подтвердить готовность сессии.
-
-После подтверждения агент выполнит:
-
-- реальный Import один раз (Validating → Importing → терминальное
-  состояние), correlation ID и `IMPORT-UI-001..009`;
-- проверку пакета, Apply Verified/NoOp, occurrences, identity/transforms;
-- Save/Reopen и сравнение transforms/GetID;
-- Repeat Import (ожидается NoOp);
-- UI-скриншоты новой панели и SOLIDWORKS;
-- обновит `final-acceptance.json` и этот отчёт.
+Evidence: `save-reopen-report.json` — `not_run`; `repeat-import-report.json`
+— `not_run`; `solidworks-apply-report.json` — `not_run`.
 
 ## 7. Безопасность
 
-- Altium/SOLIDWORKS не перезапускались и не завершались.
+- Altium/SOLIDWORKS не завершались агентом; перезапуски выполнял оператор.
 - Пользовательские документы не закрывались.
-- Второй экземпляр Altium/SOLIDWORKS не запускался.
-- Repeat Import не выполнялся (первый импорт не начинался).
-- `source` не изменялся; merge не выполнялся.
+- Второй экземпляр не запускался.
+- Repeat Sync/ReplaceReference/массовая очистка не выполнялись.
+- После ошибки preview дальнейшие COM/backend вызовы не делались.
+- Повторный импорт не запускался; merge не выполнялся.
 
 ## 8. Git
 
-- Ветка: `agent/BRIDGE-000157-first-real-import-acceptance`
-  (от `agent/BRIDGE-000156-import-ui-recovery`, HEAD `be0eb2d`).
-- Base: UI-линия BRIDGE-000154 + BRIDGE-000156.
-- Implementation commit: `c0a4175`.
+- Ветка: `agent/BRIDGE-000157-first-real-import-acceptance`.
+- Base: `agent/BRIDGE-000156-import-ui-recovery` (UI-линия 154 + 156).
 - PR #117: https://github.com/YOUASSBEE/EcadMcadBridge/pull/117
-  (base `agent/BRIDGE-000156-import-ui-recovery`, open, не merged).
-- История PR #114/#116 не переписывается; #107–#116 не мержатся.
+  (open, не merged).
+- `source` не изменялся; история #114/#116 не переписывалась.
 
 ## 9. Evidence
 
@@ -130,39 +150,23 @@ DLL загружена в работающий `X2.EXE` (PID 30536) и зало�
 `save-reopen-report.json`, `repeat-import-report.json`,
 `ui-screenshots/`, `final-acceptance.json`.
 
-Вне Git (Acceptance): `artifacts\EcadMcadBridge-156.dll`,
-`artifacts\installed-before-156.dll`, `install-156-dll.ps1`.
+## 10. Следующий шаг (решение оператора)
 
-## 12. Обновление после установки 156 Add-in
+Импорт остановлен после первой failing stage; автоматический retry не
+выполняется.
 
-После того как оператор закрыл Altium, Add-in DLL была установлена:
-`4302475c…` (581 632 байта). Новый UI загрузился — на панели виден
-`Import: Ready` и full-width статус.
+Варианты:
 
-Однако первый board read упал:
+1. Сделать активной **Bridge-owned** сборку (например,
+   `BRIDGE-000146-Dev-board.SLDASM`) и выполнить один новый Import; preview
+   должен стать applyable.
+2. Либо создать первую сборку через Bridge pipeline в соответствии с D-026;
+   `Dev_board_rev155.SLDASM` — тестовая сборка вне ownership history.
 
-```text
-The active PCB could not be read: Could not load type
-'EcadMcadBridge.Core.Model.PadHole' from assembly
-'EcadMcadBridge.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
-```
+## 11. История
 
-Причина: установленная `EcadMcadBridge.Core.dll` — старая,
-`4b6ecaa1…` (210 944 байта), а 156-сборка требует `757d2427…`
-(378 368 байт). Add-in DLL и Core DLL устанавливаются **парой**
-(`INSTALL.md`, «Update: replace Extensions/Tools/manifests as a set»).
-
-Состояние после этого шага:
-
-- Add-in: **match** (`4302475c…`);
-- Core: **mismatch** (`4b6ecaa1…` vs `757d2427…`) → `blocked` на `core-dll`;
-- Import не начинался, correlation ID нет;
-- новый UI корректно показал ошибку (скриншот
-  `ui-screenshots/ui-loaded-core-mismatch.png`);
-- исправленный установщик теперь копирует **обе** DLL и делает backup
-  обеих; установка Core требует ещё одного перезапуска Altium.
-
-Действия оператора: закрыть Altium, запустить обновлённый
-`install-156-dll.cmd` (копирует Add-in + Core), запустить Altium вручную,
-открыть PcbDoc и подтвердить готовность. После этого — реальный Import,
-Save/Reopen и Repeat Import.
+- 2026-12-04: Add-in 156 установлен; новый UI загрузился, но Core был
+  старый → PadHole; после установки пары Add-in+Core и второго перезапуска
+  панель `Ready`.
+- 2026-12-04: выполнен один реальный Import; пакет собран и провалидирован,
+  zero-length fix подтверждён; preview/ownership gate заблокировал Apply.

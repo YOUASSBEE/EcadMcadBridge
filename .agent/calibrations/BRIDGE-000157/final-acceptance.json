@@ -1,67 +1,78 @@
 {
   "schema": "ecad-mcad-bridge/br157-final-acceptance",
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "task": "BRIDGE-000157",
   "status": "blocked",
-  "blockingStage": "core-dll",
-  "summary": "The BRIDGE-000156 Add-in DLL is installed and its new UI is visible, but the installed EcadMcadBridge.Core.dll is older than the 156 build. The first board read fails with 'Could not load type EcadMcadBridge.Core.Model.PadHole'. No Import was started; a second Altium restart after installing the Core DLL is required.",
+  "blockingStage": "preview-ownership",
+  "summary": "The first real Import was executed once from the BRIDGE-000156 UI. The button, Validating/Importing states, full-width error and Diagnostic ID all worked. The Exchange Package export completed and validated (130 components, 130 bodies, 28 STEP assets, 0 zero-length segments). The import was then blocked before any SOLIDWORKS change because the active assembly Dev_board_rev155.SLDASM is not Bridge-owned: confirmedSyncId 6dfd697bb8044125b167a840aacbeb17 has no history entry and its occurrence names are not proven Bridge-owned.",
+  "correlationId": "e3075720abb24153bc679110ea362389",
+  "package": {
+    "packageId": "152c5f56-df2f-40e6-8f40-1f78d01ed115",
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\152c5f56-df2f-40e6-8f40-1f78d01ed115",
+    "validation": "passed"
+  },
+  "targetAssembly": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000155\\Dev_board_rev155.SLDASM",
   "stages": [
     {
       "stage": "installed-addin",
       "status": "passed",
-      "detail": "4302475c... installed (581632 bytes)"
+      "detail": "4302475c..., 581632 bytes"
     },
     {
       "stage": "installed-core",
-      "status": "blocked",
-      "detail": "installed 4b6ecaa... (210944) != expected 757d2427... (378368)"
+      "status": "passed",
+      "detail": "757d2427..., 378368 bytes"
     },
     {
-      "stage": "board-read",
-      "status": "failed",
-      "detail": "Could not load type EcadMcadBridge.Core.Model.PadHole"
+      "stage": "ui",
+      "status": "passed",
+      "detail": "Import: Ready -> Importing -> Failed; full-width status and Diagnostic ID visible"
     },
     {
-      "stage": "import",
-      "status": "not_started"
+      "stage": "import-start",
+      "status": "passed",
+      "detail": "IMPORT-UI-001..005, correlation e3075720abb24153bc679110ea362389"
     },
     {
       "stage": "exchange-validation",
-      "status": "not_run"
+      "status": "passed",
+      "detail": "package 152c5f56...; 130 components, 130 bodies, 28 STEP assets, 5 outline contours, 0 zero-length segments"
+    },
+    {
+      "stage": "preview-ownership",
+      "status": "blocked",
+      "detail": "confirmedSyncId 6dfd697bb8044125b167a840aacbeb17 does not reference a history entry; EMB-DIAG-008 occurrence names are not proven Bridge-owned"
     },
     {
       "stage": "solidworks-apply",
-      "status": "not_run"
+      "status": "not_run",
+      "detail": "blocked before any SOLIDWORKS change"
     },
     {
       "stage": "save-reopen",
-      "status": "not_run"
+      "status": "not_run",
+      "detail": "first import failed; task prohibits Save/Reopen after failure"
     },
     {
       "stage": "repeat-import-noop",
-      "status": "not_run"
-    },
-    {
-      "stage": "ui-acceptance",
-      "status": "partial",
-      "detail": "The new UI is loaded and shows 'Import: Ready' plus the full error in the full-width status; no import terminal state was reached."
+      "status": "not_run",
+      "detail": "first import failed; repeat import prohibited"
     }
   ],
-  "dll": {
-    "installedAddinSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
-    "expectedAddinSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
-    "installedCoreSha256": "4b6ecaa19779ae927cf6c5558ab316cd34cd905be31c9d9e062eda8daba9f899",
-    "expectedCoreSha256": "757d242778420b51062901b5cc31eb1b071696b3f46343f7978de682872d4f39"
+  "exactFirstError": "The import is blocked before any SOLIDWORKS change: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17 EMB-DIAG-005: confirmedSyncId does not reference a history entry: 6dfd697bb8044125b167a840aacbeb17; EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.; EMB-DIAG-008: The before inventory uses an occurrence name that is not proven Bridge-owned.",
+  "noDestructiveAction": {
+    "applyChangedAssembly": false,
+    "documentsClosed": false,
+    "processesTerminated": false,
+    "repeatImport": false,
+    "merge": false
   },
-  "sourceBoard": {
-    "sha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
-    "match": true
-  },
-  "correlationId": null,
-  "operatorActionRequired": [
-    "Close Altium Designer manually again.",
-    "Run the updated install-156-dll.cmd / install-156-dll.ps1 -Confirm; it now installs both the Add-in and the Core DLL and backs up both.",
-    "Start Altium Designer manually and open the PCB.",
-    "Confirm readiness; the agent will then run the real Import, Save/Reopen and Repeat Import."
-  ]
+  "nextStep": {
+    "owner": "operator",
+    "options": [
+      "Select a Bridge-owned assembly (for example the BRIDGE-000146 assembly) as the active SOLIDWORKS document and run one new Import.",
+      "Or create the first assembly through the Bridge pipeline as required by D-026; the current 155 assembly was built by the test builder and is outside the Bridge ownership history."
+    ],
+    "note": "This run is stopped after the first failing stage; no retry is performed automatically."
+  }
 }

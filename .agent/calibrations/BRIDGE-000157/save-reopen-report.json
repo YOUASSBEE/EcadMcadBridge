@@ -1,6 +1,6 @@
 {
   "schema": "ecad-mcad-bridge/br157-save-reopen-report",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
   "status": "not_run",
   "saved": false,
@@ -8,5 +8,5 @@
   "getComponentById": null,
   "transformsCompared": false,
   "tempReferences": null,
-  "reason": "No successful Apply; Save/Reopen was not executed."
+  "reason": "The first import failed at the preview/ownership gate before any SOLIDWORKS change; the task prohibits Save/Reopen and repeat import after a failed first import."
 }

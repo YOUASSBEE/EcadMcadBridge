@@ -1,9 +1,20 @@
 {
   "schema": "ecad-mcad-bridge/br157-correlation-report",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
-  "status": "not_started",
-  "correlationId": null,
-  "sequence": [],
-  "reason": "No Import was started; the installed DLL is not the BRIDGE-000156 artifact."
+  "status": "failed",
+  "correlationId": "e3075720abb24153bc679110ea362389",
+  "diagnosticId": "e3075720abb24153bc679110ea362389",
+  "sequence": [
+    "IMPORT-UI-001",
+    "IMPORT-UI-002",
+    "IMPORT-UI-003",
+    "IMPORT-UI-004",
+    "IMPORT-UI-005",
+    "IMPORT-UI-007",
+    "IMPORT-UI-009"
+  ],
+  "firstFailingStage": "preview-ownership",
+  "uiDisplay": "The panel status text (UIA edit 'Import: Failed', 393x56) contains the full message followed by 'Diagnostic ID: e3075720abb24153bc679110ea362389'.",
+  "operationLog": "22:36:11 Import Altium to SOLIDWORKS Failed ...; 22:36:04 Import Snapshot written status=Completed."
 }
