@@ -1,20 +1,25 @@
 {
   "schema": "ecad-mcad-bridge/br157-final-acceptance",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
   "status": "blocked",
-  "blockingStage": "installed-dll",
-  "summary": "The installed Altium Add-in DLL is not the BRIDGE-000156 artifact. The DLL is locked by the running Altium and cannot be replaced without the operator closing Altium. No Import was started, so no runtime acceptance claim is made.",
+  "blockingStage": "core-dll",
+  "summary": "The BRIDGE-000156 Add-in DLL is installed and its new UI is visible, but the installed EcadMcadBridge.Core.dll is older than the 156 build. The first board read fails with 'Could not load type EcadMcadBridge.Core.Model.PadHole'. No Import was started; a second Altium restart after installing the Core DLL is required.",
   "stages": [
     {
-      "stage": "installed-dll",
-      "status": "blocked",
-      "detail": "installed 7b877397... (544768, 0.4.1.0, 2026-12-03 01:41:51) != expected 4302475c... (581632, BRIDGE-000156 build)"
+      "stage": "installed-addin",
+      "status": "passed",
+      "detail": "4302475c... installed (581632 bytes)"
     },
     {
-      "stage": "runtime-preflight",
+      "stage": "installed-core",
       "status": "blocked",
-      "detail": "Altium/SOLIDWORKS/CLI/board checks passed, but installed DLL mismatch blocks the start."
+      "detail": "installed 4b6ecaa... (210944) != expected 757d2427... (378368)"
+    },
+    {
+      "stage": "board-read",
+      "status": "failed",
+      "detail": "Could not load type EcadMcadBridge.Core.Model.PadHole"
     },
     {
       "stage": "import",
@@ -38,13 +43,15 @@
     },
     {
       "stage": "ui-acceptance",
-      "status": "not_run",
-      "detail": "The running Altium has the old UI DLL, so the BRIDGE-000156 state machine/layout is not loaded."
+      "status": "partial",
+      "detail": "The new UI is loaded and shows 'Import: Ready' plus the full error in the full-width status; no import terminal state was reached."
     }
   ],
   "dll": {
-    "installedSha256": "7b8773978bf764f7d27d5eff396cc326f91ab1f234c1e1841778e5414c34b535",
-    "expectedSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37"
+    "installedAddinSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
+    "expectedAddinSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
+    "installedCoreSha256": "4b6ecaa19779ae927cf6c5558ab316cd34cd905be31c9d9e062eda8daba9f899",
+    "expectedCoreSha256": "757d242778420b51062901b5cc31eb1b071696b3f46343f7978de682872d4f39"
   },
   "sourceBoard": {
     "sha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
@@ -52,8 +59,8 @@
   },
   "correlationId": null,
   "operatorActionRequired": [
-    "Close Altium Designer manually.",
-    "Run Acceptance\\BRIDGE-000157\\install-156-dll.ps1 (verifies the 156 SHA, backs up the old DLL, copies the new DLL, does not start Altium).",
+    "Close Altium Designer manually again.",
+    "Run the updated install-156-dll.cmd / install-156-dll.ps1 -Confirm; it now installs both the Add-in and the Core DLL and backs up both.",
     "Start Altium Designer manually and open the PCB.",
     "Confirm readiness; the agent will then run the real Import, Save/Reopen and Repeat Import."
   ]

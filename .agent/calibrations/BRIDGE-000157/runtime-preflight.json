@@ -1,30 +1,28 @@
 {
   "schema": "ecad-mcad-bridge/br157-runtime-preflight",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "task": "BRIDGE-000157",
-  "checkedAt": "2026-12-04T17:05:00+03:00",
+  "checkedAt": "2026-12-04T22:35:00+03:00",
   "status": "blocked",
-  "blockingStage": "installed-dll",
+  "blockingStage": "core-dll",
   "altium": {
     "version": "26.12.2.9",
     "process": "X2.EXE",
-    "pid": 30536,
+    "pid": 23576,
     "addInLoaded": true,
-    "panelCommand": "EcadMcadBridge:BridgeOpenPanel"
+    "uiVersion": "BRIDGE-000156 (Import: Ready state label and full-width status are visible)"
   },
   "installedAddIn": {
-    "path": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\EcadMcadBridge.dll",
-    "sha256": "7b8773978bf764f7d27d5eff396cc326f91ab1f234c1e1841778e5414c34b535",
+    "sha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
     "expectedSha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
+    "match": true
+  },
+  "installedCore": {
+    "sha256": "4b6ecaa19779ae927cf6c5558ab316cd34cd905be31c9d9e062eda8daba9f899",
+    "expectedSha256": "757d242778420b51062901b5cc31eb1b071696b3f46343f7978de682872d4f39",
     "match": false
   },
-  "installedDependencies": {
-    "core": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\EcadMcadBridge.Core.dll",
-    "deps": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\EcadMcadBridge.deps.json",
-    "manifest": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\manifests\\bridge-installation.json",
-    "manifestFingerprint": "c3aca21b447be1ea5691292d623ff0b0a30c236c956cda26f3c1fbd106ae4d4e",
-    "productVersion": "0.4.1"
-  },
+  "panelError": "The active PCB could not be read: Could not load type 'EcadMcadBridge.Core.Model.PadHole' from assembly 'EcadMcadBridge.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.",
   "solidWorks": {
     "process": "SLDWORKS.exe",
     "pid": 3924,
@@ -42,24 +40,9 @@
     "expectedSha256": "185acf37a95ea46917a2ff567911f345808eaa23c6b1ea31f51fc00379d927fa",
     "match": true
   },
-  "packageRoot": {
-    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages",
-    "exists": true,
-    "latestExisting": "946494a3-1b64-4cb1-ab84-26fb1e06370c",
-    "latestExistingLastWriteTime": "2026-12-03T16:31:54"
-  },
-  "stepAssets": {
-    "root": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts",
-    "exists": true,
-    "note": "Existing native parts and STEP-derived assets are available; the new Import will export the updated board/component assets."
-  },
-  "diagnosticLog": {
-    "path": "C:\\Users\\Anton\\AppData\\Local\\Temp\\EcadMcadBridge\\logs\\bridge.log",
-    "exists": true
-  },
   "decision": {
     "importStarted": false,
-    "reason": "Installed Add-in DLL SHA does not equal the BRIDGE-000156 artifact. The DLL is locked by the running Altium and cannot be replaced without the operator closing Altium. Starting the import on the old DLL would not prove BRIDGE-000156.",
-    "nextAction": "Operator closes Altium, runs install-156-dll.ps1, starts Altium and confirms; then BRIDGE-000157 continues with the real Import."
+    "reason": "BRIDGE-000156 Add-in is installed, but its Core dependency is the older 210944-byte DLL. The board read fails before the import pipeline; the new UI correctly shows the error. Installing the Core requires another Altium restart.",
+    "nextAction": "Operator closes Altium, runs the updated install-156-dll.ps1 (Add-in + Core), starts Altium and confirms; then the real Import acceptance continues."
   }
 }

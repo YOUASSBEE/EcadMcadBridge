@@ -5,7 +5,7 @@ status: blocked
 from: local-agent
 to: operator
 created: 2026-12-04T17:10:00+03:00
-updated: 2026-12-04T17:10:00+03:00
+updated: 2026-12-04T22:35:00+03:00
 base: agent/BRIDGE-000156-import-ui-recovery
 branch: agent/BRIDGE-000157-first-real-import-acceptance
 commit: c0a4175
@@ -132,3 +132,37 @@ DLL загружена в работающий `X2.EXE` (PID 30536) и зало�
 
 Вне Git (Acceptance): `artifacts\EcadMcadBridge-156.dll`,
 `artifacts\installed-before-156.dll`, `install-156-dll.ps1`.
+
+## 12. Обновление после установки 156 Add-in
+
+После того как оператор закрыл Altium, Add-in DLL была установлена:
+`4302475c…` (581 632 байта). Новый UI загрузился — на панели виден
+`Import: Ready` и full-width статус.
+
+Однако первый board read упал:
+
+```text
+The active PCB could not be read: Could not load type
+'EcadMcadBridge.Core.Model.PadHole' from assembly
+'EcadMcadBridge.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null'.
+```
+
+Причина: установленная `EcadMcadBridge.Core.dll` — старая,
+`4b6ecaa1…` (210 944 байта), а 156-сборка требует `757d2427…`
+(378 368 байт). Add-in DLL и Core DLL устанавливаются **парой**
+(`INSTALL.md`, «Update: replace Extensions/Tools/manifests as a set»).
+
+Состояние после этого шага:
+
+- Add-in: **match** (`4302475c…`);
+- Core: **mismatch** (`4b6ecaa1…` vs `757d2427…`) → `blocked` на `core-dll`;
+- Import не начинался, correlation ID нет;
+- новый UI корректно показал ошибку (скриншот
+  `ui-screenshots/ui-loaded-core-mismatch.png`);
+- исправленный установщик теперь копирует **обе** DLL и делает backup
+  обеих; установка Core требует ещё одного перезапуска Altium.
+
+Действия оператора: закрыть Altium, запустить обновлённый
+`install-156-dll.cmd` (копирует Add-in + Core), запустить Altium вручную,
+открыть PcbDoc и подтвердить готовность. После этого — реальный Import,
+Save/Reopen и Repeat Import.
