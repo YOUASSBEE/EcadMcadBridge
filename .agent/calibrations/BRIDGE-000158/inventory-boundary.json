@@ -1,0 +1,69 @@
+{
+  "schema": "ecad-mcad-bridge/br158-inventory-boundary",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000158",
+  "generatedAt": "2026-12-04T23:55:00+03:00",
+  "branch": "agent/BRIDGE-000158-top-level-preview-inventory",
+  "base": "agent/BRIDGE-000157-first-real-import-acceptance",
+  "boundary": {
+    "inventory": "IAssemblyDoc.GetComponents(true)",
+    "identityCheck": "top-level occurrences only",
+    "nestedOccurrences": "counted for diagnostics only; never enter identity or duplicate checks",
+    "duplicatePolicy": "fail closed with SW-SYNC-120 when a top-level SOLIDWORKS component ID repeats",
+    "diagnostics": [
+      "TopLevelOccurrences",
+      "NestedOccurrences",
+      "CheckedComponentIds",
+      "DuplicateComponentIds"
+    ]
+  },
+  "rootCause": {
+    "runtimeFailure": "EMB-PREVIEW-006: The assembly contains a duplicate SOLIDWORKS component ID.",
+    "sourceState": "Since b6eff13 (BRIDGE-000119) ReadComponents already uses GetComponents(true).",
+    "installedCli": {
+      "path": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\Tools\\EcadMcadBridge.SolidWorks.Smoke\\EcadMcadBridge.SolidWorks.dll",
+      "sha256": "0AAE2CE1CD617997ED78702CF7784EC043DF44197A4A176942213556CEC556E6",
+      "lastWrite": "2026-12-03T01:41:51",
+      "stale": true,
+      "reason": "The installed CLI predates b6eff13 (2026-12-03T12:31:39), so the real import used the all-components inventory."
+    },
+    "rebuiltCliLibrary": {
+      "sha256": "E7A221E0970C14E6854E3812E53B7F374F198944A7F0915D8FA62FAF026D2E2C",
+      "path": "tools\\EcadMcadBridge.SolidWorks.Smoke\\bin\\Release\\net10.0-windows\\EcadMcadBridge.SolidWorks.dll"
+    }
+  },
+  "verification": {
+    "build": {
+      "command": "dotnet build EcadMcadBridge.sln -c Release",
+      "warnings": 0,
+      "errors": 0
+    },
+    "tests": {
+      "command": "dotnet test EcadMcadBridge.sln -c Release --no-build",
+      "passed": 1152,
+      "failed": 0,
+      "skipped": 0,
+      "breakdown": {
+        "Altium": 332,
+        "SolidWorks": 456,
+        "Core": 364
+      }
+    },
+    "newTests": [
+      "TopLevelIdsUnique_NestedDuplicateIds_AreIgnored",
+      "TopLevelDuplicateIds_FailClosedAndReportTheDuplicate",
+      "InvalidComponentId_FailsClosed",
+      "UnreadableComponentId_FailsClosed",
+      "AssemblyWithoutSubassemblies_ReadsEveryComponentAndReportsNoNesting",
+      "NestedSubassemblyIds_DoNotBlockTopLevelPreview",
+      "DuplicateTopLevelIds_BlockPreviewWithInventoryDiagnostics"
+    ]
+  },
+  "notRun": {
+    "import": true,
+    "apply": true,
+    "saveReopen": true,
+    "repeatImport": true,
+    "reason": "Scope of BRIDGE-000158 is the code fix and its tests; runtime preflight follows acceptance."
+  }
+}

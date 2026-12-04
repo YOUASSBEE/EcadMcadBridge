@@ -19,7 +19,8 @@ public sealed record SolidWorksAssemblyReadResult(
     IReadOnlyList<string> Warnings,
     string? Error,
     SolidWorksDocumentLifecycle? Lifecycle = null,
-    SolidWorksAssemblyDocumentScope? DocumentScope = null);
+    SolidWorksAssemblyDocumentScope? DocumentScope = null,
+    BridgeInventoryDiagnostics? InventoryDiagnostics = null);
 
 /// <summary>
 /// Reads the live occurrence inventory without saving, adding, replacing or deleting anything.
@@ -145,10 +146,12 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
             }
 
             progress?.Invoke("preview-components-read");
+            BridgeInventoryDiagnostics? inventoryDiagnostics = null;
             var components = SolidWorksAssemblySyncService.ReadComponents(
                 assembly,
                 diagnostics,
-                allowEmptyAssembly);
+                allowEmptyAssembly,
+                reportInventory: value => inventoryDiagnostics = value);
             if (components is null || diagnostics.Any(item => item.Severity == SolidWorksDiagnosticSeverity.Error))
             {
                 var reason = diagnostics.FirstOrDefault(item => item.Severity == SolidWorksDiagnosticSeverity.Error);
@@ -158,7 +161,8 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
                         : reason.Message,
                     CloseAndReport(tracker, document, closeDocument, path, warnings, scope, progress),
                     scope,
-                    warnings);
+                    warnings,
+                    inventoryDiagnostics);
             }
 
             var lifecycle = CloseAndReport(
@@ -175,7 +179,8 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
                 warnings,
                 null,
                 lifecycle,
-                scope);
+                scope,
+                inventoryDiagnostics);
         }
         catch (Exception ex)
         {
@@ -260,12 +265,14 @@ public sealed class SolidWorksAssemblyDiagnosticsReader
         string error,
         SolidWorksDocumentLifecycle? lifecycle = null,
         SolidWorksAssemblyDocumentScope? scope = null,
-        IReadOnlyList<string>? warnings = null) =>
+        IReadOnlyList<string>? warnings = null,
+        BridgeInventoryDiagnostics? inventoryDiagnostics = null) =>
         new(
             false,
             Array.Empty<SolidWorksAssemblyComponentSnapshot>(),
             warnings ?? Array.Empty<string>(),
             error,
             lifecycle,
-            scope);
+            scope,
+            inventoryDiagnostics);
 }

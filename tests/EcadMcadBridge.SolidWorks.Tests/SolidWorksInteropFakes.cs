@@ -86,10 +86,16 @@ internal sealed class FakeComponent
         ComponentId = componentId > 0
             ? componentId
             : Interlocked.Increment(ref _nextId);
+        IdToReturn = ComponentId;
         Proxy = InteropFakes.Create<Component2>(Handle);
     }
 
     public int ComponentId { get; }
+
+    /// <summary>ID returned by GetID; defaults to <see cref="ComponentId"/> and may be made invalid by a test.</summary>
+    public int IdToReturn { get; set; }
+
+    public bool ThrowOnGetId { get; set; }
 
     public string Name { get; private set; }
 
@@ -139,7 +145,9 @@ internal sealed class FakeComponent
                     Name = args?[0] as string ?? Name;
                 return null;
             case "GetID":
-                return ComponentId;
+                if (ThrowOnGetId)
+                    throw new InvalidOperationException("component id unavailable");
+                return IdToReturn;
             case "GetPathName":
                 return PathName;
             case "GetTotalTransform":
@@ -229,6 +237,9 @@ internal sealed class FakeAssemblyDocument
 
     public List<FakeComponent> Components { get; } = new();
 
+    /// <summary>Children of nested subassemblies; visible only to all-component inventory reads.</summary>
+    public List<FakeComponent> NestedComponents { get; } = new();
+
     public int AddCalls { get; private set; }
 
     public int BatchAddCalls { get; private set; }
@@ -252,7 +263,11 @@ internal sealed class FakeAssemblyDocument
         switch (method)
         {
             case "GetComponents":
-                return Components.Select(item => (object)item.Proxy).ToArray();
+                var topLevelOnly = args is { Length: > 0 } && args[0] is true;
+                var visible = topLevelOnly
+                    ? Components
+                    : Components.Concat(NestedComponents);
+                return visible.Select(item => (object)item.Proxy).ToArray();
             case "FeatureByName":
                 var featureName = args?[0] as string;
                 var featureComponent = Components.FirstOrDefault(item =>
