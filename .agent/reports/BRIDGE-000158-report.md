@@ -8,8 +8,8 @@ created: 2026-12-04T23:55:00+03:00
 updated: 2026-12-04T23:55:00+03:00
 base: agent/BRIDGE-000157-first-real-import-acceptance
 branch: agent/BRIDGE-000158-top-level-preview-inventory
-commit: pending
-pr: pending
+commit: dc99dae
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/118
 related: [BRIDGE-000157]
 ---
 
@@ -110,8 +110,9 @@ occurrences: в inventory входят только top-level occurrences
 
 ## 7. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Code HEAD: `dc99dae73026a34088a78e6ec8d6713e69d35dce`.
+- PR #118: https://github.com/YOUASSBEE/EcadMcadBridge/pull/118
+- База PR: `agent/BRIDGE-000157-first-real-import-acceptance` (stacked).
 
 ## 8. Следующий этап (после принятия)
 
