@@ -8,7 +8,7 @@ created: 2026-12-05T05:00:00+03:00
 updated: 2026-12-05T05:00:00+03:00
 base: agent/BRIDGE-000168-standoffheight-placement
 branch: agent/BRIDGE-000171-initial-import
-commit: c4cd9d2
+commit: c7e4a2f
 pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/129
 related: [BRIDGE-000168, BRIDGE-000169]
 ---
@@ -64,6 +64,19 @@ Placement uses the request transforms from `SolidWorksPlacementRequestBuilder` (
 - writes `smoke-result.json` and console progress `initial-progress|...`.
 
 No separate schema changes: package already contains `pads[].hole`.
+
+## 4.1 Import UI initial path
+
+- `IBridgeUiBackend.InitialImportAsync` + `ProcessBridgeUiBackend` calls `--initial-import`.
+- `BridgeOutputParser.ParseInitialImport` parses result.
+- Presenter `ImportCoreAsync`:
+  - resolves target from active assembly/settings/default `Acceptance\BRIDGE-000171\Dev_board_initial.SLDASM`;
+  - if sidecar missing, active assembly absent and file absent → `RunInitialImportAsync`;
+  - if existing file without sidecar → fail-closed, never overwrite user assembly;
+  - if sidecar exists → existing Preview/Apply path unchanged;
+  - `RunExclusiveAsync` prevents concurrent double creation; `RunInitialImportAsync` re-checks file/sidecar before creation.
+- Progress/stages/correlation ID/errors flow through the existing import status fields.
+
 
 ## 5. Tests / build
 
