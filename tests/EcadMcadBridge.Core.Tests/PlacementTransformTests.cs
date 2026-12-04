@@ -250,10 +250,10 @@ public sealed class PlacementTransformTests
     }
 
     [Theory]
-    [InlineData(23.0, 37.0, 41.0, 1.0, 0.0, 23.085654, 54.540448, 1.0)]
-    [InlineData(23.0, 37.0, 41.0, 1.0, 90.0, 65.659552, 48.485654, 1.0)]
-    [InlineData(-17.0, 29.0, -53.0, -1.0, 0.0, 103.085654, 54.540448, -1.0)]
-    [InlineData(-17.0, 29.0, -53.0, -1.0, -90.0, 149.140448, 57.114346, -1.0)]
+    [InlineData(23.0, 37.0, 41.0, 1.0, 0.0, 23.085654, 54.540448, 0.0)]
+    [InlineData(23.0, 37.0, 41.0, 1.0, 90.0, 65.659552, 48.485654, 0.0)]
+    [InlineData(-17.0, 29.0, -53.0, -1.0, 0.0, 103.085654, 54.540448, 0.0)]
+    [InlineData(-17.0, 29.0, -53.0, -1.0, -90.0, 149.140448, 57.114346, 0.0)]
     public void Top_CompoundStateAndRotation_MatchR4ControlData(
         double rx,
         double ry,
@@ -288,7 +288,7 @@ public sealed class PlacementTransformTests
         var baseTransform = Expected(ToArray(stateRotation), new Vector3Mm(
             position.X + TopOffset.X,
             position.Y + TopOffset.Y,
-            dz));
+            0));
         var pivot = Matrix4x4D.CreateTranslation(position.X, position.Y, 0);
         var expected = Matrix4x4D.Multiply(
             Matrix4x4D.Multiply(
@@ -334,7 +334,7 @@ public sealed class PlacementTransformTests
 
         Assert.True(result.IsSupported);
         AssertTransform(
-            Expected(Identity, new Vector3Mm(23.085654 - 1, 54.540448 - 2, -3)),
+            Expected(Identity, new Vector3Mm(23.085654 - 1, 54.540448 - 2, 0)),
             result.Transform!.Value);
     }
 
@@ -522,7 +522,7 @@ public sealed class PlacementTransformTests
     }
 
     [Fact]
-    public void Top_NegativeStandoffIsAppliedAsClearance()
+    public void Top_NegativeStandoffIsSigned()
     {
         var result = PlacementTransformBuilder.Build(CreateRequest(
             new Vector2Mm(27.4, 52.8),
@@ -533,11 +533,11 @@ public sealed class PlacementTransformTests
             standoff: -3.95));
 
         Assert.True(result.IsSupported);
-        Assert.Equal(3.95, result.Transform!.Value[2, 3], precision: 9);
+        Assert.Equal(-3.95, result.Transform!.Value[2, 3], precision: 9);
     }
 
     [Fact]
-    public void Top_DuplicateNegativeStandoffAndDzKeepsModelOffset()
+    public void Top_DzIsNotAppliedToOriginZ()
     {
         var result = PlacementTransformBuilder.Build(CreateRequest(
             new Vector2Mm(27.4, 52.8),
@@ -549,7 +549,7 @@ public sealed class PlacementTransformTests
             standoff: -1.38729974));
 
         Assert.True(result.IsSupported);
-        Assert.Equal(0.0, result.Transform!.Value[2, 3], precision: 9);
+        Assert.Equal(-1.38729974, result.Transform!.Value[2, 3], precision: 9);
     }
 
     [Fact]
@@ -669,14 +669,11 @@ public sealed class PlacementTransformTests
     // ---------------------------------------------------------------------
 
     [Fact]
-    public void TopStandoff_UsesSignedMagnitudeAndIndependentDz()
+    public void TopStandoff_UsesSignedValueOnly()
     {
-        // BRIDGE-000139 measured source values (package models.json):
-        //   P1-P5: StandoffHeight = -3.94999972, Dz = 0
-        //   T1:    StandoffHeight = -1.38729974, Dz = -1.38729974
-        // The board top is 0.80700118 mm. The housing body's local min Z is then
-        //   P: -3.95,  T1: -3.4 (after the model rotation), and the measured
-        // assembly housing bottom is exactly 0.807001 for both.
+        // BRIDGE-000168: origin Z is boardTop + signed StandoffHeight.
+        // P1-P5: StandoffHeight = -3.94999972
+        // T1:    StandoffHeight = -1.38729974
         var p = PlacementTransformBuilder.Build(CreateRequest(
             new Vector2Mm(0, 0),
             0,
@@ -684,7 +681,7 @@ public sealed class PlacementTransformTests
             standoff: -3.94999972,
             calibration: Calibration));
         Assert.True(p.IsSupported);
-        Assert.Equal(4.7570009, p.Transform!.Value[2, 3], 6);
+        Assert.Equal(-3.14299854, p.Transform!.Value[2, 3], 6);
 
         var t1 = PlacementTransformBuilder.Build(CreateRequest(
             new Vector2Mm(0, 0),
@@ -694,7 +691,88 @@ public sealed class PlacementTransformTests
             standoff: -1.38729974,
             calibration: Calibration));
         Assert.True(t1.IsSupported);
-        Assert.Equal(0.80700118, t1.Transform!.Value[2, 3], 6);
+        Assert.Equal(-0.58029856, t1.Transform!.Value[2, 3], 6);
+    }
+
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(90)]
+    [InlineData(180)]
+    [InlineData(270)]
+    public void Top_FlatRotationKeepsStandoffOriginZ(double componentRotation)
+    {
+        var result = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            componentRotation,
+            topZ: 0.80700118,
+            standoff: 0.5,
+            calibration: Calibration));
+
+        Assert.True(result.IsSupported);
+        Assert.Equal(1.30700118, result.Transform!.Value[2, 3], 6);
+    }
+
+    [Fact]
+    public void Top_ZeroAndPositiveStandoffFollowTheSameFormula()
+    {
+        var zero = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(10, 20),
+            0,
+            topZ: 0.80700118,
+            standoff: 0,
+            calibration: Calibration));
+        Assert.True(zero.IsSupported);
+        Assert.Equal(0.80700118, zero.Transform!.Value[2, 3], 6);
+
+        var positive = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(10, 20),
+            0,
+            topZ: 0.80700118,
+            standoff: 1.25,
+            calibration: Calibration));
+        Assert.True(positive.IsSupported);
+        Assert.Equal(2.05700118, positive.Transform!.Value[2, 3], 6);
+    }
+
+    [Fact]
+    public void Top_MultiSolidEquivalentRequestsAreDeterministic()
+    {
+        var first = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            90,
+            state: new ModelStateInput(0, 0, 90, 0),
+            topZ: 0.80700118,
+            standoff: -1.38729974,
+            calibration: Calibration));
+        var second = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(27.4, 52.8),
+            90,
+            state: new ModelStateInput(0, 0, 90, 0),
+            topZ: 0.80700118,
+            standoff: -1.38729974,
+            calibration: Calibration));
+
+        Assert.True(first.IsSupported);
+        Assert.True(second.IsSupported);
+        Assert.Equal(first.Transform!.Value, second.Transform!.Value);
+    }
+
+    [Fact]
+    public void Top_IuToMmStandoffUsesTheSameSignedRule()
+    {
+        var standoffIu = EcadMcadBridge.Core.Diagnostics.AltiumUnits.MmToIu(-3.94999972);
+        var standoffMm = EcadMcadBridge.Core.Diagnostics.AltiumUnits.IuToMm(standoffIu);
+
+        var result = PlacementTransformBuilder.Build(CreateRequest(
+            new Vector2Mm(0, 0),
+            0,
+            topZ: 0.80700118,
+            standoff: standoffMm,
+            calibration: Calibration));
+
+        Assert.True(result.IsSupported);
+        Assert.Equal(-3.14299854, result.Transform!.Value[2, 3], 6);
     }
 
     private static PlacementTransformRequest CreateRequest(

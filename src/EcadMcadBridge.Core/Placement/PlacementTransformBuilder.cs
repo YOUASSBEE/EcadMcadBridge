@@ -115,19 +115,17 @@ public static class PlacementTransformBuilder
         var position = request.ComponentPositionBoardMm;
         var frame = request.BoardSurfaceFrame;
         var asset = request.AssetOriginLocalMm;
-        var standoff = TopStandoffMm(request.StandoffHeightMm);
-        var dz = TopModelDzMm(request.StandoffHeightMm, state.DzMm);
 
+        // BRIDGE-000168: the STEP model origin is local Z=0. Vertical placement is defined
+        // solely by the signed StandoffHeight; no Dz, local-min, bbox or seating correction.
         var baseTransform = Matrix4x4D.Multiply(
             Matrix4x4D.Multiply(
-                Matrix4x4D.Multiply(
-                    Matrix4x4D.CreateTranslation(
-                        position.X + offset.Value.X,
-                        position.Y + offset.Value.Y,
-                        frame.TopSurfaceZMm + standoff),
-                    Matrix4x4D.CreateTranslation(0, 0, dz)),
+                Matrix4x4D.CreateTranslation(
+                    position.X + offset.Value.X,
+                    position.Y + offset.Value.Y,
+                    frame.TopSurfaceZMm + request.StandoffHeightMm),
                 StateRotation(state)),
-            Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, -asset.Z));
+            Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, 0));
 
         var pivot = Matrix4x4D.CreateTranslation(position.X, position.Y, 0);
         var transform = Matrix4x4D.Multiply(
@@ -140,16 +138,6 @@ public static class PlacementTransformBuilder
 
         return Complete(transform, state);
     }
-
-    /// <summary>
-    /// Top-side standoff is a clearance above the board surface. A negative source value means the
-    /// model origin is below the body, not that the body may be pushed into the board, so its
-    /// magnitude is used. The model-state Dz remains an independent model offset and is not
-    /// discarded when it happens to equal the standoff.
-    /// </summary>
-    private static double TopStandoffMm(double standoffMm) => Math.Abs(standoffMm);
-
-    private static double TopModelDzMm(double standoffMm, double modelDzMm) => modelDzMm;
 
     private static PlacementTransformResult BuildBottom(
         PlacementTransformRequest request,
@@ -189,7 +177,7 @@ public static class PlacementTransformBuilder
                     position.Y + bottomBoard.Value.Y,
                     frame.BottomSurfaceZMm - request.StandoffHeightMm),
                 Matrix4x4D.CreateRotationX(180)),
-            Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, -asset.Z));
+            Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, 0));
 
         var pivotX = position.X + pivotOffset.Value.X;
         var pivotY = position.Y + pivotOffset.Value.Y;
@@ -240,7 +228,7 @@ public static class PlacementTransformBuilder
                     position.Y + offset.Value.Y,
                     bodyOriginZ),
                 projection),
-            Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, -asset.Z));
+            Matrix4x4D.CreateTranslation(-asset.X, -asset.Y, 0));
 
         return Complete(transform, state);
     }
