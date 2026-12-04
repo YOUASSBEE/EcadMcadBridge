@@ -1225,6 +1225,13 @@ public sealed class BridgePanelPresenterTests
 
         public string[]? LastExclusions { get; private set; }
 
+        public Task<BridgeInitialImportData> InitialImportAsync(
+            string packageDirectory, string assemblyPath, CancellationToken cancellationToken,
+            Action<string>? progress = null) =>
+            Task.FromResult(new BridgeInitialImportData(
+                true, assemblyPath, Path.ChangeExtension(assemblyPath, ".bridge-sync.json"),
+                "sync-initial", 130, 1, 131, Array.Empty<string>()));
+
         public Task<BridgeSolidWorksStatus> GetStatusAsync(
             string? assemblyPath,
             CancellationToken cancellationToken)

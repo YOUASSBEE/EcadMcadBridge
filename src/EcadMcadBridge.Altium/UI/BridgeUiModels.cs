@@ -221,6 +221,16 @@ public sealed record BridgePreviewData(
     IReadOnlyList<BridgeOwnershipEntry>? Ownership = null);
 
 /// <summary>SOLIDWORKS status returned by the read-only UI status command.</summary>
+public sealed record BridgeInitialImportData(
+    bool Success,
+    string? AssemblyPath,
+    string? SideCarPath,
+    string? ConfirmedSyncId,
+    int Components,
+    int BoardOccurrences,
+    int IdentityCount,
+    IReadOnlyList<string> Errors);
+
 public sealed record BridgeSolidWorksStatus(
     bool Connected,
     string Message,

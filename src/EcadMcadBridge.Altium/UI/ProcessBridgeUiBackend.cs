@@ -175,6 +175,31 @@ public sealed class ProcessBridgeUiBackend : IBridgeUiBackend
             cancellationToken);
     }
 
+    public Task<BridgeInitialImportData> InitialImportAsync(
+        string packageDirectory,
+        string assemblyPath,
+        CancellationToken cancellationToken,
+        Action<string>? progress = null)
+    {
+        var output = NewOutputDirectory("initial");
+        var arguments = new List<string>
+        {
+            "--initial-import", assemblyPath,
+            "--package", packageDirectory,
+            "--output", output,
+        };
+        return RunAsync(
+            "initial-import",
+            arguments,
+            json => BridgeOutputParser.ParseInitialImport(json),
+            cancellationToken,
+            line =>
+            {
+                if (line.StartsWith("initial-progress|", StringComparison.Ordinal))
+                    progress?.Invoke(line["initial-progress|".Length..]);
+            });
+    }
+
     public Task<BridgePreparationData> PrepareAsync(
         string previewJsonPath,
         IReadOnlyList<string> designators,

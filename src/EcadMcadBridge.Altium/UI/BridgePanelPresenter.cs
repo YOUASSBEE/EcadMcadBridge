@@ -506,6 +506,124 @@ public sealed class BridgePanelPresenter
         }
     }
 
+    private static string DefaultInitialAssemblyPath() =>
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "EcadMcadBridge",
+            "Acceptance",
+            "BRIDGE-000171",
+            "Dev_board_initial.SLDASM");
+
+    private async Task<string> ResolveImportTargetAsync(CancellationToken cancellationToken)
+    {
+        var status = await _backend.GetStatusAsync(_settings.AssemblyPath, cancellationToken)
+            .ConfigureAwait(true);
+        _solidWorksStatus = status;
+        if (!string.IsNullOrWhiteSpace(status.ActivePath))
+            return status.ActivePath;
+        if (!string.IsNullOrWhiteSpace(_settings.AssemblyPath))
+            return _settings.AssemblyPath;
+        var directory = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "EcadMcadBridge",
+            "Acceptance",
+            "BRIDGE-000171");
+        return Path.Combine(directory, "Dev_board_initial.SLDASM");
+    }
+
+    private async Task RunInitialImportAsync(
+        string assemblyPath,
+        string? comment,
+        string correlationId,
+        CancellationToken cancellationToken)
+    {
+        var sidecar = Path.ChangeExtension(assemblyPath, ".bridge-sync.json");
+        if (File.Exists(assemblyPath) || File.Exists(sidecar))
+        {
+            throw new BridgeUiException(
+                "Initial import refused: the target assembly or its Bridge sidecar already exists.");
+        }
+
+        SetImportStatus(
+            BridgeImportUiState.Importing,
+            "Creating the first Bridge-owned assembly...",
+            correlationId,
+            "initial-assembly");
+        var board = _boardSnapshot;
+        if (board is null)
+        {
+            board = await _board.ReadAsync(cancellationToken).ConfigureAwait(true);
+            _boardSnapshot = board;
+        }
+        if (_boardKey is null)
+            RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
+
+        Update(snapshot => snapshot with { ProgressText = "Writing the board snapshot..." });
+        var export = await _board.ExportAsync(cancellationToken).ConfigureAwait(true);
+        if (!export.Success || string.IsNullOrWhiteSpace(export.PackageDirectory))
+            throw new BridgeUiException(export.Message);
+        _packageDirectory = export.PackageDirectory;
+        var read = _snapshotPackages.Read(
+            _packageDirectory,
+            board.ProjectName,
+            Path.GetFileName(board.BoardPath),
+            "Completed",
+            comment,
+            _now());
+        if (!read.IsSuccess || read.Draft is null)
+            throw new BridgeUiException(read.Message);
+
+        var result = await _backend.InitialImportAsync(
+                _packageDirectory,
+                assemblyPath,
+                cancellationToken,
+                stage =>
+                {
+                    Update(snapshot => snapshot with { ProgressText = "Initial import: " + stage });
+                    SetImportStatus(
+                        BridgeImportUiState.Importing,
+                        "Initial import: " + stage,
+                        correlationId,
+                        "initial-" + stage);
+                })
+            .ConfigureAwait(true);
+        if (!result.Success)
+        {
+            var errors = result.Errors.Count == 0
+                ? "Initial assembly failed."
+                : string.Join("; ", result.Errors);
+            throw new BridgeUiException(errors);
+        }
+
+        var append = _history.Append(_boardKey!, read.Draft);
+        if (!append.IsSuccess || append.Revision is null)
+            throw new BridgeUiException(append.Message);
+        RefreshRevisionHistory(board.ProjectName, Path.GetFileName(board.BoardPath));
+        _settings = _settings with { AssemblyPath = assemblyPath };
+        _persistSettings?.Invoke(_settings);
+        Update(snapshot => snapshot with
+        {
+            Settings = _settings,
+            ProgressText = string.Empty,
+            StatusMessage = "Initial assembly completed.",
+            LastExchangeStatus = "Altium → SOLIDWORKS: initial assembly completed",
+        });
+        AddLog("Initial import", append.Revision.RevisionText, "Completed",
+            "Native PCB and component assembly created.", result.ConfirmedSyncId, "None");
+        BridgeImportDiagnostics.Write(
+            BridgeImportDiagnostics.Completed,
+            correlationId,
+            "initial-assembly",
+            "success",
+            "Initial assembly created.");
+        SetImportStatus(
+            BridgeImportUiState.Completed,
+            "Initial assembly completed. Review the result and save/reopen.",
+            correlationId,
+            "completed",
+            terminal: true);
+    }
+
     private async Task<(bool Ok, string Message)> PreflightImportAsync(
         string correlationId,
         CancellationToken cancellationToken)
@@ -556,6 +674,12 @@ public sealed class BridgePanelPresenter
             correlationId,
             "preflight",
             "started");
+        if (string.IsNullOrWhiteSpace(_settings.AssemblyPath))
+        {
+            _settings = _settings with { AssemblyPath = DefaultInitialAssemblyPath() };
+            _persistSettings?.Invoke(_settings);
+            Update(snapshot => snapshot with { Settings = _settings });
+        }
         var preflight = await PreflightImportAsync(correlationId, cancellationToken).ConfigureAwait(true);
         if (!preflight.Ok)
         {
@@ -579,6 +703,32 @@ public sealed class BridgePanelPresenter
             correlationId,
             "preflight",
             "passed");
+        var targetAssembly = !string.IsNullOrWhiteSpace(_solidWorksStatus?.ActivePath)
+            ? _solidWorksStatus!.ActivePath!
+            : _settings.AssemblyPath!;
+        if (!string.Equals(targetAssembly, _settings.AssemblyPath, StringComparison.OrdinalIgnoreCase))
+        {
+            _settings = _settings with { AssemblyPath = targetAssembly };
+            _persistSettings?.Invoke(_settings);
+            Update(snapshot => snapshot with { Settings = _settings });
+        }
+        var initialSidecar = Path.ChangeExtension(targetAssembly, ".bridge-sync.json");
+        if (!File.Exists(initialSidecar)
+            && string.IsNullOrWhiteSpace(_solidWorksStatus?.ActivePath)
+            && !File.Exists(targetAssembly))
+        {
+            if (File.Exists(targetAssembly))
+            {
+                throw new BridgeUiException(
+                    "The selected assembly exists but has no Bridge ownership sidecar. " +
+                    "Initial import refuses to overwrite a user assembly.");
+            }
+
+            await RunInitialImportAsync(targetAssembly, comment, correlationId, cancellationToken)
+                .ConfigureAwait(true);
+            return;
+        }
+
         SetImportStatus(
             BridgeImportUiState.Importing,
             "Reading the active PCB and exporting the snapshot...",

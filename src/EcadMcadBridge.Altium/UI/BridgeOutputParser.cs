@@ -31,6 +31,21 @@ public static class BridgeOutputParser
             dto.Verification);
     }
 
+    public static BridgeInitialImportData ParseInitialImport(string json)
+    {
+        var dto = Deserialize<InitialImportDto>(json, "initial import");
+        return new BridgeInitialImportData(
+            dto.Success,
+            dto.AssemblyPath,
+            dto.SideCarPath,
+            dto.ConfirmedSyncId,
+            dto.Components,
+            dto.BoardOccurrences,
+            dto.IdentityCount,
+            dto.Errors ?? new List<string>());
+    }
+
+
     public static BridgePreviewData ParsePreview(string json, string rawJsonPath)
     {
         var dto = Deserialize<PreviewDto>(json, "synchronization preview");
@@ -197,6 +212,18 @@ public static class BridgeOutputParser
     }
 
     private static string Text(string? value) => value ?? string.Empty;
+
+    private sealed class InitialImportDto
+    {
+        public bool Success { get; set; }
+        public string? AssemblyPath { get; set; }
+        public string? SideCarPath { get; set; }
+        public string? ConfirmedSyncId { get; set; }
+        public int Components { get; set; }
+        public int BoardOccurrences { get; set; }
+        public int IdentityCount { get; set; }
+        public List<string>? Errors { get; set; }
+    }
 
     private sealed class StatusDto
     {

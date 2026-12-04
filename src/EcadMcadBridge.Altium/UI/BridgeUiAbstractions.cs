@@ -25,6 +25,12 @@ public interface IBridgeUiBackend
         IReadOnlyList<string> excludedDesignators,
         CancellationToken cancellationToken);
 
+    Task<BridgeInitialImportData> InitialImportAsync(
+        string packageDirectory,
+        string assemblyPath,
+        CancellationToken cancellationToken,
+        Action<string>? progress = null);
+
     Task<BridgePreparationData> PrepareAsync(
         string previewJsonPath,
         IReadOnlyList<string> designators,
