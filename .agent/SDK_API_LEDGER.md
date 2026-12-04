@@ -505,3 +505,9 @@ R1 дополнительно подтвердил enumerate/close-only-created 
 | ID | Signature | Evidence | Status |
 |---|---|---|---|
 | S-027 | `bool IComponent2.IsFixed()`; `bool IComponent2.Select4(bool, object, bool)`; `void IAssemblyDoc.FixComponent()` | SOLIDWORKS 2026 SP3.2 runtime: the fully cached assembly board occurrence was fixed and reported `IsFixed=true`; used only for the BRIDGE-000136 board occurrence | confirmed for board fixing |
+
+## BRIDGE-000164 - SnapPoint runtime observations
+
+| ID | Signature | Evidence | Status |
+|---|---|---|---|
+| C-164-01 | `int PCB.IPCB_ComponentBody.GetState_SnapCount()`; `PCB.ICoordPoint3D PCB.IPCB_ComponentBody.Internal_GetState_SnapPoint(int)` | AD26.12.2.9 runtime `Dev_board.PcbDoc` SHA `185ACF37...D927FA`: 130 bodies, 130/130 stable across two reads; 129 bodies return exactly one point `(0,0,0)`, T1 returns 9 model-local points. There is no public `GetState_SnapPoint`; only `Internal_GetState_SnapPoint` exists. | runtime observed; semantics unknown; diagnostic only, not production |

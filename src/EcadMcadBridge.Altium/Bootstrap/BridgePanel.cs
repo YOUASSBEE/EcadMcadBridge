@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
 using DXP;
+using EcadMcadBridge.Altium.Adapter;
 using EcadMcadBridge.Altium.Application;
 using EcadMcadBridge.Altium.UI;
 
@@ -28,6 +29,7 @@ namespace CSharpPlugin
         private readonly Button _cliBrowse = new() { Text = "Browse...", AutoSize = true };
         private readonly Button _cliValidate = new() { Text = "Validate", AutoSize = true };
         private readonly Button _cliClear = new() { Text = "Clear", AutoSize = true };
+        private readonly Button _snapProbe = new() { Text = "Snap probe (temp)", AutoSize = true };
 
         private readonly Button _importToSolidWorks = CreatePrimaryButton("Import  Altium \u2192 SOLIDWORKS");
         private readonly Button _importToAltium = CreatePrimaryButton("Import  SOLIDWORKS \u2192 Altium");
@@ -173,7 +175,7 @@ namespace CSharpPlugin
             var cliRow = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
-                ColumnCount = 5,
+                ColumnCount = 6,
                 RowCount = 1,
                 AutoSize = true,
                 Margin = new Padding(0, 0, 0, 6),
@@ -201,6 +203,9 @@ namespace CSharpPlugin
             cliRow.Controls.Add(_cliBrowse, 2, 0);
             cliRow.Controls.Add(_cliValidate, 3, 0);
             cliRow.Controls.Add(_cliClear, 4, 0);
+            _snapProbe.Click += OnSnapProbe;
+            cliRow.Controls.Add(_snapProbe, 5, 0);
+            cliRow.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
             root.Controls.Add(cliRow, 0, 3);
 
             var commentRow = new TableLayoutPanel
@@ -428,6 +433,31 @@ namespace CSharpPlugin
             _cliPath.Text = string.Empty;
             _presenter.UpdateCliPath(null);
             await RunAsync(_presenter.ValidateCliAsync);
+        }
+
+        private void OnSnapProbe(object? sender, EventArgs e)
+        {
+            try
+            {
+                var path = SnapProbe.Run();
+                BridgeLogger.Write("INFO", "SNAP_PROBE_COMPLETED", "path=" + path);
+                MessageBox.Show(
+                    this,
+                    "SnapPoint diagnostic written:" + Environment.NewLine + path,
+                    Caption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                BridgeLogger.Write("ERROR", "SNAP_PROBE_FAILED", ex.GetType().Name + ": " + ex.Message);
+                MessageBox.Show(
+                    this,
+                    "SnapPoint diagnostic failed: " + ex.GetType().Name + ": " + ex.Message,
+                    Caption,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
         private async Task RunAsync(Func<Task> action)
