@@ -8,8 +8,8 @@ created: 2026-12-05T00:40:00+03:00
 updated: 2026-12-05T00:40:00+03:00
 base: agent/BRIDGE-000163-snappoint-runtime-validation
 branch: agent/BRIDGE-000164-step-reference-provenance
-commit: pending
-pr: pending
+commit: ceb354f
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/124
 related: [BRIDGE-000163, BRIDGE-000162, BRIDGE-000161, BRIDGE-000154]
 ---
 
@@ -177,5 +177,6 @@ SnapPoint **нельзя** использовать как `p_reference`:
 
 ## 11. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Research HEAD: `ceb354f96cc3c2ee292fcb37042144de96768414`.
+- PR #124: https://github.com/YOUASSBEE/EcadMcadBridge/pull/124
+- База PR: `agent/BRIDGE-000163-snappoint-runtime-validation` (stacked).
