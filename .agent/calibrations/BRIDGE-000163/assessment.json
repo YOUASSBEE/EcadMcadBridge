@@ -1,0 +1,99 @@
+{
+  "schema": "ecad-mcad-bridge/br163-snappoint-assessment",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000163",
+  "status": "unknown",
+  "branch": "agent/BRIDGE-000163-snappoint-runtime-validation",
+  "baseHead": "8cd31a19145a67a6701eacc5895094e6fcd5262d",
+  "generatedAt": "2026-12-05T03:25:00+03:00",
+  "runtimeProbeExecuted": false,
+  "productionCodeChanged": false,
+  "assemblyCreated": false,
+  "altium": {
+    "version": "26.12.2.9",
+    "process": "X2.EXE",
+    "pid": 16060,
+    "sdk": "Altium.SDK.Interfaces.dll (AD26)",
+    "board": "Dev_board.PcbDoc"
+  },
+  "apiInspection": {
+    "type": "PCB.IPCB_ComponentBody",
+    "methods": [
+      "GetStandoffHeight",
+      "GetOverallHeight",
+      "GetModel",
+      "SetModel",
+      "GetState_ModelHasChanged",
+      "GetState_SnapCount",
+      "GetState_SnapPoint(int)",
+      "SaveModelToFile(string)"
+    ],
+    "geometryMethods": [],
+    "bboxMethods": [],
+    "vertexMethods": [],
+    "snapMethods": ["GetState_SnapCount", "GetState_SnapPoint(int)"],
+    "snapPointCoordinates": "PCB.ICoordPoint3D with GetX/GetY/GetZ (IU)"
+  },
+  "runtimeBlocker": {
+    "reason": "No diagnostic command in the installed Add-in exposes SnapPoint. The PCB SDK server is in-process; no registered Altium application ProgID / ROT client was found for an external probe. Loading a new Add-in/probe command requires an Altium restart, which the task forbids.",
+    "forbiddenWorkarounds": [
+      "terminate/restart Altium",
+      "DelphiScript",
+      "production code change",
+      "STEP origin or bbox substitution"
+    ],
+    "result": "SnapPoint semantics remain Unknown; not used in production."
+  },
+  "semantics": {
+    "purpose": "Unknown",
+    "coordinateSystem": "Unknown",
+    "owner": "Unknown (ComponentBody vs component vs model)",
+    "rotationBehavior": "Unknown",
+    "flipBehavior": "Unknown",
+    "repeatability": "Unknown",
+    "selectionRule": "Unknown",
+    "multiBodyRule": "Unknown",
+    "multiModelRule": "Unknown",
+    "standoffRelation": "Unknown"
+  },
+  "placementContract": {
+    "referenceGlobal": "boardTop + StandoffHeight",
+    "translationZ": "referenceGlobal - (R * pReferenceLocal).z",
+    "p1p5OldZmm": 0.75700118,
+    "p1p5RequiredOriginZmm": 4.7570009,
+    "t1OldZmm": -0.59299882,
+    "t1RequiredOriginZmm": -0.58029856,
+    "currentSyncT1OriginZmm": 0.80700118,
+    "currentT1DefectMm": 1.4,
+    "note": "Trace is retained from BRIDGE-000161; no production placement code was changed."
+  },
+  "stepDerivedReferenceProposal": {
+    "status": "proposal-only; requires separate decision",
+    "algorithm": [
+      "Load the exact package STEP asset for the body and keep its B-Rep in the component/model local frame.",
+      "Transform faces by the model rotation/state reported for that body; do not apply Dz as a height correction.",
+      "Classify planar faces whose outward normal opposes the board-facing direction for the body projection (Top: -Z; Bottom: +Z) within a tolerance.",
+      "Group candidate faces by local Z and select the face group belonging to the main body footprint; reject narrow pin/lead faces by area and width thresholds.",
+      "pReferenceLocalMm is the selected face plane point (or centroid) in the model local frame; provenance is asset SHA + face/edge IDs + area + normal.",
+      "Verify pReferenceLocalMm.z against StandoffHeight within a documented tolerance; mismatch or ambiguity => fail-closed.",
+      "For multi-body/multi-model components, compute per body and require one unambiguous seating face; otherwise fail-closed."
+    ],
+    "validation": [
+      "visual check in Altium 3D for P1-P5/T1",
+      "compare with BRIDGE-000154 calibration only as an external check, never as production input",
+      "reject bbox-min and STEP-origin heuristics"
+    ]
+  },
+  "notRun": {
+    "runtimeSnapProbe": true,
+    "schemaChange": true,
+    "extractor": true,
+    "placementChange": true,
+    "nativePcb": true,
+    "initialApply": true,
+    "assembly": true,
+    "importApply": true,
+    "merge": true
+  },
+  "reason": "SnapPoint could not be validated at runtime without restarting Altium or loading a diagnostic Add-in, both outside the task constraints. Its semantics are therefore Unknown and it must not be used for production placement. A STEP-derived reference-point proposal is documented for a separate decision."
+}
