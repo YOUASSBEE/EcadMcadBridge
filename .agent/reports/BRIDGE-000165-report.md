@@ -8,8 +8,8 @@ created: 2026-12-05T01:20:00+03:00
 updated: 2026-12-05T01:20:00+03:00
 base: agent/BRIDGE-000164-step-reference-provenance
 branch: agent/BRIDGE-000165-step-reference-geometry
-commit: pending
-pr: pending
+commit: bf66e8d
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/125
 related: [BRIDGE-000164, BRIDGE-000161, BRIDGE-000154]
 ---
 
@@ -156,5 +156,6 @@ pin/lead point для THT, main body seating face для SMD»), провере�
 
 ## 11. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Research HEAD: `bf66e8d316be5e85bab2a464c9dc3ca5a8f8b93b`.
+- PR #125: https://github.com/YOUASSBEE/EcadMcadBridge/pull/125
+- База PR: `agent/BRIDGE-000164-step-reference-provenance` (stacked).
