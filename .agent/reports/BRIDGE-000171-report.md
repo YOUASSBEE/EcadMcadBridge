@@ -9,7 +9,7 @@ updated: 2026-12-05T05:00:00+03:00
 base: agent/BRIDGE-000168-standoffheight-placement
 branch: agent/BRIDGE-000171-initial-import
 commit: c4cd9d2
-pr: pending
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/129
 related: [BRIDGE-000168, BRIDGE-000169]
 ---
 
