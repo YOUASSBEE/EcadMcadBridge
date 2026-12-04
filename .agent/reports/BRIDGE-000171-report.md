@@ -110,3 +110,23 @@ No separate schema changes: package already contains `pads[].hole`.
 
 - HEAD: `c4cd9d2d02d7b652af0d44e133137425c0c1a06c`.
 - PR: заполняется после создания.
+
+## 11. Offline UI verification (BRIDGE-000171 continuation)
+
+Added presenter tests:
+- no active assembly + no target + no sidecar → InitialImportAsync once, PreviewAsync zero;
+- existing target without sidecar → fail-closed, InitialImportAsync zero;
+- valid sidecar → preview path, InitialImportAsync zero;
+- existing busy test → second click does not start a second import;
+- initial package export asserts board.ExportCalls == 1;
+- parser test for initial-import JSON.
+
+Install kit SHA-256:
+- EcadMcadBridge.dll: B27F9616AEF9A361A2FB2B3A2672B07844469B210F9735656C1ED39209FBAA53
+- EcadMcadBridge.Core.dll: C8337ED391154E8DFFBBCAD9B60303A5B42B2457FCDBA95E55DFE17158B9F82E
+- EcadMcadBridge.SolidWorks.Smoke.exe: 0C13CA59E07A1EAA118BE92063C75B9AB1EDE8CAC68FE872FDD45FD206EE1F29
+- EcadMcadBridge.SolidWorks.Smoke.dll: 548E31EC4DD68570D718B96FFE0AC98CFCD6C6F89DB5D4D98E2EE397E6C45E25
+- EcadMcadBridge.SolidWorks.dll: 97AC2FE6EE3B0D04A208BAF96F05F1D3A429865BE25862040CD0509F4E466F75
+
+Build: 0 warnings / 0 errors. Tests: 1166 passed (Core 371, SolidWorks 459, Altium 336).
+HEAD: 094a351. Runtime E2E not run.
