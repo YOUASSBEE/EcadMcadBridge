@@ -1,0 +1,374 @@
+{
+  "schema": "ecad-mcad-bridge/br160-initial-assembly-preflight",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000160",
+  "status": "blocked",
+  "blockingStage": "preflight-contract-conflict",
+  "branch": "agent/BRIDGE-000160-initial-assembly-preflight",
+  "baseHead": "fccc8de8bce3c7bddb2a3810f63d8b85fcc9ce94",
+  "generatedAt": "2026-12-05T01:20:00+03:00",
+  "assemblyCreated": false,
+  "filesCreatedInAcceptance": false,
+  "package": {
+    "id": "ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Packages\\ee1b86bf-beea-4137-a6a8-1f37e7eb8355",
+    "manifestFiles": 32,
+    "stepAssets": 28,
+    "allFilesHashValid": true,
+    "missingFiles": 0,
+    "badHashes": 0,
+    "sourceDocumentSha256": "185ACF37A95EA46917A2FF567911F345808EAA23C6B1EA31F51FC00379D927FA",
+    "pcbPath": "D:\\Git\\Projects\\mdm15-1v05m_electric\\Dev_board.PcbDoc",
+    "pcbSha256": "185ACF37A95EA46917A2FF567911F345808EAA23C6B1EA31F51FC00379D927FA",
+    "revisionMatchesPcbDoc": true,
+    "components": 130,
+    "modelComponents": 130,
+    "modelBodies": 130,
+    "componentsWithoutBodies": 0,
+    "missingAssetReferences": 0
+  },
+  "placement": {
+    "topLevelComponents": 130,
+    "top": 112,
+    "bottom": 18,
+    "topPlacementRequests": 112,
+    "bottomPlacementRequests": 0,
+    "bottomNotActivated": true,
+    "bottomDesignators": [
+      "C34",
+      "C35",
+      "C36",
+      "C37",
+      "D9",
+      "R43",
+      "R44",
+      "R45",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "U11",
+      "U12"
+    ],
+    "bottomPolicy": "D-022/D-024: production Bottom placement is not activated; no bottom transform is synthesized or mirrored."
+  },
+  "p1p5t1": {
+    "components": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "T1"
+    ],
+    "oldSource": "BRIDGE-000146 sidecar appliedTransform; history 933044d2 resultStatus=operator-contact-placement-correction; BRIDGE-000153/p1p5-correction.json",
+    "newSource": "Package placement + models.json StandoffHeight/sdkState, transformed by current SolidWorksPlacementRequestBuilder/PlacementTransformBuilder",
+    "rows": [
+      {
+        "designator": "P1",
+        "oldOriginZmm": 0.75700118,
+        "newOriginZmm": 4.7570009,
+        "deltaZmm": 4.0,
+        "standoffHeightMm": -3.94999972,
+        "oldPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+        "newPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "xYRotationSame": true,
+        "oldTransform": [
+          6.123233995736766e-17,
+          1,
+          0,
+          3.9000074399999995,
+          -1,
+          6.123233995736766e-17,
+          0,
+          29.59999922,
+          0,
+          0,
+          1,
+          0.7570011800000004,
+          0,
+          0,
+          0,
+          1
+        ],
+        "newTransform": "6.123233995736766E-17,1,0,3.9000074399999995,-1,6.123233995736766E-17,0,29.59999922,0,0,1,4.7570008999999995,0,0,0,1",
+        "packagePlacement": {
+          "position": {
+            "xIu": 11541338,
+            "yIu": 22409448,
+            "xMm": 29.31499852,
+            "yMm": 56.91999791999999
+          },
+          "rotationDeg": -90,
+          "side": "top"
+        },
+        "newPlacementSource": "package board.snapshot placement + models.json StandoffHeight/sdkState",
+        "oldPlacementSource": "BRIDGE-000146 sidecar appliedTransform (operator-contact-placement-correction)"
+      },
+      {
+        "designator": "P2",
+        "oldOriginZmm": 0.75700118,
+        "newOriginZmm": 4.7570009,
+        "deltaZmm": 4.0,
+        "standoffHeightMm": -3.94999972,
+        "oldPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+        "newPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "xYRotationSame": true,
+        "oldTransform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          66.10000749999999,
+          1,
+          6.123233995736766e-17,
+          0,
+          33.710001160000004,
+          0,
+          0,
+          1,
+          0.7570011800000004,
+          0,
+          0,
+          0,
+          1
+        ],
+        "newTransform": "6.123233995736766E-17,-1,0,66.10000749999999,1,6.123233995736766E-17,0,33.710001160000004,0,0,1,4.7570008999999995,0,0,0,1",
+        "packagePlacement": {
+          "position": {
+            "xIu": 36017717,
+            "yIu": 22515749,
+            "xMm": 91.48500118,
+            "yMm": 57.190002459999995
+          },
+          "rotationDeg": 90,
+          "side": "top"
+        },
+        "newPlacementSource": "package board.snapshot placement + models.json StandoffHeight/sdkState",
+        "oldPlacementSource": "BRIDGE-000146 sidecar appliedTransform (operator-contact-placement-correction)"
+      },
+      {
+        "designator": "P3",
+        "oldOriginZmm": 0.75700118,
+        "newOriginZmm": 4.7570009,
+        "deltaZmm": 4.0,
+        "standoffHeightMm": -3.94999972,
+        "oldPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+        "newPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "xYRotationSame": true,
+        "oldTransform": [
+          6.123233995736766e-17,
+          1,
+          0,
+          3.9000074399999995,
+          -1,
+          6.123233995736766e-17,
+          0,
+          21.9899992,
+          0,
+          0,
+          1,
+          0.7570011800000004,
+          0,
+          0,
+          0,
+          1
+        ],
+        "newTransform": "6.123233995736766E-17,1,0,3.9000074399999995,-1,6.123233995736766E-17,0,21.9899992,0,0,1,4.7570008999999995,0,0,0,1",
+        "packagePlacement": {
+          "position": {
+            "xIu": 11541338,
+            "yIu": 19413385,
+            "xMm": 29.31499852,
+            "yMm": 49.3099979
+          },
+          "rotationDeg": -90,
+          "side": "top"
+        },
+        "newPlacementSource": "package board.snapshot placement + models.json StandoffHeight/sdkState",
+        "oldPlacementSource": "BRIDGE-000146 sidecar appliedTransform (operator-contact-placement-correction)"
+      },
+      {
+        "designator": "P4",
+        "oldOriginZmm": 0.75700118,
+        "newOriginZmm": 4.7570009,
+        "deltaZmm": 4.0,
+        "standoffHeightMm": -3.94999972,
+        "oldPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+        "newPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "xYRotationSame": true,
+        "oldTransform": [
+          6.123233995736766e-17,
+          -1,
+          0,
+          66.10000749999999,
+          1,
+          6.123233995736766e-17,
+          0,
+          26.100001140000003,
+          0,
+          0,
+          1,
+          0.7570011800000004,
+          0,
+          0,
+          0,
+          1
+        ],
+        "newTransform": "6.123233995736766E-17,-1,0,66.10000749999999,1,6.123233995736766E-17,0,26.100001140000003,0,0,1,4.7570008999999995,0,0,0,1",
+        "packagePlacement": {
+          "position": {
+            "xIu": 36017717,
+            "yIu": 19519686,
+            "xMm": 91.48500118,
+            "yMm": 49.580002439999994
+          },
+          "rotationDeg": 90,
+          "side": "top"
+        },
+        "newPlacementSource": "package board.snapshot placement + models.json StandoffHeight/sdkState",
+        "oldPlacementSource": "BRIDGE-000146 sidecar appliedTransform (operator-contact-placement-correction)"
+      },
+      {
+        "designator": "P5",
+        "oldOriginZmm": 0.75700118,
+        "newOriginZmm": 4.7570009,
+        "deltaZmm": 4.0,
+        "standoffHeightMm": -3.94999972,
+        "oldPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt",
+        "newPart": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e.SLDPRT",
+        "xYRotationSame": true,
+        "oldTransform": [
+          6.123233995736766e-17,
+          1,
+          0,
+          3.9000074399999995,
+          -1,
+          6.123233995736766e-17,
+          0,
+          14.389999160000002,
+          0,
+          0,
+          1,
+          0.7570011800000004,
+          0,
+          0,
+          0,
+          1
+        ],
+        "newTransform": "6.123233995736766E-17,1,0,3.9000074399999995,-1,6.123233995736766E-17,0,14.389999160000002,0,0,1,4.7570008999999995,0,0,0,1",
+        "packagePlacement": {
+          "position": {
+            "xIu": 11541338,
+            "yIu": 16421259,
+            "xMm": 29.31499852,
+            "yMm": 41.709997859999994
+          },
+          "rotationDeg": -90,
+          "side": "top"
+        },
+        "newPlacementSource": "package board.snapshot placement + models.json StandoffHeight/sdkState",
+        "oldPlacementSource": "BRIDGE-000146 sidecar appliedTransform (operator-contact-placement-correction)"
+      },
+      {
+        "designator": "T1",
+        "oldOriginZmm": -0.59299882,
+        "newOriginZmm": 0.80700118,
+        "deltaZmm": 1.4,
+        "standoffHeightMm": -1.38729974,
+        "oldPart": "sub-T1-38e3d25f57bd.SLDASM",
+        "newPart": "fc7665a8b08671ff9f177523a3806d10da56aef08d75cf6e85d22d7d16d069f7.SLDPRT",
+        "xYRotationSame": true,
+        "oldTransform": [
+          6.123233995736766e-17,
+          6.123233995736766e-17,
+          -1,
+          33.58548019999999,
+          -1,
+          3.749399456654644e-33,
+          -6.123233995736766e-17,
+          42.5442634,
+          0,
+          1,
+          6.123233995736766e-17,
+          -0.5929988200000065,
+          0,
+          0,
+          0,
+          1
+        ],
+        "newTransform": "6.123233995736766E-17,6.123233995736766E-17,-1,33.58548019999999,-1,3.749399456654644E-33,-6.123233995736766E-17,42.5442634,0,1,6.123233995736766E-17,0.8070011799999999,0,0,0,1",
+        "packagePlacement": {
+          "position": {
+            "xIu": 19391525,
+            "yIu": 28507584,
+            "xMm": 49.254473499999996,
+            "yMm": 72.40926336
+          },
+          "rotationDeg": 0,
+          "side": "top"
+        },
+        "newPlacementSource": "package board.snapshot placement + models.json StandoffHeight/sdkState",
+        "oldPlacementSource": "BRIDGE-000146 sidecar appliedTransform (operator-contact-placement-correction)"
+      }
+    ],
+    "contractConflict": {
+      "unresolved": true,
+      "br153": "P1-P5 must be lowered to the confirmed operator arrangement (Z=0.75700118); a blind standoff subtraction leaves a 0.05 mm seating gap. T1 confirmed at Z=-0.59299882.",
+      "br154": "StandoffHeight-only contract: P1-P5 design body reference at Z=0.807; T1 at Z=-0.58029856. Old BRIDGE-000146 transforms are not used.",
+      "package": "The current package produces the blind StandoffHeight transform: P1-P5 origin Z=4.7570009, T1 origin Z=0.80700118.",
+      "conclusion": "P1-P5 package transform is exactly the transform BRIDGE-000153 identified as not seated (0.05 mm gap); BRIDGE-000154 does not encode the 0.05 mm local seating offset. The contradiction cannot be resolved without a decision or code change."
+    }
+  },
+  "d026": {
+    "createsAssembly": false,
+    "bootstrapCreatesAssembly": true,
+    "bootstrapContract": "D-031: --bootstrap creates an empty assembly and an empty Verified ownership sidecar",
+    "populatesAssembly": "--sync-apply (initial placement) inserts the package occurrences and creates the Verified history entry",
+    "bottomSupport": "top-only placement plan; 18 bottom components are excluded, not synthesized",
+    "editablePcbSupport": false,
+    "boardImport": "SolidWorksImportService.ImportBoard imports assets/board/*.step via IImportStepData.LoadFile4 and saves native SLDPRT; the result is an imported body, not an editable sketch/extrude feature tree",
+    "editablePcbEvidence": [
+      "src/EcadMcadBridge.SolidWorks/Importing/SolidWorksImportService.cs:442-631",
+      "src/EcadMcadBridge.SolidWorks/Importing/SolidWorksImportPlan.cs:39-54,285-311",
+      "package board.model.json: assetPath=assets/board/359af615...step, assetFormat=step-ap214"
+    ]
+  },
+  "requirementsAssessment": [
+    {
+      "requirement": "Create the primary assembly through D-026",
+      "result": "Not directly satisfied: D-026 is in-place repeat sync; the file is created by D-031 bootstrap and populated by an initial --sync-apply."
+    },
+    {
+      "requirement": "Do not run real Import/Apply at this stage",
+      "result": "Conflicts with the only documented way to populate the new assembly and create its Verified history (initial --sync-apply)."
+    },
+    {
+      "requirement": "PCB as editable native Part with feature tree",
+      "result": "Not supported by the current D-026 import path; the board is imported from STEP as a native imported body."
+    },
+    {
+      "requirement": "P1-P5/T1 transforms follow the current StandoffHeight contract and pass seating",
+      "result": "Blocked: package transform is the blind standoff transform that BRIDGE-000153 already rejected as not seated; the 0.05 mm local seating offset is not represented."
+    },
+    {
+      "requirement": "18 Bottom components not activated",
+      "result": "Satisfied by the top-only placement plan; no bottom transform was created."
+    }
+  ],
+  "notRun": {
+    "bootstrap": true,
+    "initialApply": true,
+    "saveReopen": true,
+    "preview": true,
+    "import": true,
+    "apply": true,
+    "repeatImport": true,
+    "screenshots": true,
+    "merge": true
+  },
+  "reason": "Preflight found unresolved contradictions before any file creation: the package P1-P5 transform is the blind StandoffHeight transform that BRIDGE-000153 identified as not seated, and the current D-026 board import cannot produce the required editable PCB feature tree. No BRIDGE-000160 assembly or sidecar was created."
+}
