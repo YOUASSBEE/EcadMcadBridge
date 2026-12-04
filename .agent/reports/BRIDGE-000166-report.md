@@ -8,8 +8,8 @@ created: 2026-12-05T02:00:00+03:00
 updated: 2026-12-05T02:00:00+03:00
 base: agent/BRIDGE-000165-step-reference-geometry
 branch: agent/BRIDGE-000166-controlled-placement-fixture
-commit: pending
-pr: pending
+commit: 580b81f
+pr: https://github.com/YOUASSBEE/EcadMcadBridge/pull/126
 related: [BRIDGE-000165, BRIDGE-000164, BRIDGE-000163]
 ---
 
@@ -127,5 +127,6 @@ StandoffHeight.
 
 ## 8. Commit и PR
 
-- HEAD: заполняется после коммита.
-- PR: заполняется после создания.
+- Assessment HEAD: `580b81fe0d7c88efb175c5f9aca63203f7e3650b`.
+- PR #126: https://github.com/YOUASSBEE/EcadMcadBridge/pull/126
+- База PR: `agent/BRIDGE-000165-step-reference-geometry` (stacked).
