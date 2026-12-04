@@ -1,0 +1,49 @@
+{
+  "schema": "ecad-mcad-bridge/br157-installed-dll-integrity",
+  "schemaVersion": "1.0.0",
+  "task": "BRIDGE-000157",
+  "checkedAt": "2026-12-04T17:05:00+03:00",
+  "installed": {
+    "path": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\EcadMcadBridge.dll",
+    "sha256": "7b8773978bf764f7d27d5eff396cc326f91ab1f234c1e1841778e5414c34b535",
+    "size": 544768,
+    "fileVersion": "0.4.1.0",
+    "lastWriteTime": "2026-12-03T01:41:51"
+  },
+  "loadedModule": {
+    "path": "C:\\ProgramData\\Altium\\Altium Designer {B4282C90-18BF-448F-BF1A-9E36AE887190}\\Extensions\\EcadMcadBridge\\EcadMcadBridge.dll",
+    "process": "X2.EXE",
+    "pid": 30536,
+    "note": "The running Altium has the old DLL mapped. The file hash above is the file on disk before the replace attempt."
+  },
+  "expected156Artifact": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000157\\artifacts\\EcadMcadBridge-156.dll",
+    "sha256": "4302475cc3391c42b68fee02b91b33c0a950f5d51a108dd74dfc934a48cfeb37",
+    "size": 581632,
+    "builtAt": "2026-12-04T02:32:47",
+    "sourceCommit": "3c7e76f",
+    "sourceBranch": "agent/BRIDGE-000156-import-ui-recovery"
+  },
+  "backup": {
+    "path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000157\\artifacts\\installed-before-156.dll",
+    "sha256": "7b8773978bf764f7d27d5eff396cc326f91ab1f234c1e1841778e5414c34b535"
+  },
+  "match": false,
+  "replacementAttempt": {
+    "attempted": true,
+    "result": "blocked",
+    "reason": "The installed EcadMcadBridge.dll is locked by the running X2.EXE. Windows rejected Copy-Item with 'file is used by another process'.",
+    "installedStagedCopy": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000157\\artifacts\\EcadMcadBridge-156.dll",
+    "installScript": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000157\\install-156-dll.ps1"
+  },
+  "operatorAction": {
+    "required": true,
+    "steps": [
+      "Close Altium Designer (X2.EXE) manually; do not let the agent terminate it.",
+      "Run install-156-dll.ps1 from the BRIDGE-000157 acceptance folder (it verifies the 156 SHA, backs up the old DLL and copies the new one; it does not start Altium).",
+      "Start Altium Designer manually and open the PCB.",
+      "Confirm the session is ready; the agent will then run the real Import acceptance."
+    ],
+    "note": "No runtime import is started until the installed DLL matches 4302475c... and Altium has been restarted."
+  }
+}
