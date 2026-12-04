@@ -1,0 +1,666 @@
+{
+  "assemblyPath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+  "activePath": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\Acceptance\\BRIDGE-000146\\BRIDGE-000146-Dev-board.SLDASM",
+  "topLevelCount": 131,
+  "allComponentsCount": 152,
+  "nestedCount": 21,
+  "checkedIdCount": 131,
+  "duplicateIds": [],
+  "topLevel": [
+    {
+      "Id": 93,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 94,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-5",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 89,
+      "Name": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt"
+    },
+    {
+      "Id": 90,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 91,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 92,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 96,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-7",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 95,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-6",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 97,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-8",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 33,
+      "Name": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt"
+    },
+    {
+      "Id": 35,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 28,
+      "Name": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt"
+    },
+    {
+      "Id": 29,
+      "Name": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt"
+    },
+    {
+      "Id": 30,
+      "Name": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt"
+    },
+    {
+      "Id": 27,
+      "Name": "solid-fifteen-holes-3ade78d5301c-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\solid-fifteen-holes-3ade78d5301c.sldprt"
+    },
+    {
+      "Id": 31,
+      "Name": "67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\67d5d33aae96e7f065c5cf1b8d1bdfef06a7916a6d781101246829084b6f2238.sldprt"
+    },
+    {
+      "Id": 32,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 34,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 36,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 37,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-5",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 39,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-6",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 76,
+      "Name": "sub-J2-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J2-5e34a72b744a\\sub-J2.SLDASM"
+    },
+    {
+      "Id": 79,
+      "Name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Id": 77,
+      "Name": "5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\5cd4c2738301b199f4223f0e186353d345041507a6928a7b56fc001dc477d621.sldprt"
+    },
+    {
+      "Id": 80,
+      "Name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Id": 78,
+      "Name": "sub-L2-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-L2-cd21e9e72ef2\\sub-L2.SLDASM"
+    },
+    {
+      "Id": 83,
+      "Name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-5",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Id": 82,
+      "Name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Id": 81,
+      "Name": "ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ec63f3057a3ebbdea208431681a37912d7524996e1456444c32fccbf1185560e-cf718f0e6b18.sldprt"
+    },
+    {
+      "Id": 84,
+      "Name": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "Id": 85,
+      "Name": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "Id": 86,
+      "Name": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "Id": 87,
+      "Name": "607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23-4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\607d3b72a690b609306bb783a2f6264b82b0b96d6cc81a7f87f70e3dce779e23.sldprt"
+    },
+    {
+      "Id": 88,
+      "Name": "ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\ca796312e32e6e985d9ccf3db5a45922d50b33435f24102831c49a363b572d52.sldprt"
+    },
+    {
+      "Id": 145,
+      "Name": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "Id": 149,
+      "Name": "d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\d2bfef8a3b17e10482c6d0a4c36dabe6a1defd2f16d18db1da2036976916d4eb.sldprt"
+    },
+    {
+      "Id": 148,
+      "Name": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt"
+    },
+    {
+      "Id": 144,
+      "Name": "sub-T2-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T2-b152c25d7026\\sub-T2.SLDASM"
+    },
+    {
+      "Id": 143,
+      "Name": "sub-T1-38e3d25f57bd-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-T1-38e3d25f57bd.SLDASM"
+    },
+    {
+      "Id": 157,
+      "Name": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt"
+    },
+    {
+      "Id": 147,
+      "Name": "7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\7a60fd145f4260dfcd416479f7ed773b4fab29d7ecbbb58949478d6df67abd6e.sldprt"
+    },
+    {
+      "Id": 150,
+      "Name": "d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\d1c7a72828512c96af1aec12f14b4a2177f2aa30ba6099953f93d27b1e4fff7d.sldprt"
+    },
+    {
+      "Id": 146,
+      "Name": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "Id": 151,
+      "Name": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "Id": 152,
+      "Name": "36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\36f3bb15d9eb7179918a8b239b12604cdbcfe2bc132226048effc75be3d3cb67.sldprt"
+    },
+    {
+      "Id": 153,
+      "Name": "d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1-4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\d95fad5e6ffd6b1fe044705d354e411ee4b4bd826dfc0c13a839a0ad6272bce1.sldprt"
+    },
+    {
+      "Id": 155,
+      "Name": "2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2d00936f8ca9f28802cc726f8cfd0f154b4819d8066938968a5d4229ce0fa6da.sldprt"
+    },
+    {
+      "Id": 156,
+      "Name": "c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\c1dddcff4363aa100932b1dfb01ee3e9e16ee9c9a9e62ca3eae07cdd79c79b2d.sldprt"
+    },
+    {
+      "Id": 154,
+      "Name": "211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\211fe7f396e74a617a60fb328105225edf8ecc323a7dcbefff3fc63f341423f3.sldprt"
+    },
+    {
+      "Id": 158,
+      "Name": "6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\6247fb41c9c15607ee58ffc77c1d0922d229cf9797701fff49e81ee0e68ff210.sldprt"
+    },
+    {
+      "Id": 106,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-17",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 100,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-11",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 99,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-10",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 101,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-12",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 98,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-9",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 107,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-18",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 114,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-24",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 104,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-15",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 103,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-14",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 105,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-16",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 102,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-13",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 109,
+      "Name": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt"
+    },
+    {
+      "Id": 113,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-23",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 108,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-19",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 110,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-20",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 111,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-21",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 112,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-22",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 116,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-26",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 123,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-32",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 127,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-36",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 125,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-34",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 117,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-27",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 122,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-31",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 115,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-25",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 120,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-29",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 124,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-33",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 119,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-28",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 118,
+      "Name": "258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\258114d76cd3b3c1d747c37bc52eb8db20180e5b4724f85b96e51a3f4f252a68.sldprt"
+    },
+    {
+      "Id": 121,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-30",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 126,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-35",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 136,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-45",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 131,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-40",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 128,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-37",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 133,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-42",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 142,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-49",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 135,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-44",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 134,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-43",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 129,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-38",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 137,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-46",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 130,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-39",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 132,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-41",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 138,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-47",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 139,
+      "Name": "2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf-48",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f3a2218c44eb93d221e1fbc25dbf40ffc0028d3c54bb369ad1dfc741b4980cf.sldprt"
+    },
+    {
+      "Id": 140,
+      "Name": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt"
+    },
+    {
+      "Id": 141,
+      "Name": "3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\3c168f7f07acf61289d3b6cfaede84c74b783f678fb369b484aabbee98622c68.sldprt"
+    },
+    {
+      "Id": 49,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-15",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 51,
+      "Name": "e8998334528af07386809a3f1545f93f66412cb82ccdf43df6f5222d2bd6b8cd-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\e8998334528af07386809a3f1545f93f66412cb82ccdf43df6f5222d2bd6b8cd.sldprt"
+    },
+    {
+      "Id": 40,
+      "Name": "40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\40208803f3e4c1ea86d0f905e516d66dff74a645ff4ffc967fcb0caca9ac289b.sldprt"
+    },
+    {
+      "Id": 44,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-10",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 42,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-8",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 45,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-11",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 41,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-7",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 46,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-12",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 47,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-13",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 43,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-9",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 48,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-14",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 50,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-16",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 56,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-21",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 58,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-23",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 62,
+      "Name": "0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\0f6bbf502113c794e6533a53f396499011027f522000b63d0ca3e4c8dd41f380.sldprt"
+    },
+    {
+      "Id": 64,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-25",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 53,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-18",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 52,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-17",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 55,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-20",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 60,
+      "Name": "076a060be59e991b62e2aecc617f23774c019f5a811ac4dff9b0d5059115301f-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\076a060be59e991b62e2aecc617f23774c019f5a811ac4dff9b0d5059115301f.sldprt"
+    },
+    {
+      "Id": 54,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-19",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 61,
+      "Name": "917bbf15a94aeb1c858873c4a9fd352bc619891e09bb7ddf7bb38c74d3a37284-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\917bbf15a94aeb1c858873c4a9fd352bc619891e09bb7ddf7bb38c74d3a37284.sldprt"
+    },
+    {
+      "Id": 57,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-22",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 59,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-24",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 63,
+      "Name": "a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\a3c95592857d7861d500bae41260ee445b2e539898a2cebe762dba36d9e17b8f.sldprt"
+    },
+    {
+      "Id": 66,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 68,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-3",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 65,
+      "Name": "2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e-26",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\2f763ca420fdc8fbb0fedf8e449b39c99b7a1c63a976831704864926e437d26e.sldprt"
+    },
+    {
+      "Id": 67,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-2",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 71,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-6",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 70,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-5",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 72,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-7",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 73,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-8",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 74,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-9",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 69,
+      "Name": "b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f-4",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Parts\\b2b1915deaf0be75f5a265a468eba4efebd0672339282dda68e264b77db94f8f.sldprt"
+    },
+    {
+      "Id": 75,
+      "Name": "sub-J1-1",
+      "Path": "C:\\Users\\Anton\\AppData\\Local\\EcadMcadBridge\\BridgeCache\\Assemblies\\sub-J1-dbf7bc06538b\\sub-J1.SLDASM"
+    }
+  ]
+}
