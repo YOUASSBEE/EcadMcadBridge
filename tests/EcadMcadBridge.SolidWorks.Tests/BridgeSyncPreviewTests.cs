@@ -44,6 +44,114 @@ public sealed class BridgeSyncPreviewTests
     }
 
     [Fact]
+    public void NestedSubassemblyIds_DoNotBlockTopLevelPreview()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var fixture = Setup(temp.Path, componentCount: 2);
+        var entities = fixture.Placement.Requests.Select(request => Entity(request)).ToArray();
+        WriteState(fixture.AssemblyPath, entities);
+
+        var assembly = new FakeAssemblyDocument(
+            fixture.AssemblyPath,
+            entities.Select((entity, index) => new FakeComponent(
+                entity.OccurrenceName,
+                Path.Combine(temp.Path, entity.NativePartFileName),
+                entity.AppliedTransform,
+                componentId: 40 + index)).ToArray());
+        foreach (var entity in entities)
+        {
+            assembly.NestedComponents.Add(new FakeComponent(
+                "sub-" + entity.OccurrenceName,
+                Path.Combine(temp.Path, entity.NativePartFileName),
+                entity.AppliedTransform,
+                componentId: 40));
+        }
+
+        var readDiagnostics = new List<SolidWorksDiagnostic>();
+        BridgeInventoryDiagnostics? inventory = null;
+        var actual = SolidWorksAssemblySyncService.ReadComponents(
+            assembly.Proxy,
+            readDiagnostics,
+            reportInventory: value => inventory = value);
+
+        Assert.NotNull(actual);
+        Assert.Empty(readDiagnostics);
+        Assert.NotNull(inventory);
+        Assert.Equal(2, inventory!.TopLevelOccurrences);
+        Assert.Equal(2, inventory.NestedOccurrences);
+        Assert.Empty(inventory.DuplicateComponentIds);
+
+        var report = new BridgeSyncPreviewService().Preview(
+            fixture.AssemblyPath,
+            fixture.PackageDirectory,
+            fixture.Read,
+            fixture.ImportPlan,
+            fixture.Placement,
+            actual,
+            baselineError: null,
+            inventoryDiagnostics: inventory);
+
+        Assert.DoesNotContain(report.BlockingReasons, item => item.Code == "EMB-PREVIEW-006");
+        Assert.True(report.CanApply);
+        Assert.Equal(2, report.InventoryDiagnostics!.TopLevelOccurrences);
+        Assert.Equal(2, report.InventoryDiagnostics.NestedOccurrences);
+        Assert.Equal(2, report.Components.Count(item => item.Ownership == "bridge-owned"));
+    }
+
+    [Fact]
+    public void DuplicateTopLevelIds_BlockPreviewWithInventoryDiagnostics()
+    {
+        using var temp = new PlanTestFixture.TempDirectory();
+        var fixture = Setup(temp.Path, componentCount: 1);
+        var entity = Entity(Assert.Single(fixture.Placement.Requests));
+        WriteState(fixture.AssemblyPath, new[] { entity });
+
+        var assembly = new FakeAssemblyDocument(
+            fixture.AssemblyPath,
+            new[]
+            {
+                new FakeComponent(
+                    "first",
+                    Path.Combine(temp.Path, entity.NativePartFileName),
+                    entity.AppliedTransform,
+                    componentId: 40),
+                new FakeComponent(
+                    "second",
+                    Path.Combine(temp.Path, entity.NativePartFileName),
+                    entity.AppliedTransform,
+                    componentId: 40),
+            });
+
+        var readDiagnostics = new List<SolidWorksDiagnostic>();
+        BridgeInventoryDiagnostics? inventory = null;
+        var actual = SolidWorksAssemblySyncService.ReadComponents(
+            assembly.Proxy,
+            readDiagnostics,
+            reportInventory: value => inventory = value);
+        var baselineError = Assert.Single(
+            readDiagnostics,
+            item => item.Severity == SolidWorksDiagnosticSeverity.Error).Message;
+
+        Assert.Null(actual);
+        Assert.NotNull(inventory);
+        Assert.Equal(2, inventory!.TopLevelOccurrences);
+        Assert.Equal(new[] { 40 }, inventory.DuplicateComponentIds);
+
+        var report = new BridgeSyncPreviewService().Preview(
+            fixture.AssemblyPath,
+            fixture.PackageDirectory,
+            fixture.Read,
+            fixture.ImportPlan,
+            fixture.Placement,
+            actualComponents: null,
+            baselineError: baselineError,
+            inventoryDiagnostics: inventory);
+
+        Assert.Contains(report.BlockingReasons, item => item.Code == "EMB-PREVIEW-006");
+        Assert.Equal(new[] { 40 }, report.InventoryDiagnostics!.DuplicateComponentIds);
+    }
+
+    [Fact]
     public void GeometryChange_PlansReplacementAndKeepsPlacement()
     {
         using var temp = new PlanTestFixture.TempDirectory();

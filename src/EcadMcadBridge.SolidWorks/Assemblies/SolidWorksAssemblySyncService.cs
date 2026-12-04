@@ -1527,15 +1527,16 @@ public sealed class SolidWorksAssemblySyncService
         SolidWorksComCallCounter? calls = null,
         bool verificationOnly = false,
         HashSet<string>? componentPaths = null,
-        Dictionary<int, Component2>? componentsById = null)
+        Dictionary<int, Component2>? componentsById = null,
+        Action<BridgeInventoryDiagnostics>? reportInventory = null)
     {
         var components = new List<SolidWorksAssemblyComponentSnapshot>();
         var identitiesByComponent = identities?
             .GroupBy(item => item.SolidWorksComponentId)
             .ToDictionary(group => group.Key, group => group.First());
-        var seenComponentIds = new HashSet<int>();
         // Nested components of a Bridge subassembly are internal SOLIDWORKS structure, not
-        // additional Altium logical occurrences. Only top-level occurrences enter the inventory.
+        // additional Altium logical occurrences. Only top-level occurrences enter the inventory;
+        // the identity and duplicate checks below therefore apply to top-level occurrences only.
         var rawComponents = assembly.GetComponents(true);
         if (calls is not null)
             calls.GetComponentsCalls++;
@@ -1545,16 +1546,43 @@ public sealed class SolidWorksAssemblySyncService
             // Only the explicit bootstrap/preview path may accept that as an empty inventory;
             // every other caller still fails closed because the inventory cannot be proven.
             if (allowEmptyAssembly && rawComponents is null)
+            {
+                reportInventory?.Invoke(BridgeInventoryDiagnostics.None);
                 return components;
+            }
 
+            reportInventory?.Invoke(BridgeInventoryDiagnostics.None);
             diagnostics.Add(Error("SW-SYNC-118", "assembly", "GetComponents returned no components."));
             return null;
         }
 
+        var nestedComponents = 0;
+        if (reportInventory is not null)
+        {
+            try
+            {
+                var allComponents = assembly.GetComponents(false);
+                if (calls is not null)
+                    calls.GetComponentsCalls++;
+                if (allComponents is object[] allItems)
+                    nestedComponents = Math.Max(0, allItems.Length - items.Length);
+            }
+            catch
+            {
+                // Nested occurrences are diagnostic only; failing to count them must not block
+                // the top-level inventory or change the import decision.
+            }
+        }
+
+        var topLevel = new List<(Component2 Component, int ComponentId)>(items.Length);
+        var duplicateComponentIds = new List<int>();
+        var seenComponentIds = new HashSet<int>();
         foreach (var item in items)
         {
             if (item is not Component2 component)
             {
+                reportInventory?.Invoke(new BridgeInventoryDiagnostics(
+                    items.Length, nestedComponents, topLevel.Count, duplicateComponentIds));
                 diagnostics.Add(Error("SW-SYNC-119", "assembly", "An assembly component is not a Component2."));
                 return null;
             }
@@ -1568,6 +1596,8 @@ public sealed class SolidWorksAssemblySyncService
             }
             catch (Exception ex)
             {
+                reportInventory?.Invoke(new BridgeInventoryDiagnostics(
+                    items.Length, nestedComponents, topLevel.Count, duplicateComponentIds));
                 diagnostics.Add(Error(
                     "SW-SYNC-120",
                     "assembly",
@@ -1577,19 +1607,36 @@ public sealed class SolidWorksAssemblySyncService
 
             if (componentId <= 0)
             {
+                reportInventory?.Invoke(new BridgeInventoryDiagnostics(
+                    items.Length, nestedComponents, topLevel.Count, duplicateComponentIds));
                 diagnostics.Add(Error("SW-SYNC-120", "assembly", "An assembly component has no valid component ID."));
                 return null;
             }
 
-            if (!seenComponentIds.Add(componentId))
-            {
-                diagnostics.Add(Error(
-                    "SW-SYNC-120",
-                    "assembly",
-                    "The assembly contains a duplicate SOLIDWORKS component ID."));
-                return null;
-            }
+            topLevel.Add((component, componentId));
+            if (!seenComponentIds.Add(componentId) && !duplicateComponentIds.Contains(componentId))
+                duplicateComponentIds.Add(componentId);
+        }
 
+        if (reportInventory is not null && duplicateComponentIds.Count > 1)
+            duplicateComponentIds.Sort();
+        reportInventory?.Invoke(new BridgeInventoryDiagnostics(
+            items.Length,
+            nestedComponents,
+            topLevel.Count,
+            duplicateComponentIds.ToArray()));
+
+        if (duplicateComponentIds.Count > 0)
+        {
+            diagnostics.Add(Error(
+                "SW-SYNC-120",
+                "assembly",
+                "The assembly contains a duplicate SOLIDWORKS component ID."));
+            return null;
+        }
+
+        foreach (var (component, componentId) in topLevel)
+        {
             BridgeOccurrenceIdentity? identity = null;
             var identityKnown = identitiesByComponent is not null
                 && identitiesByComponent.TryGetValue(componentId, out identity)

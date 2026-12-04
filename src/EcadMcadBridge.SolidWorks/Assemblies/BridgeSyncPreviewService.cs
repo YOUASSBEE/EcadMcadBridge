@@ -75,7 +75,8 @@ public sealed record BridgeSyncPreviewReport(
     string IncrementalPlanFingerprint = "",
     string GeometryPlanFingerprint = "",
     string PlacementPlanFingerprint = "",
-    IReadOnlyList<BridgeIncrementalDecision>? IncrementalDecisions = null);
+    IReadOnlyList<BridgeIncrementalDecision>? IncrementalDecisions = null,
+    BridgeInventoryDiagnostics? InventoryDiagnostics = null);
 
 /// <summary>
 /// Builds an operator-facing preview of a repeat import without changing the assembly, the side-car
@@ -98,7 +99,8 @@ public sealed class BridgeSyncPreviewService
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actualComponents = null,
         string? baselineError = null,
         IReadOnlyList<string>? inspectionWarnings = null,
-        IReadOnlyList<string>? excludedDesignators = null)
+        IReadOnlyList<string>? excludedDesignators = null,
+        BridgeInventoryDiagnostics? inventoryDiagnostics = null)
     {
         var blockers = new List<BridgeSyncDiagnosticMessage>();
         var warnings = new List<BridgeSyncDiagnosticMessage>();
@@ -319,7 +321,8 @@ public sealed class BridgeSyncPreviewService
             canApply,
             package,
             actualComponents,
-            state);
+            state,
+            inventoryDiagnostics);
 
         if (state is null || actualComponents is null || placementPlan is not { IsValid: true })
             return report;
@@ -671,7 +674,8 @@ public sealed class BridgeSyncPreviewService
         bool? canApply = null,
         PackageReadResult? package = null,
         IReadOnlyList<SolidWorksAssemblyComponentSnapshot>? actual = null,
-        BridgeAssemblyState? state = null)
+        BridgeAssemblyState? state = null,
+        BridgeInventoryDiagnostics? inventoryDiagnostics = null)
     {
         var unresolved = plan?.Diagnostics.Count(item =>
             item.Code is "SW-SYNC-003" or "SW-SYNC-004" or "SW-SYNC-005"
@@ -732,7 +736,8 @@ public sealed class BridgeSyncPreviewService
             ownershipFingerprint,
             planFingerprint,
             inventoryEntries,
-            ownershipEntries);
+            ownershipEntries,
+            InventoryDiagnostics: inventoryDiagnostics);
     }
 
     private static int Count(IReadOnlyList<BridgeSyncPreviewComponent> components, string action) =>

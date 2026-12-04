@@ -1074,7 +1074,8 @@ internal static class SmokeRunner
             actual,
             baselineError,
             warnings,
-            options.ExcludeDesignators);
+            options.ExcludeDesignators,
+            inspection?.InventoryDiagnostics);
 
         static string KeyOf(string? componentId, int? bodyOrdinal) =>
             (componentId ?? string.Empty) + "\u001f" +
@@ -1122,6 +1123,7 @@ internal static class SmokeRunner
             ownershipFingerprint = result.OwnershipFingerprint,
             planFingerprint = result.PlanFingerprint,
             baselineError,
+            inventoryDiagnostics = result.InventoryDiagnostics,
             documentScope = inspection?.DocumentScope,
             documentLifecycle = inspection?.Lifecycle,
             inventory = result.Inventory.Select(item => new
